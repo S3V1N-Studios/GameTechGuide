@@ -2,7 +2,7 @@
 
 # Help improve the guide
 
-“I watched the jump twice and still couldn’t tell when the button was pressed” is a useful bug report. [Open an issue](https://github.com/S3V1N-Studios/GameTechGuide/issues/new) with the entry number or link, what you expected and what you saw or heard. If you can, name the object, word or instant that was hard to follow. For a device-specific problem, include the game or engine version, hardware and settings.
+“I watched the jump twice and still couldn’t tell when the button was pressed” is a useful bug report. [Open an issue](https://github.com/S3V1N-Studios/GameTechGuide/issues/new/choose) with the entry number or link, what you expected and what you saw or heard. If you can, name the object, word or instant that was hard to follow. For a device-specific problem, include the game or engine version, hardware and settings.
 
 ## Start with the player’s question
 

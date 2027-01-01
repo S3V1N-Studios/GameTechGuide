@@ -27,6 +27,18 @@ For the new [voxel benchmark](#voxel-benchmark), run `./capture --benchmark` to 
 
 The automatic sequence repeats until you take control. Some comparisons demonstrate a fixed camera move, calculation or measurement. Controls vary by scene.
 
+### Find a replay without starting Godot
+
+From the repository root, use Python 3.10 or newer on Linux. The search checks the name, short definition and viewing cue for each comparison. It ignores case and looks for all the words, in any order.
+
+```sh
+./capture --find "coyote time"
+./capture --find "shallow angles"
+./capture --list --only 520,521
+```
+
+The first column is the replay ID. The remaining columns show the scene, frame count, name and what to watch for. Use the ID with `--play` once you have the [runtime requirements](#what-you-need).
+
 ### Listen to both sides
 
 Start at a low volume. In `./capture --play 581`, listen to the wind and surf under “Watch the gate!” **Hold Tab for B** and release it for A. Press R to hear the same moment again. In B the background gets quieter as the warning starts and comes back after the last word.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Capture matched Godot replays, review locally, then update the Markdown wiki."""
+"""Find and play Game Tech Guide comparisons or record matched Godot replays."""
 
 import argparse
 import csv
@@ -1771,6 +1771,35 @@ def apply(cases, publish=False, workers=2):
             raise RuntimeError("Pushed to Gitea. GitHub delivery is still unconfirmed.")
 
 
+def selected_cases(rows, ids):
+    """Resolve the full selection before starting a renderer or writing files."""
+    if ids is None:
+        return list(rows.values())
+    selected = {}
+    for value in ids.split(","):
+        value = value.strip()
+        if not value.isdecimal():
+            raise ValueError("Use numeric comparison IDs separated by commas, e.g. --only 22,520.")
+        n = int(value)
+        if n not in rows:
+            raise ValueError(f"Unknown comparison {value}. Use --list or --find to look up an ID.")
+        selected[n] = rows[n]
+    return list(selected.values())
+
+
+def find_cases(rows, query):
+    """Search the published names, definitions and observation cues offline."""
+    terms = query.casefold().split()
+    if not terms:
+        raise ValueError('Give a search term, e.g. --find "coyote time".')
+    matches = []
+    for case in rows.values():
+        text = f"{case.name} {panels()[case.id].definition} {case.method}".casefold()
+        if all(term in text for term in terms):
+            matches.append(case)
+    return matches
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     actions = parser.add_mutually_exclusive_group()
@@ -1791,7 +1820,10 @@ def main():
         "--probe", action="store_true", help="check Vulkan hardware without drawing"
     )
     actions.add_argument(
-        "--list", action="store_true", help="list IDs, replays and outside requirements"
+        "--list", action="store_true", help="list IDs, scenes, frame counts and cues"
+    )
+    actions.add_argument(
+        "--find", metavar="WORDS", help="search names, definitions and cues without starting Godot"
     )
     actions.add_argument(
         "--play", type=int, metavar="ID", help="run just one interactive comparison"
@@ -1849,12 +1881,37 @@ def main():
                 "Use a 32-bit unsigned seed and 1 to 50 laps. Omit --only for the route."
             )
     rows = load_cases()
+    if args.only is not None and (
+        args.play is not None or args.find is not None or args.import_pair
+        or args.check or args.probe
+    ):
+        parser.error("Use --only with --list, recording, --apply or --publish.")
+    try:
+        if args.find is not None:
+            selection = find_cases(rows, args.find)
+        elif args.play is not None:
+            selection = selected_cases(rows, str(args.play))
+        elif args.import_pair:
+            selection = selected_cases(rows, args.import_pair[0])
+            if len(selection) != 1 or "," in args.import_pair[0]:
+                parser.error("--import-pair takes a single comparison ID.")
+        else:
+            selection = selected_cases(rows, args.only)
+    except ValueError as exc:
+        parser.error(str(exc))
+    if args.list or args.find is not None:
+        if not selection:
+            print("No matches. Try a shorter term or use --list.", file=sys.stderr)
+            return 1
+        for c in selection:
+            print(f"{c.key}  {c.scene:9}  {c.frames:2}  {c.name}  —  {c.method}")
+        return
     if args.probe:
         probe()
         return
     if args.check:
         return check(rows)
-    if not args.list and args.play is None:
+    if args.play is None:
         WORK.mkdir(exist_ok=True)
         # Keep this descriptor open for the lifetime of the recording or publish.
         lock = (WORK / "lock").open("a")
@@ -1865,8 +1922,9 @@ def main():
     if args.benchmark:
         return benchmark(seed, laps, args.preview)
     if args.import_pair:
-        n, off, on = args.import_pair
-        if panels()[int(n)].kind == "audio":
+        _, off, on = args.import_pair
+        c = selection[0]
+        if panels()[c.id].kind == "audio":
             parser.error(
                 "Video import cannot supply listening pairs. Record the built-in audio scene."
             )
@@ -1878,28 +1936,16 @@ def main():
             parser.error(
                 "Give a short single-line public --note with source, method and permission to share."
             )
-        c = rows[int(n)]
         if not args.force and prepared(c):
             parser.error("Pair already staged. Use --force to replace it.")
         stage(c, None, [off, on], args.note)
         print("Ready for review in .captures/ready")
         return
-    selection = (
-        list(rows.values())
-        if not args.only
-        else [rows[n] for n in dict.fromkeys(map(int, args.only.split(",")))]
-    )
-    if args.only and args.play is not None:
-        parser.error("--play takes a single ID, omit --only.")
-    if args.list:
-        for c in selection:
-            print(f"{c.key}  {c.scene:9}  {c.frames:2}  {c.name}  —  {c.method}")
-        return
     if args.publish or args.apply:
         if hasattr(os, "nice"):
             os.nice(9)
         return apply(selection, args.publish, args.encoders)
-    cases = [rows[args.play]] if args.play is not None else selection
+    cases = selection
     if args.only or args.play is not None:
         for c in cases:
             if not c.built_in:

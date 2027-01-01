@@ -4,6 +4,8 @@ import csv
 import io
 import re
 import runpy
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -82,6 +84,52 @@ class WikiTest(unittest.TestCase):
                     self.assertIn(f"comparisons/{c.key}.gif", update[p])
                     self.assertIn(f"comparisons/previews/{c.key}.png", update[p])
                     self.assertEqual(update[p].count(f"<!-- capture {c.key} -->"), 1)
+
+    def test_search_uses_names_definitions_and_cues(self):
+        def ids(query):
+            return [c.id for c in api["find_cases"](self.rows, query)]
+
+        self.assertEqual(ids("  TIME   cOyote "), [520])
+        self.assertIn(259, ids("shallow angles"))
+        self.assertIn(520, ids("gold jump mark"))
+        self.assertEqual(ids("this-term-does-not-exist"), [])
+        with self.assertRaisesRegex(ValueError, "search term"):
+            ids("   ")
+
+    def test_selection_checks_every_id_and_preserves_order(self):
+        select = api["selected_cases"]
+        result = select(self.rows, "520, 022,520")
+        self.assertEqual([case.id for case in result], [520, 22])
+        self.assertEqual(select(self.rows, None), list(self.rows.values()))
+        for invalid in ("", " ", "22,", ",22", "22,text", "0", "520,999999"):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                select(self.rows, invalid)
+
+    def test_lookup_cli_without_engine_or_media(self):
+        # No renderer, media or remote checkout is available in the fixture.
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "game").mkdir()
+            for rel in ("capture", "game/cases.tsv", "game/panels.tsv"):
+                (root / rel).write_bytes((api["ROOT"] / rel).read_bytes())
+            for scene in api["GAME"].glob("*.gd"):
+                (root / "game" / scene.name).write_bytes(scene.read_bytes())
+            for args, code, message in [
+                (["--find", "coyote time"], 0, "Coyote Time"),
+                (["--list", "--only", "022"], 0, "Directional Light"),
+                (["--find", "no_such_technique"], 1, "No matches"),
+                (["--only", ""], 2, "numeric comparison IDs"),
+                (["--play", "999999"], 2, "Unknown comparison"),
+                (["--find", "jump", "--only", "520"], 2, "Use --only"),
+            ]:
+                with self.subTest(args=args):
+                    run = subprocess.run(
+                        [sys.executable, "capture", *args], cwd=root, text=True,
+                        capture_output=True, timeout=10, check=False,
+                    )
+                    self.assertEqual(run.returncode, code, run.stderr)
+                    self.assertIn(message, run.stdout + run.stderr)
+            self.assertEqual({p.name for p in root.iterdir()}, {"capture", "game"})
 
     def test_preflight_rejects_missing_id_before_verifying_or_writing(self):
         cases = [self.rows[243], self.rows[520]]
