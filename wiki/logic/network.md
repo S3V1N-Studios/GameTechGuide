@@ -14,10 +14,12 @@
 
 **In short** — Makes one machine responsible for deciding what happened so players can agree on scores, hits and positions.
 
-![Server authority. Without — Players disagree on score. With — One shared result.](../../comparisons/424.png)
+![Server authority GIF. Without on the left, with on the right.](../../comparisons/424.gif)
 
 <!-- capture 424 -->
-*Illustration* · [Play example 424](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 424](../../game/README.md#play-a-comparison) · [Scene code](../../game/maze.gd)
+
+Local simulation. Gold shows the client. Blue tracks the latest delivered server position one lane over.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -28,10 +30,12 @@
 
 **In short** — How often the game or server advances its simulation. The screen can draw more or fewer times than this.
 
-![Tick rate. Without — Long gaps between updates. With — More simulation updates.](../../comparisons/425.png)
+![Tick rate GIF. Without on the left, with on the right.](../../comparisons/425.gif)
 
 <!-- capture 425 -->
-*Illustration* · [Play example 425](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 425](../../game/README.md#play-a-comparison) · [Scene code](../../game/maze.gd)
+
+Local simulation. Gold shows the client. Blue tracks the latest delivered server position one lane over.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -42,10 +46,12 @@
 
 **In short** — Sends important changes like a door opening from one machine to the others.
 
-![State replication. Without — Only one player sees it open. With — The other player sees it too.](../../comparisons/426.png)
+![State replication GIF. Without on the left, with on the right.](../../comparisons/426.gif)
 
 <!-- capture 426 -->
-*Illustration* · [Play example 426](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 426](../../game/README.md#play-a-comparison) · [Scene code](../../game/maze.gd)
+
+Local simulation. Gold shows the client. Blue tracks the latest delivered server position one lane over.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -56,10 +62,12 @@
 
 **In short** — Sends player commands and has each machine run the same simulation. Everyone must agree on the result.
 
-![Deterministic lockstep. Without — Send the whole state. With — Repeat the same commands.](../../comparisons/433.png)
+![Deterministic lockstep GIF. Without on the left, with on the right.](../../comparisons/433.gif)
 
 <!-- capture 433 -->
-*Illustration* · [Play example 433](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 433](../../game/README.md#play-a-comparison) · [Scene code](../../game/maze.gd)
+
+Two local peers advance independently or wait for the same input tick.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -70,10 +78,12 @@
 
 **In short** — Sends what changed since a known earlier update, like one player’s position instead of the whole match.
 
-![Delta compression. Without — Send every property. With — Send only the changed value.](../../comparisons/434.png)
+![Delta compression GIF. Without on the left, with on the right.](../../comparisons/434.gif)
 
 <!-- capture 434 -->
-*Illustration* · [Play example 434](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 434](../../game/README.md#play-a-comparison) · [Scene code](../../game/maze.gd)
+
+Compare bytes written for eight 32-bit values with sending only changed fields and their indices.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -84,10 +94,12 @@
 
 **In short** — Sends each player only the updates they need, like events near them in a large world.
 
-![Interest management. Without — Send every player location. With — Send nearby changes.](../../comparisons/435.png)
+![Interest management GIF. Without on the left, with on the right.](../../comparisons/435.gif)
 
 <!-- capture 435 -->
-*Illustration* · [Play example 435](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 435](../../game/README.md#play-a-comparison) · [Scene code](../../game/swarm.gd)
+
+Watch the live counter while the same turret fires. Counts describe this scene, not a measured speedup.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)

@@ -16,10 +16,12 @@ The examples show the goal each option shares. Engines and devices can produce d
 
 **In short** — Cleans up the grain left when there’s only time to trace a few rays.
 
-![Denoising. Without — Speckled picture. With — Cleaner surfaces.](../../comparisons/089.png)
+![Denoising screenshot. Without on the left, with on the right.](../../comparisons/089.png)
 
 <!-- capture 089 -->
-*Illustration* · [Play example 89](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 89](../../game/README.md#play-a-comparison) · [Scene code](../../game/trace.gd)
+
+Compare noisy single-ray occlusion with a Gaussian filter over neighboring random samples.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#denoising) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -72,10 +74,12 @@ The examples show the goal each option shares. Engines and devices can produce d
 
 **In short** — Spends more guesses on things likely to matter, like a small, bright window in a dark room.
 
-![Importance Sampling. Without — Even effort everywhere. With — More samples on the bright area.](../../comparisons/092.png)
+![Importance Sampling screenshot. Without on the left, with on the right.](../../comparisons/092.png)
 
 <!-- capture 092 -->
-*Illustration* · [Play example 92](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 92](../../game/README.md#play-a-comparison) · [Scene code](../../game/trace.gd)
+
+Inspect the spheres and floor. The analytic shader uses one indirect bounce for path sampling.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#importance-sampling) &nbsp; · &nbsp; [↑ Top](#on-this-page)

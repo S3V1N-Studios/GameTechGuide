@@ -14,10 +14,12 @@
 
 **In short** — Enlarge words and controls while rearranging the layout to fit the screen.
 
-![UI scaling and text reflow. Without — Small, crowded instructions. With — Larger text wraps neatly.](../../comparisons/404.png)
+![UI scaling and text reflow screenshot. Without on the left, with on the right.](../../comparisons/404.png)
 
 <!-- capture 404 -->
-*Illustration* · [Play example 404](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 404](../../game/README.md#play-a-comparison) · [Scene code](../../game/pixels.gd)
+
+Look at the courier, tiles and interface.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -28,10 +30,12 @@
 
 **In short** — Pair color with icons, shapes or patterns so players can tell teams and warnings apart without relying on color alone.
 
-![Color-independent cues. Without — Colors alone tell teams apart. With — Shapes identify the teams too.](../../comparisons/405.png)
+![Color-independent cues screenshot. Without on the left, with on the right.](../../comparisons/405.png)
 
 <!-- capture 405 -->
-*Illustration* · [Play example 405](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 405](../../game/README.md#play-a-comparison) · [Scene code](../../game/pixels.gd)
+
+Look at the courier, tiles and interface.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -42,10 +46,12 @@
 
 **In short** — Subtitles show speech. Captions can also identify speakers, directions and sounds like an approaching engine.
 
-![Subtitles and closed captions. Without — Only an audible clue. With — Words explain the sound.](../../comparisons/406.png)
+![Subtitles and closed captions GIF. Without on the left, with on the right.](../../comparisons/406.gif)
 
 <!-- capture 406 -->
-*Illustration* · [Play example 406](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 406](../../game/README.md#play-a-comparison) · [Scene code](../../game/pixels.gd)
+
+Watch the controls, cues or targeting during the run.
 <!-- /capture -->
 
 Compare [Visual sound indicators](../../wiki/play/access.md#item-407) · [Menu narration / text-to-speech](../../wiki/play/access.md#item-409) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -56,10 +62,12 @@ Compare [Visual sound indicators](../../wiki/play/access.md#item-407) · [Menu n
 
 **In short** — Show where important noises come from, useful when a player can’t hear them.
 
-![Visual sound indicators. Without — No clue when muted. With — An arrow points to the noise.](../../comparisons/407.png)
+![Visual sound indicators screenshot. Without on the left, with on the right.](../../comparisons/407.png)
 
 <!-- capture 407 -->
-*Illustration* · [Play example 407](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 407](../../game/README.md#play-a-comparison) · [Scene code](../../game/pixels.gd)
+
+Look at the courier, tiles and interface.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -84,10 +92,12 @@ Compare [Visual sound indicators](../../wiki/play/access.md#item-407) · [Menu n
 
 **In short** — Lets players change specific challenges like timing windows, game speed or damage taken.
 
-![Assist mode. Without — A narrow timing window. With — More time to act.](../../comparisons/410.png)
+![Assist mode GIF. Without on the left, with on the right.](../../comparisons/410.gif)
 
 <!-- capture 410 -->
-*Illustration* · [Play example 410](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 410](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+
+The jump button is pressed four ticks after walking off the edge. The right view grants seven ticks of grace.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -98,10 +108,12 @@ Compare [Visual sound indicators](../../wiki/play/access.md#item-407) · [Menu n
 
 **In short** — Preserve recent progress so a mistake or interruption doesn’t force a long replay.
 
-![Checkpointing and autosave. Without — Replay the route after a fall. With — Resume at the checkpoint.](../../comparisons/411.png)
+![Checkpointing and autosave GIF. Without on the left, with on the right.](../../comparisons/411.gif)
 
 <!-- capture 411 -->
-*Illustration* · [Play example 411](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 411](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+
+Compare the fall with a respawn at the last checkpoint.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)

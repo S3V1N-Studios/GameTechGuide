@@ -28,10 +28,12 @@
 
 **In short** — Gives decision-making routines a shared notebook, like the last spot where a guard heard footsteps.
 
-![Blackboard. Without — One guard has a clue. With — Others can use the clue.](../../comparisons/378.png)
+![Blackboard GIF. Without on the left, with on the right.](../../comparisons/378.gif)
 
 <!-- capture 378 -->
-*Illustration* · [Play example 378](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 378](../../game/README.md#play-a-comparison) · [Scene code](../../game/maze.gd)
+
+Watch what the guards can see, remember and share.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -70,10 +72,12 @@
 
 **In short** — Let characters notice sights and sounds, remember clues for a while and lose track of a hiding player.
 
-![AI perception and memory. Without — Sound ends, clue disappears. With — Check the last heard position.](../../comparisons/381.png)
+![AI perception and memory GIF. Without on the left, with on the right.](../../comparisons/381.gif)
 
 <!-- capture 381 -->
-*Illustration* · [Play example 381](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 381](../../game/README.md#play-a-comparison) · [Scene code](../../game/maze.gd)
+
+Watch what the guards can see, remember and share.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)

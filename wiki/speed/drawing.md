@@ -28,10 +28,12 @@
 
 **In short** — A tiny program that moves each corner of a model into place for the camera.
 
-![Vertex shader. Without — Coordinates on the model. With — Corners positioned for the view.](../../comparisons/239.png)
+![Vertex shader GIF. Without on the left, with on the right.](../../comparisons/239.gif)
 
 <!-- capture 239 -->
-*Illustration* · [Play example 239](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 239](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+The vertex shader waves the surface of the slab.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -56,10 +58,12 @@
 
 **In short** — A tiny program that works out a surface’s color at a spot on the screen.
 
-![Fragment shader / pixel shader. Without — One plain color. With — Color calculated at each spot.](../../comparisons/240.png)
+![Fragment shader / pixel shader screenshot. Without on the left, with on the right.](../../comparisons/240.png)
 
 <!-- capture 240 -->
-*Illustration* · [Play example 240](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 240](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+The fragment shader colors the tiles from procedural noise.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -70,10 +74,12 @@
 
 **In short** — Remembers the nearest solid surface at each pixel so the wall hides the chair behind it.
 
-![Depth buffer / Z-buffer. Without — Last surface drawn wins. With — Nearest solid surface wins.](../../comparisons/243.png)
+![Depth buffer / Z-buffer screenshot. Without on the left, with on the right.](../../comparisons/243.png)
 
 <!-- capture 243 -->
-*Illustration* · [Play example 243](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 243](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Inspect the visibility of the ball behind the plank or through the cutouts.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -126,10 +132,12 @@
 
 **In short** — Stores how far a point is from a surface and which side it’s on. Useful for smooth shapes and soft shadows.
 
-![Signed distance field (SDF). Without — A simple in-or-out test. With — Know distance and side.](../../comparisons/276.png)
+![Signed distance field (SDF) screenshot. Without on the left, with on the right.](../../comparisons/276.png)
 
 <!-- capture 276 -->
-*Illustration* · [Play example 276](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 276](../../game/README.md#play-a-comparison) · [Scene code](../../game/trace.gd)
+
+A sphere-tracing loop steps through a signed distance field to reveal a rounded block.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -140,10 +148,12 @@
 
 **In short** — Moves along a ray in safe steps based on the distance to the nearest surface, slowing near a hit.
 
-![Sphere tracing / distance-field ray marching. Without — Tiny steps all the way. With — Long steps in empty space.](../../comparisons/277.png)
+![Sphere tracing / distance-field ray marching screenshot. Without on the left, with on the right.](../../comparisons/277.png)
 
 <!-- capture 277 -->
-*Illustration* · [Play example 277](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 277](../../game/README.md#play-a-comparison) · [Scene code](../../game/trace.gd)
+
+A sphere-tracing loop steps through a signed distance field to reveal a rounded block.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)

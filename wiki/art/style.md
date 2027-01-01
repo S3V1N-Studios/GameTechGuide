@@ -28,10 +28,12 @@
 
 **In short** — Turns gradual shading into a few crisp strips of light and shade for a cartoon look.
 
-![Cel Shading / Toon Shading. Without — Continuous shading. With — Bands of color.](../../comparisons/469.png)
+![Cel Shading / Toon Shading screenshot. Without on the left, with on the right.](../../comparisons/469.png)
 
 <!-- capture 469 -->
-*Illustration* · [Play example 469](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 469](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Switch the sphere to Godot’s toon diffuse and specular response.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=story#cel-shading-toon-shading) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -42,10 +44,12 @@
 
 **In short** — Makes simple angular models and coarse textures part of a deliberate retro style.
 
-![Low-Poly / Retro PS1 Aesthetic. Without — A smooth outline. With — Angular silhouette and facets.](../../comparisons/472.png)
+![Low-Poly / Retro PS1 Aesthetic screenshot. Without on the left, with on the right.](../../comparisons/472.png)
 
 <!-- capture 472 -->
-*Illustration* · [Play example 472](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 472](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Compare the sphere with 64 radial segments and with eight.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=story#low-poly-retro-ps1-aesthetic) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -70,10 +74,12 @@
 
 **In short** — Builds shapes from small blocks of volume, like constructing a world out of cubes.
 
-![Voxel Art. Without — A smooth shape. With — A block-built outline.](../../comparisons/474.png)
+![Voxel Art screenshot. Without on the left, with on the right.](../../comparisons/474.png)
 
 <!-- capture 474 -->
-*Illustration* · [Play example 474](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 474](../../game/README.md#play-a-comparison) · [Scene code](../../game/garden.gd)
+
+Compare a smooth tower with one built from a cubic grid.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=story#voxel-art) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -84,10 +90,12 @@
 
 **In short** — Uses outlines and crossing pen strokes to show shapes and shadows like a comic artist.
 
-![Comic Ink & Crosshatching. Without — Smooth color gradients. With — Lines and crosshatching.](../../comparisons/475.png)
+![Comic Ink & Crosshatching screenshot. Without on the left, with on the right.](../../comparisons/475.png)
 
 <!-- capture 475 -->
-*Illustration* · [Play example 475](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 475](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Compare the post-processing pass on the same harbor frame.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=story#comic-ink-and-crosshatching) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -98,10 +106,12 @@
 
 **In short** — Draw a slightly expanded back-facing shell around a model to give it an ink border.
 
-![Outline shaders / inverted hull. Without — Plain silhouette. With — Dark ink around the model.](../../comparisons/309.png)
+![Outline shaders / inverted hull screenshot. Without on the left, with on the right.](../../comparisons/309.png)
 
 <!-- capture 309 -->
-*Illustration* · [Play example 309](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 309](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+An expanded, inward-facing shell outlines the courier.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -112,10 +122,12 @@
 
 **In short** — Finds sudden changes in color, surface angle or depth to draw outlines, including some inside the silhouette.
 
-![Edge detection / Sobel filter. Without — Similar colors meet. With — Lines pick out internal edges.](../../comparisons/310.png)
+![Edge detection / Sobel filter screenshot. Without on the left, with on the right.](../../comparisons/310.png)
 
 <!-- capture 310 -->
-*Illustration* · [Play example 310](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 310](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Compare the post-processing pass on the same harbor frame.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)

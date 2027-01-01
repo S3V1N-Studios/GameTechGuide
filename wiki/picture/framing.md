@@ -14,10 +14,12 @@
 
 **In short** — Makes distant things look smaller. A wider field of view shows more to the sides but can stretch the edges.
 
-![Perspective projection and field of view (FOV). Without — Tight view. With — Wider view from the same spot.](../../comparisons/242.png)
+![Perspective projection and field of view (FOV) screenshot. Without on the left, with on the right.](../../comparisons/242.png)
 
 <!-- capture 242 -->
-*Illustration* · [Play example 242](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 242](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Compare the apparent size and angle of the pier and tower.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -28,10 +30,12 @@
 
 **In short** — Together these decide how much of the scene fits in the picture from one position.
 
-![Focal Length / Sensor Size. Without — A wider view. With — Longer lens fills the frame.](../../comparisons/461.png)
+![Focal Length / Sensor Size screenshot. Without on the left, with on the right.](../../comparisons/461.png)
 
 <!-- capture 461 -->
-*Illustration* · [Play example 461](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 461](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Compare the apparent size and angle of the pier and tower.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#focal-length-sensor-size) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -42,10 +46,12 @@
 
 **In short** — Links brightness, focus blur and motion blur to familiar camera controls.
 
-![Physical Camera (Aperture, Shutter, ISO). Without — Everything looks in focus. With — Wide aperture softens the hills.](../../comparisons/459.png)
+![Physical Camera (Aperture, Shutter, ISO) screenshot. Without on the left, with on the right.](../../comparisons/459.png)
 
 <!-- capture 459 -->
-*Illustration* · [Play example 459](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 459](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Compare the focus on the lamp and windows behind the stand.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#physical-camera-aperture-shutter-iso) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -56,10 +62,12 @@
 
 **In short** — A virtual movie camera with controls for lenses, framing and focus.
 
-![Cine Camera. Without — One fixed viewpoint. With — Control the shot like a camera.](../../comparisons/460.png)
+![Cine Camera screenshot. Without on the left, with on the right.](../../comparisons/460.png)
 
 <!-- capture 460 -->
-*Illustration* · [Play example 460](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 460](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Check the tower, pier and courier as you look toward the shore.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#cine-camera) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -70,10 +78,12 @@
 
 **In short** — Uses carefully chosen sizes and viewing angles to make a nearby object look enormous or distant.
 
-![Forced Perspective. Without — Different scales with distance. With — Equal scales from a raised angle.](../../comparisons/464.png)
+![Forced Perspective screenshot. Without on the left, with on the right.](../../comparisons/464.png)
 
 <!-- capture 464 -->
-*Illustration* · [Play example 464](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 464](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Check the tower, pier and courier as you look toward the shore.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#forced-perspective) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -84,10 +94,12 @@
 
 **In short** — Gives all three directions the same scale, like looking down at a model town where parallel streets never converge.
 
-![Isometric Perspective. Without — Far boxes look smaller. With — Every box keeps its size.](../../comparisons/465.png)
+![Isometric Perspective screenshot. Without on the left, with on the right.](../../comparisons/465.png)
 
 <!-- capture 465 -->
-*Illustration* · [Play example 465](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 465](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Compare the apparent size and angle of the pier and tower.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#isometric-perspective) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -98,10 +110,12 @@
 
 **In short** — Keeps distant objects the same apparent size as nearby ones, useful for maps and building games.
 
-![Orthographic Projection. Without — Farther boxes appear smaller. With — Parallel view keeps sizes equal.](../../comparisons/466.png)
+![Orthographic Projection screenshot. Without on the left, with on the right.](../../comparisons/466.png)
 
 <!-- capture 466 -->
-*Illustration* · [Play example 466](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 466](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Compare the apparent size and angle of the pier and tower.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#orthographic-projection) &nbsp; · &nbsp; [↑ Top](#on-this-page)

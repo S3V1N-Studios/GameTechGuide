@@ -14,10 +14,12 @@
 
 **In short** — Sends parallel light across the whole world, like a distant sun.
 
-![Directional Light. Without — No direct sunlight. With — Parallel rays from the sun.](../../comparisons/022.png)
+![Directional Light screenshot. Without on the left, with on the right.](../../comparisons/022.png)
 
 <!-- capture 022 -->
-*Illustration* · [Play example 22](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 22](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+The directional light illuminates the entire pier.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#directional-light) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -28,10 +30,12 @@
 
 **In short** — A point light shines all around. A spotlight makes a cone. An area light shines from a shape like a rectangular window.
 
-![Point / Spot / Rect / Area Lights. Without — No local light. With — A spotlight lights one area.](../../comparisons/023.png)
+![Point / Spot / Rect / Area Lights screenshot. Without on the left, with on the right.](../../comparisons/023.png)
 
 <!-- capture 023 -->
-*Illustration* · [Play example 23](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 23](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Switch the shadow-casting point light on.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#point-spot-rect-area-lights) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -42,10 +46,12 @@
 
 **In short** — Handles light that reaches a surface straight from a source, like sunlight on the roof.
 
-![Direct lighting. Without — No lamp on the surface. With — Light falls directly on it.](../../comparisons/270.png)
+![Direct lighting screenshot. Without on the left, with on the right.](../../comparisons/270.png)
 
 <!-- capture 270 -->
-*Illustration* · [Play example 270](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 270](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Switch the shadow-casting point light on.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -56,10 +62,12 @@
 
 **In short** — Lights the scene from the surrounding sky, including places the sun misses.
 
-![Sky Light. Without — Sheltered side goes dark. With — Sky fills the shadows.](../../comparisons/015.png)
+![Sky Light screenshot. Without on the left, with on the right.](../../comparisons/015.png)
 
 <!-- capture 015 -->
-*Illustration* · [Play example 15](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 15](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Sky ambient light reaches the unlit surfaces.
 <!-- /capture -->
 
 Compare [Skylight Occlusion](../../wiki/lighting/bounce.md#item-16) · [Directional Light](../../wiki/lighting/lamps.md#item-22) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#sky-light) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -70,10 +78,12 @@ Compare [Skylight Occlusion](../../wiki/lighting/bounce.md#item-16) · [Directio
 
 **In short** — Links the sky’s color and brightness to the sun’s position and the air around it.
 
-![Physical Sun & Sky. Without — Plain background. With — Sun and sky agree.](../../comparisons/021.png)
+![Physical Sun & Sky screenshot. Without on the left, with on the right.](../../comparisons/021.png)
 
 <!-- capture 021 -->
-*Illustration* · [Play example 21](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 21](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Compare the sky over the lighthouse and the horizon.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#physical-sun-and-sky) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -84,10 +94,12 @@ Compare [Skylight Occlusion](../../wiki/lighting/bounce.md#item-16) · [Directio
 
 **In short** — Describes light color by temperature. Lower values look candle-warm and higher values look cool blue.
 
-![Kelvin Color Temperature. Without — Warm lamp. With — Cooler color setting.](../../comparisons/041.png)
+![Kelvin Color Temperature screenshot. Without on the left, with on the right.](../../comparisons/041.png)
 
 <!-- capture 041 -->
-*Illustration* · [Play example 41](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 41](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Compare warm and cool light colors on the same materials.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#kelvin-color-temperature) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -112,10 +124,12 @@ Compare [Skylight Occlusion](../../wiki/lighting/bounce.md#item-16) · [Directio
 
 **In short** — Makes an ideal point light deliver one quarter as much light when you double the distance.
 
-![Inverse-square falloff. Without — No distance response. With — Less light farther away.](../../comparisons/274.png)
+![Inverse-square falloff screenshot. Without on the left, with on the right.](../../comparisons/274.png)
 
 <!-- capture 274 -->
-*Illustration* · [Play example 274](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 274](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Compare shallow point-light falloff with inverse-square attenuation.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -126,10 +140,12 @@ Compare [Skylight Occlusion](../../wiki/lighting/bounce.md#item-16) · [Directio
 
 **In short** — Moves the sun and changes the sky, light colors and shadows as the game clock advances.
 
-![Time-of-Day Lighting. Without — Fixed afternoon. With — Sunset changes the palette.](../../comparisons/042.png)
+![Time-of-Day Lighting GIF. Without on the left, with on the right.](../../comparisons/042.gif)
 
 <!-- capture 042 -->
-*Illustration* · [Play example 42](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 42](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Watch the sun color and shadows change toward sunset.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#time-of-day-lighting) &nbsp; · &nbsp; [↑ Top](#on-this-page)

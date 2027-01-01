@@ -14,10 +14,12 @@
 
 **In short** — An artist sets the important poses and the computer fills in the movement between them.
 
-![Keyframe animation. Without — Only the chosen poses. With — Fill motion between poses.](../../comparisons/359.png)
+![Keyframe animation GIF. Without on the left, with on the right.](../../comparisons/359.gif)
 
 <!-- capture 359 -->
-*Illustration* · [Play example 359](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 359](../../game/README.md#play-a-comparison) · [Scene code](../../game/rig.gd)
+
+Watch the two-bone arm reach toward the moving ring.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -42,10 +44,12 @@
 
 **In short** — Moves an invisible skeleton that bends the character’s outer shape.
 
-![Skeletal Animation. Without — One solid pose. With — A skeleton bends the limbs.](../../comparisons/477.png)
+![Skeletal Animation GIF. Without on the left, with on the right.](../../comparisons/477.gif)
 
 <!-- capture 477 -->
-*Illustration* · [Play example 477](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 477](../../game/README.md#play-a-comparison) · [Scene code](../../game/rig.gd)
+
+Watch the two-bone arm reach toward the moving ring.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#skeletal-animation) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -56,10 +60,12 @@
 
 **In short** — Gives an animator handles for moving a whole hand or spine without adjusting every bone separately.
 
-![Control Rig. Without — Adjust each joint separately. With — Handles guide the pose.](../../comparisons/478.png)
+![Control Rig GIF. Without on the left, with on the right.](../../comparisons/478.gif)
 
 <!-- capture 478 -->
-*Illustration* · [Play example 478](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 478](../../game/README.md#play-a-comparison) · [Scene code](../../game/rig.gd)
+
+Watch the two-bone arm reach toward the moving ring.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#control-rig) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -126,10 +132,12 @@
 
 **In short** — Gives nearby or important characters more frequent animation updates when there are too many to update equally.
 
-![Animation budget allocator. Without — Update everyone equally. With — Spend more on the hero.](../../comparisons/365.png)
+![Animation budget allocator GIF. Without on the left, with on the right.](../../comparisons/365.gif)
 
 <!-- capture 365 -->
-*Illustration* · [Play example 365](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 365](../../game/README.md#play-a-comparison) · [Scene code](../../game/swarm.gd)
+
+Watch the live counter while the same turret fires. Counts describe this scene, not a measured speedup.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)

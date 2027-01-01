@@ -14,10 +14,12 @@
 
 **In short** — Put visible light sources in the scene, like a desk lamp beside a book.
 
-![Practical Lights. Without — No visible source. With — A lamp in the scene.](../../comparisons/028.png)
+![Practical Lights screenshot. Without on the left, with on the right.](../../comparisons/028.png)
 
 <!-- capture 028 -->
-*Illustration* · [Play example 28](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 28](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Add visible fixtures at the two light sources.
 <!-- /capture -->
 
 Compare [Motivated Lighting](../../wiki/lighting/direction.md#item-29) · [Three-Point Lighting](../../wiki/lighting/direction.md#item-30) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#practical-lights) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -28,10 +30,12 @@ Compare [Motivated Lighting](../../wiki/lighting/direction.md#item-29) · [Three
 
 **In short** — Give added light a believable source, like a blue glow that appears to come from a TV.
 
-![Motivated Lighting. Without — Color without a clear cause. With — Glow comes from the sign.](../../comparisons/029.png)
+![Motivated Lighting screenshot. Without on the left, with on the right.](../../comparisons/029.png)
 
 <!-- capture 029 -->
-*Illustration* · [Play example 29](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 29](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Move the key light to line up with the lamp.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#motivated-lighting) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -42,10 +46,12 @@ Compare [Motivated Lighting](../../wiki/lighting/direction.md#item-29) · [Three
 
 **In short** — Uses a main light for shape, a softer fill for shadows and a backlight for separation.
 
-![Three-Point Lighting. Without — Face lost in shadow. With — Front, side and back lights.](../../comparisons/030.png)
+![Three-Point Lighting screenshot. Without on the left, with on the right.](../../comparisons/030.png)
 
 <!-- capture 030 -->
-*Illustration* · [Play example 30](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 30](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Look at the coat as the extra light reaches it.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#three-point-lighting) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -56,10 +62,12 @@ Compare [Motivated Lighting](../../wiki/lighting/direction.md#item-29) · [Three
 
 **In short** — Draws a bright edge along a character so they stand out against the background.
 
-![Rim Light. Without — Outline blends into the wall. With — Light traces the outline.](../../comparisons/031.png)
+![Rim Light screenshot. Without on the left, with on the right.](../../comparisons/031.png)
 
 <!-- capture 031 -->
-*Illustration* · [Play example 31](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 31](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Look at the coat as the extra light reaches it.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#rim-light) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -70,10 +78,12 @@ Compare [Motivated Lighting](../../wiki/lighting/direction.md#item-29) · [Three
 
 **In short** — Brightens the dark side of a subject with a reflector or an extra light.
 
-![Bounce Card / Fill Light. Without — Dark side disappears. With — A little light fills the shadow.](../../comparisons/032.png)
+![Bounce Card / Fill Light screenshot. Without on the left, with on the right.](../../comparisons/032.png)
 
 <!-- capture 032 -->
-*Illustration* · [Play example 32](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 32](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Look at the coat as the extra light reaches it.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#bounce-card-fill-light) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -84,10 +94,12 @@ Compare [Motivated Lighting](../../wiki/lighting/direction.md#item-29) · [Three
 
 **In short** — Lets a glowing surface, like a neon sign, light nearby objects when the renderer supports it.
 
-![Emissive Lighting. Without — Wall stays dark. With — Sign lights the wall.](../../comparisons/027.png)
+![Emissive Lighting screenshot. Without on the left, with on the right.](../../comparisons/027.png)
 
 <!-- capture 027 -->
-*Illustration* · [Play example 27](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 27](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+SDFGI lets the glowing wall light its surroundings.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#emissive-lighting) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -98,10 +110,12 @@ Compare [Motivated Lighting](../../wiki/lighting/direction.md#item-29) · [Three
 
 **In short** — Put a stencil in front of a light to project patterns like moving leaves or window blinds.
 
-![Light Functions / Gobos / Cookies. Without — Even light. With — Stripes from a stencil.](../../comparisons/026.png)
+![Light Functions / Gobos / Cookies screenshot. Without on the left, with on the right.](../../comparisons/026.png)
 
 <!-- capture 026 -->
-*Illustration* · [Play example 26](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 26](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Project a window pattern from a spotlight.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#light-functions-gobos-cookies) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -126,10 +140,12 @@ Compare [Motivated Lighting](../../wiki/lighting/direction.md#item-29) · [Three
 
 **In short** — Choose which objects a lamp affects, like lighting a character’s face without brightening the wall.
 
-![Light linking / lighting channels. Without — No selected lighting. With — Light one object separately.](../../comparisons/283.png)
+![Light linking / lighting channels screenshot. Without on the left, with on the right.](../../comparisons/283.png)
 
 <!-- capture 283 -->
-*Illustration* · [Play example 283](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 283](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+The key light excludes the courier’s render layer on the right.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)

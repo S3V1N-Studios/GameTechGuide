@@ -21,10 +21,12 @@ Look below each picture. **Game capture** means a still or GIF from [Beacon Run]
 - **Charts** show a pattern. For frame time, taller bars mean more time spent on a picture. For audio, a bigger wave can mean a stronger sound, while closer waves mean higher pitch.
 - **Process diagrams** follow arrows from one step to the next. Rows inside a step show choices or work that can be handled together. They simplify what the software does.
 
-![Input buffering. A jump pressed before landing is lost on the left. On the right it fires when the character lands.](comparisons/521.png)
+![Input Buffering GIF. Without on the left, with on the right.](comparisons/521.gif)
 
 <!-- capture 521 -->
-*Illustration* · [Play example 521](game/README.md#play-a-comparison)
+**Game capture** · [Replay 521](game/README.md#play-a-comparison) · [Scene code](game/run.gd)
+
+The button is pressed just before landing. The right view remembers it for nine ticks.
 <!-- /capture -->
 
 The diagrams are original teaching illustrations. They share scenes when several techniques aim for the same visible result. They don’t show exact vendor output, measured speedups or recorded audio. For motion, try the suggested test in your own game. For a larger picture, open the image.

@@ -14,10 +14,12 @@
 
 **In short** — Cap how many sounds play at once and keep important ones like warning cues audible.
 
-![Voice limiting and prioritization. Without — Too many sounds compete. With — Keep the warning audible.](../../comparisons/419.png)
+![Voice limiting and prioritization GIF. Without on the left, with on the right.](../../comparisons/419.gif)
 
 <!-- capture 419 -->
-*Illustration* · [Play example 419](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 419](../../game/README.md#play-a-comparison) · [Scene code](../../game/sound.gd)
+
+Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)

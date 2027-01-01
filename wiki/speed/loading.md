@@ -112,10 +112,12 @@
 
 **In short** — Updates distant people or machines less often, leaving more time for nearby action.
 
-![Simulation LOD / update throttling. Without — Every character updated equally. With — Distant characters update less.](../../comparisons/342.png)
+![Simulation LOD / update throttling GIF. Without on the left, with on the right.](../../comparisons/342.gif)
 
 <!-- capture 342 -->
-*Illustration* · [Play example 342](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 342](../../game/README.md#play-a-comparison) · [Scene code](../../game/swarm.gd)
+
+Watch the live counter while the same turret fires. Counts describe this scene, not a measured speedup.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)

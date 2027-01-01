@@ -70,10 +70,12 @@
 
 **In short** — The time from pressing a button to seeing the result. Game updates, drawing and the display all contribute.
 
-![Input latency / input-to-photon latency. Without — Long wait after a press. With — Faster visible response.](../../comparisons/321.png)
+![Input latency / input-to-photon latency GIF. Without on the left, with on the right.](../../comparisons/321.gif)
 
 <!-- capture 321 -->
-*Illustration* · [Play example 321](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 321](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+
+The same stick changes direction with a twelve-tick input queue or immediate response.
 <!-- /capture -->
 
 Compare [Frame Generation](../../wiki/speed/display.md#item-225) · [Low-latency scheduling (Reflex, Anti-Lag 2, XeLL)](../../wiki/speed/display.md#item-322) · [Responsive Controls](../../wiki/play/input.md#item-525) &nbsp; · &nbsp; [↑ Top](#on-this-page)

@@ -14,10 +14,12 @@
 
 **In short** — Stamp details like tire tracks, graffiti or scorch marks onto existing surfaces.
 
-![Decals. Without — Blank wall. With — A painted arrow.](../../comparisons/127.png)
+![Decals screenshot. Without on the left, with on the right.](../../comparisons/127.png)
 
 <!-- capture 127 -->
-*Illustration* · [Play example 127](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 127](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Look for the red mark on the curved display.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#decals) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -28,10 +30,12 @@
 
 **In short** — Add stamps to stored surface information before lighting, so a mark can change shine as well as color.
 
-![Deferred Decals. Without — Light the original wall. With — Stamp first, then add light.](../../comparisons/128.png)
+![Deferred Decals screenshot. Without on the left, with on the right.](../../comparisons/128.png)
 
 <!-- capture 128 -->
-*Illustration* · [Play example 128](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 128](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Look for the red mark on the curved display.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#deferred-decals) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -42,10 +46,12 @@
 
 **In short** — Put a marking on a thin piece of geometry shaped to hug a surface, like a stripe along a curved hull.
 
-![Mesh Decals. Without — Bare surface. With — An arrow on a thin extra layer.](../../comparisons/129.png)
+![Mesh Decals screenshot. Without on the left, with on the right.](../../comparisons/129.png)
 
 <!-- capture 129 -->
-*Illustration* · [Play example 129](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 129](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Look for the red mark on the curved display.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#mesh-decals) &nbsp; · &nbsp; [↑ Top](#on-this-page)

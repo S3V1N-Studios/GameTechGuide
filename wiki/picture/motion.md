@@ -16,10 +16,12 @@ The examples show the goal each option shares. Engines and devices can produce d
 
 **In short** — Lets the camera catch up gently so every little footstep doesn’t jolt the view.
 
-![Camera Lag / Smoothing. Without — Follow every little wobble. With — Soften the camera response.](../../comparisons/518.png)
+![Camera Lag / Smoothing GIF. Without on the left, with on the right.](../../comparisons/518.gif)
 
 <!-- capture 518 -->
-*Illustration* · [Play example 518](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 518](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+
+Watch the camera when the courier reverses direction.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#camera-lag-smoothing) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -30,10 +32,12 @@ The examples show the goal each option shares. Engines and devices can produce d
 
 **In short** — Shows more space in front of the player to give them time to react.
 
-![Camera Look-Ahead. Without — Runner in the center. With — More space in front.](../../comparisons/519.png)
+![Camera Look-Ahead GIF. Without on the left, with on the right.](../../comparisons/519.gif)
 
 <!-- capture 519 -->
-*Illustration* · [Play example 519](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 519](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+
+Watch the camera when the courier reverses direction.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#camera-look-ahead) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -58,10 +62,12 @@ The examples show the goal each option shares. Engines and devices can produce d
 
 **In short** — Moves the virtual camera to suggest force or footsteps. An intensity slider lets players tone it down.
 
-![Camera Shake. Without — Locked camera. With — Impact nudges the frame.](../../comparisons/462.png)
+![Camera Shake GIF. Without on the left, with on the right.](../../comparisons/462.gif)
 
 <!-- capture 462 -->
-*Illustration* · [Play example 462](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 462](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+
+Follow the courier and camera at the moment of impact.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#camera-shake) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -72,10 +78,12 @@ The examples show the goal each option shares. Engines and devices can produce d
 
 **In short** — Nudges the picture when something happens, like a heavy landing. Give players a way to reduce it.
 
-![Screen Shake. Without — Picture stays still. With — Picture shifts with the hit.](../../comparisons/517.png)
+![Screen Shake GIF. Without on the left, with on the right.](../../comparisons/517.gif)
 
 <!-- capture 517 -->
-*Illustration* · [Play example 517](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 517](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+
+Follow the courier and camera at the moment of impact.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#screen-shake) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -86,10 +94,12 @@ The examples show the goal each option shares. Engines and devices can produce d
 
 **In short** — Smears moving details along their path to suggest the time a camera shutter stays open.
 
-![Motion Blur. Without — Motion frozen sharply. With — Motion streaks across the view.](../../comparisons/452.png)
+![Motion Blur GIF. Without on the left, with on the right.](../../comparisons/452.gif)
 
 <!-- capture 452 -->
-*Illustration* · [Play example 452](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 452](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Watch the screen effect during the replay.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#motion-blur) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -114,10 +124,12 @@ The examples show the goal each option shares. Engines and devices can produce d
 
 **In short** — Let players tone down camera bob, shake, blur and rapid flashes separately.
 
-![Reduced motion and flash controls. Without — Camera jolts on impact. With — Reduced movement.](../../comparisons/408.png)
+![Reduced motion and flash controls GIF. Without on the left, with on the right.](../../comparisons/408.gif)
 
 <!-- capture 408 -->
-*Illustration* · [Play example 408](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 408](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+
+Compare flash and camera movement during the hit.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)

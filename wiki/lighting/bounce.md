@@ -14,10 +14,12 @@
 
 **In short** — Lets light bounce around a scene, like sunlight hitting the floor and lighting the ceiling.
 
-![Global Illumination (GI). Without — Only the window is bright. With — The floor lights the room.](../../comparisons/001.png)
+![Global Illumination (GI) screenshot. Without on the left, with on the right.](../../comparisons/001.png)
 
 <!-- capture 001 -->
-*Illustration* · [Play example 1](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 1](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Watch the white sphere beside the red wall as Godot SDFGI adds reflected light.
 <!-- /capture -->
 
 Compare [Real-time GI](../../wiki/lighting/bounce.md#item-2) · [Baked GI](../../wiki/lighting/bounce.md#item-3) · [Color Bleeding](../../wiki/lighting/bounce.md#item-14) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#global-illumination-gi) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -28,10 +30,12 @@ Compare [Real-time GI](../../wiki/lighting/bounce.md#item-2) · [Baked GI](../..
 
 **In short** — Lets a red carpet tint the underside of a white sofa pink.
 
-![Color Bleeding. Without — Red wall, white ball. With — Red wall tints the ball.](../../comparisons/014.png)
+![Color Bleeding screenshot. Without on the left, with on the right.](../../comparisons/014.png)
 
 <!-- capture 014 -->
-*Illustration* · [Play example 14](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 14](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Watch the white sphere beside the red wall as Godot SDFGI adds reflected light.
 <!-- /capture -->
 
 Compare [Global Illumination (GI)](../../wiki/lighting/bounce.md#item-1) · [Subsurface Scattering (SSS)](../../wiki/surfaces/coatings.md#item-114) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#color-bleeding) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -42,10 +46,12 @@ Compare [Global Illumination (GI)](../../wiki/lighting/bounce.md#item-1) · [Sub
 
 **In short** — Follows light through several bounces so daylight can reach farther down a hallway.
 
-![Multi-Bounce Indirect Light. Without — Light stops at the floor. With — Light reaches the next wall.](../../comparisons/013.png)
+![Multi-Bounce Indirect Light screenshot. Without on the left, with on the right.](../../comparisons/013.png)
 
 <!-- capture 013 -->
-*Illustration* · [Play example 13](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 13](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Compare SDFGI bounce feedback of zero and one in the same room.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#multi-bounce-indirect-light) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -56,10 +62,12 @@ Compare [Global Illumination (GI)](../../wiki/lighting/bounce.md#item-1) · [Sub
 
 **In short** — Updates bounced light as you play, so opening a door can brighten the room.
 
-![Real-time GI. Without — Door opens, room stays dark. With — Daylight follows the door.](../../comparisons/002.png)
+![Real-time GI GIF. Without on the left, with on the right.](../../comparisons/002.gif)
 
 <!-- capture 002 -->
-*Illustration* · [Play example 2](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 2](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+The light switches on. Watch the shaded side of the sphere with dynamic SDFGI.
 <!-- /capture -->
 
 Compare [Baked GI](../../wiki/lighting/bounce.md#item-3) · [Screen-Space GI (SSGI)](../../wiki/lighting/indirect.md#item-11) · [Lumen-style Hybrid GI](../../wiki/lighting/indirect.md#item-12) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#real-time-gi) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -126,10 +134,12 @@ Compare [Lightmaps](../../wiki/lighting/bounce.md#item-4) · [Irradiance Volumes
 
 **In short** — Checks how much sky a spot can see so a cave stays darker than a field.
 
-![Skylight Occlusion. Without — Sky shines inside a closet. With — The roof blocks the sky.](../../comparisons/016.png)
+![Skylight Occlusion screenshot. Without on the left, with on the right.](../../comparisons/016.png)
 
 <!-- capture 016 -->
-*Illustration* · [Play example 16](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 16](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Compare SDFGI occlusion on either side of the wall.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#skylight-occlusion) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -140,10 +150,12 @@ Compare [Lightmaps](../../wiki/lighting/bounce.md#item-4) · [Irradiance Volumes
 
 **In short** — Keeps light from slipping through solid walls, for example by rejecting light samples from the next room.
 
-![Light Leaking Prevention. Without — Light slips through the wall. With — The solid wall keeps light out.](../../comparisons/039.png)
+![Light Leaking Prevention screenshot. Without on the left, with on the right.](../../comparisons/039.png)
 
 <!-- capture 039 -->
-*Illustration* · [Play example 39](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 39](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Compare SDFGI occlusion on either side of the wall.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#light-leaking-prevention) &nbsp; · &nbsp; [↑ Top](#on-this-page)

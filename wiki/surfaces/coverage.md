@@ -14,10 +14,12 @@
 
 **In short** — Tells the game how to wrap a flat picture around a 3D shape, like a label on a bottle.
 
-![UV mapping. Without — Texture stretched on a face. With — Line up a flat image with the box.](../../comparisons/254.png)
+![UV mapping screenshot. Without on the left, with on the right.](../../comparisons/254.png)
 
 <!-- capture 254 -->
-*Illustration* · [Play example 254](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 254](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Look at the surface of the central sphere.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -28,10 +30,12 @@
 
 **In short** — Controls how many texture dots cover a meter of surface so one wall doesn’t look blurrier than its neighbor.
 
-![Texel density. Without — Different detail on the sides. With — Match the size of the squares.](../../comparisons/255.png)
+![Texel density screenshot. Without on the left, with on the right.](../../comparisons/255.png)
 
 <!-- capture 255 -->
-*Illustration* · [Play example 255](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 255](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Look at the surface of the central sphere.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -42,10 +46,12 @@
 
 **In short** — Projects a texture from three directions and blends them, keeping grass from stretching down a cliff.
 
-![Triplanar Mapping. Without — Stretched texture on the side. With — Project from several directions.](../../comparisons/105.png)
+![Triplanar Mapping screenshot. Without on the left, with on the right.](../../comparisons/105.png)
 
 <!-- capture 105 -->
-*Illustration* · [Play example 105](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 105](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Look at the surface of the central sphere.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#triplanar-mapping) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -56,10 +62,12 @@
 
 **In short** — Stores smaller copies of a texture so distant patterns flicker less as you move.
 
-![Mipmapping. Without — One large texture size. With — Choose smaller versions far away.](../../comparisons/163.png)
+![Mipmapping screenshot. Without on the left, with on the right.](../../comparisons/163.png)
 
 <!-- capture 163 -->
-*Illustration* · [Play example 163](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 163](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Look along the tiled road toward the distance.
 <!-- /capture -->
 
 Compare [Trilinear filtering](../../wiki/surfaces/coverage.md#item-258) · [Anisotropic filtering (AF)](../../wiki/surfaces/coverage.md#item-259) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#mipmapping) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -70,10 +78,12 @@ Compare [Trilinear filtering](../../wiki/surfaces/coverage.md#item-258) · [Anis
 
 **In short** — Picks one texture dot without mixing. Good for crisp pixel art at whole-number zoom levels.
 
-![Nearest-neighbor filtering. Without — Soft pixel boundaries. With — Square pixels stay sharp.](../../comparisons/256.png)
+![Nearest-neighbor filtering screenshot. Without on the left, with on the right.](../../comparisons/256.png)
 
 <!-- capture 256 -->
-*Illustration* · [Play example 256](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 256](../../game/README.md#play-a-comparison) · [Scene code](../../game/pixels.gd)
+
+Look at the courier, tiles and interface.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -84,10 +94,12 @@ Compare [Trilinear filtering](../../wiki/surfaces/coverage.md#item-258) · [Anis
 
 **In short** — Mixes the four closest texture dots so a close-up looks smoother.
 
-![Bilinear filtering. Without — Hard squares. With — Blend neighboring colors.](../../comparisons/257.png)
+![Bilinear filtering screenshot. Without on the left, with on the right.](../../comparisons/257.png)
 
 <!-- capture 257 -->
-*Illustration* · [Play example 257](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 257](../../game/README.md#play-a-comparison) · [Scene code](../../game/pixels.gd)
+
+Look at the courier, tiles and interface.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -98,10 +110,12 @@ Compare [Trilinear filtering](../../wiki/surfaces/coverage.md#item-258) · [Anis
 
 **In short** — Blends between two mipmap sizes so the floor doesn’t show a sudden line where detail changes.
 
-![Trilinear filtering. Without — A sudden band of detail. With — Blend the change in resolution.](../../comparisons/258.png)
+![Trilinear filtering screenshot. Without on the left, with on the right.](../../comparisons/258.png)
 
 <!-- capture 258 -->
-*Illustration* · [Play example 258](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 258](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Look along the tiled road toward the distance.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -112,10 +126,12 @@ Compare [Trilinear filtering](../../wiki/surfaces/coverage.md#item-258) · [Anis
 
 **In short** — Keeps textures sharp at shallow angles, especially roads and floors stretching into the distance.
 
-![Anisotropic filtering (AF). Without — Blurry at a shallow angle. With — Detail farther down the road.](../../comparisons/259.png)
+![Anisotropic filtering (AF) screenshot. Without on the left, with on the right.](../../comparisons/259.png)
 
 <!-- capture 259 -->
-*Illustration* · [Play example 259](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 259](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Look along the tiled road toward the distance.
 <!-- /capture -->
 
 Compare [Mipmapping](../../wiki/surfaces/coverage.md#item-163) · [Trilinear filtering](../../wiki/surfaces/coverage.md#item-258) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -126,10 +142,12 @@ Compare [Mipmapping](../../wiki/surfaces/coverage.md#item-163) · [Trilinear fil
 
 **In short** — Asks for a sharper or softer texture size. Too much sharpening can make distant details sparkle.
 
-![Mipmap bias. Without — Sharp, busy distance. With — Soften distant texture samples.](../../comparisons/260.png)
+![Mipmap bias screenshot. Without on the left, with on the right.](../../comparisons/260.png)
 
 <!-- capture 260 -->
-*Illustration* · [Play example 260](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 260](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Look along the tiled road toward the distance.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -140,10 +158,12 @@ Compare [Mipmapping](../../wiki/surfaces/coverage.md#item-163) · [Trilinear fil
 
 **In short** — Match at opposite edges so one small image can cover an entire floor without seams.
 
-![Tileable Textures. Without — Dark seams between repeats. With — Tiles meet cleanly.](../../comparisons/124.png)
+![Tileable Textures screenshot. Without on the left, with on the right.](../../comparisons/124.png)
 
 <!-- capture 124 -->
-*Illustration* · [Play example 124](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 124](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Look at the surface of the central sphere.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#tileable-textures) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -154,10 +174,12 @@ Compare [Mipmapping](../../wiki/surfaces/coverage.md#item-163) · [Trilinear fil
 
 **In short** — Scatter little patches or rotate repeated pieces so the same stain doesn’t appear every few steps.
 
-![Texture Bombing / Anti-Tiling. Without — Weeds repeat in rows. With — Small patches break the pattern.](../../comparisons/125.png)
+![Texture Bombing / Anti-Tiling screenshot. Without on the left, with on the right.](../../comparisons/125.png)
 
 <!-- capture 125 -->
-*Illustration* · [Play example 125](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 125](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Look at the tile boundaries and coverage on the sloping slab.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#texture-bombing-anti-tiling) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -168,10 +190,12 @@ Compare [Mipmapping](../../wiki/surfaces/coverage.md#item-163) · [Trilinear fil
 
 **In short** — Randomly choose and blend texture samples to hide repeating patterns across large surfaces.
 
-![Stochastic Texturing. Without — Same patch in every square. With — Random offsets disguise repeats.](../../comparisons/126.png)
+![Stochastic Texturing screenshot. Without on the left, with on the right.](../../comparisons/126.png)
 
 <!-- capture 126 -->
-*Illustration* · [Play example 126](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 126](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Look at the tile boundaries and coverage on the sloping slab.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#stochastic-texturing) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -182,10 +206,12 @@ Compare [Mipmapping](../../wiki/surfaces/coverage.md#item-163) · [Trilinear fil
 
 **In short** — Build surface patterns from rules, so changing a number can make marble veins wider.
 
-![Procedural Materials. Without — One fixed pattern. With — Rules place varied tufts.](../../comparisons/137.png)
+![Procedural Materials screenshot. Without on the left, with on the right.](../../comparisons/137.png)
 
 <!-- capture 137 -->
-*Illustration* · [Play example 137](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 137](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Look at the tile boundaries and coverage on the sloping slab.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#procedural-materials) &nbsp; · &nbsp; [↑ Top](#on-this-page)

@@ -16,10 +16,12 @@ The examples show the goal each option shares. Engines and devices can produce d
 
 **In short** — Changes how many pixels the world is drawn with. Drawing fewer saves graphics work, while menus can stay sharp.
 
-![Resolution scaling. Without — More pixels to draw. With — Lower the internal resolution.](../../comparisons/325.png)
+![Resolution scaling screenshot. Without on the left, with on the right.](../../comparisons/325.png)
 
 <!-- capture 325 -->
-*Illustration* · [Play example 325](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 325](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Inspect the railing and distant trees. The HUD stays at full resolution.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -30,10 +32,12 @@ The examples show the goal each option shares. Engines and devices can produce d
 
 **In short** — Shrinks the picture the game draws when the graphics chip gets busy, then enlarges it for display.
 
-![Dynamic Resolution. Without — Draw every pixel under load. With — Temporarily lower detail.](../../comparisons/224.png)
+![Dynamic Resolution GIF. Without on the left, with on the right.](../../comparisons/224.gif)
 
 <!-- capture 224 -->
-*Illustration* · [Play example 224](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 224](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+A scripted load window lowers render scale, then restores it. This isolates the resolution change.
 <!-- /capture -->
 
 Compare [Resolution scaling](../../wiki/picture/upscaling.md#item-325) · [Frame Generation](../../wiki/speed/display.md#item-225) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#dynamic-resolution) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -44,10 +48,12 @@ Compare [Resolution scaling](../../wiki/picture/upscaling.md#item-325) · [Frame
 
 **In short** — Enlarges just the current frame. It can’t leave trails from older frames but has fewer clues for tiny details.
 
-![Spatial upscaling. Without — Small image enlarged directly. With — Rebuild using this picture.](../../comparisons/286.png)
+![Spatial upscaling GIF. Without on the left, with on the right.](../../comparisons/286.gif)
 
 <!-- capture 286 -->
-*Illustration* · [Play example 286](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 286](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Godot FSR 1 reconstructs the moving view from 48% resolution.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -58,10 +64,12 @@ Compare [Resolution scaling](../../wiki/picture/upscaling.md#item-325) · [Frame
 
 **In short** — Combines smaller pictures taken over time to reconstruct detail. Wrong motion information can leave trails.
 
-![Temporal upscaling. Without — Only one picture to work with. With — Use clues from earlier pictures.](../../comparisons/287.png)
+![Temporal upscaling GIF. Without on the left, with on the right.](../../comparisons/287.gif)
 
 <!-- capture 287 -->
-*Illustration* · [Play example 287](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 287](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Godot FSR 2 demonstrates temporal upscaling from 48% resolution.
 <!-- /capture -->
 
 Compare [TSR (Temporal Super Resolution)](../../wiki/picture/upscaling.md#item-214) · [Motion Vectors](../../wiki/picture/ghosting.md#item-223) · [Disocclusion detection](../../wiki/picture/ghosting.md#item-294) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -72,10 +80,12 @@ Compare [TSR (Temporal Super Resolution)](../../wiki/picture/upscaling.md#item-2
 
 **In short** — Builds a larger, sharper picture from several smaller frames. Unreal Engine’s version is called TSR.
 
-![TSR (Temporal Super Resolution). Without — A small picture enlarged. With — Earlier views help rebuild edges.](../../comparisons/214.png)
+![TSR (Temporal Super Resolution) GIF. Without on the left, with on the right.](../../comparisons/214.gif)
 
 <!-- capture 214 -->
-*Illustration* · [Play example 214](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 214](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Godot FSR 2 demonstrates temporal upscaling from 48% resolution.
 <!-- /capture -->
 
 Compare [Temporal upscaling](../../wiki/picture/upscaling.md#item-287) · [TAA (Temporal Anti-Aliasing)](../../wiki/picture/jaggies.md#item-213) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#tsr-temporal-super-resolution) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -100,10 +110,12 @@ Compare [FSR](../../wiki/picture/upscaling.md#item-216) · [XeSS](../../wiki/pic
 
 **In short** — AMD’s FidelityFX Super Resolution family includes tools to enlarge a smaller picture. How they do it varies by version.
 
-![FSR. Without — Fewer original pixels. With — FSR enlarges the frame.](../../comparisons/216.png)
+![FSR GIF. Without on the left, with on the right.](../../comparisons/216.gif)
 
 <!-- capture 216 -->
-*Illustration* · [Play example 216](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 216](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Godot FSR 1 reconstructs the moving view from 48% resolution.
 <!-- /capture -->
 
 Compare [DLSS](../../wiki/picture/upscaling.md#item-215) · [XeSS](../../wiki/picture/upscaling.md#item-217) · [Spatial upscaling](../../wiki/picture/upscaling.md#item-286) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#fsr) &nbsp; · &nbsp; [↑ Top](#on-this-page)

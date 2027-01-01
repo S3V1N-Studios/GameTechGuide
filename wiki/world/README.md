@@ -21,10 +21,12 @@ The level feels empty, hard to explore or frozen in place. Pick the closest matc
 
 [Water Reflections](../../wiki/world/underwater.md#item-194) — Show the sky and surroundings on water, with waves breaking the reflected picture into moving pieces.
 
-![Water Reflections. Without — Blue water only. With — Broken reflections of scenery.](../../comparisons/194.png)
+![Water Reflections GIF. Without on the left, with on the right.](../../comparisons/194.gif)
 
 <!-- capture 194 -->
-*Illustration* · [Play example 194](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 194](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Compare Godot screen-space reflections on the water.
 <!-- /capture -->
 
 ## All options

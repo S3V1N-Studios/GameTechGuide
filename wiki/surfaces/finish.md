@@ -14,10 +14,12 @@
 
 **In short** — Uses shared rules for how light behaves so the same wood, plastic or metal looks believable in different rooms.
 
-![PBR (Physically Based Rendering). Without — Painted flat color. With — Finish responds to light.](../../comparisons/094.png)
+![PBR (Physically Based Rendering) screenshot. Without on the left, with on the right.](../../comparisons/094.png)
 
 <!-- capture 094 -->
-*Illustration* · [Play example 94](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 94](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Compare unlit albedo with the shaded sphere under the workshop lights.
 <!-- /capture -->
 
 Compare [Metallic / Roughness Workflow](../../wiki/surfaces/finish.md#item-95) · [Albedo / Base Color](../../wiki/surfaces/finish.md#item-96) · [Roughness Maps](../../wiki/surfaces/finish.md#item-99) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#pbr-physically-based-rendering) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -28,10 +30,12 @@ Compare [Metallic / Roughness Workflow](../../wiki/surfaces/finish.md#item-95) �
 
 **In short** — Describes a surface with two main questions. Is it metal? How smooth is it?
 
-![Metallic / Roughness Workflow. Without — Chalky surface. With — A metallic finish.](../../comparisons/095.png)
+![Metallic / Roughness Workflow screenshot. Without on the left, with on the right.](../../comparisons/095.png)
 
 <!-- capture 095 -->
-*Illustration* · [Play example 95](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 95](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Look at the surface of the central sphere.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#metallic-roughness-workflow) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -42,10 +46,12 @@ Compare [Metallic / Roughness Workflow](../../wiki/surfaces/finish.md#item-95) �
 
 **In short** — Gives the material its starting color before the scene adds light and shadows.
 
-![Albedo / Base Color. Without — Neutral starting color. With — Teal pigment under the light.](../../comparisons/096.png)
+![Albedo / Base Color screenshot. Without on the left, with on the right.](../../comparisons/096.png)
 
 <!-- capture 096 -->
-*Illustration* · [Play example 96](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 96](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Look at the surface of the central sphere.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#albedo-base-color) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -56,10 +62,12 @@ Compare [Metallic / Roughness Workflow](../../wiki/surfaces/finish.md#item-95) �
 
 **In short** — Mark which patches give a sharp reflection and which spread it out, like greasy fingerprints on glass.
 
-![Roughness Maps. Without — Mirror-like surface. With — Rougher finish spreads light.](../../comparisons/099.png)
+![Roughness Maps screenshot. Without on the left, with on the right.](../../comparisons/099.png)
 
 <!-- capture 099 -->
-*Illustration* · [Play example 99](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 99](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Look at the surface of the central sphere.
 <!-- /capture -->
 
 Compare [Metallic / Roughness Workflow](../../wiki/surfaces/finish.md#item-95) · [Specular Highlights](../../wiki/lighting/mirrors.md#item-77) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#roughness-maps) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -70,10 +78,12 @@ Compare [Metallic / Roughness Workflow](../../wiki/surfaces/finish.md#item-95) �
 
 **In short** — Uses a picture of the surroundings to light objects and give them matching reflections.
 
-![Image-Based Lighting (IBL). Without — Ball ignores the landscape. With — Sky and trees in the finish.](../../comparisons/019.png)
+![Image-Based Lighting (IBL) screenshot. Without on the left, with on the right.](../../comparisons/019.png)
 
 <!-- capture 019 -->
-*Illustration* · [Play example 19](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 19](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Compare sky reflections on the metal.
 <!-- /capture -->
 
 Compare [Reflection Probes](../../wiki/lighting/mirrors.md#item-68) · [HDRI Environment Lighting](../../wiki/surfaces/finish.md#item-20) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#image-based-lighting-ibl) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -84,10 +94,12 @@ Compare [Reflection Probes](../../wiki/lighting/mirrors.md#item-68) · [HDRI Env
 
 **In short** — Uses a panorama that remembers how much brighter the sun is than the clouds.
 
-![HDRI Environment Lighting. Without — No bright sky in the finish. With — Sun glints on metal.](../../comparisons/020.png)
+![HDRI Environment Lighting screenshot. Without on the left, with on the right.](../../comparisons/020.png)
 
 <!-- capture 020 -->
-*Illustration* · [Play example 20](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 20](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+The same floating-point panorama has clipped or bright window radiance.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#hdri-environment-lighting) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -98,10 +110,12 @@ Compare [Reflection Probes](../../wiki/lighting/mirrors.md#item-68) · [HDRI Env
 
 **In short** — Scatters light in many directions so matte surfaces like chalk look similar from different angles.
 
-![Diffuse reflection. Without — Flat painted color. With — Light scatters in many directions.](../../comparisons/271.png)
+![Diffuse reflection screenshot. Without on the left, with on the right.](../../comparisons/271.png)
 
 <!-- capture 271 -->
-*Illustration* · [Play example 271](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 271](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Compare unlit albedo with the shaded sphere under the workshop lights.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -112,10 +126,12 @@ Compare [Reflection Probes](../../wiki/lighting/mirrors.md#item-68) · [HDRI Env
 
 **In short** — Brightens a matte surface when it faces a light and dims it as it turns away.
 
-![Lambert shading. Without — Same shade across the ball. With — Darker where it turns away.](../../comparisons/272.png)
+![Lambert shading screenshot. Without on the left, with on the right.](../../comparisons/272.png)
 
 <!-- capture 272 -->
-*Illustration* · [Play example 272](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 272](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Compare unlit albedo with the shaded sphere under the workshop lights.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -126,10 +142,12 @@ Compare [Reflection Probes](../../wiki/lighting/mirrors.md#item-68) · [HDRI Env
 
 **In short** — Adds a simple shiny spot to a surface, useful for inexpensive stylized plastic or metal.
 
-![Blinn–Phong shading. Without — Matte surface. With — A small bright spot.](../../comparisons/273.png)
+![Blinn–Phong shading screenshot. Without on the left, with on the right.](../../comparisons/273.png)
 
 <!-- capture 273 -->
-*Illustration* · [Play example 273](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 273](../../game/README.md#play-a-comparison) · [Scene code](../../game/trace.gd)
+
+Inspect the spheres and floor. The analytic shader uses one indirect bounce for path sampling.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -140,10 +158,12 @@ Compare [Reflection Probes](../../wiki/lighting/mirrors.md#item-68) · [HDRI Env
 
 **In short** — Models a surface as many tiny mirrors. GGX describes their tilts, which control the shape of the shine.
 
-![GGX / Microfacet BRDF. Without — Plain diffuse surface. With — A shaped reflection.](../../comparisons/120.png)
+![GGX / Microfacet BRDF screenshot. Without on the left, with on the right.](../../comparisons/120.png)
 
 <!-- capture 120 -->
-*Illustration* · [Play example 120](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 120](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Compare direct specular response with the GGX lobe enabled.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#ggx-microfacet-brdf) &nbsp; · &nbsp; [↑ Top](#on-this-page)

@@ -21,10 +21,12 @@
 
 **Why does a white ball beside a red wall look pink?** Light bounces off the wall and carries a little of its color onto the ball. This is called [color bleeding](wiki/lighting/bounce.md#item-14).
 
-![Color Bleeding. Without — Red wall, white ball. With — Red wall tints the ball.](comparisons/014.png)
+![Color Bleeding screenshot. Without on the left, with on the right.](comparisons/014.png)
 
 <!-- capture 014 -->
-*Illustration* · [Play example 14](game/README.md#play-a-comparison)
+**Game capture** · [Replay 14](game/README.md#play-a-comparison) · [Scene code](game/room.gd)
+
+Watch the white sphere beside the red wall as Godot SDFGI adds reflected light.
 <!-- /capture -->
 
 Try it with a red wall and a white ball. Change the wall to blue. Watch the side of the ball closest to the wall.

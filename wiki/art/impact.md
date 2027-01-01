@@ -14,10 +14,12 @@
 
 **In short** — Pauses the action for a split second on contact so a hit feels heavier.
 
-![Hit Stop. Without — No break at the hit. With — Brief pause on contact.](../../comparisons/516.png)
+![Hit Stop GIF. Without on the left, with on the right.](../../comparisons/516.gif)
 
 <!-- capture 516 -->
-*Illustration* · [Play example 516](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 516](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+
+Follow the courier and camera at the moment of impact.
 <!-- /capture -->
 
 Compare [Impact Effects](../../wiki/art/impact.md#item-514) · [Screen Shake](../../wiki/picture/motion.md#item-517) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#hit-stop) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -28,10 +30,12 @@ Compare [Impact Effects](../../wiki/art/impact.md#item-514) · [Screen Shake](..
 
 **In short** — Match a collision to a visible reaction, like sparks on metal and splinters on wood.
 
-![Impact Effects. Without — Contact with no reaction. With — Sparks mark the hit.](../../comparisons/514.png)
+![Impact Effects GIF. Without on the left, with on the right.](../../comparisons/514.gif)
 
 <!-- capture 514 -->
-*Illustration* · [Play example 514](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 514](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+
+Watch the crate fragments after contact.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#impact-effects) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -42,10 +46,12 @@ Compare [Impact Effects](../../wiki/art/impact.md#item-514) · [Screen Shake](..
 
 **In short** — Adds small reactions like a bounce, sparkle and click so an action feels satisfying.
 
-![Juice. Without — Coin disappears silently. With — A burst marks the pickup.](../../comparisons/523.png)
+![Juice GIF. Without on the left, with on the right.](../../comparisons/523.gif)
 
 <!-- capture 523 -->
-*Illustration* · [Play example 523](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 523](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+
+Follow the courier and camera at the moment of impact.
 <!-- /capture -->
 
 Compare [Hit Stop](../../wiki/art/impact.md#item-516) · [Haptics / Rumble](../../wiki/art/impact.md#item-524) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#juice) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -70,10 +76,12 @@ Compare [Hit Stop](../../wiki/art/impact.md#item-516) · [Haptics / Rumble](../.
 
 **In short** — Changes a shape briefly to show force, like a bouncing ball flattening as it lands.
 
-![Squash & Stretch. Without — Round ball at impact. With — Wide and flat on contact.](../../comparisons/527.png)
+![Squash & Stretch GIF. Without on the left, with on the right.](../../comparisons/527.gif)
 
 <!-- capture 527 -->
-*Illustration* · [Play example 527](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 527](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+
+Watch the coat just before takeoff and on landing.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#squash-and-stretch) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -84,10 +92,12 @@ Compare [Hit Stop](../../wiki/art/impact.md#item-516) · [Haptics / Rumble](../.
 
 **In short** — Uses bursts of detailed animation or a very brief, bold drawing to sell a powerful hit.
 
-![Anime Sakuga & Impact Frames. Without — Regular strike. With — One bold flash at impact.](../../comparisons/471.png)
+![Anime Sakuga & Impact Frames GIF. Without on the left, with on the right.](../../comparisons/471.gif)
 
 <!-- capture 471 -->
-*Illustration* · [Play example 471](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 471](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+
+Watch for the brief flash or particles as the crate breaks.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=story#anime-sakuga-and-impact-frames) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -112,10 +122,12 @@ Compare [Hit Stop](../../wiki/art/impact.md#item-516) · [Haptics / Rumble](../.
 
 **In short** — Shows a preparatory motion, like bending the knees before a jump.
 
-![Anticipation. Without — No warning pose. With — Body winds up before the move.](../../comparisons/528.png)
+![Anticipation GIF. Without on the left, with on the right.](../../comparisons/528.gif)
 
 <!-- capture 528 -->
-*Illustration* · [Play example 528](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 528](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+
+Watch the coat just before takeoff and on landing.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#anticipation) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -126,10 +138,12 @@ Compare [Hit Stop](../../wiki/art/impact.md#item-516) · [Haptics / Rumble](../.
 
 **In short** — Keeps parts moving after the main action ends, like a scarf swinging forward when a runner stops.
 
-![Follow-Through. Without — Scarf stops with the body. With — Scarf keeps swinging.](../../comparisons/529.png)
+![Follow-Through GIF. Without on the left, with on the right.](../../comparisons/529.gif)
 
 <!-- capture 529 -->
-*Illustration* · [Play example 529](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 529](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+
+Watch the limbs and scarf during the run and jump.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#follow-through) &nbsp; · &nbsp; [↑ Top](#on-this-page)

@@ -14,10 +14,12 @@
 
 **In short** — Reuses visible pixels for reflections. A mirror can lose an object as soon as it leaves the screen.
 
-![Screen-Space Reflections (SSR). Without — Water shows only its own color. With — Visible scenery appears in water.](../../comparisons/066.png)
+![Screen-Space Reflections (SSR) GIF. Without on the left, with on the right.](../../comparisons/066.gif)
 
 <!-- capture 066 -->
-*Illustration* · [Play example 66](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 66](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Follow the reflection in the polished floor as the camera moves.
 <!-- /capture -->
 
 Compare [Planar Reflections](../../wiki/lighting/mirrors.md#item-71) · [Ray-Traced Reflections](../../wiki/lighting/mirrors.md#item-72) · [Hybrid Reflections (SSR + RT Fallback)](../../wiki/lighting/mirrors.md#item-73) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#screen-space-reflections-ssr) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -28,10 +30,12 @@ Compare [Planar Reflections](../../wiki/lighting/mirrors.md#item-71) · [Ray-Tra
 
 **In short** — Supply nearby objects with a stored view of their surroundings, useful for shiny metal.
 
-![Reflection Probes. Without — No surrounding view. With — Nearby scenery on the ball.](../../comparisons/068.png)
+![Reflection Probes GIF. Without on the left, with on the right.](../../comparisons/068.gif)
 
 <!-- capture 068 -->
-*Illustration* · [Play example 68](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 68](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Watch the metal as the camera passes the room’s reflection probe.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#reflection-probes) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -42,10 +46,12 @@ Compare [Planar Reflections](../../wiki/lighting/mirrors.md#item-71) · [Ray-Tra
 
 **In short** — Record the surrounding view used by a reflection probe, often as six pictures facing different ways.
 
-![Reflection Captures. Without — Nothing stored for reflections. With — Save a view to reuse.](../../comparisons/069.png)
+![Reflection Captures GIF. Without on the left, with on the right.](../../comparisons/069.gif)
 
 <!-- capture 069 -->
-*Illustration* · [Play example 69](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 69](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Watch the metal as the camera passes the room’s reflection probe.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#reflection-captures) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -56,10 +62,12 @@ Compare [Planar Reflections](../../wiki/lighting/mirrors.md#item-71) · [Ray-Tra
 
 **In short** — Adjust a stored reflection as you move through a room so the reflected walls appear in the right place.
 
-![Box-Projected / Parallax-Corrected Cubemaps. Without — Reflection drifts sideways. With — The roof lines up with its image.](../../comparisons/070.png)
+![Box-Projected / Parallax-Corrected Cubemaps GIF. Without on the left, with on the right.](../../comparisons/070.gif)
 
 <!-- capture 070 -->
-*Illustration* · [Play example 70](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 70](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Watch the metal as the camera passes the room’s reflection probe.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#box-projected-parallax-corrected-cubemaps) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -70,10 +78,12 @@ Compare [Planar Reflections](../../wiki/lighting/mirrors.md#item-71) · [Ray-Tra
 
 **In short** — Draw the scene again from a mirrored camera for a convincing flat mirror or still lake.
 
-![Planar Reflections. Without — Flat blue lake. With — A second camera mirrors the hut.](../../comparisons/071.png)
+![Planar Reflections screenshot. Without on the left, with on the right.](../../comparisons/071.png)
 
 <!-- capture 071 -->
-*Illustration* · [Play example 71](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 71](../../game/README.md#play-a-comparison) · [Scene code](../../game/trace.gd)
+
+Inspect the spheres and floor. The analytic shader uses one indirect bounce for path sampling.
 <!-- /capture -->
 
 Compare [Screen-Space Reflections (SSR)](../../wiki/lighting/mirrors.md#item-66) · [Ray-Traced Reflections](../../wiki/lighting/mirrors.md#item-72) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#planar-reflections) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -84,10 +94,12 @@ Compare [Screen-Space Reflections (SSR)](../../wiki/lighting/mirrors.md#item-66)
 
 **In short** — Follow a reflected ray into the 3D world so a puddle can show a building behind you.
 
-![Ray-Traced Reflections. Without — Hidden tree missing. With — A tree behind you can appear.](../../comparisons/072.png)
+![Ray-Traced Reflections GIF. Without on the left, with on the right.](../../comparisons/072.gif)
 
 <!-- capture 072 -->
-*Illustration* · [Play example 72](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 72](../../game/README.md#play-a-comparison) · [Scene code](../../game/trace.gd)
+
+Watch light move across the spheres. A custom GPU shader intersects rays with geometry.
 <!-- /capture -->
 
 Compare [RT Reflections](../../wiki/lighting/rays.md#item-84) · [Hybrid Reflections (SSR + RT Fallback)](../../wiki/lighting/mirrors.md#item-73) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#ray-traced-reflections) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -140,10 +152,12 @@ Compare [Screen-Space Reflections (SSR)](../../wiki/lighting/mirrors.md#item-66)
 
 **In short** — Spread reflected shapes into a blur on slightly rough surfaces, like a face reflected in brushed metal.
 
-![Glossy Reflections. Without — Sharp reflected edges. With — A softer reflection.](../../comparisons/075.png)
+![Glossy Reflections GIF. Without on the left, with on the right.](../../comparisons/075.gif)
 
 <!-- capture 075 -->
-*Illustration* · [Play example 75](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 75](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Watch reflected highlights travel across the copper.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#glossy-reflections) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -154,10 +168,12 @@ Compare [Screen-Space Reflections (SSR)](../../wiki/lighting/mirrors.md#item-66)
 
 **In short** — Makes many surfaces more reflective at shallow angles. Look straight down into water, then across it.
 
-![Fresnel. Without — Same strength at every angle. With — More reflection toward horizon.](../../comparisons/076.png)
+![Fresnel GIF. Without on the left, with on the right.](../../comparisons/076.gif)
 
 <!-- capture 076 -->
-*Illustration* · [Play example 76](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 76](../../game/README.md#play-a-comparison) · [Scene code](../../game/trace.gd)
+
+Watch light move across the spheres. A custom GPU shader intersects rays with geometry.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#fresnel) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -168,10 +184,12 @@ Compare [Screen-Space Reflections (SSR)](../../wiki/lighting/mirrors.md#item-66)
 
 **In short** — Create bright glints where a light reflects toward your eye.
 
-![Specular Highlights. Without — Dull finish. With — A bright glint.](../../comparisons/077.png)
+![Specular Highlights GIF. Without on the left, with on the right.](../../comparisons/077.gif)
 
 <!-- capture 077 -->
-*Illustration* · [Play example 77](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 77](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Watch reflected highlights travel across the copper.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#specular-highlights) &nbsp; · &nbsp; [↑ Top](#on-this-page)

@@ -14,10 +14,12 @@
 
 **In short** — Reuses things like bullets and sparks instead of constantly creating them and throwing them away.
 
-![Object pooling. Without — Make a new object each time. With — Return objects for reuse.](../../comparisons/335.png)
+![Object pooling GIF. Without on the left, with on the right.](../../comparisons/335.gif)
 
 <!-- capture 335 -->
-*Illustration* · [Play example 335](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 335](../../game/README.md#play-a-comparison) · [Scene code](../../game/swarm.gd)
+
+Watch the live counter while the same turret fires. Counts describe this scene, not a measured speedup.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -70,10 +72,12 @@
 
 **In short** — Divides space into neighborhoods so a nearby-object search can skip most of the world.
 
-![Spatial partitioning (grid, quadtree, octree). Without — Search the whole map. With — Check nearby areas only.](../../comparisons/339.png)
+![Spatial partitioning (grid, quadtree, octree) GIF. Without on the left, with on the right.](../../comparisons/339.gif)
 
 <!-- capture 339 -->
-*Illustration* · [Play example 339](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 339](../../game/README.md#play-a-comparison) · [Scene code](../../game/swarm.gd)
+
+Watch the live counter while the same turret fires. Counts describe this scene, not a measured speedup.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)

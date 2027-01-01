@@ -14,10 +14,12 @@
 
 **In short** — Uses simpler models as objects get smaller on screen.
 
-![Level of Detail (LOD). Without — Same mesh even far away. With — Fewer faces in the distance.](../../comparisons/138.png)
+![Level of Detail (LOD) GIF. Without on the left, with on the right.](../../comparisons/138.gif)
 
 <!-- capture 138 -->
-*Illustration* · [Play example 138](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 138](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Simplify the firs and compare visible primitive counts.
 <!-- /capture -->
 
 Compare [HLOD (Hierarchical LOD)](../../wiki/speed/distance.md#item-139) · [Frustum Culling](../../wiki/speed/visibility.md#item-156) · [Dithered LOD Transition](../../wiki/speed/distance.md#item-206) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#level-of-detail-lod) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -28,10 +30,12 @@ Compare [HLOD (Hierarchical LOD)](../../wiki/speed/distance.md#item-139) · [Fru
 
 **In short** — Replaces a distant group of objects with one simplified model, like a whole city block.
 
-![HLOD (Hierarchical LOD). Without — Draw many faraway items. With — Replace the group with one model.](../../comparisons/139.png)
+![HLOD (Hierarchical LOD) GIF. Without on the left, with on the right.](../../comparisons/139.gif)
 
 <!-- capture 139 -->
-*Illustration* · [Play example 139](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 139](../../game/README.md#play-a-comparison) · [Scene code](../../game/swarm.gd)
+
+Watch the live counter while the same turret fires. Counts describe this scene, not a measured speedup.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#hlod-hierarchical-lod) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -126,10 +130,12 @@ Compare [Draw Call Batching](../../wiki/speed/rendering.md#item-228) · [Hierarc
 
 **In short** — Turn a flat picture toward the camera, useful for smoke, distant trees or name tags.
 
-![Billboards. Without — A full model. With — A card facing the viewer.](../../comparisons/148.png)
+![Billboards GIF. Without on the left, with on the right.](../../comparisons/148.gif)
 
 <!-- capture 148 -->
-*Illustration* · [Play example 148](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 148](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+The flat banner turns toward the moving camera.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#billboards) &nbsp; · &nbsp; [↑ Top](#on-this-page)

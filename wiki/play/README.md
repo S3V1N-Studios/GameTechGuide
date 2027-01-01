@@ -16,10 +16,12 @@ Jumps feel unfair, menus are hard to read or players miss cues. Pick the closest
 
 [Coyote Time](../../wiki/play/input.md#item-520) — Lets a jump still count just after you’ve run off a ledge.
 
-![Coyote Time. Without — A late jump is lost. With — Jump still counts past the edge.](../../comparisons/520.png)
+![Coyote Time GIF. Without on the left, with on the right.](../../comparisons/520.gif)
 
 <!-- capture 520 -->
-*Illustration* · [Play example 520](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 520](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+
+The jump button is pressed four ticks after walking off the edge. The right view grants seven ticks of grace.
 <!-- /capture -->
 
 ## All options

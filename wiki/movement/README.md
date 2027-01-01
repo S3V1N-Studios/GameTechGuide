@@ -17,10 +17,12 @@ Feet slide, bodies look stiff or objects pass through walls. Pick the closest ma
 
 [Foot IK / Foot Placement](../../wiki/movement/feet.md#item-481) — Adjusts the legs to keep feet planted on steps or uneven ground.
 
-![Foot IK / Foot Placement. Without — One foot hangs in the air. With — Feet planted on different steps.](../../comparisons/481.png)
+![Foot IK / Foot Placement screenshot. Without on the left, with on the right.](../../comparisons/481.png)
 
 <!-- capture 481 -->
-*Illustration* · [Play example 481](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 481](../../game/README.md#play-a-comparison) · [Scene code](../../game/rig.gd)
+
+The rear leg extends to the lower surface.
 <!-- /capture -->
 
 ## All options

@@ -14,10 +14,12 @@
 
 **In short** — Removes triangles while trying to keep the shape recognizable.
 
-![Mesh Simplification. Without — Many small faces. With — Fewer faces keep the shape.](../../comparisons/149.png)
+![Mesh Simplification screenshot. Without on the left, with on the right.](../../comparisons/149.png)
 
 <!-- capture 149 -->
-*Illustration* · [Play example 149](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 149](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Compare the sphere with 64 radial segments and with eight.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#mesh-simplification) &nbsp; · &nbsp; [↑ Top](#on-this-page)

@@ -14,10 +14,12 @@
 
 **In short** — Ties fog thickness to altitude so valley floors can fill with mist while hilltops stay clear.
 
-![Height Fog. Without — Valley stays clear. With — Mist collects down low.](../../comparisons/169.png)
+![Height Fog screenshot. Without on the left, with on the right.](../../comparisons/169.png)
 
 <!-- capture 169 -->
-*Illustration* · [Play example 169](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 169](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Inspect the far shore and low ground in the fog.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#height-fog) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -28,10 +30,12 @@
 
 **In short** — Thins fog rapidly as you climb, then more gradually higher up.
 
-![Exponential Height Fog. Without — Clear ground. With — Fog thickens quickly near ground.](../../comparisons/170.png)
+![Exponential Height Fog screenshot. Without on the left, with on the right.](../../comparisons/170.png)
 
 <!-- capture 170 -->
-*Illustration* · [Play example 170](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 170](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Inspect the far shore and low ground in the fog.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#exponential-height-fog) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -42,10 +46,12 @@
 
 **In short** — Treats fog as something lights can shine through, letting headlights carve bright cones in the mist.
 
-![Volumetric Fog. Without — No visible light in air. With — Beams reach through the mist.](../../comparisons/171.png)
+![Volumetric Fog screenshot. Without on the left, with on the right.](../../comparisons/171.png)
 
 <!-- capture 171 -->
-*Illustration* · [Play example 171](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 171](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+The spotlight illuminates the workshop air through Godot volumetric fog.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#volumetric-fog) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -56,10 +62,12 @@
 
 **In short** — Cuts the space in front of the camera into little 3D cells so the game can light fog in patches.
 
-![Froxel Fog. Without — Light the picture as a whole. With — Light the fog in small cells.](../../comparisons/172.png)
+![Froxel Fog screenshot. Without on the left, with on the right.](../../comparisons/172.png)
 
 <!-- capture 172 -->
-*Illustration* · [Play example 172](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 172](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+The spotlight illuminates the workshop air through Godot volumetric fog.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#froxel-fog) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -70,10 +78,12 @@
 
 **In short** — Reveal visible beams when light passes through gaps into dusty or misty air.
 
-![God Rays / Light Shafts. Without — No visible beams. With — Shafts pass through the gaps.](../../comparisons/173.png)
+![God Rays / Light Shafts screenshot. Without on the left, with on the right.](../../comparisons/173.png)
 
 <!-- capture 173 -->
-*Illustration* · [Play example 173](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 173](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+The spotlight illuminates the workshop air through Godot volumetric fog.
 <!-- /capture -->
 
 Compare [Crepuscular Rays](../../wiki/world/fog.md#item-174) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#god-rays-light-shafts) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -84,10 +94,12 @@ Compare [Crepuscular Rays](../../wiki/world/fog.md#item-174) &nbsp; · &nbsp; [W
 
 **In short** — The name for sunbeams seen through gaps in clouds or trees. A natural example of light shafts.
 
-![Crepuscular Rays. Without — Clear daylight. With — Sun fans beneath clouds.](../../comparisons/174.png)
+![Crepuscular Rays screenshot. Without on the left, with on the right.](../../comparisons/174.png)
 
 <!-- capture 174 -->
-*Illustration* · [Play example 174](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 174](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Check the tower, pier and courier as you look toward the shore.
 <!-- /capture -->
 
 Compare [God Rays / Light Shafts](../../wiki/world/fog.md#item-173) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#crepuscular-rays) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -98,10 +110,12 @@ Compare [God Rays / Light Shafts](../../wiki/world/fog.md#item-173) &nbsp; · &n
 
 **In short** — Makes air visible by scattering light, softening the view across a dusty road.
 
-![Dust / Haze. Without — Clear view. With — Dust softens distant shapes.](../../comparisons/183.png)
+![Dust / Haze screenshot. Without on the left, with on the right.](../../comparisons/183.png)
 
 <!-- capture 183 -->
-*Illustration* · [Play example 183](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 183](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+The spotlight illuminates the workshop air through Godot volumetric fog.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#dust-haze) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -112,10 +126,12 @@ Compare [God Rays / Light Shafts](../../wiki/world/fog.md#item-173) &nbsp; · &n
 
 **In short** — Warps the view slightly above a hot road or engine to imitate moving air.
 
-![Heat Shimmer. Without — Still air. With — Hot air distorts the view.](../../comparisons/184.png)
+![Heat Shimmer GIF. Without on the left, with on the right.](../../comparisons/184.gif)
 
 <!-- capture 184 -->
-*Illustration* · [Play example 184](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 184](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Watch the screen effect during the replay.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#heat-shimmer) &nbsp; · &nbsp; [↑ Top](#on-this-page)

@@ -14,10 +14,12 @@
 
 **In short** — Spawn and move many small pieces to make effects like sparks, snow and dust.
 
-![Particle Systems. Without — No particles. With — Many separate sparks.](../../comparisons/501.png)
+![Particle Systems GIF. Without on the left, with on the right.](../../comparisons/501.gif)
 
 <!-- capture 501 -->
-*Illustration* · [Play example 501](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 501](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+
+Watch the crate fragments after contact.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#particle-systems) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -28,10 +30,12 @@
 
 **In short** — Move the work of updating particles to the graphics chip so large crowds of sparks are possible.
 
-![GPU Particles. Without — Small particle group. With — Many particles updated together.](../../comparisons/502.png)
+![GPU Particles GIF. Without on the left, with on the right.](../../comparisons/502.gif)
 
 <!-- capture 502 -->
-*Illustration* · [Play example 502](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 502](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+
+Watch for the brief flash or particles as the crate breaks.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#gpu-particles) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -98,10 +102,12 @@
 
 **In short** — Checks when sparks, rain or other particles hit surfaces so they can bounce, vanish or make splashes.
 
-![Particle collision. Without — Sparks pass through the floor. With — Sparks bounce off the ground.](../../comparisons/369.png)
+![Particle collision GIF. Without on the left, with on the right.](../../comparisons/369.gif)
 
 <!-- capture 369 -->
-*Illustration* · [Play example 369](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 369](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+
+Watch the crate fragments after contact.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -112,10 +118,12 @@
 
 **In short** — Work on the camera’s picture, like putting raindrops on the player’s visor.
 
-![Screen-Space Effects. Without — Clear camera. With — Droplets on the lens.](../../comparisons/515.png)
+![Screen-Space Effects GIF. Without on the left, with on the right.](../../comparisons/515.gif)
 
 <!-- capture 515 -->
-*Illustration* · [Play example 515](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 515](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Watch the screen effect during the replay.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#screen-space-effects) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -126,10 +134,12 @@
 
 **In short** — Leave fading copies of a character behind a dash so the direction and speed are easy to read.
 
-![Sprite trails / afterimages. Without — One pose. With — Fading poses show a dash.](../../comparisons/313.png)
+![Sprite trails / afterimages GIF. Without on the left, with on the right.](../../comparisons/313.gif)
 
 <!-- capture 313 -->
-*Illustration* · [Play example 313](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 313](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+
+Watch what lingers behind the courier.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -140,10 +150,12 @@
 
 **In short** — Join recent positions into a strip, useful for a sword arc, skid mark or comet tail.
 
-![Ribbon and trail renderers. Without — Path disappears. With — A strip traces the movement.](../../comparisons/314.png)
+![Ribbon and trail renderers GIF. Without on the left, with on the right.](../../comparisons/314.gif)
 
 <!-- capture 314 -->
-*Illustration* · [Play example 314](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 314](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+
+Watch what lingers behind the courier.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)

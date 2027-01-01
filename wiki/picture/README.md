@@ -19,10 +19,12 @@ Edges shimmer, the image looks washed out or the camera feels wrong. Pick the cl
 
 [Bloom](../../wiki/picture/lens.md#item-447) — Spreads a soft halo around bright spots. A sign can look luminous without lighting the wall beside it.
 
-![Bloom. Without — Bright disk. With — A soft halo spreads outward.](../../comparisons/447.png)
+![Bloom screenshot. Without on the left, with on the right.](../../comparisons/447.png)
 
 <!-- capture 447 -->
-*Illustration* · [Play example 447](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 447](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Bright windows and bulbs spread a halo into the darker room.
 <!-- /capture -->
 
 ## All options

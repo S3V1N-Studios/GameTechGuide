@@ -16,10 +16,12 @@ The examples show the goal each option shares. Engines and devices can produce d
 
 **In short** — Put a soft dark patch beneath an object so you can tell where a jump will land.
 
-![Blob shadows. Without — Height hard to judge. With — A landing spot under the jump.](../../comparisons/282.png)
+![Blob shadows GIF. Without on the left, with on the right.](../../comparisons/282.gif)
 
 <!-- capture 282 -->
-*Illustration* · [Play example 282](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 282](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+A dark flattened mesh tracks the courier’s feet.
 <!-- /capture -->
 
 Compare [Contact Shadows](../../wiki/lighting/contact.md#item-49) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -44,10 +46,12 @@ Compare [Ambient Occlusion (AO)](../../wiki/lighting/contact.md#item-56) · [Blo
 
 **In short** — Darkens sheltered places like corners and seams because less surrounding light reaches them.
 
-![Ambient Occlusion (AO). Without — Everything lit evenly. With — Corners and joins darken.](../../comparisons/056.png)
+![Ambient Occlusion (AO) screenshot. Without on the left, with on the right.](../../comparisons/056.png)
 
 <!-- capture 056 -->
-*Illustration* · [Play example 56](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 56](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Godot SSAO darkens recesses around the stand and crates.
 <!-- /capture -->
 
 Compare [Contact Shadows](../../wiki/lighting/contact.md#item-49) · [SSAO](../../wiki/lighting/contact.md#item-57) · [Ray-Traced AO (RTAO)](../../wiki/lighting/contact.md#item-60) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#ambient-occlusion-ao) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -58,10 +62,12 @@ Compare [Contact Shadows](../../wiki/lighting/contact.md#item-49) · [SSAO](../.
 
 **In short** — Uses distances in the current picture to guess which corners need darkening. Short for screen-space ambient occlusion.
 
-![SSAO. Without — No screen depth check. With — Darkening around visible stones.](../../comparisons/057.png)
+![SSAO screenshot. Without on the left, with on the right.](../../comparisons/057.png)
 
 <!-- capture 057 -->
-*Illustration* · [Play example 57](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 57](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Godot SSAO darkens recesses around the stand and crates.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#ssao) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -100,10 +106,12 @@ Compare [Contact Shadows](../../wiki/lighting/contact.md#item-49) · [SSAO](../.
 
 **In short** — Sends short rays in many directions to check how enclosed a spot is, even outside the picture.
 
-![Ray-Traced AO (RTAO). Without — No check around the object. With — Light blocked by nearby shapes.](../../comparisons/060.png)
+![Ray-Traced AO (RTAO) screenshot. Without on the left, with on the right.](../../comparisons/060.png)
 
 <!-- capture 060 -->
-*Illustration* · [Play example 60](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 60](../../game/README.md#play-a-comparison) · [Scene code](../../game/trace.gd)
+
+Inspect the spheres and floor. The analytic shader uses one indirect bounce for path sampling.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#ray-traced-ao-rtao) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -142,10 +150,12 @@ Compare [Contact Shadows](../../wiki/lighting/contact.md#item-49) · [SSAO](../.
 
 **In short** — Dials down shiny reflections in sheltered spots, so the underside of a car doesn’t gleam like open sky.
 
-![Specular Occlusion. Without — Sky reflection in a gap. With — Less shine under cover.](../../comparisons/063.png)
+![Specular Occlusion screenshot. Without on the left, with on the right.](../../comparisons/063.png)
 
 <!-- capture 063 -->
-*Illustration* · [Play example 63](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 63](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Compare specular occlusion on the metal.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#specular-occlusion) &nbsp; · &nbsp; [↑ Top](#on-this-page)

@@ -14,10 +14,12 @@
 
 **In short** — Raises, lowers and smooths ground to form hills, riverbeds and valleys.
 
-![Landscape Sculpting. Without — Level ground. With — Raised hills and low valleys.](../../comparisons/549.png)
+![Landscape Sculpting screenshot. Without on the left, with on the right.](../../comparisons/549.png)
 
 <!-- capture 549 -->
-*Illustration* · [Play example 549](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 549](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Look at the height of the terrain tiles along the shore.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#landscape-sculpting) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -28,10 +30,12 @@
 
 **In short** — Stores one ground height per map point. Simple for hills, but caves need another method.
 
-![Heightfield terrain. Without — No height information. With — Store one height per location.](../../comparisons/391.png)
+![Heightfield terrain screenshot. Without on the left, with on the right.](../../comparisons/391.png)
 
 <!-- capture 391 -->
-*Illustration* · [Play example 391](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 391](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Look at the height of the terrain tiles along the shore.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)

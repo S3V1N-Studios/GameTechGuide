@@ -14,10 +14,12 @@
 
 **In short** — Moves the simulation forward in equal time steps so a faster monitor doesn’t change how often physics runs per game second.
 
-![Fixed timestep. Without — Physics follows uneven frames. With — Equal simulation steps.](../../comparisons/343.png)
+![Fixed timestep GIF. Without on the left, with on the right.](../../comparisons/343.gif)
 
 <!-- capture 343 -->
-*Illustration* · [Play example 343](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 343](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+
+Watch the bouncing ball between simulation steps.
 <!-- /capture -->
 
 Compare [Physics interpolation](../../wiki/movement/timing.md#item-344) · [Substepping](../../wiki/movement/timing.md#item-345) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -28,10 +30,12 @@ Compare [Physics interpolation](../../wiki/movement/timing.md#item-344) · [Subs
 
 **In short** — Draws between two known simulation positions to smooth motion when physics and the screen update at different rates.
 
-![Physics interpolation. Without — Only known positions. With — Draw in-between positions too.](../../comparisons/344.png)
+![Physics interpolation GIF. Without on the left, with on the right.](../../comparisons/344.gif)
 
 <!-- capture 344 -->
-*Illustration* · [Play example 344](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 344](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+
+Watch the bouncing ball between simulation steps.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -42,10 +46,12 @@ Compare [Physics interpolation](../../wiki/movement/timing.md#item-344) · [Subs
 
 **In short** — Divides a physics update into smaller steps to help fast objects, joints and stacks behave better.
 
-![Substepping. Without — Large jumps in one update. With — Smaller steps along the path.](../../comparisons/345.png)
+![Substepping GIF. Without on the left, with on the right.](../../comparisons/345.gif)
 
 <!-- capture 345 -->
-*Illustration* · [Play example 345](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 345](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+
+A fast ball crosses a thin barrier between two discrete positions.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -56,10 +62,12 @@ Compare [Physics interpolation](../../wiki/movement/timing.md#item-344) · [Subs
 
 **In short** — Control how quickly movement starts, reaches full speed and stops, changing whether a character feels nimble or heavy.
 
-![Acceleration and braking curves. Without — Equal spacing at every step. With — Ease in and brake near the end.](../../comparisons/358.png)
+![Acceleration and braking curves GIF. Without on the left, with on the right.](../../comparisons/358.gif)
 
 <!-- capture 358 -->
-*Illustration* · [Play example 358](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 358](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+
+Watch the courier brake and reverse.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -70,10 +78,12 @@ Compare [Physics interpolation](../../wiki/movement/timing.md#item-344) · [Subs
 
 **In short** — Shape how motion starts and stops, like a menu sliding quickly and then gently settling.
 
-![Easing Curves. Without — Equal movement each step. With — Slow start and gentle stop.](../../comparisons/526.png)
+![Easing Curves GIF. Without on the left, with on the right.](../../comparisons/526.gif)
 
 <!-- capture 526 -->
-*Illustration* · [Play example 526](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 526](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+
+Watch the courier brake and reverse.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#easing-curves) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -84,10 +94,12 @@ Compare [Physics interpolation](../../wiki/movement/timing.md#item-344) · [Subs
 
 **In short** — Moves a player by game rules while handling walls, stairs and slopes without letting every small bump knock them around.
 
-![Kinematic character controller. Without — Fall short of a step. With — Controller handles the ledge.](../../comparisons/353.png)
+![Kinematic character controller GIF. Without on the left, with on the right.](../../comparisons/353.gif)
 
 <!-- capture 353 -->
-*Illustration* · [Play example 353](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 353](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+
+The motion controller handles the platform, gravity and jump input.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)

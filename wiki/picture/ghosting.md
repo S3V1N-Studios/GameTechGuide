@@ -14,10 +14,12 @@
 
 **In short** — Works out where a visible point was in the last picture so its old color or lighting can help now.
 
-![Temporal Reprojection. Without — Past and present poses. With — Find matching points.](../../comparisons/221.png)
+![Temporal Reprojection GIF. Without on the left, with on the right.](../../comparisons/221.gif)
 
 <!-- capture 221 -->
-*Illustration* · [Play example 221](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 221](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Compare Godot temporal AA during the camera pan.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#temporal-reprojection) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -28,10 +30,12 @@
 
 **In short** — Shifts the camera’s sampling position by a fraction of a pixel each frame to gather different clues.
 
-![Jitter. Without — Same spot every time. With — Slightly different sample spots.](../../comparisons/222.png)
+![Jitter GIF. Without on the left, with on the right.](../../comparisons/222.gif)
 
 <!-- capture 222 -->
-*Illustration* · [Play example 222](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 222](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+The camera alternates between two subpixel sample positions.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#jitter) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -42,10 +46,12 @@
 
 **In short** — Give pixels little arrows showing how far and which way things moved between frames.
 
-![Motion Vectors. Without — Two positions, no connection. With — Arrows track movement.](../../comparisons/223.png)
+![Motion Vectors GIF. Without on the left, with on the right.](../../comparisons/223.gif)
 
 <!-- capture 223 -->
-*Illustration* · [Play example 223](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 223](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+The right view shows Godot’s motion vectors.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#motion-vectors) &nbsp; · &nbsp; [↑ Top](#on-this-page)

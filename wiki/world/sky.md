@@ -14,10 +14,12 @@
 
 **In short** — Calculates how air scatters sunlight so the sky changes as the sun sets or the camera climbs.
 
-![Physical Sky Atmosphere. Without — Blank sky. With — Color varies with sun and air.](../../comparisons/165.png)
+![Physical Sky Atmosphere screenshot. Without on the left, with on the right.](../../comparisons/165.png)
 
 <!-- capture 165 -->
-*Illustration* · [Play example 165](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 165](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Compare the sky over the lighthouse and the horizon.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#physical-sky-atmosphere) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -28,10 +30,12 @@
 
 **In short** — Describes how tiny air molecules scatter blue light more strongly, giving us blue skies and reddish sunsets.
 
-![Rayleigh Scattering. Without — No blue from air molecules. With — Blue scattered across the sky.](../../comparisons/166.png)
+![Rayleigh Scattering screenshot. Without on the left, with on the right.](../../comparisons/166.png)
 
 <!-- capture 166 -->
-*Illustration* · [Play example 166](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 166](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Compare the sky over the lighthouse and the horizon.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#rayleigh-scattering) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -42,10 +46,12 @@
 
 **In short** — Models scattering by larger particles like mist or dust, producing pale haze and a halo near the sun.
 
-![Mie Scattering. Without — Clean air. With — Light spreads through haze.](../../comparisons/167.png)
+![Mie Scattering screenshot. Without on the left, with on the right.](../../comparisons/167.png)
 
 <!-- capture 167 -->
-*Illustration* · [Play example 167](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 167](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Compare the sky over the lighthouse and the horizon.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#mie-scattering) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -56,10 +62,12 @@
 
 **In short** — Makes distant hills fade toward the sky color and lose contrast, helping you judge distance.
 
-![Aerial Perspective. Without — Far hills as bold as near trees. With — Hills fade with distance.](../../comparisons/168.png)
+![Aerial Perspective screenshot. Without on the left, with on the right.](../../comparisons/168.png)
 
 <!-- capture 168 -->
-*Illustration* · [Play example 168](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 168](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Inspect the far shore and low ground in the fog.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#aerial-perspective) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -70,10 +78,12 @@
 
 **In short** — Wraps a painted or generated sky around the scene like the inside of a giant bowl.
 
-![Sky Dome. Without — Solid backdrop. With — A sky around the world.](../../comparisons/177.png)
+![Sky Dome screenshot. Without on the left, with on the right.](../../comparisons/177.png)
 
 <!-- capture 177 -->
-*Illustration* · [Play example 177](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 177](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Compare the sky over the lighthouse and the horizon.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#sky-dome) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -84,10 +94,12 @@
 
 **In short** — Adds stars, sky glow and other distant details so the night sky has depth and direction.
 
-![Star Field / Night Sky. Without — Empty night sky. With — A field of stars.](../../comparisons/178.png)
+![Star Field / Night Sky screenshot. Without on the left, with on the right.](../../comparisons/178.png)
 
 <!-- capture 178 -->
-*Illustration* · [Play example 178](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 178](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Compare the sky and pier at night.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#star-field-night-sky) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -98,10 +110,12 @@
 
 **In short** — Uses the moon as a dim directional light so terrain and shadows remain readable at night.
 
-![Moonlight. Without — Dark silhouettes. With — Moonlit shapes.](../../comparisons/179.png)
+![Moonlight screenshot. Without on the left, with on the right.](../../comparisons/179.png)
 
 <!-- capture 179 -->
-*Illustration* · [Play example 179](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 179](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Compare the sky and pier at night.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#moonlight) &nbsp; · &nbsp; [↑ Top](#on-this-page)

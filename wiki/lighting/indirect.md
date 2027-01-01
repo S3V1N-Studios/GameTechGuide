@@ -14,10 +14,12 @@
 
 **In short** — Estimates bounce light from what the camera sees. A bright wall can stop helping when you turn away.
 
-![Screen-Space GI (SSGI). Without — No bounce from the floor. With — Use light inside the view.](../../comparisons/011.png)
+![Screen-Space GI (SSGI) screenshot. Without on the left, with on the right.](../../comparisons/011.png)
 
 <!-- capture 011 -->
-*Illustration* · [Play example 11](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 11](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Godot SSIL adds a screen-space bounce in the workshop.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#screen-space-gi-ssgi) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -112,10 +114,12 @@
 
 **In short** — Uses a distance map of the scenery to estimate how changing lights bounce around buildings and landscapes.
 
-![Signed distance field GI (SDFGI). Without — Scenery stays flat. With — Changing light bounces off walls.](../../comparisons/279.png)
+![Signed distance field GI (SDFGI) screenshot. Without on the left, with on the right.](../../comparisons/279.png)
 
 <!-- capture 279 -->
-*Illustration* · [Play example 279](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 279](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Watch the white sphere beside the red wall as Godot SDFGI adds reflected light.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -140,10 +144,12 @@
 
 **In short** — Point toward the most open direction, helping a shaded spot pick up light from the right side.
 
-![Bent Normals. Without — No preferred light direction. With — Favor the open side.](../../comparisons/017.png)
+![Bent Normals screenshot. Without on the left, with on the right.](../../comparisons/017.png)
 
 <!-- capture 017 -->
-*Illustration* · [Play example 17](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 17](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+A bent normal texture steers ambient lighting on the sphere.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#bent-normals) &nbsp; · &nbsp; [↑ Top](#on-this-page)

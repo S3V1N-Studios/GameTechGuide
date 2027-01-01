@@ -98,10 +98,12 @@ Compare [Frame-time graph and 99th percentile](../../wiki/speed/measure.md#item-
 
 **In short** — Bundle settings like shadows, view distance and effects so players can trade detail for speed on their hardware.
 
-![Graphics quality presets and scalability. Without — One setting for all devices. With — Choose a suitable level.](../../comparisons/326.png)
+![Graphics quality presets and scalability screenshot. Without on the left, with on the right.](../../comparisons/326.png)
 
 <!-- capture 326 -->
-*Illustration* · [Play example 326](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 326](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Inspect the railing and distant trees. The HUD stays at full resolution.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)

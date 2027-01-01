@@ -28,10 +28,12 @@ Compare [A* pathfinding](../../wiki/logic/routes.md#item-371) · [Local avoidanc
 
 **In short** — Searches for a low-cost route by combining the distance already traveled with a guess at what’s left.
 
-![A* pathfinding. Without — Straight line is blocked. With — Follow a route around the wall.](../../comparisons/371.png)
+![A* pathfinding GIF. Without on the left, with on the right.](../../comparisons/371.gif)
 
 <!-- capture 371 -->
-*Illustration* · [Play example 371](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 371](../../game/README.md#play-a-comparison) · [Scene code](../../game/maze.gd)
+
+Compare the route to the gold ring through the same level.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -42,10 +44,12 @@ Compare [A* pathfinding](../../wiki/logic/routes.md#item-371) · [Local avoidanc
 
 **In short** — Spreads outward along the cheapest routes first, useful for showing every square a unit can reach this turn.
 
-![Dijkstra’s algorithm. Without — Only the starting square known. With — Highlight reachable squares.](../../comparisons/372.png)
+![Dijkstra’s algorithm GIF. Without on the left, with on the right.](../../comparisons/372.gif)
 
 <!-- capture 372 -->
-*Illustration* · [Play example 372](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 372](../../game/README.md#play-a-comparison) · [Scene code](../../game/maze.gd)
+
+Compare the route to the gold ring through the same level.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -56,10 +60,12 @@ Compare [A* pathfinding](../../wiki/logic/routes.md#item-371) · [Local avoidanc
 
 **In short** — Give each patch of ground a direction toward a shared goal so crowds can follow the same route map.
 
-![Flow fields. Without — Each unit needs a route. With — Follow shared direction arrows.](../../comparisons/373.png)
+![Flow fields GIF. Without on the left, with on the right.](../../comparisons/373.gif)
 
 <!-- capture 373 -->
-*Illustration* · [Play example 373](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 373](../../game/README.md#play-a-comparison) · [Scene code](../../game/maze.gd)
+
+Watch the blue guards steer toward the ring.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -70,10 +76,12 @@ Compare [A* pathfinding](../../wiki/logic/routes.md#item-371) · [Local avoidanc
 
 **In short** — Helps moving characters steer around each other without planning their whole route again.
 
-![Local avoidance / RVO. Without — Crowd bunches up. With — Characters steer apart.](../../comparisons/374.png)
+![Local avoidance / RVO GIF. Without on the left, with on the right.](../../comparisons/374.gif)
 
 <!-- capture 374 -->
-*Illustration* · [Play example 374](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 374](../../game/README.md#play-a-comparison) · [Scene code](../../game/maze.gd)
+
+Watch the blue guards steer toward the ring.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -84,10 +92,12 @@ Compare [A* pathfinding](../../wiki/logic/routes.md#item-371) · [Local avoidanc
 
 **In short** — Combine simple rules like staying together, matching direction and keeping personal space so a flock moves naturally.
 
-![Steering and flocking. Without — A clump of agents. With — A spaced-out formation.](../../comparisons/375.png)
+![Steering and flocking GIF. Without on the left, with on the right.](../../comparisons/375.gif)
 
 <!-- capture 375 -->
-*Illustration* · [Play example 375](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 375](../../game/README.md#play-a-comparison) · [Scene code](../../game/maze.gd)
+
+Watch the blue guards steer toward the ring.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -98,10 +108,12 @@ Compare [A* pathfinding](../../wiki/logic/routes.md#item-371) · [Local avoidanc
 
 **In short** — Tell a character where it can jump a gap, climb a ladder or take a lift between walkable areas.
 
-![Off-mesh links. Without — Gap breaks the route. With — A jump connects both sides.](../../comparisons/376.png)
+![Off-mesh links GIF. Without on the left, with on the right.](../../comparisons/376.gif)
 
 <!-- capture 376 -->
-*Illustration* · [Play example 376](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 376](../../game/README.md#play-a-comparison) · [Scene code](../../game/maze.gd)
+
+Compare the route to the gold ring through the same level.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)

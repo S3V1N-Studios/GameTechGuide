@@ -15,10 +15,12 @@ Enemies get stuck, crowds bunch up or online players jump around. Pick the close
 
 [A* pathfinding](../../wiki/logic/routes.md#item-371) — Searches for a low-cost route by combining the distance already traveled with a guess at what’s left.
 
-![A* pathfinding. Without — Straight line is blocked. With — Follow a route around the wall.](../../comparisons/371.png)
+![A* pathfinding GIF. Without on the left, with on the right.](../../comparisons/371.gif)
 
 <!-- capture 371 -->
-*Illustration* · [Play example 371](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 371](../../game/README.md#play-a-comparison) · [Scene code](../../game/maze.gd)
+
+Compare the route to the gold ring through the same level.
 <!-- /capture -->
 
 ## All options

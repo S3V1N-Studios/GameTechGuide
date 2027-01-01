@@ -14,10 +14,12 @@
 
 **In short** — Keeps or discards each spot based on opacity, making holes in a fence without modeling every wire.
 
-![Alpha testing / cutout. Without — A solid rectangle. With — Holes in a cutout.](../../comparisons/264.png)
+![Alpha testing / cutout screenshot. Without on the left, with on the right.](../../comparisons/264.png)
 
 <!-- capture 264 -->
-*Illustration* · [Play example 264](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 264](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Look at the surface of the central sphere.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -28,10 +30,12 @@
 
 **In short** — Mixes see-through pixels with what’s behind them. Drawing overlapping glass in the wrong order can look strange.
 
-![Alpha blending. Without — One surface hides another. With — See through the overlap.](../../comparisons/265.png)
+![Alpha blending screenshot. Without on the left, with on the right.](../../comparisons/265.png)
 
 <!-- capture 265 -->
-*Illustration* · [Play example 265](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 265](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Look at the surface of the central sphere.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -84,10 +88,12 @@
 
 **In short** — Turns opacity into partial coverage of a pixel’s samples, helping thin leaves and fences look smoother with MSAA.
 
-![Alpha-to-Coverage. Without — Ragged leaf edges. With — Partial coverage at the edges.](../../comparisons/205.png)
+![Alpha-to-Coverage screenshot. Without on the left, with on the right.](../../comparisons/205.png)
 
 <!-- capture 205 -->
-*Illustration* · [Play example 205](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 205](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Compare cutout edges under 4× MSAA.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#alpha-to-coverage) &nbsp; · &nbsp; [↑ Top](#on-this-page)

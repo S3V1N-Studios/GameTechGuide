@@ -14,10 +14,12 @@
 
 **In short** — Uses rules to create content like hills, towns or loot instead of placing each piece by hand.
 
-![Procedural Content Generation (PCG). Without — Manually placed grove. With — A new arrangement from rules.](../../comparisons/546.png)
+![Procedural Content Generation (PCG) screenshot. Without on the left, with on the right.](../../comparisons/546.png)
 
 <!-- capture 546 -->
-*Illustration* · [Play example 546](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 546](../../game/README.md#play-a-comparison) · [Scene code](../../game/maze.gd)
+
+Compare the available routes around the walls.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#procedural-content-generation-pcg) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -28,10 +30,12 @@
 
 **In short** — Starts a repeatable sequence of choices from a number, letting players share a world made with the same rules.
 
-![Seeded generation. Without — A different layout each time. With — Same seed repeats the layout.](../../comparisons/384.png)
+![Seeded generation screenshot. Without on the left, with on the right.](../../comparisons/384.png)
 
 <!-- capture 384 -->
-*Illustration* · [Play example 384](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 384](../../game/README.md#play-a-comparison) · [Scene code](../../game/garden.gd)
+
+Both rows use the same random seed on the right. Compare the order of the props.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -42,10 +46,12 @@
 
 **In short** — Produce smoothly changing random-looking values for hills, clouds or patches of vegetation.
 
-![Perlin and simplex noise. Without — Level ground. With — Smooth changes in height.](../../comparisons/385.png)
+![Perlin and simplex noise screenshot. Without on the left, with on the right.](../../comparisons/385.png)
 
 <!-- capture 385 -->
-*Illustration* · [Play example 385](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 385](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Look at the height of the terrain tiles along the shore.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -56,10 +62,12 @@
 
 **In short** — Layers broad and fine noise patterns so a mountain can have ridges and little bumps at the same time.
 
-![Fractal Brownian motion (fBm). Without — Only broad hills. With — Smaller ridges on the hills.](../../comparisons/386.png)
+![Fractal Brownian motion (fBm) screenshot. Without on the left, with on the right.](../../comparisons/386.png)
 
 <!-- capture 386 -->
-*Illustration* · [Play example 386](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 386](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Look at the height of the terrain tiles along the shore.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -70,10 +78,12 @@
 
 **In short** — Splits space into regions around scattered points, useful for cracked mud, stones and territories.
 
-![Voronoi / cellular noise. Without — Loose points. With — Regions around the points.](../../comparisons/387.png)
+![Voronoi / cellular noise screenshot. Without on the left, with on the right.](../../comparisons/387.png)
 
 <!-- capture 387 -->
-*Illustration* · [Play example 387](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 387](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Look at the height of the terrain tiles along the shore.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -84,10 +94,12 @@
 
 **In short** — Scatters points with a minimum gap, keeping trees from piling up or lining up in a grid.
 
-![Poisson disk sampling. Without — Plants overlap at random. With — Leave a gap between plants.](../../comparisons/388.png)
+![Poisson disk sampling screenshot. Without on the left, with on the right.](../../comparisons/388.png)
 
 <!-- capture 388 -->
-*Illustration* · [Play example 388](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 388](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Compare the distribution of plants or stones beside the path.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -112,10 +124,12 @@
 
 **In short** — Arranges rooms, passages and encounters by rules so each run can give you a different map.
 
-![Procedural Dungeon Generation. Without — Always the same rooms. With — Rules vary the room layout.](../../comparisons/537.png)
+![Procedural Dungeon Generation screenshot. Without on the left, with on the right.](../../comparisons/537.png)
 
 <!-- capture 537 -->
-*Illustration* · [Play example 537](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 537](../../game/README.md#play-a-comparison) · [Scene code](../../game/maze.gd)
+
+Compare the available routes around the walls.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#procedural-dungeon-generation) &nbsp; · &nbsp; [↑ Top](#on-this-page)

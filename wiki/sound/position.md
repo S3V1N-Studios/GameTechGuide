@@ -14,10 +14,12 @@
 
 **In short** — Makes a sound seem to come from a place, like footsteps above and behind you.
 
-![Spatial Audio. Without — No directional clue. With — Sound localized on the left.](../../comparisons/566.png)
+![Spatial Audio GIF. Without on the left, with on the right.](../../comparisons/566.gif)
 
 <!-- capture 566 -->
-*Illustration* · [Play example 566](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 566](../../game/README.md#play-a-comparison) · [Scene code](../../game/sound.gd)
+
+Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
 <!-- /capture -->
 
 Compare [HRTF](../../wiki/sound/position.md#item-567) · [Occlusion / Obstruction](../../wiki/sound/position.md#item-568) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=audio#spatial-audio) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -42,10 +44,12 @@ Compare [HRTF](../../wiki/sound/position.md#item-567) · [Occlusion / Obstructio
 
 **In short** — Makes a sound quieter as you move away from it.
 
-![Distance attenuation. Without — Same volume far away. With — Quieter with distance.](../../comparisons/412.png)
+![Distance attenuation GIF. Without on the left, with on the right.](../../comparisons/412.gif)
 
 <!-- capture 412 -->
-*Illustration* · [Play example 412](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 412](../../game/README.md#play-a-comparison) · [Scene code](../../game/sound.gd)
+
+Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -56,10 +60,12 @@ Compare [HRTF](../../wiki/sound/position.md#item-567) · [Occlusion / Obstructio
 
 **In short** — Make a speaker or horn sound louder in front than behind it.
 
-![Directional sound cones. Without — Same strength all around. With — Louder in front of the source.](../../comparisons/413.png)
+![Directional sound cones GIF. Without on the left, with on the right.](../../comparisons/413.gif)
 
 <!-- capture 413 -->
-*Illustration* · [Play example 413](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 413](../../game/README.md#play-a-comparison) · [Scene code](../../game/sound.gd)
+
+Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -70,10 +76,12 @@ Compare [HRTF](../../wiki/sound/position.md#item-567) · [Occlusion / Obstructio
 
 **In short** — Muffle or quiet a sound when a wall or obstacle blocks its path.
 
-![Occlusion / Obstruction. Without — Direct sound through a wall. With — The barrier muffles it.](../../comparisons/568.png)
+![Occlusion / Obstruction GIF. Without on the left, with on the right.](../../comparisons/568.gif)
 
 <!-- capture 568 -->
-*Illustration* · [Play example 568](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 568](../../game/README.md#play-a-comparison) · [Scene code](../../game/sound.gd)
+
+Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=audio#occlusion-obstruction) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -84,10 +92,12 @@ Compare [HRTF](../../wiki/sound/position.md#item-567) · [Occlusion / Obstructio
 
 **In short** — Softens high sounds so a voice seems muffled behind a door or underwater.
 
-![Low-pass filtering. Without — Sharp high notes. With — Muffled sound through a wall.](../../comparisons/414.png)
+![Low-pass filtering GIF. Without on the left, with on the right.](../../comparisons/414.gif)
 
 <!-- capture 414 -->
-*Illustration* · [Play example 414](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 414](../../game/README.md#play-a-comparison) · [Scene code](../../game/sound.gd)
+
+Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -98,10 +108,12 @@ Compare [HRTF](../../wiki/sound/position.md#item-567) · [Occlusion / Obstructio
 
 **In short** — Change how sounds linger depending on the space, like a tiled tunnel versus a bedroom.
 
-![Reverb Zones. Without — Short sound in open air. With — Reflections fill the room.](../../comparisons/569.png)
+![Reverb Zones GIF. Without on the left, with on the right.](../../comparisons/569.gif)
 
 <!-- capture 569 -->
-*Illustration* · [Play example 569](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 569](../../game/README.md#play-a-comparison) · [Scene code](../../game/sound.gd)
+
+Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=audio#reverb-zones) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -140,10 +152,12 @@ Compare [HRTF](../../wiki/sound/position.md#item-567) · [Occlusion / Obstructio
 
 **In short** — Shifts pitch as a sound source approaches or recedes, like a passing siren.
 
-![Doppler Effect. Without — Same pitch throughout. With — Pitch drops after passing.](../../comparisons/576.png)
+![Doppler Effect GIF. Without on the left, with on the right.](../../comparisons/576.gif)
 
 <!-- capture 576 -->
-*Illustration* · [Play example 576](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 576](../../game/README.md#play-a-comparison) · [Scene code](../../game/sound.gd)
+
+Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=audio#doppler-effect) &nbsp; · &nbsp; [↑ Top](#on-this-page)

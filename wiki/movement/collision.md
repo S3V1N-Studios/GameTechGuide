@@ -14,10 +14,12 @@
 
 **In short** — Gives a complex object a simpler physical shape, like using a capsule for a person.
 
-![Collider / collision proxy. Without — Detailed mesh to test. With — One simple capsule.](../../comparisons/346.png)
+![Collider / collision proxy GIF. Without on the left, with on the right.](../../comparisons/346.gif)
 
 <!-- capture 346 -->
-*Illustration* · [Play example 346](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 346](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+
+Watch the ball after release.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -28,10 +30,12 @@
 
 **In short** — First find pairs that might touch, then check those pairs carefully to determine actual contact.
 
-![Broad phase and narrow phase. Without — Check all possible pairs. With — Group candidates before testing.](../../comparisons/347.png)
+![Broad phase and narrow phase GIF. Without on the left, with on the right.](../../comparisons/347.gif)
 
 <!-- capture 347 -->
-*Illustration* · [Play example 347](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 347](../../game/README.md#play-a-comparison) · [Scene code](../../game/swarm.gd)
+
+Watch the live counter while the same turret fires. Counts describe this scene, not a measured speedup.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -42,10 +46,12 @@
 
 **In short** — Checks the path between positions so a fast ball is less likely to pass through a thin wall.
 
-![Continuous collision detection (CCD). Without — Ball jumps through the wall. With — Test the whole path.](../../comparisons/348.png)
+![Continuous collision detection (CCD) GIF. Without on the left, with on the right.](../../comparisons/348.gif)
 
 <!-- capture 348 -->
-*Illustration* · [Play example 348](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 348](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+
+A fast ball crosses a thin barrier between two discrete positions.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -56,10 +62,12 @@
 
 **In short** — Sends out an invisible line to ask what it hits first, useful for aiming and finding the floor.
 
-![Raycast. Without — No test along the aim line. With — A thin line finds the wall.](../../comparisons/349.png)
+![Raycast GIF. Without on the left, with on the right.](../../comparisons/349.gif)
 
 <!-- capture 349 -->
-*Illustration* · [Play example 349](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 349](../../game/README.md#play-a-comparison) · [Scene code](../../game/swarm.gd)
+
+A forward ray finds the closest enemy hull in the firing lane.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -70,10 +78,12 @@
 
 **In short** — Moves a whole test shape along a path to check clearance, like asking whether a character can fit through a doorway.
 
-![Shape cast / sweep. Without — A line tests only the center. With — Test the space a body needs.](../../comparisons/350.png)
+![Shape cast / sweep GIF. Without on the left, with on the right.](../../comparisons/350.gif)
 
 <!-- capture 350 -->
-*Illustration* · [Play example 350](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 350](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+
+A fast ball crosses a thin barrier between two discrete positions.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -84,10 +94,12 @@
 
 **In short** — Detect entry and exit without physically blocking movement, useful for checkpoints and pickups.
 
-![Triggers / sensors. Without — Walking by has no effect. With — Crossing the region activates it.](../../comparisons/351.png)
+![Triggers / sensors GIF. Without on the left, with on the right.](../../comparisons/351.gif)
 
 <!-- capture 351 -->
-*Illustration* · [Play example 351](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 351](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+
+Watch the red gate and remaining health.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -98,10 +110,12 @@
 
 **In short** — Set which groups can interact, so a pickup can notice a player but ignore loose stones.
 
-![Collision layers and masks. Without — A rock can fire the checkpoint. With — Only the player triggers it.](../../comparisons/352.png)
+![Collision layers and masks GIF. Without on the left, with on the right.](../../comparisons/352.gif)
 
 <!-- capture 352 -->
-*Illustration* · [Play example 352](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 352](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+
+Watch the red gate and remaining health.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)

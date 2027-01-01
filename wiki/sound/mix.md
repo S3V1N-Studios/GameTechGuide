@@ -14,10 +14,12 @@
 
 **In short** — Route groups of sounds through shared controls so players can adjust voices, effects and music separately.
 
-![Audio buses / submixes. Without — One volume control. With — Adjust groups separately.](../../comparisons/415.png)
+![Audio buses / submixes GIF. Without on the left, with on the right.](../../comparisons/415.gif)
 
 <!-- capture 415 -->
-*Illustration* · [Play example 415](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 415](../../game/README.md#play-a-comparison) · [Scene code](../../game/sound.gd)
+
+Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -28,10 +30,12 @@
 
 **In short** — Reduces the gap between quiet and loud sounds so dialogue stays audible without explosions getting too loud.
 
-![Dynamic range compression / night mode. Without — Whispers and huge peaks. With — Smaller difference in loudness.](../../comparisons/416.png)
+![Dynamic range compression / night mode GIF. Without on the left, with on the right.](../../comparisons/416.gif)
 
 <!-- capture 416 -->
-*Illustration* · [Play example 416](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 416](../../game/README.md#play-a-comparison) · [Scene code](../../game/sound.gd)
+
+Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
 <!-- /capture -->
 
 Compare [Limiter](../../wiki/sound/mix.md#item-417) · [Sidechain Ducking](../../wiki/sound/mix.md#item-581) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -42,10 +46,12 @@ Compare [Limiter](../../wiki/sound/mix.md#item-417) · [Sidechain Ducking](../..
 
 **In short** — Keeps sudden peaks from exceeding a chosen level when many loud sounds play together.
 
-![Limiter. Without — Loud peaks break the limit. With — Peaks stay below the ceiling.](../../comparisons/417.png)
+![Limiter GIF. Without on the left, with on the right.](../../comparisons/417.gif)
 
 <!-- capture 417 -->
-*Illustration* · [Play example 417](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 417](../../game/README.md#play-a-comparison) · [Scene code](../../game/sound.gd)
+
+Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -56,10 +62,12 @@ Compare [Limiter](../../wiki/sound/mix.md#item-417) · [Sidechain Ducking](../..
 
 **In short** — Adjusts the balance of sounds as the action changes so important cues stay audible.
 
-![Dynamic Mixing. Without — Sounds compete with speech. With — Make room for important voices.](../../comparisons/574.png)
+![Dynamic Mixing GIF. Without on the left, with on the right.](../../comparisons/574.gif)
 
 <!-- capture 574 -->
-*Illustration* · [Play example 574](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 574](../../game/README.md#play-a-comparison) · [Scene code](../../game/sound.gd)
+
+Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=audio#dynamic-mixing) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -70,10 +78,12 @@ Compare [Limiter](../../wiki/sound/mix.md#item-417) · [Sidechain Ducking](../..
 
 **In short** — Automatically turns one sound down when another starts, like lowering music during speech.
 
-![Sidechain Ducking. Without — Music competes with the voice. With — Music dips under speech.](../../comparisons/581.png)
+![Sidechain Ducking GIF. Without on the left, with on the right.](../../comparisons/581.gif)
 
 <!-- capture 581 -->
-*Illustration* · [Play example 581](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 581](../../game/README.md#play-a-comparison) · [Scene code](../../game/sound.gd)
+
+Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
 <!-- /capture -->
 
 Compare [Audio buses / submixes](../../wiki/sound/mix.md#item-415) · [Dynamic range compression / night mode](../../wiki/sound/mix.md#item-416) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=audio#sidechain-ducking) &nbsp; · &nbsp; [↑ Top](#on-this-page)

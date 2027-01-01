@@ -14,10 +14,12 @@
 
 **In short** — Show the sky and surroundings on water, with waves breaking the reflected picture into moving pieces.
 
-![Water Reflections. Without — Blue water only. With — Broken reflections of scenery.](../../comparisons/194.png)
+![Water Reflections GIF. Without on the left, with on the right.](../../comparisons/194.gif)
 
 <!-- capture 194 -->
-*Illustration* · [Play example 194](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 194](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Compare Godot screen-space reflections on the water.
 <!-- /capture -->
 
 Compare [Screen-Space Reflections (SSR)](../../wiki/lighting/mirrors.md#item-66) · [Planar Reflections](../../wiki/lighting/mirrors.md#item-71) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#water-reflections) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -28,10 +30,12 @@ Compare [Screen-Space Reflections (SSR)](../../wiki/lighting/mirrors.md#item-66)
 
 **In short** — Bends the view through a clear material, like a straw appearing crooked in a drink.
 
-![Refraction. Without — Straight stick. With — Stick seems bent in water.](../../comparisons/189.png)
+![Refraction GIF. Without on the left, with on the right.](../../comparisons/189.gif)
 
 <!-- capture 189 -->
-*Illustration* · [Play example 189](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 189](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Watch the water around the buoy and rocks. The caustic pattern and current are procedural.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#refraction) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -42,10 +46,12 @@ Compare [Screen-Space Reflections (SSR)](../../wiki/lighting/mirrors.md#item-66)
 
 **In short** — Uses the amount of water you look through to tint deep pools differently from shallow edges.
 
-![Depth-Based Water Color. Without — Same color throughout. With — Deeper water looks darker.](../../comparisons/193.png)
+![Depth-Based Water Color screenshot. Without on the left, with on the right.](../../comparisons/193.png)
 
 <!-- capture 193 -->
-*Illustration* · [Play example 193](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 193](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+The water shader reconstructs depth to the rocks below.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#depth-based-water-color) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -56,10 +62,12 @@ Compare [Screen-Space Reflections (SSR)](../../wiki/lighting/mirrors.md#item-66)
 
 **In short** — Make moving webs of light on a pool floor where ripples concentrate sunlight.
 
-![Water Caustics. Without — Even pool lighting. With — Moving patches of focused light.](../../comparisons/187.png)
+![Water Caustics GIF. Without on the left, with on the right.](../../comparisons/187.gif)
 
 <!-- capture 187 -->
-*Illustration* · [Play example 187](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 187](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Watch the water around the buoy and rocks. The caustic pattern and current are procedural.
 <!-- /capture -->
 
 Compare [RT Caustics](../../wiki/lighting/rays.md#item-87) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#water-caustics) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -70,10 +78,12 @@ Compare [RT Caustics](../../wiki/lighting/rays.md#item-87) &nbsp; · &nbsp; [Wor
 
 **In short** — Fades distant objects and filters their colors to make the camera feel submerged.
 
-![Underwater Fog. Without — Clear underwater view. With — Water hides distant details.](../../comparisons/188.png)
+![Underwater Fog screenshot. Without on the left, with on the right.](../../comparisons/188.png)
 
 <!-- capture 188 -->
-*Illustration* · [Play example 188](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 188](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+The camera is beneath the water surface.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#underwater-fog) &nbsp; · &nbsp; [↑ Top](#on-this-page)

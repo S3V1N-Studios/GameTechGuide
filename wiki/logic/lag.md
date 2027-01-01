@@ -14,10 +14,12 @@
 
 **In short** — Moves your character immediately using your own controls while the server’s answer is still traveling.
 
-![Client-side prediction. Without — Wait for a round trip. With — Move locally right away.](../../comparisons/427.png)
+![Client-side prediction GIF. Without on the left, with on the right.](../../comparisons/427.gif)
 
 <!-- capture 427 -->
-*Illustration* · [Play example 427](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 427](../../game/README.md#play-a-comparison) · [Scene code](../../game/maze.gd)
+
+Local simulation. Gold shows the client. Blue tracks the latest delivered server position one lane over.
 <!-- /capture -->
 
 Compare [Server reconciliation](../../wiki/logic/lag.md#item-428) · [Snapshot interpolation](../../wiki/logic/lag.md#item-429) · [Rollback netcode (GGPO)](../../wiki/logic/lag.md#item-432) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -28,10 +30,12 @@ Compare [Server reconciliation](../../wiki/logic/lag.md#item-428) · [Snapshot i
 
 **In short** — Corrects a prediction using the server’s answer, then reapplies any newer inputs.
 
-![Server reconciliation. Without — Prediction drifts off course. With — Correct it and replay input.](../../comparisons/428.png)
+![Server reconciliation GIF. Without on the left, with on the right.](../../comparisons/428.gif)
 
 <!-- capture 428 -->
-*Illustration* · [Play example 428](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 428](../../game/README.md#play-a-comparison) · [Scene code](../../game/maze.gd)
+
+Local simulation. Gold shows the client. Blue tracks the latest delivered server position one lane over.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -42,10 +46,12 @@ Compare [Server reconciliation](../../wiki/logic/lag.md#item-428) · [Snapshot i
 
 **In short** — Smooths other players’ movement by showing a point between two received updates, at the cost of a little delay.
 
-![Snapshot interpolation. Without — Opponents jump between reports. With — Draw the positions in between.](../../comparisons/429.png)
+![Snapshot interpolation GIF. Without on the left, with on the right.](../../comparisons/429.gif)
 
 <!-- capture 429 -->
-*Illustration* · [Play example 429](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 429](../../game/README.md#play-a-comparison) · [Scene code](../../game/maze.gd)
+
+Local simulation. Gold shows the client. Blue tracks the latest delivered server position one lane over.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -56,10 +62,12 @@ Compare [Server reconciliation](../../wiki/logic/lag.md#item-428) · [Snapshot i
 
 **In short** — Guesses where another player will be based on recent motion. A sudden turn can make the guess wrong.
 
-![Extrapolation. Without — Freeze between updates. With — Guess forward until the next one.](../../comparisons/430.png)
+![Extrapolation GIF. Without on the left, with on the right.](../../comparisons/430.gif)
 
 <!-- capture 430 -->
-*Illustration* · [Play example 430](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 430](../../game/README.md#play-a-comparison) · [Scene code](../../game/maze.gd)
+
+Local simulation. Gold shows the client. Blue tracks the latest delivered server position one lane over.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -70,10 +78,12 @@ Compare [Server reconciliation](../../wiki/logic/lag.md#item-428) · [Snapshot i
 
 **In short** — Lets the server check a past scene when judging a shot so it can account for what the shooter saw.
 
-![Lag compensation / server rewind. Without — Judge against a later position. With — Check where the target was.](../../comparisons/431.png)
+![Lag compensation / server rewind GIF. Without on the left, with on the right.](../../comparisons/431.gif)
 
 <!-- capture 431 -->
-*Illustration* · [Play example 431](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 431](../../game/README.md#play-a-comparison) · [Scene code](../../game/maze.gd)
+
+A local server checks the courier’s position on arrival or rewinds to the tick when the shot was fired.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -84,10 +94,12 @@ Compare [Server reconciliation](../../wiki/logic/lag.md#item-428) · [Snapshot i
 
 **In short** — Predicts missing inputs, then rewinds and quickly replays the game if the real inputs differ.
 
-![Rollback netcode (GGPO). Without — Wait for late controls. With — Predict, then fix a wrong guess.](../../comparisons/432.png)
+![Rollback netcode (GGPO) GIF. Without on the left, with on the right.](../../comparisons/432.gif)
 
 <!-- capture 432 -->
-*Illustration* · [Play example 432](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 432](../../game/README.md#play-a-comparison) · [Scene code](../../game/maze.gd)
+
+Local rollback example. Late directional inputs correct the stored state, then recent ticks are simulated again.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)

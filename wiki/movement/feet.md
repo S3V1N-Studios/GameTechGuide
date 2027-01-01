@@ -14,10 +14,12 @@
 
 **In short** — Places a hand on a doorknob and works backward to decide how the elbow should bend.
 
-![IK (Inverse Kinematics). Without — Hand stops short. With — Elbow bends to reach the target.](../../comparisons/479.png)
+![IK (Inverse Kinematics) GIF. Without on the left, with on the right.](../../comparisons/479.gif)
 
 <!-- capture 479 -->
-*Illustration* · [Play example 479](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 479](../../game/README.md#play-a-comparison) · [Scene code](../../game/rig.gd)
+
+Watch the two-bone arm reach toward the moving ring.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#ik-inverse-kinematics) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -42,10 +44,12 @@
 
 **In short** — Adjusts the legs to keep feet planted on steps or uneven ground.
 
-![Foot IK / Foot Placement. Without — One foot hangs in the air. With — Feet planted on different steps.](../../comparisons/481.png)
+![Foot IK / Foot Placement screenshot. Without on the left, with on the right.](../../comparisons/481.png)
 
 <!-- capture 481 -->
-*Illustration* · [Play example 481](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 481](../../game/README.md#play-a-comparison) · [Scene code](../../game/rig.gd)
+
+The rear leg extends to the lower surface.
 <!-- /capture -->
 
 Compare [IK (Inverse Kinematics)](../../wiki/movement/feet.md#item-479) · [Root Motion](../../wiki/movement/feet.md#item-486) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#foot-ik-foot-placement) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -84,10 +88,12 @@ Compare [IK (Inverse Kinematics)](../../wiki/movement/feet.md#item-479) · [Root
 
 **In short** — Calculates motion as you play, like a creature choosing where to plant each leg.
 
-![Procedural Animation. Without — Repeat a fixed pose. With — Adapt the pose to a target.](../../comparisons/488.png)
+![Procedural Animation GIF. Without on the left, with on the right.](../../comparisons/488.gif)
 
 <!-- capture 488 -->
-*Illustration* · [Play example 488](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 488](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+
+Watch the limbs and scarf during the run and jump.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#procedural-animation) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -112,10 +118,12 @@ Compare [IK (Inverse Kinematics)](../../wiki/movement/feet.md#item-479) · [Root
 
 **In short** — Mixes motions so a walk can turn smoothly into a run.
 
-![Animation Blending. Without — Sudden jump between poses. With — Intermediate poses bridge the gap.](../../comparisons/483.png)
+![Animation Blending GIF. Without on the left, with on the right.](../../comparisons/483.gif)
 
 <!-- capture 483 -->
-*Illustration* · [Play example 483](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 483](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+
+Watch the limbs and scarf during the run and jump.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#animation-blending) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -154,10 +162,12 @@ Compare [IK (Inverse Kinematics)](../../wiki/movement/feet.md#item-479) · [Root
 
 **In short** — Layers a small extra motion like breathing or recoil over whatever the character is already doing.
 
-![Additive Animation. Without — Just the walk. With — Add a reach over the walk.](../../comparisons/489.png)
+![Additive Animation GIF. Without on the left, with on the right.](../../comparisons/489.gif)
 
 <!-- capture 489 -->
-*Illustration* · [Play example 489](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 489](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+
+Watch the limbs and scarf during the run and jump.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#additive-animation) &nbsp; · &nbsp; [↑ Top](#on-this-page)

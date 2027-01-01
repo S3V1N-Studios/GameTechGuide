@@ -14,10 +14,12 @@
 
 **In short** — Adds a smooth transparent layer over a material, like lacquer over car paint.
 
-![Clear Coat. Without — Bare paint. With — Clear layer catches extra shine.](../../comparisons/110.png)
+![Clear Coat GIF. Without on the left, with on the right.](../../comparisons/110.gif)
 
 <!-- capture 110 -->
-*Illustration* · [Play example 110](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 110](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Look for changes to the reflection as the camera moves.
 <!-- /capture -->
 
 Compare [Roughness Maps](../../wiki/surfaces/finish.md#item-99) · [Metallic / Roughness Workflow](../../wiki/surfaces/finish.md#item-95) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#clear-coat) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -28,10 +30,12 @@ Compare [Roughness Maps](../../wiki/surfaces/finish.md#item-99) · [Metallic / R
 
 **In short** — Stretches highlights along a preferred direction, like the shine on brushed metal or hair.
 
-![Anisotropy. Without — Round highlight. With — Highlight stretched in one direction.](../../comparisons/111.png)
+![Anisotropy GIF. Without on the left, with on the right.](../../comparisons/111.gif)
 
 <!-- capture 111 -->
-*Illustration* · [Play example 111](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 111](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Look for changes to the reflection as the camera moves.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#anisotropy) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -42,10 +46,12 @@ Compare [Roughness Maps](../../wiki/surfaces/finish.md#item-99) · [Metallic / R
 
 **In short** — Adds a soft, fuzzy glow near the edges of fabrics like velvet.
 
-![Sheen. Without — Hard outline. With — Fine fibers catch edge light.](../../comparisons/112.png)
+![Sheen screenshot. Without on the left, with on the right.](../../comparisons/112.png)
 
 <!-- capture 112 -->
-*Illustration* · [Play example 112](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 112](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Godot’s rim response models a fabric-like sheen at glancing angles.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#sheen) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -56,10 +62,12 @@ Compare [Roughness Maps](../../wiki/surfaces/finish.md#item-99) · [Metallic / R
 
 **In short** — Makes a thin coating change color with the viewing angle, like a soap bubble.
 
-![Thin-Film Iridescence. Without — One paint color. With — A shifting rainbow coating.](../../comparisons/113.png)
+![Thin-Film Iridescence GIF. Without on the left, with on the right.](../../comparisons/113.gif)
 
 <!-- capture 113 -->
-*Illustration* · [Play example 113](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 113](../../game/README.md#play-a-comparison) · [Scene code](../../game/trace.gd)
+
+A view-dependent interference approximation shifts the color on the central sphere.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#thin-film-iridescence) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -70,10 +78,12 @@ Compare [Roughness Maps](../../wiki/surfaces/finish.md#item-99) · [Metallic / R
 
 **In short** — Lets light enter a material and come out nearby, giving skin or wax a soft glow.
 
-![Subsurface Scattering (SSS). Without — Light stops at the surface. With — Light spreads under the skin.](../../comparisons/114.png)
+![Subsurface Scattering (SSS) GIF. Without on the left, with on the right.](../../comparisons/114.gif)
 
 <!-- capture 114 -->
-*Illustration* · [Play example 114](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 114](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Compare the backlit sphere with and without the material’s scattering or transmission.
 <!-- /capture -->
 
 Compare [Skin Shading](../../wiki/movement/personality.md#item-498) · [Screen-Space Subsurface Scattering](../../wiki/surfaces/coatings.md#item-115) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#subsurface-scattering-sss) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -84,10 +94,12 @@ Compare [Skin Shading](../../wiki/movement/personality.md#item-498) · [Screen-S
 
 **In short** — Blends light across nearby visible pixels to mimic the soft look of skin.
 
-![Screen-Space Subsurface Scattering. Without — Hard shading. With — Warm light spreads to nearby pixels.](../../comparisons/115.png)
+![Screen-Space Subsurface Scattering GIF. Without on the left, with on the right.](../../comparisons/115.gif)
 
 <!-- capture 115 -->
-*Illustration* · [Play example 115](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 115](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Compare the backlit sphere with and without the material’s scattering or transmission.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#screen-space-subsurface-scattering) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -98,10 +110,12 @@ Compare [Skin Shading](../../wiki/movement/personality.md#item-498) · [Screen-S
 
 **In short** — Lets some light pass through while scattering it, like frosted glass.
 
-![Translucency. Without — Block hidden behind the ball. With — A hazy shape shows through.](../../comparisons/116.png)
+![Translucency GIF. Without on the left, with on the right.](../../comparisons/116.gif)
 
 <!-- capture 116 -->
-*Illustration* · [Play example 116](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 116](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Compare the backlit sphere with and without the material’s scattering or transmission.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#translucency) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -112,10 +126,12 @@ Compare [Skin Shading](../../wiki/movement/personality.md#item-498) · [Screen-S
 
 **In short** — Describes light passing through a surface, whether the result looks clear or cloudy.
 
-![Transmission. Without — Light blocked. With — Background visible through glass.](../../comparisons/118.png)
+![Transmission GIF. Without on the left, with on the right.](../../comparisons/118.gif)
 
 <!-- capture 118 -->
-*Illustration* · [Play example 118](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 118](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Compare the backlit sphere with and without the material’s scattering or transmission.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#transmission) &nbsp; · &nbsp; [↑ Top](#on-this-page)

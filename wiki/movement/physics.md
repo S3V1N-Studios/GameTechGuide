@@ -14,10 +14,12 @@
 
 **In short** — Control how easily objects slide and how much they bounce.
 
-![Friction and restitution. Without — Bounces keep their height. With — Energy fades after each bounce.](../../comparisons/354.png)
+![Friction and restitution GIF. Without on the left, with on the right.](../../comparisons/354.gif)
 
 <!-- capture 354 -->
-*Illustration* · [Play example 354](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 354](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+
+Watch the ball after release.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -28,10 +30,12 @@
 
 **In short** — Limit how objects move together, like a door hinge or a rope holding up a bridge.
 
-![Joints and constraints. Without — Ball falls freely. With — Joint keeps it attached.](../../comparisons/355.png)
+![Joints and constraints GIF. Without on the left, with on the right.](../../comparisons/355.gif)
 
 <!-- capture 355 -->
-*Illustration* · [Play example 355](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 355](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+
+Watch the ball after release.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -56,10 +60,12 @@
 
 **In short** — Moves solid shapes according to weight, speed, spin and collisions without bending them.
 
-![Rigid Body Physics. Without — Block ignores gravity. With — Block tumbles onto the floor.](../../comparisons/510.png)
+![Rigid Body Physics GIF. Without on the left, with on the right.](../../comparisons/510.gif)
 
 <!-- capture 510 -->
-*Illustration* · [Play example 510](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 510](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+
+Watch the ball after release.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#rigid-body-physics) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -98,10 +104,12 @@
 
 **In short** — Lets an object break or collapse when something hits it.
 
-![Destruction. Without — Wall stays intact. With — A section gives way.](../../comparisons/508.png)
+![Destruction GIF. Without on the left, with on the right.](../../comparisons/508.gif)
 
 <!-- capture 508 -->
-*Illustration* · [Play example 508](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 508](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+
+Watch the crate fragments after contact.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#destruction) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -126,10 +134,12 @@
 
 **In short** — Adds loose pieces left by breakage, like chips skittering across a floor.
 
-![Debris. Without — Nothing left on the floor. With — Fragments scatter after impact.](../../comparisons/513.png)
+![Debris GIF. Without on the left, with on the right.](../../comparisons/513.gif)
 
 <!-- capture 513 -->
-*Illustration* · [Play example 513](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 513](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+
+Watch the crate fragments after contact.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#debris) &nbsp; · &nbsp; [↑ Top](#on-this-page)

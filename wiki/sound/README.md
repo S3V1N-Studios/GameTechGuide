@@ -15,10 +15,12 @@ Sounds feel flat, footsteps repeat or dialogue gets buried. Pick the closest mat
 
 [Spatial Audio](../../wiki/sound/position.md#item-566) — Makes a sound seem to come from a place, like footsteps above and behind you.
 
-![Spatial Audio. Without — No directional clue. With — Sound localized on the left.](../../comparisons/566.png)
+![Spatial Audio GIF. Without on the left, with on the right.](../../comparisons/566.gif)
 
 <!-- capture 566 -->
-*Illustration* · [Play example 566](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 566](../../game/README.md#play-a-comparison) · [Scene code](../../game/sound.gd)
+
+Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
 <!-- /capture -->
 
 ## All options

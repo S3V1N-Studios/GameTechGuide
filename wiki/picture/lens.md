@@ -16,10 +16,12 @@ The examples show the goal each option shares. Engines and devices can produce d
 
 **In short** — Spreads a soft halo around bright spots. A sign can look luminous without lighting the wall beside it.
 
-![Bloom. Without — Bright disk. With — A soft halo spreads outward.](../../comparisons/447.png)
+![Bloom screenshot. Without on the left, with on the right.](../../comparisons/447.png)
 
 <!-- capture 447 -->
-*Illustration* · [Play example 447](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 447](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Bright windows and bulbs spread a halo into the darker room.
 <!-- /capture -->
 
 Compare [Emissive Lighting](../../wiki/lighting/direction.md#item-27) · [Lens Flare](../../wiki/picture/lens.md#item-448) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#bloom) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -30,10 +32,12 @@ Compare [Emissive Lighting](../../wiki/lighting/direction.md#item-27) · [Lens F
 
 **In short** — Adds bright streaks or spots as if a lamp were reflecting inside a camera lens.
 
-![Lens Flare. Without — Clean lens. With — Reflected light spots.](../../comparisons/448.png)
+![Lens Flare GIF. Without on the left, with on the right.](../../comparisons/448.gif)
 
 <!-- capture 448 -->
-*Illustration* · [Play example 448](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 448](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Watch the screen effect during the replay.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#lens-flare) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -44,10 +48,12 @@ Compare [Emissive Lighting](../../wiki/lighting/direction.md#item-27) · [Lens F
 
 **In short** — Stretches a bright light into a sideways streak, like a headlight in a widescreen movie.
 
-![Anamorphic Flare. Without — A round light. With — A long sideways streak.](../../comparisons/449.png)
+![Anamorphic Flare GIF. Without on the left, with on the right.](../../comparisons/449.gif)
 
 <!-- capture 449 -->
-*Illustration* · [Play example 449](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 449](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Watch the screen effect during the replay.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#anamorphic-flare) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -58,10 +64,12 @@ Compare [Emissive Lighting](../../wiki/lighting/direction.md#item-27) · [Lens F
 
 **In short** — Keeps one distance in focus and blurs objects closer or farther away.
 
-![Depth of Field (DoF). Without — Background competes for attention. With — A soft backdrop isolates the hero.](../../comparisons/450.png)
+![Depth of Field (DoF) screenshot. Without on the left, with on the right.](../../comparisons/450.png)
 
 <!-- capture 450 -->
-*Illustration* · [Play example 450](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 450](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Compare the focus on the lamp and windows behind the stand.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#depth-of-field-dof) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -72,10 +80,12 @@ Compare [Emissive Lighting](../../wiki/lighting/direction.md#item-27) · [Lens F
 
 **In short** — Describes the look of out-of-focus light, like distant streetlights turning into soft circles.
 
-![Bokeh. Without — Distant lights stay small. With — Soft circles behind the subject.](../../comparisons/451.png)
+![Bokeh screenshot. Without on the left, with on the right.](../../comparisons/451.png)
 
 <!-- capture 451 -->
-*Illustration* · [Play example 451](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 451](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Compare the focus on the lamp and windows behind the stand.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#bokeh) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -86,10 +96,12 @@ Compare [Emissive Lighting](../../wiki/lighting/direction.md#item-27) · [Lens F
 
 **In short** — Moves focus from one distance to another, like shifting attention from a key to a guard behind it.
 
-![Rack Focus / Focus Pull. Without — Attention on the runner. With — Attention shifts to the cabin.](../../comparisons/467.png)
+![Rack Focus / Focus Pull GIF. Without on the left, with on the right.](../../comparisons/467.gif)
 
 <!-- capture 467 -->
-*Illustration* · [Play example 467](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 467](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Focus moves from the stand to the rear wall.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#rack-focus-focus-pull) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -100,10 +112,12 @@ Compare [Emissive Lighting](../../wiki/lighting/direction.md#item-27) · [Lens F
 
 **In short** — Bows straight lines outward or inward, as a wide-angle or other imperfect lens can do.
 
-![Lens Distortion. Without — Parallel grid lines. With — Lines bend near the edges.](../../comparisons/457.png)
+![Lens Distortion screenshot. Without on the left, with on the right.](../../comparisons/457.png)
 
 <!-- capture 457 -->
-*Illustration* · [Play example 457](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 457](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Compare the post-processing pass on the same harbor frame.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#lens-distortion) &nbsp; · &nbsp; [↑ Top](#on-this-page)

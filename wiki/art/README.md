@@ -16,10 +16,12 @@ Sprites look blurry, silhouettes disappear or impacts feel weak. Pick the closes
 
 [Cel Shading / Toon Shading](../../wiki/art/style.md#item-469) — Turns gradual shading into a few crisp strips of light and shade for a cartoon look.
 
-![Cel Shading / Toon Shading. Without — Continuous shading. With — Bands of color.](../../comparisons/469.png)
+![Cel Shading / Toon Shading screenshot. Without on the left, with on the right.](../../comparisons/469.png)
 
 <!-- capture 469 -->
-*Illustration* · [Play example 469](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 469](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Switch the sphere to Godot’s toon diffuse and specular response.
 <!-- /capture -->
 
 ## All options

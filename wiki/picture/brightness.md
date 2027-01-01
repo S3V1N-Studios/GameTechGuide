@@ -16,10 +16,12 @@ The examples show the goal each option shares. Engines and devices can produce d
 
 **In short** — Keeps a wide range of brightness inside the game, so a lamp can stay much brighter than a white wall.
 
-![HDR Rendering. Without — Sky brightness hits a ceiling. With — Keep the range of light.](../../comparisons/437.png)
+![HDR Rendering screenshot. Without on the left, with on the right.](../../comparisons/437.png)
 
 <!-- capture 437 -->
-*Illustration* · [Play example 437](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 437](../../game/README.md#play-a-comparison) · [Scene code](../../game/trace.gd)
+
+Compare clipping radiance before tone mapping with retaining highlights.
 <!-- /capture -->
 
 Compare [Tone Mapping](../../wiki/picture/brightness.md#item-438) · [HDR display output (HDR10, scRGB)](../../wiki/picture/brightness.md#item-298) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#hdr-rendering) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -44,10 +46,12 @@ Compare [HDR Rendering](../../wiki/picture/brightness.md#item-437) · [ACES](../
 
 **In short** — A color management system for keeping colors consistent. Games often borrow its way of showing bright highlights.
 
-![ACES. Without — Harsh bright areas. With — A gentler highlight transition.](../../comparisons/439.png)
+![ACES screenshot. Without on the left, with on the right.](../../comparisons/439.png)
 
 <!-- capture 439 -->
-*Illustration* · [Play example 439](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 439](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Compare linear output with the selected tone curve under bright light.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#aces) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -58,10 +62,12 @@ Compare [HDR Rendering](../../wiki/picture/brightness.md#item-437) · [ACES](../
 
 **In short** — Gradually compresses bright and dark extremes for a softer, film-like picture.
 
-![Filmic Tone Curve. Without — Clipped white sky. With — Rounded highlight contrast.](../../comparisons/440.png)
+![Filmic Tone Curve screenshot. Without on the left, with on the right.](../../comparisons/440.png)
 
 <!-- capture 440 -->
-*Illustration* · [Play example 440](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 440](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Compare linear output with the selected tone curve under bright light.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#filmic-tone-curve) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -72,10 +78,12 @@ Compare [HDR Rendering](../../wiki/picture/brightness.md#item-437) · [ACES](../
 
 **In short** — A way to fit light onto a display that eases intense colors toward white as they get brighter.
 
-![AgX. Without — Abruptly white highlights. With — Color eases toward white.](../../comparisons/441.png)
+![AgX screenshot. Without on the left, with on the right.](../../comparisons/441.png)
 
 <!-- capture 441 -->
-*Illustration* · [Play example 441](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 441](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Compare linear output with the selected tone curve under bright light.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#agx) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -86,10 +94,12 @@ Compare [HDR Rendering](../../wiki/picture/brightness.md#item-437) · [ACES](../
 
 **In short** — Adjusts brightness over time, like your eyes getting used to a dark tunnel.
 
-![Auto-Exposure / Eye Adaptation. Without — View stays too dark. With — Brightness adapts to the scene.](../../comparisons/444.png)
+![Auto-Exposure / Eye Adaptation GIF. Without on the left, with on the right.](../../comparisons/444.gif)
 
 <!-- capture 444 -->
-*Illustration* · [Play example 444](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 444](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+A lamp brightens suddenly. Watch how the exposure settles.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#auto-exposure-eye-adaptation) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -100,10 +110,12 @@ Compare [HDR Rendering](../../wiki/picture/brightness.md#item-437) · [ACES](../
 
 **In short** — A camera exposure scale referenced to ISO 100. One step represents a factor of two in light.
 
-![EV100 Exposure. Without — Low exposure. With — Brighter exposure setting.](../../comparisons/445.png)
+![EV100 Exposure screenshot. Without on the left, with on the right.](../../comparisons/445.png)
 
 <!-- capture 445 -->
-*Illustration* · [Play example 445](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 445](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Change exposure by 1.5 stops.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#ev100-exposure) &nbsp; · &nbsp; [↑ Top](#on-this-page)

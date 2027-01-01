@@ -14,10 +14,12 @@
 
 **In short** — Adjusts colors so a white object can still look white under a yellow lamp.
 
-![White Balance. Without — Figures appear similar in size. With — Size suggests a giant.](../../comparisons/463.png)
+![White Balance screenshot. Without on the left, with on the right.](../../comparisons/463.png)
 
 <!-- capture 463 -->
-*Illustration* · [Play example 463](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 463](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Compare the post-processing pass on the same harbor frame.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#white-balance) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -28,10 +30,12 @@
 
 **In short** — Tunes the whole picture’s colors and contrast, like giving a winter level cooler shadows.
 
-![Color Grading. Without — Neutral scene. With — Warmer mood.](../../comparisons/442.png)
+![Color Grading screenshot. Without on the left, with on the right.](../../comparisons/442.png)
 
 <!-- capture 442 -->
-*Illustration* · [Play example 442](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 442](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Compare the post-processing pass on the same harbor frame.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#color-grading) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -42,10 +46,12 @@
 
 **In short** — Look-up tables store a color makeover so the game can apply it quickly to each pixel.
 
-![LUTs. Without — Original palette. With — Apply a stored warm palette.](../../comparisons/443.png)
+![LUTs screenshot. Without on the left, with on the right.](../../comparisons/443.png)
 
 <!-- capture 443 -->
-*Illustration* · [Play example 443](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 443](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+A one-dimensional lookup table remaps the colors.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#luts) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -70,10 +76,12 @@
 
 **In short** — Darkens the picture near the corners to draw attention inward.
 
-![Vignette. Without — Even brightness. With — Corners fall into shadow.](../../comparisons/455.png)
+![Vignette screenshot. Without on the left, with on the right.](../../comparisons/455.png)
 
 <!-- capture 455 -->
-*Illustration* · [Play example 455](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 455](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Compare the post-processing pass on the same harbor frame.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#vignette) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -84,10 +92,12 @@
 
 **In short** — Adds fine moving speckles for a film texture. It can make small details harder to read.
 
-![Film Grain. Without — Clean image. With — A fine layer of grain.](../../comparisons/456.png)
+![Film Grain GIF. Without on the left, with on the right.](../../comparisons/456.gif)
 
 <!-- capture 456 -->
-*Illustration* · [Play example 456](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 456](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Watch the screen effect during the replay.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#film-grain) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -98,10 +108,12 @@
 
 **In short** — Separates colors slightly near edges to mimic the colored fringes of a real lens.
 
-![Chromatic Aberration. Without — Color channels line up. With — Colored fringes near edges.](../../comparisons/454.png)
+![Chromatic Aberration screenshot. Without on the left, with on the right.](../../comparisons/454.png)
 
 <!-- capture 454 -->
-*Illustration* · [Play example 454](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 454](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Compare the post-processing pass on the same harbor frame.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#chromatic-aberration) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -112,10 +124,12 @@
 
 **In short** — Increases contrast around edges to make a soft image look crisper. Too much adds halos.
 
-![Sharpening. Without — Soft boundaries. With — Stronger edge contrast.](../../comparisons/458.png)
+![Sharpening screenshot. Without on the left, with on the right.](../../comparisons/458.png)
 
 <!-- capture 458 -->
-*Illustration* · [Play example 458](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 458](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Compare the post-processing pass on the same harbor frame.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#sharpening) &nbsp; · &nbsp; [↑ Top](#on-this-page)

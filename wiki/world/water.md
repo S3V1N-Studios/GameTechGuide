@@ -28,10 +28,12 @@
 
 **In short** — Move points on the water in loops to create rolling waves with sharper crests.
 
-![Gerstner Waves. Without — Flat horizon. With — Rolling wave crests.](../../comparisons/186.png)
+![Gerstner Waves GIF. Without on the left, with on the right.](../../comparisons/186.gif)
 
 <!-- capture 186 -->
-*Illustration* · [Play example 186](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 186](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Watch the water around the buoy and rocks. The caustic pattern and current are procedural.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#gerstner-waves) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -42,10 +44,12 @@
 
 **In short** — Adds pale bubbles where waves break or water churns around obstacles.
 
-![Foam. Without — Bare water. With — Bubbles on the crest.](../../comparisons/190.png)
+![Foam GIF. Without on the left, with on the right.](../../comparisons/190.gif)
 
 <!-- capture 190 -->
-*Illustration* · [Play example 190](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 190](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Watch the water around the buoy and rocks. The caustic pattern and current are procedural.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#foam) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -56,10 +60,12 @@
 
 **In short** — Roll in and break as the water gets shallow, helping the ocean meet the beach naturally.
 
-![Shoreline Waves. Without — Still shallows. With — Waves break into foam.](../../comparisons/191.png)
+![Shoreline Waves GIF. Without on the left, with on the right.](../../comparisons/191.gif)
 
 <!-- capture 191 -->
-*Illustration* · [Play example 191](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 191](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Watch the water around the buoy and rocks. The caustic pattern and current are procedural.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#shoreline-waves) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -70,10 +76,12 @@
 
 **In short** — Paint arrows into a texture to steer currents around bends and rocks.
 
-![Flow Maps. Without — No current direction. With — Arrows route the current.](../../comparisons/192.png)
+![Flow Maps GIF. Without on the left, with on the right.](../../comparisons/192.gif)
 
 <!-- capture 192 -->
-*Illustration* · [Play example 192](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 192](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Watch the water around the buoy and rocks. The caustic pattern and current are procedural.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#flow-maps) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -84,10 +92,12 @@
 
 **In short** — Send little waves outward from a splash, a footstep or a raindrop.
 
-![Ripples. Without — Still surface. With — Rings spread from a drop.](../../comparisons/196.png)
+![Ripples GIF. Without on the left, with on the right.](../../comparisons/196.gif)
 
 <!-- capture 196 -->
-*Illustration* · [Play example 196](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 196](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Watch the water around the buoy and rocks. The caustic pattern and current are procedural.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#ripples) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -112,10 +122,12 @@
 
 **In short** — Pushes submerged objects upward so a boat floats and tips as waves pass.
 
-![Buoyancy. Without — Object sinks. With — Water pushes it up.](../../comparisons/367.png)
+![Buoyancy GIF. Without on the left, with on the right.](../../comparisons/367.gif)
 
 <!-- capture 367 -->
-*Illustration* · [Play example 367](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 367](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+A damped buoy follows the wave height instead of sinking.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)

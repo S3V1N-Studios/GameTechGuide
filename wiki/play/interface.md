@@ -14,10 +14,12 @@
 
 **In short** — Show the action available right now and the actual button assigned to it.
 
-![Context-sensitive prompts. Without — Guess how to use the door. With — See the available action.](../../comparisons/402.png)
+![Context-sensitive prompts GIF. Without on the left, with on the right.](../../comparisons/402.gif)
 
 <!-- capture 402 -->
-*Illustration* · [Play example 402](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 402](../../game/README.md#play-a-comparison) · [Scene code](../../game/pixels.gd)
+
+Watch the controls, cues or targeting during the run.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -28,10 +30,12 @@
 
 **In short** — Swaps button pictures when a player switches from a keyboard to a controller.
 
-![Input glyph switching. Without — Keyboard hint on a controller. With — Show the controller button.](../../comparisons/403.png)
+![Input glyph switching GIF. Without on the left, with on the right.](../../comparisons/403.gif)
 
 <!-- capture 403 -->
-*Illustration* · [Play example 403](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 403](../../game/README.md#play-a-comparison) · [Scene code](../../game/pixels.gd)
+
+Watch the controls, cues or targeting during the run.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -42,10 +46,12 @@
 
 **In short** — Puts information on something the character can see too, like a fuel gauge on the dashboard.
 
-![Diegetic UI (In-World HUD). Without — Health in the screen corner. With — Health on the character.](../../comparisons/530.png)
+![Diegetic UI (In-World HUD) GIF. Without on the left, with on the right.](../../comparisons/530.gif)
 
 <!-- capture 530 -->
-*Illustration* · [Play example 530](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 530](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+
+Watch the character, pickup or hazard for the in-world cue.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#diegetic-ui-in-world-hud) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -56,10 +62,12 @@
 
 **In short** — Pin information to places in the world, like a floating arrow above a destination.
 
-![Spatial UI / World-Space Markers. Without — Find the goal by guessing. With — Marker stays above the goal.](../../comparisons/531.png)
+![Spatial UI / World-Space Markers GIF. Without on the left, with on the right.](../../comparisons/531.gif)
 
 <!-- capture 531 -->
-*Illustration* · [Play example 531](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 531](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+
+Watch the character, pickup or hazard for the in-world cue.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#spatial-ui-world-space-markers) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -70,10 +78,12 @@
 
 **In short** — Lets players move the camera away from the character to compose their own shots.
 
-![Photo Mode & Free Cam. Without — Gameplay information visible. With — Clear frame for a picture.](../../comparisons/543.png)
+![Photo Mode & Free Cam GIF. Without on the left, with on the right.](../../comparisons/543.gif)
 
 <!-- capture 543 -->
-*Illustration* · [Play example 543](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 543](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+A camera orbit moves independently of the courier.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#photo-mode-and-free-cam) &nbsp; · &nbsp; [↑ Top](#on-this-page)

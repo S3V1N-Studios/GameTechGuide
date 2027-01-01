@@ -16,10 +16,12 @@ The examples show the goal each option shares. Engines and devices can produce d
 
 **In short** — Multisample anti-aliasing checks several spots in each pixel along triangle edges. It does less for shimmering textures.
 
-![MSAA. Without — Hard pixel steps. With — Check several spots per pixel.](../../comparisons/218.png)
+![MSAA screenshot. Without on the left, with on the right.](../../comparisons/218.png)
 
 <!-- capture 218 -->
-*Illustration* · [Play example 218](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 218](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Inspect the thin railings and far window edges.
 <!-- /capture -->
 
 Compare [FXAA](../../wiki/picture/jaggies.md#item-219) · [SMAA](../../wiki/picture/jaggies.md#item-220) · [TAA (Temporal Anti-Aliasing)](../../wiki/picture/jaggies.md#item-213) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#msaa) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -30,10 +32,12 @@ Compare [FXAA](../../wiki/picture/jaggies.md#item-219) · [SMAA](../../wiki/pict
 
 **In short** — Fast approximate anti-aliasing smooths edges in the finished picture quickly, sometimes softening fine detail too.
 
-![FXAA. Without — Harsh steps. With — Soften edges in the final image.](../../comparisons/219.png)
+![FXAA screenshot. Without on the left, with on the right.](../../comparisons/219.png)
 
 <!-- capture 219 -->
-*Illustration* · [Play example 219](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 219](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Inspect the thin railings and far window edges.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#fxaa) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -44,10 +48,12 @@ Compare [FXAA](../../wiki/picture/jaggies.md#item-219) · [SMAA](../../wiki/pict
 
 **In short** — Subpixel morphological anti-aliasing recognizes patterns like stair steps and blends the edges they form.
 
-![SMAA. Without — Visible steps. With — Blend along the diagonal.](../../comparisons/220.png)
+![SMAA screenshot. Without on the left, with on the right.](../../comparisons/220.png)
 
 <!-- capture 220 -->
-*Illustration* · [Play example 220](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 220](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Inspect the thin railings and far window edges.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#smaa) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -58,10 +64,12 @@ Compare [FXAA](../../wiki/picture/jaggies.md#item-219) · [SMAA](../../wiki/pict
 
 **In short** — Combines information from several frames to calm flickering edges. Moving objects can leave faint trails.
 
-![TAA (Temporal Anti-Aliasing). Without — Old edges shimmer or trail. With — Combine aligned frames.](../../comparisons/213.png)
+![TAA (Temporal Anti-Aliasing) GIF. Without on the left, with on the right.](../../comparisons/213.gif)
 
 <!-- capture 213 -->
-*Illustration* · [Play example 213](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 213](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Compare Godot temporal AA during the camera pan.
 <!-- /capture -->
 
 Compare [MSAA](../../wiki/picture/jaggies.md#item-218) · [SMAA](../../wiki/picture/jaggies.md#item-220) · [Motion Vectors](../../wiki/picture/ghosting.md#item-223) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#taa-temporal-anti-aliasing) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -72,10 +80,12 @@ Compare [MSAA](../../wiki/picture/jaggies.md#item-218) · [SMAA](../../wiki/pict
 
 **In short** — Draws the whole picture larger and shrinks it down. Cleans up fine details but costs a lot of drawing time.
 
-![Supersampling (SSAA). Without — Jagged edges at native size. With — Draw bigger, then shrink.](../../comparisons/285.png)
+![Supersampling (SSAA) screenshot. Without on the left, with on the right.](../../comparisons/285.png)
 
 <!-- capture 285 -->
-*Illustration* · [Play example 285](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 285](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Inspect the thin railings and far window edges.
 <!-- /capture -->
 
 Compare [MSAA](../../wiki/picture/jaggies.md#item-218) · [DLAA (Deep Learning Anti-Aliasing)](../../wiki/picture/jaggies.md#item-291) &nbsp; · &nbsp; [↑ Top](#on-this-page)

@@ -14,10 +14,12 @@
 
 **In short** — Skips objects outside the camera’s field of view.
 
-![Frustum Culling. Without — Work beyond the viewing cone. With — Skip trees outside the cone.](../../comparisons/156.png)
+![Frustum Culling GIF. Without on the left, with on the right.](../../comparisons/156.gif)
 
 <!-- capture 156 -->
-*Illustration* · [Play example 156](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 156](../../game/README.md#play-a-comparison) · [Scene code](../../game/swarm.gd)
+
+Watch the live counter while the same turret fires. Counts describe this scene, not a measured speedup.
 <!-- /capture -->
 
 Compare [Occlusion Culling](../../wiki/speed/visibility.md#item-157) · [Distance Culling](../../wiki/speed/visibility.md#item-159) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#frustum-culling) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -56,10 +58,12 @@ Compare [Frustum Culling](../../wiki/speed/visibility.md#item-156) · [Hi-Z Occl
 
 **In short** — Stops drawing small objects beyond a chosen distance.
 
-![Distance Culling. Without — Draw distant trees. With — Stop beyond the chosen range.](../../comparisons/159.png)
+![Distance Culling GIF. Without on the left, with on the right.](../../comparisons/159.gif)
 
 <!-- capture 159 -->
-*Illustration* · [Play example 159](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 159](../../game/README.md#play-a-comparison) · [Scene code](../../game/swarm.gd)
+
+Watch the live counter while the same turret fires. Counts describe this scene, not a measured speedup.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#distance-culling) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -70,10 +74,12 @@ Compare [Frustum Culling](../../wiki/speed/visibility.md#item-156) · [Hi-Z Occl
 
 **In short** — Skips the backs of triangles on closed objects, like the inside of a solid box.
 
-![Back-face culling. Without — Send both sides. With — Skip the back of the box.](../../comparisons/246.png)
+![Back-face culling screenshot. Without on the left, with on the right.](../../comparisons/246.png)
 
 <!-- capture 246 -->
-*Illustration* · [Play example 246](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 246](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Inspect the visibility of the ball behind the plank or through the cutouts.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)

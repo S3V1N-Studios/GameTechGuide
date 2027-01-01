@@ -70,10 +70,12 @@
 
 **In short** — Tracks rays that bounce off surfaces to find where indirect light should go.
 
-![RT Global Illumination (RTGI). Without — Dark beside the lit patch. With — Rays carry light to nearby walls.](../../comparisons/083.png)
+![RT Global Illumination (RTGI) screenshot. Without on the left, with on the right.](../../comparisons/083.png)
 
 <!-- capture 083 -->
-*Illustration* · [Play example 83](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 83](../../game/README.md#play-a-comparison) · [Scene code](../../game/trace.gd)
+
+Inspect the spheres and floor. The analytic shader uses one indirect bounce for path sampling.
 <!-- /capture -->
 
 Compare [Global Illumination (GI)](../../wiki/lighting/bounce.md#item-1) · [Real-time GI](../../wiki/lighting/bounce.md#item-2) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#rt-global-illumination-rtgi) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -84,10 +86,12 @@ Compare [Global Illumination (GI)](../../wiki/lighting/bounce.md#item-1) · [Rea
 
 **In short** — Another name for ray-traced reflections. A shiny helmet can show what’s behind the camera.
 
-![RT Reflections. Without — View missing from the water. With — Rays find off-screen objects.](../../comparisons/084.png)
+![RT Reflections GIF. Without on the left, with on the right.](../../comparisons/084.gif)
 
 <!-- capture 084 -->
-*Illustration* · [Play example 84](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 84](../../game/README.md#play-a-comparison) · [Scene code](../../game/trace.gd)
+
+Watch light move across the spheres. A custom GPU shader intersects rays with geometry.
 <!-- /capture -->
 
 Compare [Ray-Traced Reflections](../../wiki/lighting/mirrors.md#item-72) · [Screen-Space Reflections (SSR)](../../wiki/lighting/mirrors.md#item-66) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#rt-reflections) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -98,10 +102,12 @@ Compare [Ray-Traced Reflections](../../wiki/lighting/mirrors.md#item-72) · [Scr
 
 **In short** — Another name for ray-traced shadows. A fence can block sunlight even when the fence is off screen.
 
-![RT Shadows. Without — Sun reaches the whole ground. With — Rays find objects in its path.](../../comparisons/085.png)
+![RT Shadows GIF. Without on the left, with on the right.](../../comparisons/085.gif)
 
 <!-- capture 085 -->
-*Illustration* · [Play example 85](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 85](../../game/README.md#play-a-comparison) · [Scene code](../../game/trace.gd)
+
+Watch light move across the spheres. A custom GPU shader intersects rays with geometry.
 <!-- /capture -->
 
 Compare [Ray-Traced Shadows](../../wiki/lighting/blockers.md#item-53) · [Shadow Maps](../../wiki/lighting/shadows.md#item-43) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#rt-shadows) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -112,10 +118,12 @@ Compare [Ray-Traced Shadows](../../wiki/lighting/blockers.md#item-53) · [Shadow
 
 **In short** — Traces light through see-through materials so thick glass can bend the view behind it.
 
-![RT Translucency. Without — Objects show straight through. With — Light bends through the surface.](../../comparisons/086.png)
+![RT Translucency GIF. Without on the left, with on the right.](../../comparisons/086.gif)
 
 <!-- capture 086 -->
-*Illustration* · [Play example 86](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 86](../../game/README.md#play-a-comparison) · [Scene code](../../game/trace.gd)
+
+Watch light move across the spheres. A custom GPU shader intersects rays with geometry.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#rt-translucency) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -140,10 +148,12 @@ Compare [Water Caustics](../../wiki/world/underwater.md#item-187) · [Refraction
 
 **In short** — Follows many possible light paths through a scene. More paths reduce grain but take more time.
 
-![Path Tracing. Without — One segment ends on contact. With — Light follows a longer path.](../../comparisons/088.png)
+![Path Tracing screenshot. Without on the left, with on the right.](../../comparisons/088.png)
 
 <!-- capture 088 -->
-*Illustration* · [Play example 88](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 88](../../game/README.md#play-a-comparison) · [Scene code](../../game/trace.gd)
+
+Inspect the spheres and floor. The analytic shader uses one indirect bounce for path sampling.
 <!-- /capture -->
 
 Compare [Hardware Ray Tracing](../../wiki/lighting/rays.md#item-79) · [Denoising](../../wiki/lighting/noise.md#item-89) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#path-tracing) &nbsp; · &nbsp; [↑ Top](#on-this-page)

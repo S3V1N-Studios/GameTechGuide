@@ -14,10 +14,12 @@
 
 **In short** — Quickly estimates how a broad lamp should shine on a surface, even a glossy one.
 
-![LTC Area Lights. Without — Tiny highlight. With — Wide panel in the reflection.](../../comparisons/024.png)
+![LTC Area Lights screenshot. Without on the left, with on the right.](../../comparisons/024.png)
 
 <!-- capture 024 -->
-*Illustration* · [Play example 24](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 24](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Switch on a rectangular Godot area light.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#ltc-area-lights) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -28,10 +30,12 @@
 
 **In short** — Divides the camera view into 3D blocks so each spot checks only the lights that can reach its block.
 
-![Clustered Forward / Deferred Lighting. Without — Check every light. With — Check lights near this object.](../../comparisons/034.png)
+![Clustered Forward / Deferred Lighting screenshot. Without on the left, with on the right.](../../comparisons/034.png)
 
 <!-- capture 034 -->
-*Illustration* · [Play example 34](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 34](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+The right side shows the engine’s clustered light debug view.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#clustered-forward-deferred-lighting) &nbsp; · &nbsp; [↑ Top](#on-this-page)

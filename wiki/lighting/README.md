@@ -22,10 +22,12 @@ Rooms look flat, objects float or mirrors lose reflections. Pick the closest mat
 
 [Global Illumination (GI)](../../wiki/lighting/bounce.md#item-1) — Lets light bounce around a scene, like sunlight hitting the floor and lighting the ceiling.
 
-![Global Illumination (GI). Without — Only the window is bright. With — The floor lights the room.](../../comparisons/001.png)
+![Global Illumination (GI) screenshot. Without on the left, with on the right.](../../comparisons/001.png)
 
 <!-- capture 001 -->
-*Illustration* · [Play example 1](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 1](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Watch the white sphere beside the red wall as Godot SDFGI adds reflected light.
 <!-- /capture -->
 
 ## All options

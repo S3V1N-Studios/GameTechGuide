@@ -14,10 +14,12 @@
 
 **In short** — Draw the scene from a light’s viewpoint to find what blocks the light.
 
-![Shadow Maps. Without — Block has no shadow. With — Sunlight stops at the block.](../../comparisons/043.png)
+![Shadow Maps screenshot. Without on the left, with on the right.](../../comparisons/043.png)
 
 <!-- capture 043 -->
-*Illustration* · [Play example 43](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 43](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Compare the point light’s shadow under the display stand.
 <!-- /capture -->
 
 Compare [PCF Soft Shadows](../../wiki/lighting/shadows.md#item-47) · [PCSS (Percentage-Closer Soft Shadows)](../../wiki/lighting/shadows.md#item-48) · [Ray-Traced Shadows](../../wiki/lighting/blockers.md#item-53) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#shadow-maps) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -28,10 +30,12 @@ Compare [PCF Soft Shadows](../../wiki/lighting/shadows.md#item-47) · [PCSS (Per
 
 **In short** — Nudges the shadow comparison to stop speckles. Too much makes shadows detach from feet.
 
-![Shadow Bias / Slope Bias. Without — Shadow separates from object. With — Bias tuned to keep contact.](../../comparisons/055.png)
+![Shadow Bias / Slope Bias screenshot. Without on the left, with on the right.](../../comparisons/055.png)
 
 <!-- capture 055 -->
-*Illustration* · [Play example 55](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 55](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Compare the point light’s shadow under the display stand.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#shadow-bias-slope-bias) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -42,10 +46,12 @@ Compare [PCF Soft Shadows](../../wiki/lighting/shadows.md#item-47) · [PCSS (Per
 
 **In short** — Check several nearby points on a shadow map and average the answers to soften jagged edges.
 
-![PCF Soft Shadows. Without — Stair steps. With — A softer edge.](../../comparisons/047.png)
+![PCF Soft Shadows screenshot. Without on the left, with on the right.](../../comparisons/047.png)
 
 <!-- capture 047 -->
-*Illustration* · [Play example 47](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 47](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Compare the point light’s shadow under the display stand.
 <!-- /capture -->
 
 Compare [PCSS (Percentage-Closer Soft Shadows)](../../wiki/lighting/shadows.md#item-48) · [Cascaded Shadow Maps (CSM)](../../wiki/lighting/shadows.md#item-44) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#pcf-soft-shadows) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -56,10 +62,12 @@ Compare [PCSS (Percentage-Closer Soft Shadows)](../../wiki/lighting/shadows.md#i
 
 **In short** — Measure the gap between an object and its shadow to make the shadow sharper nearby and softer farther away.
 
-![PCSS (Percentage-Closer Soft Shadows). Without — Same edge everywhere. With — Softer away from the block.](../../comparisons/048.png)
+![PCSS (Percentage-Closer Soft Shadows) screenshot. Without on the left, with on the right.](../../comparisons/048.png)
 
 <!-- capture 048 -->
-*Illustration* · [Play example 48](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 48](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Compare the point light’s shadow under the display stand.
 <!-- /capture -->
 
 Compare [PCF Soft Shadows](../../wiki/lighting/shadows.md#item-47) · [Ray-Traced Shadows](../../wiki/lighting/blockers.md#item-53) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#pcss-percentage-closer-soft-shadows) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -70,10 +78,12 @@ Compare [PCF Soft Shadows](../../wiki/lighting/shadows.md#item-47) · [Ray-Trace
 
 **In short** — Give nearby sun shadows a detailed map and distant ones coarser maps.
 
-![Cascaded Shadow Maps (CSM). Without — One coarse map for all trees. With — Sharper near the camera.](../../comparisons/044.png)
+![Cascaded Shadow Maps (CSM) GIF. Without on the left, with on the right.](../../comparisons/044.gif)
 
 <!-- capture 044 -->
-*Illustration* · [Play example 44](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 44](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Check shadow edges along the pier as the camera moves.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#cascaded-shadow-maps-csm) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -84,10 +94,12 @@ Compare [PCF Soft Shadows](../../wiki/lighting/shadows.md#item-47) · [Ray-Trace
 
 **In short** — Fades between shadow maps so the change in detail doesn’t make a stripe across the ground.
 
-![Cascade Blending. Without — A hard line across the ground. With — A smooth change in detail.](../../comparisons/045.png)
+![Cascade Blending GIF. Without on the left, with on the right.](../../comparisons/045.gif)
 
 <!-- capture 045 -->
-*Illustration* · [Play example 45](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 45](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Check shadow edges along the pier as the camera moves.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#cascade-blending) &nbsp; · &nbsp; [↑ Top](#on-this-page)

@@ -14,10 +14,12 @@
 
 **In short** — Moves features like brows, eyelids and lips to express emotion or match speech.
 
-![Facial Animation. Without — Neutral expression. With — Brows and mouth show emotion.](../../comparisons/495.png)
+![Facial Animation GIF. Without on the left, with on the right.](../../comparisons/495.gif)
 
 <!-- capture 495 -->
-*Illustration* · [Play example 495](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 495](../../game/README.md#play-a-comparison) · [Scene code](../../game/rig.gd)
+
+Watch the eyes under the brim as the courier turns.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#facial-animation) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -42,10 +44,12 @@
 
 **In short** — Gives eyes a wet highlight and makes the iris appear to sit behind a clear surface.
 
-![Eye Shading. Without — Flat dark eyes. With — Wet highlights and iris detail.](../../comparisons/497.png)
+![Eye Shading GIF. Without on the left, with on the right.](../../comparisons/497.gif)
 
 <!-- capture 497 -->
-*Illustration* · [Play example 497](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 497](../../game/README.md#play-a-comparison) · [Scene code](../../game/rig.gd)
+
+Watch the eyes under the brim as the courier turns.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#eye-shading) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -70,10 +74,12 @@ Compare [Subsurface Scattering (SSS)](../../wiki/surfaces/coatings.md#item-114) 
 
 **In short** — Describes the shape, direction and clumping of hair or fur so it follows a chosen style.
 
-![Hair / Groom. Without — Smooth head. With — A styled hair silhouette.](../../comparisons/493.png)
+![Hair / Groom GIF. Without on the left, with on the right.](../../comparisons/493.gif)
 
 <!-- capture 493 -->
-*Illustration* · [Play example 493](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 493](../../game/README.md#play-a-comparison) · [Scene code](../../game/rig.gd)
+
+The scarf or hair uses constrained chains of moving points.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#hair-groom) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -84,10 +90,12 @@ Compare [Subsurface Scattering (SSS)](../../wiki/surfaces/coatings.md#item-114) 
 
 **In short** — Draws many individual hairs so light can catch fine wisps around the head.
 
-![Strand Hair. Without — Solid hair shape. With — Fine strands at the edges.](../../comparisons/494.png)
+![Strand Hair GIF. Without on the left, with on the right.](../../comparisons/494.gif)
 
 <!-- capture 494 -->
-*Illustration* · [Play example 494](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 494](../../game/README.md#play-a-comparison) · [Scene code](../../game/rig.gd)
+
+The scarf or hair uses constrained chains of moving points.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#strand-hair) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -98,10 +106,12 @@ Compare [Subsurface Scattering (SSS)](../../wiki/surfaces/coatings.md#item-114) 
 
 **In short** — Lets fabric fold, flap and catch on things as the character moves.
 
-![Cloth Simulation. Without — A stiff cape. With — Cloth bends in the air.](../../comparisons/492.png)
+![Cloth Simulation GIF. Without on the left, with on the right.](../../comparisons/492.gif)
 
 <!-- capture 492 -->
-*Illustration* · [Play example 492](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 492](../../game/README.md#play-a-comparison) · [Scene code](../../game/rig.gd)
+
+The scarf or hair uses constrained chains of moving points.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#cloth-simulation) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -112,10 +122,12 @@ Compare [Subsurface Scattering (SSS)](../../wiki/surfaces/coatings.md#item-114) 
 
 **In short** — Adds movement caused by another motion, like a backpack bouncing as someone runs.
 
-![Secondary Motion. Without — Backpack stays fixed. With — Backpack swings with the step.](../../comparisons/499.png)
+![Secondary Motion GIF. Without on the left, with on the right.](../../comparisons/499.gif)
 
 <!-- capture 499 -->
-*Illustration* · [Play example 499](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 499](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+
+Watch the limbs and scarf during the run and jump.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#secondary-motion) &nbsp; · &nbsp; [↑ Top](#on-this-page)

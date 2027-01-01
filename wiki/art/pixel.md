@@ -14,10 +14,12 @@
 
 **In short** — Use flat pictures for characters, scenery or effects. Swapping pictures creates animation.
 
-![Sprites. Without — Simple position marker. With — A character picture.](../../comparisons/301.png)
+![Sprites screenshot. Without on the left, with on the right.](../../comparisons/301.png)
 
 <!-- capture 301 -->
-*Illustration* · [Play example 301](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 301](../../game/README.md#play-a-comparison) · [Scene code](../../game/pixels.gd)
+
+Look at the courier, tiles and interface.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -28,10 +30,12 @@
 
 **In short** — Build a level from repeated picture tiles, like making a town from squares of road, grass and roof.
 
-![Tilemaps. Without — Blank grid. With — Repeated landscape tiles.](../../comparisons/302.png)
+![Tilemaps screenshot. Without on the left, with on the right.](../../comparisons/302.png)
 
 <!-- capture 302 -->
-*Illustration* · [Play example 302](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 302](../../game/README.md#play-a-comparison) · [Scene code](../../game/pixels.gd)
+
+Look at the courier, tiles and interface.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -42,10 +46,12 @@
 
 **In short** — Choose the right tile edges and corners automatically as you paint a river or path.
 
-![Autotiling / terrain sets. Without — Disconnected path pieces. With — Connect neighboring tiles.](../../comparisons/303.png)
+![Autotiling / terrain sets screenshot. Without on the left, with on the right.](../../comparisons/303.png)
 
 <!-- capture 303 -->
-*Illustration* · [Play example 303](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 303](../../game/README.md#play-a-comparison) · [Scene code](../../game/pixels.gd)
+
+Look at the courier, tiles and interface.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -56,10 +62,12 @@
 
 **In short** — Moves distant background layers more slowly than nearby ones to make a flat scene feel deep.
 
-![Parallax scrolling. Without — Layers move the same distance. With — Distant hills move less.](../../comparisons/304.png)
+![Parallax scrolling GIF. Without on the left, with on the right.](../../comparisons/304.gif)
 
 <!-- capture 304 -->
-*Illustration* · [Play example 304](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 304](../../game/README.md#play-a-comparison) · [Scene code](../../game/pixels.gd)
+
+Follow the tiny boots and distant mountain edges during the run.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -70,10 +78,12 @@
 
 **In short** — Enlarge pixels by whole numbers and align art to the grid to prevent uneven pixel widths and crawling edges.
 
-![Integer scaling and pixel snapping. Without — Soft, uneven pixels. With — Crisp pixel grid.](../../comparisons/305.png)
+![Integer scaling and pixel snapping GIF. Without on the left, with on the right.](../../comparisons/305.gif)
 
 <!-- capture 305 -->
-*Illustration* · [Play example 305](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 305](../../game/README.md#play-a-comparison) · [Scene code](../../game/pixels.gd)
+
+Follow the tiny boots and distant mountain edges during the run.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -112,10 +122,12 @@
 
 **In short** — Changes a small color table to turn the same sprite into different teams, outfits or seasons.
 
-![Palette swapping. Without — Red outfit. With — A different color palette.](../../comparisons/308.png)
+![Palette swapping screenshot. Without on the left, with on the right.](../../comparisons/308.png)
 
 <!-- capture 308 -->
-*Illustration* · [Play example 308](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 308](../../game/README.md#play-a-comparison) · [Scene code](../../game/pixels.gd)
+
+Look at the courier, tiles and interface.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -140,10 +152,12 @@
 
 **In short** — Stretches the middle and sides of a panel while keeping its corners the same shape.
 
-![Nine-slice scaling. Without — Corners stretch with the button. With — Corners keep their shape.](../../comparisons/312.png)
+![Nine-slice scaling screenshot. Without on the left, with on the right.](../../comparisons/312.png)
 
 <!-- capture 312 -->
-*Illustration* · [Play example 312](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 312](../../game/README.md#play-a-comparison) · [Scene code](../../game/pixels.gd)
+
+Look at the courier, tiles and interface.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)

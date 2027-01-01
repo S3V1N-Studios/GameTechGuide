@@ -56,10 +56,12 @@ Compare [Ray-Traced Shadows](../../wiki/lighting/blockers.md#item-53) · [RT Sha
 
 **In short** — Follow lines from a surface toward a light to see what gets in the way.
 
-![Ray-Traced Shadows. Without — No rays toward the sun. With — Trees interrupt sunlight.](../../comparisons/053.png)
+![Ray-Traced Shadows GIF. Without on the left, with on the right.](../../comparisons/053.gif)
 
 <!-- capture 053 -->
-*Illustration* · [Play example 53](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 53](../../game/README.md#play-a-comparison) · [Scene code](../../game/trace.gd)
+
+Watch light move across the spheres. A custom GPU shader intersects rays with geometry.
 <!-- /capture -->
 
 Compare [RT Shadows](../../wiki/lighting/rays.md#item-85) · [Shadow Maps](../../wiki/lighting/shadows.md#item-43) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#ray-traced-shadows) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -70,10 +72,12 @@ Compare [RT Shadows](../../wiki/lighting/rays.md#item-85) · [Shadow Maps](../..
 
 **In short** — Darken moving patches of the landscape as clouds pass in front of the sun.
 
-![Cloud Shadows. Without — Even light on the ground. With — Clouds darken the hillside.](../../comparisons/054.png)
+![Cloud Shadows GIF. Without on the left, with on the right.](../../comparisons/054.gif)
 
 <!-- capture 054 -->
-*Illustration* · [Play example 54](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 54](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Moving cloud geometry casts real shadows across the pier.
 <!-- /capture -->
 
 Compare [Cloud Shadow Projection](../../wiki/lighting/blockers.md#item-176) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#cloud-shadows) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -84,10 +88,12 @@ Compare [Cloud Shadow Projection](../../wiki/lighting/blockers.md#item-176) &nbs
 
 **In short** — Projects the cloud pattern onto the landscape to make the moving shade called cloud shadows.
 
-![Cloud Shadow Projection. Without — Even ground brightness. With — Cloud shapes cast shade.](../../comparisons/176.png)
+![Cloud Shadow Projection GIF. Without on the left, with on the right.](../../comparisons/176.gif)
 
 <!-- capture 176 -->
-*Illustration* · [Play example 176](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 176](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+
+Moving cloud geometry casts real shadows across the pier.
 <!-- /capture -->
 
 Compare [Cloud Shadows](../../wiki/lighting/blockers.md#item-54) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#cloud-shadow-projection) &nbsp; · &nbsp; [↑ Top](#on-this-page)

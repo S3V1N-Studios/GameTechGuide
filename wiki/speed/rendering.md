@@ -42,10 +42,12 @@
 
 **In short** — Builds short lists of nearby lights before drawing objects, making forward rendering practical with more lights.
 
-![Forward+. Without — Every lamp checked. With — A short list per tile.](../../comparisons/252.png)
+![Forward+ screenshot. Without on the left, with on the right.](../../comparisons/252.png)
 
 <!-- capture 252 -->
-*Illustration* · [Play example 252](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 252](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+The right side shows the engine’s clustered light debug view.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)

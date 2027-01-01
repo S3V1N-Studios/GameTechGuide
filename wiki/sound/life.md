@@ -14,10 +14,12 @@
 
 **In short** — Combine background sounds like wind, distant voices and insects to give a place a sense of life.
 
-![Ambient Soundscapes. Without — One background loop. With — Layers from different directions.](../../comparisons/577.png)
+![Ambient Soundscapes GIF. Without on the left, with on the right.](../../comparisons/577.gif)
 
 <!-- capture 577 -->
-*Illustration* · [Play example 577](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 577](../../game/README.md#play-a-comparison) · [Scene code](../../game/sound.gd)
+
+Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=audio#ambient-soundscapes) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -42,10 +44,12 @@
 
 **In short** — Recreate everyday movement sounds like clothes rustling or keys jingling, often by recording real props.
 
-![Foley Sound Effects. Without — Movement with no detail. With — Cloth follows each step.](../../comparisons/578.png)
+![Foley Sound Effects GIF. Without on the left, with on the right.](../../comparisons/578.gif)
 
 <!-- capture 578 -->
-*Illustration* · [Play example 578](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 578](../../game/README.md#play-a-comparison) · [Scene code](../../game/sound.gd)
+
+Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=audio#foley-sound-effects) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -56,10 +60,12 @@
 
 **In short** — Checks what’s under each foot to choose a crunch, splash or tap.
 
-![Footstep Surface Detection. Without — Same tap on every surface. With — Choose by surface underfoot.](../../comparisons/575.png)
+![Footstep Surface Detection GIF. Without on the left, with on the right.](../../comparisons/575.gif)
 
 <!-- capture 575 -->
-*Illustration* · [Play example 575](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 575](../../game/README.md#play-a-comparison) · [Scene code](../../game/sound.gd)
+
+Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
 <!-- /capture -->
 
 Compare [Sound variations / round robin](../../wiki/sound/life.md#item-418) · [Foley Sound Effects](../../wiki/sound/life.md#item-578) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=audio#footstep-surface-detection) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -70,10 +76,12 @@ Compare [Sound variations / round robin](../../wiki/sound/life.md#item-418) · [
 
 **In short** — Picks different recordings of the same action so ten footsteps don’t sound like the same tap repeated.
 
-![Sound variations / round robin. Without — Exactly the same tap repeats. With — Alternate recordings add variety.](../../comparisons/418.png)
+![Sound variations / round robin GIF. Without on the left, with on the right.](../../comparisons/418.gif)
 
 <!-- capture 418 -->
-*Illustration* · [Play example 418](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 418](../../game/README.md#play-a-comparison) · [Scene code](../../game/sound.gd)
+
+Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
 <!-- /capture -->
 
 [↑ Top](#on-this-page)
@@ -84,10 +92,12 @@ Compare [Sound variations / round robin](../../wiki/sound/life.md#item-418) · [
 
 **In short** — Makes or changes sounds using rules, like an engine note that follows the motor’s speed.
 
-![Procedural Audio. Without — One unchanging engine sound. With — Engine sound follows speed.](../../comparisons/572.png)
+![Procedural Audio GIF. Without on the left, with on the right.](../../comparisons/572.gif)
 
 <!-- capture 572 -->
-*Illustration* · [Play example 572](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 572](../../game/README.md#play-a-comparison) · [Scene code](../../game/sound.gd)
+
+Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=audio#procedural-audio) &nbsp; · &nbsp; [↑ Top](#on-this-page)
@@ -112,10 +122,12 @@ Compare [Sound variations / round robin](../../wiki/sound/life.md#item-418) · [
 
 **In short** — Adds a low thump you can feel. LFE is a separate channel for low-frequency effects.
 
-![Sub-Bass / LFE Impact. Without — Thin impact. With — Strong low-end thump.](../../comparisons/582.png)
+![Sub-Bass / LFE Impact GIF. Without on the left, with on the right.](../../comparisons/582.gif)
 
 <!-- capture 582 -->
-*Illustration* · [Play example 582](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 582](../../game/README.md#play-a-comparison) · [Scene code](../../game/sound.gd)
+
+Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=audio#sub-bass-lfe-impact) &nbsp; · &nbsp; [↑ Top](#on-this-page)

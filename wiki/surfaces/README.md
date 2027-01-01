@@ -18,10 +18,12 @@ Everything looks plastic, blurry, repetitive or too clean. Pick the closest matc
 
 [Normal Maps](../../wiki/surfaces/depth.md#item-97) — Change how light hits each spot to fake bumps without adding triangles or changing the outline.
 
-![Normal Maps. Without — Flat bricks. With — Light catches raised edges.](../../comparisons/097.png)
+![Normal Maps screenshot. Without on the left, with on the right.](../../comparisons/097.png)
 
 <!-- capture 097 -->
-*Illustration* · [Play example 97](../../game/README.md#play-a-comparison)
+**Game capture** · [Replay 97](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+
+Look at the surface of the central sphere.
 <!-- /capture -->
 
 ## All options
