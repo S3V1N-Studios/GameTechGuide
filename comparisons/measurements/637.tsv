@@ -1,0 +1,7 @@
+case	statistic	metric	unit	A	B
+637	value	Lateral returns	count	0	4
+637	value	Loudness	LUFS	-22.1	-22.1
+637	value	True peak	dBTP	-3.0	-3.1
+637	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+637	device	Gain	-	matched	matched
+637	file	Audio	sha256	7d6026785a2dbe816ab555d9aafb65e6ea7712331264a74ce5ca6922ef9a5eeb	fc1449982204a39dd6672ee912ccef6ac3a13a1a64e3f40209aa1f53104036d7

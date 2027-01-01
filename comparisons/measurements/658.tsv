@@ -1,0 +1,7 @@
+case	statistic	metric	unit	A	B
+658	value	Extra cues	count	0	11
+658	value	Loudness	LUFS	-22.2	-21.6
+658	value	True peak	dBTP	-3.0	-3.0
+658	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+658	device	Gain	-	linked	linked
+658	file	Audio	sha256	518d071e80ffada7d47d1ae65697fb33062eda888d0272e75745cde1b66ac8b6	8c2397bc92e35a38f37540f62ffbcde31a63bbf01fdbdb4444bc6a0ef2c16216

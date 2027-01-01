@@ -1,0 +1,3 @@
+side	seed	laps	voices	blocks	median_us	p99_us	max_us	over_budget	mean_voices	mean_rays	median_edit_us	working_bytes	cpu
+all	73	2	64	4800	186.046	1305.021	11855.491	0	64	64	0.417	4112640	Intel(R) Core(TM) Ultra 5 245KF
+culled	73	2	64	4800	49.616	172.233	8064.568	0	18.7658333333	18.7658333333	0.767	4112640	Intel(R) Core(TM) Ultra 5 245KF

@@ -1,0 +1,7 @@
+case	statistic	metric	unit	A	B
+666	value	Dominant habitats	count	1	3
+666	value	Loudness	LUFS	-22.3	-20.0
+666	value	True peak	dBTP	-12.9	-7.8
+666	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+666	device	Gain	-	linked	linked
+666	file	Audio	sha256	8e7d10c0c0f3a4b85c67c844a369e310791218e898724c517cc24bdd4e9133d8	7ce2d60e91c891e3a6feff48e44a8e65f84a222e369f04f2edd23b4c5083cf5f

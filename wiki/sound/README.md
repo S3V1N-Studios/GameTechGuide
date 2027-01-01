@@ -2,6 +2,8 @@
 
 # Audio and music
 
+[Explore 56 more first-person voxel sound tests](../acoustics/README.md) or [try the audio benchmark](../../game/README.md#first-person-audio-benchmark).
+
 Sounds feel flat, footsteps repeat or dialogue gets buried. Pick the closest match below.
 
 | I want to… | Try first | Format | Options |

@@ -1,0 +1,8 @@
+case	statistic	metric	unit	A	B
+641	value	Treble energy	%	18.8599558960173	0.960591441220854
+641	value	Treble band loss	dB	0	45
+641	value	Loudness	LUFS	-23.9	-23.9
+641	value	True peak	dBTP	-4.0	-3.0
+641	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+641	device	Gain	-	matched	matched
+641	file	Audio	sha256	9f15ce3686ade6a481246c83eb13c00bd2ef954c431c37e22bc06781c6a2b2a4	07571dab9d95aa9c7213c5a2496de18c25c55969538419b10d54652044657122

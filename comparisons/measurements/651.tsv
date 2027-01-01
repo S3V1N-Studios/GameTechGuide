@@ -1,0 +1,7 @@
+case	statistic	metric	unit	A	B
+651	value	Hit level span	dB	0	15.9371856557784
+651	value	Loudness	LUFS	-29.7	-24.2
+651	value	True peak	dBTP	-12.0	-3.0
+651	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+651	device	Gain	-	linked	linked
+651	file	Audio	sha256	f9c869a5d222080cac8fbf7fa023d0382573f583757c45b2231f9a3976b0b341	6032522a0f4c264abf7207e7a56ab1139bf91f05bbaecc43560cb0d1a05cc858

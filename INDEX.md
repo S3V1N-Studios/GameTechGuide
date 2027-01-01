@@ -2,7 +2,7 @@
 
 # A–Z of game technology
 
-Search for a name, an ID such as **#520**, or a phrase below with **Ctrl+F** or **⌘F**. Each of the 623 names opens its comparison.
+Search for a name, an ID such as **#520**, or a phrase below with **Ctrl+F** or **⌘F**. Each of the 679 names opens its comparison.
 
 [Jump to the letters](#letters) · [Related names](#related-names)
 
@@ -89,6 +89,13 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | [Make blocks, water and grass look natural](wiki/voxel/materials.md) | [Vary the color of each brick](wiki/voxel/materials.md#item-602) · [Keep stonework at block scale](wiki/voxel/materials.md#item-606) · [Connect flowing water](wiki/voxel/materials.md#item-607) |
 | [Shape smooth caves and sharp ridges](wiki/voxel/surfaces.md) | [Round off a rocky arch](wiki/voxel/surfaces.md#item-608) · [Keep a square gateway sharp](wiki/voxel/surfaces.md#item-609) · [Join two terrain resolutions](wiki/voxel/surfaces.md#item-610) |
 | [Find what limits the frame rate](wiki/voxel/hardware.md) | [Find the bottleneck](wiki/voxel/hardware.md#item-623) · [Time the graphics chip](wiki/voxel/hardware.md#item-616) · [Adapt quality to a budget](wiki/voxel/hardware.md#item-617) |
+| [Follow sound through a changing world](wiki/acoustics/paths.md) | [Dynamic acoustic geometry](wiki/acoustics/paths.md#item-625) · [Portal-based directional audio](wiki/acoustics/paths.md#item-630) · [Speed-of-sound simulation](wiki/acoustics/paths.md#item-633) |
+| [Hear the size and shape of a space](wiki/acoustics/echoes.md) | [Ray-traced audio reflections](wiki/acoustics/echoes.md#item-634) · [Dynamic reverberation decay](wiki/acoustics/echoes.md#item-638) · [Outdoor canyon echoes](wiki/acoustics/echoes.md#item-640) |
+| [Locate sounds around your head](wiki/acoustics/spatial.md) | [Vertical sound localization](wiki/acoustics/spatial.md#item-643) · [Near-field spatial audio](wiki/acoustics/spatial.md#item-645) · [Surround and spatial output modes](wiki/acoustics/spatial.md#item-649) |
+| [Make building and breaking sound physical](wiki/acoustics/impacts.md) | [Progressive destruction audio](wiki/acoustics/impacts.md#item-652) · [Debris impact simulation](wiki/acoustics/impacts.md#item-656) · [Structural stress sounds](wiki/acoustics/impacts.md#item-659) |
+| [Hear weight and movement in first person](wiki/acoustics/motion.md) | [Layered procedural footsteps](wiki/acoustics/motion.md#item-660) · [Gait-dependent movement audio](wiki/acoustics/motion.md#item-662) · [Physics-based landing sounds](wiki/acoustics/motion.md#item-665) |
+| [Build a responsive outdoor soundscape](wiki/acoustics/nature.md) | [Material-specific rainfall](wiki/acoustics/nature.md#item-668) · [Wind interaction with geometry](wiki/acoustics/nature.md#item-669) · [Underwater acoustics](wiki/acoustics/nature.md#item-671) |
+| [Keep important cues clear under load](wiki/acoustics/mix.md) | [Incremental acoustic chunk updates](wiki/acoustics/mix.md#item-676) · [Asynchronous acoustic simulation](wiki/acoustics/mix.md#item-675) · [Audio emitter clustering](wiki/acoustics/mix.md#item-677) |
 
 ## Related names
 
@@ -114,7 +121,9 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 
 | ID | Name | What it does |
 | --- | --- | --- |
+| #632 | [Acoustic path smoothing](wiki/acoustics/paths.md#item-632) | Gradually updating the direction of a sound can soften the jump when a different path becomes shorter. |
 | #617 | [Adaptive quality scaling](wiki/voxel/hardware.md#item-617) | Adaptive quality uses recent rendering time to choose how much detail to calculate. Fewer rays can leave steps along shadow edges. |
+| #641 | [Air absorption](wiki/acoustics/echoes.md#item-641) | Air absorbs sound in transit, often taking more brightness out of distant sounds than bass. |
 | #619 | [Alpha-coverage-preserving mipmaps](wiki/voxel/materials.md#item-619) | A mipmap is a smaller copy of a texture. Rescaling its opacity values helps the same fraction of the texture pass the visibility test. |
 | #371 | [A* pathfinding](wiki/logic/routes.md#item-371) | A* compares routes by adding the cost so far to an estimate of the cost left to reach the goal. It explores the lowest total first. |
 | #358 | [Acceleration and braking curves](wiki/movement/timing.md#item-358) | Control how quickly movement starts, reaches full speed and stops, changing whether a character feels nimble or heavy. |
@@ -144,11 +153,14 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #330 | [Asset cooking](wiki/speed/storage.md#item-330) | Prepares art, sound and models for the target device when the game is built, saving conversion work when it loads. |
 | #410 | [Assist mode](wiki/play/access.md#item-410) | Lets players change specific challenges like timing windows, game speed or damage taken. |
 | #229 | [Async Compute](wiki/speed/hardware.md#item-229) | Runs calculations alongside drawing when the graphics chip has room and neither job needs the other’s results. |
+| #675 | [Asynchronous acoustic simulation](wiki/acoustics/mix.md#item-675) | Another thread can compute the next acoustic response while the sound thread plays the current one. |
 | #587 | [Asynchronous chunk generation](wiki/voxel/updates.md#item-587) | Asynchronous generation lets another thread prepare terrain while the game continues other work. |
 | #327 | [Asynchronous loading](wiki/speed/loading.md#item-327) | Reads assets in the background so opening a door doesn’t have to freeze the game. |
 | #423 | [Audio buffer size](wiki/sound/playback.md#item-423) | Controls how much sound is prepared ahead of time. Smaller buffers reduce delay but leave less room for a slow update. |
 | #415 | [Audio buses / submixes](wiki/sound/mix.md#item-415) | Route groups of sounds through shared controls so players can adjust voices, effects and music separately. |
+| #677 | [Audio emitter clustering](wiki/acoustics/mix.md#item-677) | Clustering combines nearby sounds before spatial processing, trading precise placement for fewer calculations. |
 | #422 | [Audio event middleware (FMOD Studio, Wwise)](wiki/sound/playback.md#item-422) | Lets sound designers build reactions and mixes that game code can trigger with an event like opening a door. |
+| #674 | [Audio level of detail](wiki/acoustics/mix.md#item-674) | An audio engine can spend less processing time on distant sounds and preserve nearby detail. |
 | #421 | [Audio streaming](wiki/sound/playback.md#item-421) | Reads long sounds in small pieces as they play to save memory. |
 | #444 | [Auto-Exposure / Eye Adaptation](wiki/picture/brightness.md#item-444) | Gradually adjusts the camera’s brightness as the lighting changes, like your eyes adapting when a light comes on. |
 | #303 | [Autotiling / terrain sets](wiki/art/pixel.md#item-303) | Choose the right tile edges and corners automatically as you paint a river or path. |
@@ -227,7 +239,10 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #554 | [Composition](wiki/world/layout.md#item-554) | Arranges the view so the important object catches the eye first. |
 | #241 | [Compute shader](wiki/speed/hardware.md#item-241) | A program that runs calculations on the graphics chip. It can update many dust particles at once. |
 | #604 | [Connected block textures](wiki/voxel/materials.md#item-604) | Connected textures choose which details to draw on a block by looking at the material of its neighbors. |
+| #639 | [Connected-room reverberation](wiki/acoustics/echoes.md#item-639) | Connected rooms share sound through an opening, so the room next door can extend a reverberant tail. |
+| #658 | [Construction and placement feedback](wiki/acoustics/impacts.md#item-658) | Confirms that a newly placed block has settled or fastened into position. |
 | #49 | [Contact Shadows](wiki/lighting/contact.md#item-49) | Add tiny shadows where objects almost touch, like the line under a boot. |
+| #672 | [Context-aware sound prioritization](wiki/acoustics/mix.md#item-672) | The mixer uses what is happening in the game to decide which sounds need the player's attention. |
 | #402 | [Context-sensitive prompts](wiki/play/interface.md#item-402) | Show the action available right now and the actual button assigned to it. |
 | #348 | [Continuous collision detection (CCD)](wiki/movement/collision.md#item-348) | Checks the path between positions so a fast ball is less likely to pass through a thin wall. |
 | #297 | [Contrast Adaptive Sharpening (CAS)](wiki/picture/upscaling.md#item-297) | Adjusts sharpening to the nearby detail so soft parts gain definition without pushing every edge equally hard. |
@@ -249,6 +264,7 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #337 | [Data-oriented design](wiki/speed/organizing.md#item-337) | Keeps things that are processed together close in memory so the processor spends less time waiting for data. |
 | #7 | [DDGI (Dynamic Diffuse Global Illumination)](wiki/lighting/indirect.md#item-7) | Uses points around a room to track light bouncing off nearby surfaces. Each point checks many directions as the lighting changes. |
 | #513 | [Debris](wiki/movement/physics.md#item-513) | Adds loose pieces left by breakage, like chips skittering across a floor. |
+| #656 | [Debris impact simulation](wiki/acoustics/impacts.md#item-656) | Plays a sound when a falling piece of debris hits the ground, with quieter taps as it settles. |
 | #127 | [Decals](wiki/surfaces/markings.md#item-127) | Stamp markings onto existing surfaces, like a single warning emblem that spans two doors. |
 | #128 | [Deferred Decals](wiki/surfaces/markings.md#item-128) | Add stamps to stored surface information before lighting, so a mark can change shine as well as color. |
 | #251 | [Deferred shading and G-buffer](wiki/speed/rendering.md#item-251) | Stores the color, surface direction and depth of visible points in images called the G-buffer. A later step uses those images to calculate lighting. |
@@ -267,6 +283,7 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #579 | [Diegetic vs Non-Diegetic Sound](wiki/sound/life.md#item-579) | Diegetic sound comes from inside the game world, like an alert on a radio. Non-diegetic sound goes straight to the player, like a warning from the interface. |
 | #271 | [Diffuse reflection](wiki/surfaces/finish.md#item-271) | Scatters light in many directions, so the broad patch of color on a matte surface stays visible as you move. |
 | #372 | [Dijkstra’s algorithm](wiki/logic/routes.md#item-372) | Dijkstra’s algorithm explores locations in order of travel cost from the start. When sand is hard to cross, a longer route around it can cost less. |
+| #637 | [Directional early reflections](wiki/acoustics/echoes.md#item-637) | Early reflections carry directional cues from nearby surfaces before the many later bounces blend together. |
 | #601 | [Directional voxel skylighting](wiki/voxel/lighting.md#item-601) | Directional skylighting tracks which directions have an unobstructed path to the sky. Blending these values makes shade depend on the angle of incoming light. |
 | #270 | [Direct lighting](wiki/lighting/lamps.md#item-270) | Comes straight from a source to a surface. A divider blocks direct light from a lamp on the other side. |
 | #22 | [Directional Light](wiki/lighting/lamps.md#item-22) | Sends parallel light across the whole world, like a distant sun. |
@@ -288,10 +305,15 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #228 | [Draw Call Batching](wiki/speed/rendering.md#item-228) | Groups objects into fewer drawing requests so the main processor can spend less time sending instructions to the graphics chip. |
 | #609 | [Dual contouring](wiki/voxel/surfaces.md#item-609) | Dual contouring estimates the direction of the surface at each edge crossing. A quadratic error function finds a vertex close to all those local planes. |
 | #183 | [Dust / Haze](wiki/world/fog.md#item-183) | Makes air visible by scattering light, softening the view across a dusty road. |
+| #625 | [Dynamic acoustic geometry](wiki/acoustics/paths.md#item-625) | Rechecking a sound path after digging or building lets a new opening reveal the space beyond. |
+| #664 | [Dynamic breathing and exertion](wiki/acoustics/motion.md#item-664) | Synthesizes air passing through the throat and mouth as activity, stamina and injury change. |
 | #539 | [Dynamic Difficulty Adjustment (DDA)](wiki/play/challenge.md#item-539) | Adjusts the challenge based on how the player is doing, like offering a shield after repeated losses. |
 | #574 | [Dynamic Mixing](wiki/sound/mix.md#item-574) | Adjusts the balance of sounds as the action changes, like quieting the wind near a warning bell. |
 | #416 | [Dynamic range compression / night mode](wiki/sound/mix.md#item-416) | Reduces the gap between quiet and loud sounds so dialogue stays audible without explosions getting too loud. |
 | #224 | [Dynamic Resolution](wiki/picture/upscaling.md#item-224) | Lowers the resolution of the scene when drawing takes too long and raises it again when time allows. Menus and counters can stay sharp. |
+| #638 | [Dynamic reverberation decay](wiki/acoustics/echoes.md#item-638) | Reverberation decay controls how fast a room falls quiet after the original sound stops. |
+| #635 | [Dynamic room-size detection](wiki/acoustics/echoes.md#item-635) | Room-size detection uses the space around the listener to estimate how far sound travels between reflections. |
+| #670 | [Dynamic wildlife sound systems](wiki/acoustics/nature.md#item-670) | Wildlife can respond to habitat, time of day and disturbances near each animal. |
 
 [↑ A–Z](#letters)
 
@@ -311,6 +333,7 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #553 | [Environmental Storytelling](wiki/world/building.md#item-553) | Lets players piece together an event from clues in the scene, like a broken crate and a trail of spilled fruit. |
 | #445 | [EV100 Exposure](wiki/picture/brightness.md#item-445) | Describes camera exposure at ISO 100. Lowering the value by one stop, for example from EV10 to EV9, doubles the light captured. |
 | #170 | [Exponential Height Fog](wiki/world/fog.md#item-170) | Reduces fog density by the same fraction for each equal rise in height. The biggest change happens near the ground. |
+| #647 | [Extended sound sources](wiki/acoustics/spatial.md#item-647) | A large sound source can occupy many positions at once, like water falling along a cliff. |
 | #430 | [Extrapolation](wiki/logic/lag.md#item-430) | Guesses where another player will be based on recent motion. A sudden turn can make the guess wrong. |
 | #497 | [Eye Shading](wiki/movement/personality.md#item-497) | Models how light reflects from the eye’s curved, moist surface, creating a moving glint. |
 
@@ -324,6 +347,7 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #185 | [FFT Ocean](wiki/world/water.md#item-185) | A fast Fourier transform turns a mix of waves of different sizes and directions into a map of the ocean’s height. |
 | #456 | [Film Grain](wiki/picture/color.md#item-456) | Adds fine moving speckles for a film texture. It can make small details harder to read. |
 | #440 | [Filmic Tone Curve](wiki/picture/brightness.md#item-440) | Gradually compresses bright and dark extremes for a softer, film-like picture. |
+| #646 | [First-person and third-person sound perspectives](wiki/acoustics/spatial.md#item-646) | A first-person mix can add close hand and body sounds that another player would barely hear. |
 | #343 | [Fixed timestep](wiki/movement/timing.md#item-343) | Each physics update advances the game by the same amount of time. This makes motion and bounces more consistent when the time between displayed frames varies. |
 | #504 | [Flipbook Textures](wiki/art/effects.md#item-504) | Animate an effect by showing pictures from a single sheet in order, like a flash turning into a smoke ring. |
 | #340 | [Floating origin / origin rebasing](wiki/speed/loading.md#item-340) | Recenters coordinates near the player so small movements stay accurate far from the starting point. |
@@ -352,6 +376,7 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #315 | [Frame pacing](wiki/speed/measure.md#item-315) | Frame pacing describes the gaps in time between displayed frames. Uneven gaps can make motion look jerky even when the average frame rate is high. |
 | #317 | [Frame rate cap / FPS limiter](wiki/speed/display.md#item-317) | Sets a top speed for drawing frames, which can leave spare processing power and reduce heat. |
 | #316 | [Frame-time graph and 99th percentile](wiki/speed/measure.md#item-316) | A graph shows individual slow frames. At the 99th percentile, about 1 frame in 100 takes longer. |
+| #673 | [Frequency-selective ducking](wiki/acoustics/mix.md#item-673) | Ducking can leave space for a warning by lowering only the part of a competing sound that masks it. |
 | #76 | [Fresnel](wiki/lighting/mirrors.md#item-76) | Makes many surfaces more reflective at shallow angles. Look straight down into water, then across it. |
 | #354 | [Friction and restitution](wiki/movement/physics.md#item-354) | Friction resists sliding along a surface. Restitution controls how strongly objects bounce apart after a collision. |
 | #172 | [Froxel Fog](wiki/world/fog.md#item-172) | Cuts the space in front of the camera into little 3D cells so the game can light fog in patches. |
@@ -366,6 +391,7 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 
 | ID | Name | What it does |
 | --- | --- | --- |
+| #662 | [Gait-dependent movement audio](wiki/acoustics/motion.md#item-662) | Changes step timing, pressure and the roll from heel to toe as a player changes pace. |
 | #395 | [Geometry clipmaps](wiki/world/terrain.md#item-395) | Keep detailed terrain near the camera and use coarser rings farther away as the player moves. |
 | #186 | [Gerstner Waves](wiki/world/water.md#item-186) | Move points on the water in loops to create rolling waves with sharper crests. |
 | #120 | [GGX / Microfacet BRDF](wiki/surfaces/finish.md#item-120) | Models a surface as many tiny mirrors. GGX describes their tilts, which control the shape of the shine. |
@@ -405,6 +431,8 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #298 | [HDR display output (HDR10, scRGB)](wiki/picture/brightness.md#item-298) | Sends a wider brightness range to a compatible screen so a bright sky can really outshine the room beneath it. |
 | #437 | [HDR Rendering](wiki/picture/brightness.md#item-437) | Keeps a wide range of brightness inside the game, so a lamp can stay much brighter than a white wall. |
 | #20 | [HDRI Environment Lighting](wiki/surfaces/finish.md#item-20) | Uses a panorama that preserves differences in brightness even where the picture looks white. A bright window can still cast strong light into a room. |
+| #648 | [Head-orientation tracking](wiki/acoustics/spatial.md#item-648) | As you turn your head, spatial audio updates the direction of a stationary source relative to your ears. |
+| #679 | [Hearing accessibility and output calibration](wiki/acoustics/mix.md#item-679) | Mono playback, separate category levels and channel trims can help players catch cues even if they listen on one side. |
 | #184 | [Heat Shimmer](wiki/world/fog.md#item-184) | Hot air bends light unevenly, making straight lines appear to ripple above a hot surface such as a grate. |
 | #169 | [Height Fog](wiki/world/fog.md#item-169) | Ties fog thickness to altitude so valley floors can fill with mist while hilltops stay clear. |
 | #100 | [Height Maps](wiki/surfaces/depth.md#item-100) | Store high and low spots as shades of gray, like a tiny terrain map for a brick wall. |
@@ -419,6 +447,7 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #533 | [Hitboxes & Hurtboxes](wiki/play/combat.md#item-533) | A hitbox marks the reach of an attack. The attack can deal damage where it overlaps a target’s vulnerable area, called a hurtbox. |
 | #139 | [HLOD (Hierarchical LOD)](wiki/speed/distance.md#item-139) | Replaces a distant group of objects with one simpler model, like a fleet of boats seen from shore. |
 | #401 | [Hold / toggle options](wiki/play/input.md#item-401) | Choose whether to hold a button to run or tap once to start and again to stop. |
+| #655 | [Hollow versus solid resonance](wiki/acoustics/impacts.md#item-655) | Models how a thin shell and the air inside it ring after an impact. |
 | #65 | [Horizon-Based Occlusion](wiki/lighting/contact.md#item-65) | Looks for the highest obstacle in each direction, like checking how much sky a ring of mountains hides. |
 | #567 | [HRTF](wiki/sound/position.md#item-567) | A head-related transfer function mimics how your head and ears shape sound, helping you locate it over headphones. |
 | #73 | [Hybrid Reflections (SSR + RT Fallback)](wiki/lighting/mirrors.md#item-73) | Look for a reflection in the current picture first. Trace rays through the 3D scene to fill in missing parts. |
@@ -435,9 +464,11 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #479 | [IK (Inverse Kinematics)](wiki/movement/feet.md#item-479) | Works backward from a target to find how the joints should bend. A moving ring can guide the hand while the shoulder and elbow adjust. |
 | #19 | [Image-Based Lighting (IBL)](wiki/surfaces/finish.md#item-19) | Uses a picture of the surroundings to light objects and give them matching reflections. |
 | #514 | [Impact Effects](wiki/art/impact.md#item-514) | Match a collision to a visible reaction, like sparks on metal and splinters on wood. |
+| #651 | [Impact energy scaling](wiki/acoustics/impacts.md#item-651) | Uses an object’s mass and speed to control how forceful an impact sounds. |
 | #471 | [Impact Frames](wiki/art/impact.md#item-471) | A specially drawn pose at the instant of contact can make a blow look stronger. |
 | #92 | [Importance Sampling](wiki/lighting/noise.md#item-92) | Aims more rays where they are likely to find light, such as a small bright window in a dark room. |
 | #146 | [Impostors](wiki/speed/distance.md#item-146) | Replace a distant 3D model with a picture of it. |
+| #676 | [Incremental acoustic chunk updates](wiki/acoustics/mix.md#item-676) | Store the way sound crosses small parts of a wall so that an edit only requires recomputing the parts it touches. |
 | #143 | [Indirect Draw](wiki/speed/rendering.md#item-143) | Lets the graphics chip read drawing instructions from memory, including how many birds to draw in a flock. The chip can also prepare those instructions itself. |
 | #366 | [Inertialization](wiki/movement/feet.md#item-366) | When animations switch, the game carries over the difference in pose and speed, then gradually reduces it. A moving wrist can finish its turn without a sudden jump. |
 | #521 | [Input Buffering](wiki/play/input.md#item-521) | Remembers a button pressed a little early, like a jump tapped just before landing. |
@@ -486,6 +517,7 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #212 | [Landscape Layers](wiki/world/plants.md#item-212) | Let artists paint or combine grass, dirt, rock and other surfaces across a landscape. |
 | #549 | [Landscape Sculpting](wiki/world/terrain.md#item-549) | Raises, lowers and smooths ground to form hills, riverbeds and valleys. |
 | #106 | [Layered Materials](wiki/surfaces/age.md#item-106) | Stack materials like paint over metal so a scratch can expose what’s underneath. |
+| #660 | [Layered procedural footsteps](wiki/acoustics/motion.md#item-660) | Builds each step from separate shoe, ground and loose particle sounds so each contact can vary. |
 | #555 | [Leading Lines](wiki/world/layout.md#item-555) | Use shapes like rails or riverbanks to guide the eye toward a destination. |
 | #204 | [Leaf Backlighting](wiki/world/plants.md#item-204) | Makes leaves glow when you look through them toward the sun. |
 | #457 | [Lens Distortion](wiki/picture/lens.md#item-457) | Bows straight lines outward or inward, as a wide-angle or other imperfect lens can do. |
@@ -520,6 +552,11 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #392 | [Marching cubes](wiki/world/terrain.md#item-392) | Checks the eight corners of each cube in a 3D grid. It builds triangles where the values cross a boundary, such as the wall between rock and air. |
 | #436 | [Matchmaking](wiki/logic/network.md#item-436) | Groups players using factors like skill, connection quality, party size and time spent waiting. |
 | #107 | [Material Blending](wiki/surfaces/age.md#item-107) | Mixes two surfaces across a boundary so grass can gradually give way to bare soil. |
+| #636 | [Material-based absorption](wiki/acoustics/echoes.md#item-636) | Absorption describes how much sound a surface removes from a reflection at different frequencies. |
+| #626 | [Material-based sound transmission](wiki/acoustics/paths.md#item-626) | The material between you and a sound source determines how much bass, middle and treble get through. |
+| #650 | [Material-pair collision sounds](wiki/acoustics/impacts.md#item-650) | Uses the material of each object in a collision to shape the sound they make together. |
+| #668 | [Material-specific rainfall](wiki/acoustics/nature.md#item-668) | A raindrop can excite a short rustle, a ringing panel or a bubble depending on what it strikes. |
+| #642 | [Measured binaural HRTF](wiki/acoustics/spatial.md#item-642) | A head-related transfer function describes how sound from a given direction changes on the way to each ear. |
 | #38 | [MegaLights-style Stochastic Lighting](wiki/lighting/many.md#item-38) | Spreads shadow checks for many lamps across nearby pixels, then combines their results to reduce speckles. |
 | #622 | [Memory bandwidth profiling](wiki/voxel/storage.md#item-622) | Effective bandwidth divides the data a task reads and writes by elapsed time. A smaller representation can reduce copy time even at similar throughput. |
 | #234 | [Memory Streaming](wiki/speed/loading.md#item-234) | Moves assets in and out of limited memory so nearby scenery has room for its high-detail versions. |
@@ -550,6 +587,7 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #293 | [Multi Frame Generation (MFG)](wiki/speed/display.md#item-293) | Inserts several estimated pictures between game-rendered ones. A low underlying frame rate can still feel sluggish. |
 | #13 | [Multi-Bounce Indirect Light](wiki/lighting/bounce.md#item-13) | Follows light through several bounces so daylight can reach farther down a hallway. |
 | #119 | [Multi-Scatter Energy Compensation](wiki/surfaces/finish.md#item-119) | Estimates the extra light that bounces between tiny bumps before reaching your eye. This keeps rough metal from looking too dark. |
+| #631 | [Multiple propagation paths](wiki/acoustics/paths.md#item-631) | A single source can reach you by several routes with different directions and travel times. |
 
 [↑ A–Z](#letters)
 
@@ -558,6 +596,7 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | ID | Name | What it does |
 | --- | --- | --- |
 | #370 | [Navigation mesh (navmesh)](wiki/logic/routes.md#item-370) | Maps walkable ground as connected patches. A character can plan a route around a wall by crossing from one patch to the next at their shared edges. |
+| #645 | [Near-field spatial audio](wiki/acoustics/spatial.md#item-645) | For a very close sound, the distance to one ear can be much shorter than the distance to the other. |
 | #256 | [Nearest-neighbor filtering](wiki/surfaces/coverage.md#item-256) | Picks one texture dot without mixing. Good for crisp pixel art at whole-number zoom levels. |
 | #503 | [Niagara-style VFX](wiki/art/effects.md#item-503) | Let artists combine rules for visual effects, such as starting a puff of smoke when a spark slows down. |
 | #312 | [Nine-slice scaling](wiki/art/pixel.md#item-312) | Stretches the middle and sides of a panel while keeping its corners the same shape. |
@@ -572,12 +611,14 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | ID | Name | What it does |
 | --- | --- | --- |
 | #335 | [Object pooling](wiki/speed/organizing.md#item-335) | Reuses things like bullets and sparks instead of constantly creating them and throwing them away. |
+| #654 | [Object-size resonance](wiki/acoustics/impacts.md#item-654) | Changes the pitch and duration of a knock with the size of the object. |
 | #568 | [Occlusion / Obstruction](wiki/sound/position.md#item-568) | Muffle or quiet a sound when a wall or obstacle blocks its path. |
 | #157 | [Occlusion Culling](wiki/speed/visibility.md#item-157) | Skips objects hidden behind other objects, like furniture behind a solid wall. |
 | #147 | [Octahedral Impostors](wiki/speed/distance.md#item-147) | Store pictures from many directions on one sheet and blend between them as you circle the object. |
 | #376 | [Off-mesh links](wiki/logic/routes.md#item-376) | Tell a character where it can jump a gap, climb a ladder or take a lift between walkable areas. |
 | #545 | [Open World Streaming](wiki/speed/loading.md#item-545) | Loads nearby areas as the player travels so they can enter the next area with less waiting. |
 | #466 | [Orthographic Projection](wiki/picture/framing.md#item-466) | Keeps objects of equal size looking equally large at any distance, which makes maps and building layouts easier to compare. |
+| #640 | [Outdoor canyon echoes](wiki/acoustics/echoes.md#item-640) | Long outdoor reflection paths delay a sound enough to hear it as a separate echo. |
 | #309 | [Outline shaders / inverted hull](wiki/art/style.md#item-309) | Draw a slightly expanded back-facing shell around a model to give it an ink border. |
 | #233 | [Overdraw Reduction](wiki/speed/visibility.md#item-233) | Reduces how often the game colors the same pixel, for example by skipping surfaces hidden behind a wall. |
 
@@ -593,6 +634,7 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #101 | [Parallax Occlusion Mapping (POM)](wiki/surfaces/depth.md#item-101) | Uses a height map to work out which parts of a texture you can see. A raised brick can hide a groove from a side angle even though the wall stays flat. |
 | #304 | [Parallax scrolling](wiki/art/pixel.md#item-304) | Moves distant background layers more slowly than nearby ones to make a flat scene feel deep. |
 | #535 | [Parry & Stagger Window](wiki/play/combat.md#item-535) | A parry window is the brief time when a block can deflect a strike. A stagger window gives you time to act while the attacker recovers. |
+| #629 | [Partial occlusion](wiki/acoustics/paths.md#item-629) | Testing several points across a broad source reveals how much of it an obstacle covers. |
 | #369 | [Particle collision](wiki/art/effects.md#item-369) | Checks when sparks, rain or other particles hit surfaces so they can bounce, vanish or make splashes. |
 | #501 | [Particle Systems](wiki/art/effects.md#item-501) | Spawn and move many small pieces to make effects like sparks, snow and dust. |
 | #88 | [Path Tracing](wiki/lighting/rays.md#item-88) | Follows many possible light paths through a scene. More paths reduce grain but take more time. |
@@ -602,6 +644,7 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #453 | [Per-Object Motion Blur](wiki/picture/motion.md#item-453) | Uses each object’s movement to decide how far and in which direction to blur it. Spinning spokes can blur while the parked car stays sharp. |
 | #385 | [Perlin and simplex noise](wiki/world/generation.md#item-385) | Produce smoothly changing random-looking values for hills, clouds or patches of vegetation. |
 | #613 | [Persistent mapped buffers](wiki/voxel/hardware.md#item-613) | A persistent mapping keeps GPU buffer memory accessible to the CPU. A coherent mapping makes the writes visible to subsequent draw commands. |
+| #644 | [Personalized HRTF profiles](wiki/acoustics/spatial.md#item-644) | A listener can choose a set of ear responses to suit their own head and ears. |
 | #242 | [Perspective projection and field of view (FOV)](wiki/picture/framing.md#item-242) | Perspective makes distant objects look smaller. A wider field of view fits more of the scene into the same picture. |
 | #543 | [Photo Mode & Free Cam](wiki/play/interface.md#item-543) | Photo mode lets players compose a shot, often with the action paused. A free camera can move independently of the character. |
 | #476 | [Photogrammetry Realism](wiki/world/terrain.md#item-476) | Reconstructs real objects or terrain from overlapping photos taken from different angles. |
@@ -611,22 +654,27 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #21 | [Physical Sun & Sky](wiki/lighting/lamps.md#item-21) | Links the sky’s color and brightness to the sun’s position and the air around it. |
 | #40 | [Physically Based Light Units (Lux, Lumens, Candela)](wiki/lighting/lamps.md#item-40) | Lumens measure a lamp’s total light output and candelas measure its strength in one direction. Lux measures the light that reaches each square meter of a surface. |
 | #344 | [Physics interpolation](wiki/movement/timing.md#item-344) | Draws between two known simulation positions to smooth motion when physics and the screen update at different rates. |
+| #665 | [Physics-based landing sounds](wiki/acoustics/motion.md#item-665) | Uses the speed at touchdown and the ground material to shape a landing sound. |
 | #199 | [Pivot Painter](wiki/world/weather.md#item-199) | Stores the hinges of a plant’s branches and their connections in a texture. A twig can follow its branch and bend on its own. |
 | #473 | [Pixel Art & HD-2D](wiki/art/style.md#item-473) | Pixel art uses deliberately placed blocks of color. HD-2D combines flat pixel characters with 3D scenery and lighting. |
 | #71 | [Planar Reflections](wiki/lighting/mirrors.md#item-71) | Draw the scene again from a mirrored camera for a convincing flat mirror or still lake. |
 | #23 | [Point / Spot / Rect / Area Lights](wiki/lighting/lamps.md#item-23) | A point light shines in all directions and a spotlight narrows the beam to a cone. An area light shines from a surface such as a rectangular panel. |
 | #388 | [Poisson disk sampling](wiki/world/generation.md#item-388) | Scatters points with a minimum gap, keeping trees from piling up or lining up in a grid. |
 | #341 | [Portal and room culling](wiki/speed/visibility.md#item-341) | Uses doorways and room connections to skip whole areas the camera cannot see. |
+| #630 | [Portal-based directional audio](wiki/acoustics/paths.md#item-630) | The direction of a doorway can tell you where sound enters a room. |
 | #28 | [Practical Lights](wiki/lighting/direction.md#item-28) | Put visible light sources in the scene, like a desk lamp beside a book. |
 | #328 | [Prefetching](wiki/speed/loading.md#item-328) | Starts loading something before the player needs it, such as the next room while the player approaches the door. |
 | #266 | [Premultiplied alpha](wiki/surfaces/alpha.md#item-266) | Stores colors already scaled by opacity, which helps prevent dark borders around filtered sprites when blended correctly. |
 | #488 | [Procedural Animation](wiki/movement/feet.md#item-488) | Uses rules to create movement during play. A runner can take longer, quicker steps as speed increases. |
 | #572 | [Procedural Audio](wiki/sound/life.md#item-572) | Uses rules to create or change sounds during play, like raising an engine’s pitch as you press the accelerator. |
+| #666 | [Procedural biome soundscapes](wiki/acoustics/nature.md#item-666) | A biome soundscape blends layers according to the nearby terrain and vegetation. |
 | #546 | [Procedural Content Generation (PCG)](wiki/world/generation.md#item-546) | Uses rules to create content like hills, towns or loot instead of placing each piece by hand. |
 | #537 | [Procedural Dungeon Generation](wiki/world/generation.md#item-537) | Arranges rooms, passages and encounters by rules so each run can give you a different map. |
+| #653 | [Procedural fracture sounds](wiki/acoustics/impacts.md#item-653) | Builds a new break sound from a spreading crack and the fragments it releases. |
 | #137 | [Procedural Materials](wiki/surfaces/coverage.md#item-137) | Build surface patterns from rules so changing one setting can give each marble tile a different pattern of veins. |
 | #602 | [Procedural per-block color variation](wiki/voxel/materials.md#item-602) | A small calculation turns a block position into a repeatable color choice, so the renderer needs no stored color for each block. |
 | #207 | [Procedural Scattering](wiki/world/plants.md#item-207) | Places many objects using rules and a little randomness, saving artists from planting every tree. |
+| #652 | [Progressive destruction audio](wiki/acoustics/impacts.md#item-652) | Lets a player hear how close a block is to breaking. |
 | #231 | [PSO Precaching](wiki/speed/hardware.md#item-231) | Prepares combinations of graphics programs and drawing settings, called pipeline state objects, to reduce first-use hiccups. |
 
 [↑ A–Z](#letters)
@@ -643,11 +691,13 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #80 | [Ray Queries / Inline Ray Tracing](wiki/lighting/rays.md#item-80) | Let a graphics program check what a ray hits while drawing a surface. It can ask whether anything blocks the path to a lamp. |
 | #292 | [Ray Reconstruction (DLSS RR)](wiki/lighting/noise.md#item-292) | NVIDIA’s Ray Reconstruction uses AI to turn scattered ray samples into steadier reflections and lighting. |
 | #60 | [Ray-Traced AO (RTAO)](wiki/lighting/contact.md#item-60) | Sends short rays in many directions to check how enclosed a spot is, even outside the picture. |
+| #634 | [Ray-traced audio reflections](wiki/acoustics/echoes.md#item-634) | Ray tracing follows sound as it bounces off surfaces and checks whether each return can reach the listener. |
 | #72 | [Ray-Traced Reflections](wiki/lighting/mirrors.md#item-72) | Follow a reflected ray into the 3D scene so a mirror can show a beacon behind the camera. |
 | #53 | [Ray-Traced Shadows](wiki/lighting/blockers.md#item-53) | Follow lines from a surface toward a light to see what gets in the way. |
 | #349 | [Raycast](wiki/movement/collision.md#item-349) | Sends out an invisible line to ask what it hits first, useful for aiming and finding the floor. |
 | #166 | [Rayleigh Scattering](wiki/world/sky.md#item-166) | Describes how tiny air molecules scatter blue light more strongly, giving us blue skies and reddish sunsets. |
 | #296 | [Reactive masks](wiki/picture/ghosting.md#item-296) | Flag pixels like sparks or glass where an upscaler should trust the current picture more than older ones. |
+| #678 | [Real audio performance profiling](wiki/acoustics/mix.md#item-678) | Profiling records how much time mixing takes. Detailed timing can itself add work to playback. |
 | #2 | [Real-time GI](wiki/lighting/bounce.md#item-2) | Updates bounced light as you play, so switching on a lamp can brighten a spot around a corner. |
 | #408 | [Reduced motion and flash controls](wiki/picture/motion.md#item-408) | Let players tone down camera bob, shake, blur and rapid flashes separately. |
 | #69 | [Reflection Captures](wiki/lighting/mirrors.md#item-69) | Record the surrounding view used by a reflection probe, often as six pictures facing different ways. |
@@ -726,6 +776,7 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #15 | [Sky Light](wiki/lighting/lamps.md#item-15) | Lights the scene from the surrounding sky, including places the sun misses. |
 | #16 | [Skylight Occlusion](wiki/lighting/bounce.md#item-16) | Checks how much of the sky a spot can see, so the ground under an awning stays darker than the open courtyard. |
 | #356 | [Sleeping bodies](wiki/movement/physics.md#item-356) | Pause physics work on objects that have settled until something disturbs them. |
+| #657 | [Sliding, scraping and rolling](wiki/acoustics/impacts.md#item-657) | Uses speed, friction and distance traveled to shape a continuous movement sound. |
 | #220 | [SMAA](wiki/picture/jaggies.md#item-220) | Subpixel morphological anti-aliasing recognizes patterns like stair steps and blends the edges they form. |
 | #507 | [Smoke / Fire Simulation](wiki/art/effects.md#item-507) | Moves heat, smoke and swirling air together so a plume curls as it rises. |
 | #152 | [Smoothing Groups](wiki/art/shape.md#item-152) | Tell the renderer which neighboring faces should look smoothly joined and which should meet at a crease. |
@@ -734,6 +785,7 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #512 | [Soft Body](wiki/movement/physics.md#item-512) | Allows objects to dent, stretch or wobble when pushed, like a ball of jelly. |
 | #505 | [Soft Particles](wiki/art/effects.md#item-505) | Fade smoke and other flat effects near solid objects so they don’t form a hard line through the floor. |
 | #580 | [Sound Bridge (Audio Pre-Lap)](wiki/sound/mix.md#item-580) | Starts a sound from the next scene early so the transition feels connected. |
+| #628 | [Sound diffraction](wiki/acoustics/paths.md#item-628) | Diffraction lets sound spread around an edge, with low tones often carrying farther into the shadow. |
 | #418 | [Sound variations / round robin](wiki/sound/life.md#item-418) | Rotates through several versions of a sound in a set order so each footstep can sound a little different. |
 | #595 | [Sparse voxel octrees](wiki/voxel/storage.md#item-595) | An octree divides a cube into eight smaller cubes at each level. A sparse tree omits empty regions, which helps when most of the world is air. |
 | #566 | [Spatial Audio](wiki/sound/position.md#item-566) | Makes a sound seem to come from a place in the game, like a bell moving from your left to your right. |
@@ -744,6 +796,7 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #78 | [Specular Anti-Aliasing](wiki/lighting/mirrors.md#item-78) | Reduces flicker by combining tiny shiny details that would otherwise flash on and off as the camera moves. |
 | #77 | [Specular Highlights](wiki/lighting/mirrors.md#item-77) | Create bright glints where a light reflects toward your eye. |
 | #63 | [Specular Occlusion](wiki/lighting/contact.md#item-63) | Weakens bright reflections where other objects block incoming light, such as the part of a shiny wheel tucked under a fender. |
+| #633 | [Speed-of-sound simulation](wiki/acoustics/paths.md#item-633) | Sound takes time to travel, so a distant event can be visible before you hear it. |
 | #277 | [Sphere tracing / distance-field ray marching](wiki/speed/drawing.md#item-277) | Moves along a ray in safe steps based on the distance to the nearest surface, slowing near a hit. |
 | #18 | [Spherical Harmonics (SH) Lighting](wiki/lighting/indirect.md#item-18) | Packs a smooth pattern of light from many directions into a handful of numbers. |
 | #550 | [Spline Tools](wiki/world/building.md#item-550) | Let artists draw smooth paths through a few control points to guide roads, rails or camera moves. |
@@ -765,6 +818,7 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #126 | [Stochastic Texturing](wiki/surfaces/coverage.md#item-126) | Chooses and blends random patches of a texture to hide repeating patterns across large surfaces. |
 | #494 | [Strand Hair](wiki/movement/personality.md#item-494) | Draws many individual hairs so light can catch fine wisps around the head. |
 | #160 | [Streaming](wiki/speed/loading.md#item-160) | Loads and unloads world data as you travel so the entire game needn’t fit in memory at once. |
+| #659 | [Structural stress sounds](wiki/acoustics/impacts.md#item-659) | Uses increasing structural load to warn the player before a support fails. |
 | #468 | [Stylized PBR (Painterly Realism)](wiki/art/style.md#item-468) | Combines a painted look with surfaces that still respond to changing light, like a ceramic pot with a moving glint over its painted waves. |
 | #582 | [Sub-Bass / LFE Impact](wiki/sound/life.md#item-582) | Sub-bass is very low sound that gives a hit a deep thump. LFE is a separate channel for low-frequency effects in a surround mix. |
 | #345 | [Substepping](wiki/movement/timing.md#item-345) | Splits one physics update into smaller steps so a fast ball gets more chances to hit a thin wall before passing through it. |
@@ -773,6 +827,7 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #285 | [Supersampling (SSAA)](wiki/picture/jaggies.md#item-285) | The game draws a larger picture and averages several samples into each final pixel. This smooths jagged edges but takes extra drawing work. |
 | #608 | [Surface nets](wiki/voxel/surfaces.md#item-608) | A surface net places one vertex in each cell crossed by the surface and connects neighboring vertices around edges that pass from solid to air. |
 | #9 | [Surfel GI](wiki/lighting/indirect.md#item-9) | Puts tiny light collectors on surfaces to track how light bounces between them. |
+| #649 | [Surround and spatial output modes](wiki/acoustics/spatial.md#item-649) | Surround sound routes audio to separate speakers, and a headphone renderer can reproduce cues from their directions. |
 | #90 | [SVGF / Temporal Denoiser](wiki/lighting/noise.md#item-90) | Uses past frames and nearby pixels to smooth grainy areas while keeping clear edges sharp. |
 
 [↑ A–Z](#letters)
@@ -822,6 +877,7 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | ID | Name | What it does |
 | --- | --- | --- |
 | #404 | [UI scaling and text reflow](wiki/play/access.md#item-404) | Enlarge words and controls while rearranging the layout to fit the screen. |
+| #671 | [Underwater acoustics](wiki/acoustics/nature.md#item-671) | Underwater acoustics change how airborne sounds reach a submerged listener and bring nearby water movement into focus. |
 | #188 | [Underwater Fog](wiki/world/underwater.md#item-188) | Fades distant objects and filters their colors to make the camera feel submerged. |
 | #379 | [Utility AI](wiki/logic/decisions.md#item-379) | Scores possible actions based on current needs. As hunger grows, finding food can score higher than staying on patrol. |
 | #254 | [UV mapping](wiki/surfaces/coverage.md#item-254) | Tells the game how to wrap a flat picture around a 3D shape, like a label on a bottle. |
@@ -843,6 +899,7 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #108 | [Vertex Color Blending](wiki/surfaces/age.md#item-108) | Uses colors painted on points of a model to control a material blend. The game fills in the values between points to spread moss across stone. |
 | #239 | [Vertex shader](wiki/speed/drawing.md#item-239) | A tiny program that moves each corner of a model into place for the camera. |
 | #198 | [Vertex Wind](wiki/world/weather.md#item-198) | Moves points on a plant model as it’s drawn, bending the tips while keeping roots still. |
+| #643 | [Vertical sound localization](wiki/acoustics/spatial.md#item-643) | The outer ear emphasizes different frequencies as a sound moves up and down. |
 | #318 | [Vertical synchronization (VSync)](wiki/speed/display.md#item-318) | Waits for the screen to refresh before swapping pictures so the top and bottom stay together. Waiting can add delay. |
 | #563 | [Verticality & Multi-Level Design](wiki/world/layout.md#item-563) | Put useful routes at different heights so players can cross over or under other paths. |
 | #455 | [Vignette](wiki/picture/color.md#item-455) | Darkens the picture near the corners to draw attention inward. |
@@ -859,6 +916,7 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #474 | [Voxel Art](wiki/art/style.md#item-474) | Builds shapes from small blocks of volume, like constructing a world out of cubes. |
 | #10 | [Voxel GI (VXGI)](wiki/lighting/indirect.md#item-10) | Divides the world into little cubes and uses their light to estimate the bounce. |
 | #605 | [Voxel material transitions](wiki/voxel/materials.md#item-605) | A material transition mixes the appearance of neighboring surfaces without changing which blocks occupy the ground. |
+| #624 | [Voxel sound propagation](wiki/acoustics/paths.md#item-624) | Sound can reach a listener by following open spaces around blocks, even when a wall hides the source. |
 | #607 | [Voxel water surface meshing](wiki/voxel/materials.md#item-607) | Water meshing converts a grid of fill levels into a visible surface. Sharing corner heights lets adjoining cells meet on a slope. |
 
 [↑ A–Z](#letters)
@@ -867,17 +925,22 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 
 | ID | Name | What it does |
 | --- | --- | --- |
+| #627 | [Wall thickness attenuation](wiki/acoustics/paths.md#item-627) | More solid material along the same ray can absorb more sound. |
 | #187 | [Water Caustics](wiki/world/underwater.md#item-187) | Make moving webs of light on a pool floor where ripples concentrate sunlight. |
 | #194 | [Water Reflections](wiki/world/underwater.md#item-194) | Show the sky and surroundings on water, with waves breaking the reflected picture into moving pieces. |
 | #389 | [Wave Function Collapse (WFC)](wiki/world/generation.md#item-389) | Builds a map by choosing one tile at a time. Each choice rules out incompatible neighbors, so roads can line up across tile edges. |
 | #130 | [Wear & Tear / Edge Wear](wiki/surfaces/age.md#item-130) | Expose worn corners and scratches where an object gets handled or bumped. |
 | #180 | [Weather System](wiki/world/weather.md#item-180) | Links weather effects so the sky dims and distant objects fade as rain moves in. |
+| #667 | [Weather-responsive acoustics](wiki/acoustics/nature.md#item-667) | Weather can change the strength, density and timing of environmental sounds together. |
 | #131 | [Weathering](wiki/surfaces/age.md#item-131) | Adds changes from time and exposure, like rust below a bolt or fading on a sunny wall. |
+| #663 | [Weight and equipment Foley](wiki/acoustics/motion.md#item-663) | Adds the motion of clothing and carried objects to the sound of walking. |
 | #267 | [Weighted blended order-independent transparency (OIT)](wiki/surfaces/alpha.md#item-267) | Mixes the colors of overlapping transparent surfaces without sorting them first. Giving nearer panes more weight can approximate the view through layered glass. |
 | #151 | [Weighted Normals](wiki/art/shape.md#item-151) | Give larger or more prominent faces more say in shading so broad panels look flat beside rounded edges. |
 | #195 | [Wet Surfaces](wiki/world/weather.md#item-195) | Make soaked objects look darker or shinier, like rocks just above the waterline. |
 | #134 | [Wetness / Rain Puddles](wiki/surfaces/age.md#item-134) | Darken soaked areas and add shiny pools in low spots when it rains. |
+| #661 | [Wetness-dependent footsteps](wiki/acoustics/motion.md#item-661) | Uses the amount of water and mud underfoot to change each step. |
 | #463 | [White Balance](wiki/picture/color.md#item-463) | Adjusts colors so a white object can still look white under a yellow lamp. |
+| #669 | [Wind interaction with geometry](wiki/acoustics/nature.md#item-669) | Openings change the amount of wind that reaches the listener and can create a whistle at an edge. |
 | #182 | [Wind System](wiki/world/weather.md#item-182) | Shares wind direction and strength across grass, smoke and other moving things. |
 | #544 | [World Partition / Streaming](wiki/speed/loading.md#item-544) | Splits a world into cells that can load separately as the player travels. |
 

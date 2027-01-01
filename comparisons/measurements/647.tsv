@@ -1,0 +1,8 @@
+case	statistic	metric	unit	A	B
+647	value	Emitter span	m	0	12
+647	value	Channel correlation	%	100	56.1933887229162
+647	value	Loudness	LUFS	-20.0	-20.0
+647	value	True peak	dBTP	-10.1	-9.5
+647	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+647	device	Gain	-	matched	matched
+647	file	Audio	sha256	6d7adee5550e4506d3dffee58c4f90a64d9a50a1333bd9b25d48fe02bafcaf65	50141b2420c74ba9547a5abbb2cc90add6f2fa5f8d417ac86472fc772d5ace5b

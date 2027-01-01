@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import wave
 from pathlib import Path
 from unittest.mock import Mock, patch
 
@@ -462,6 +463,86 @@ class WikiTest(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     validate(path, 585)
 
+    def test_acoustic_pairs_and_measurements(self):
+        reports = api["audio_reports"]()
+        media = api["MEDIA"]
+        controls = set()
+        results = {}
+        for n in range(624, 680):
+            self.assertEqual(self.rows[n].scene, "acoustics")
+            self.assertEqual(api["panels"]()[n].kind, "audio")
+            self.assertEqual(self.rows[n].frames, 4 * api["FPS"])
+            results[n] = reports["validate"](
+                media / f"measurements/{n}.tsv", n, media / "audio"
+            )
+            a, b = [(media / f"audio/{n}-{side}.wav").read_bytes() for side in "ab"]
+            if a == b:
+                controls.add(n)
+        self.assertEqual(controls, {675, 676, 678})
+        self.assertEqual(results[624]["value", "Reachable sources"], (0, 1))
+        self.assertEqual(results[625]["value", "Searches"], (1, 3))
+        self.assertEqual(results[633]["value", "Final delay"], (0, 1000))
+        self.assertEqual(results[649]["value", "Speaker layout"], (2, 6))
+        self.assertEqual(results[675]["value", "Worker requests"], (0, 750))
+        self.assertEqual(results[676]["value", "Chunks per edit"], (72, 2))
+        self.assertEqual(results[677]["value", "Spatial voices"], (48, 4))
+
+    def test_breach_changes_water_only_while_open(self):
+        # Each slice is a quarter second. The repair includes a short filter fade.
+        sections = []
+        for side in "ab":
+            path = api["MEDIA"] / f"audio/625-{side}.wav"
+            with wave.open(str(path)) as clip:
+                sections.append([clip.readframes(12000) for _ in range(16)])
+        a, b = sections
+        self.assertEqual(a[:4], b[:4])
+        for i in range(4, 12):
+            self.assertNotEqual(a[i], b[i])
+        self.assertEqual(a[13:], b[13:])
+
+    def test_acoustic_report_rejects_mixed_runs(self):
+        reports = api["audio_reports"]()
+        original = (api["MEDIA"] / "measurements/675.tsv").read_text()
+        lines = original.splitlines()
+        sample = next(line for line in lines if "\t750\t" in line)
+        first = next(line for line in lines if "\tmedian\t" in line)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "measurements.tsv"
+            for bad in [
+                original.replace(sample + "\n", ""),
+                original.replace(first, first.rsplit("\t", 1)[0] + "\t-1"),
+                original.replace("675\t", "676\t", 1),
+                original.replace("Audio\tsha256\t", "Audio\tsha256\t0", 1),
+            ]:
+                path.write_text(bad)
+                with self.assertRaises(ValueError):
+                    reports["validate"](path, 675)
+
+    def test_first_person_benchmark(self):
+        reports = api["audio_reports"]()
+        folder = api["MEDIA"] / "measurements/acoustics"
+        summary = reports["validate_tour"](folder, 73, 2, 64)
+        self.assertGreater(
+            float(summary[0]["mean_voices"]), float(summary[1]["mean_voices"])
+        )
+        capacity = list(api["audio_capacity"](folder))
+        self.assertEqual([row[0] for row in capacity], [32, 64, 128, 256, 512])
+        for _, a, b, pa, pb in capacity:
+            self.assertTrue(0 < a <= pa and 0 < b <= pb)
+        loopback = runpy.run_path(
+            str(api["GAME"] / "native/acoustics/loopback/runner.py")
+        )
+        loopback["validate"](folder)
+        audio = []
+        for s in "ab":
+            wav = folder / f"{s}.wav"
+            self.assertEqual(api["check_wav"](wav), (48000, 2, 1920000))
+            with wave.open(str(wav)) as w:
+                audio.append([w.readframes(192000) for _ in range(10)])
+        for left, right in zip(*audio):
+            self.assertNotEqual(left, right)
+        self.assertTrue((folder / "route.mp4").stat().st_size > 0)
+
     def test_native_capture_inputs(self):
         for case in self.rows.values():
             paths = api["native_sources"](case)
@@ -474,6 +555,26 @@ class WikiTest(unittest.TestCase):
                 )
                 self.assertFalse(
                     any(p.suffix in {".lib", ".dll", ".exe"} for p in paths)
+                )
+            elif case.scene == "acoustics":
+                self.assertTrue(
+                    {
+                        "audio.h",
+                        "report.py",
+                        "tour.cpp",
+                        "route.cpp",
+                        "valley.cpp",
+                        "bench.cpp",
+                        "paths.cpp",
+                        "echoes.cpp",
+                        "spatial.cpp",
+                        "impacts.cpp",
+                        "motion.cpp",
+                        "nature.cpp",
+                        "mix.cpp",
+                        "frames.cpp",
+                    }
+                    <= {p.name for p in paths}
                 )
             elif case.scene == "voxel":
                 files = {p.name for p in paths}

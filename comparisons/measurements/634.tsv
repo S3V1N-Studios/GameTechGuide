@@ -1,0 +1,8 @@
+case	statistic	metric	unit	A	B
+634	value	Returns per strike	count	0	24
+634	value	First return	ms	0	26.2337074279785
+634	value	Loudness	LUFS	-25.0	-20.0
+634	value	True peak	dBTP	-5.3	-5.0
+634	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+634	device	Gain	-	linked	linked
+634	file	Audio	sha256	dd2db41a304ef000ab287204d7961be292470c35a687d3437d1457f983e09ee2	e7cb04566616b75916ae02530d0ff1cdb42860250e1709c00e20508b19c27f6f

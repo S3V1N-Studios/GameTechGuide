@@ -1,0 +1,8 @@
+case	statistic	metric	unit	A	B
+631	value	Arrivals per hit	count	1	2
+631	value	Second arrival gap	ms	0	151.603500366211
+631	value	Loudness	LUFS	-24.4	-23.6
+631	value	True peak	dBTP	-3.0	-3.0
+631	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+631	device	Gain	-	linked	linked
+631	file	Audio	sha256	d7878d0a552bc5eca0662ba2bc1ca0eaf971d3b5e4ba6da64840f7f61a323c60	2d53c11768579d9ad8397f5d2a3bbf5cbd75b2b39afb9b59df283df0e20f905b

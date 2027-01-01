@@ -1,0 +1,8 @@
+case	statistic	metric	unit	A	B
+670	value	Bird calls	count	8	3
+670	value	Dusk calls	count	0	4
+670	value	Loudness	LUFS	-20.0	-21.3
+670	value	True peak	dBTP	-10.7	-6.6
+670	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+670	device	Gain	-	linked	linked
+670	file	Audio	sha256	96c3b795ee39f0973c68e3a42113487196dc250ba5f92a33873732acc7bc166a	e8b2dac84b427d84b21e2834fa686a3e129f7dddc1ad3024ca0acba021584449

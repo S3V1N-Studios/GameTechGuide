@@ -1,0 +1,7 @@
+case	statistic	metric	unit	A	B
+652	value	Pre-break cracks	count	0	4
+652	value	Loudness	LUFS	-23.7	-24.1
+652	value	True peak	dBTP	-3.0	-4.1
+652	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+652	device	Gain	-	linked	linked
+652	file	Audio	sha256	364b02a72cd409c9380081ec09b520bcff71d858b41ca168ead7a356d00762f3	244681e231259d632015128c7bff610bdfc6b4e337f8570ea9b7d7ce19ea76f9

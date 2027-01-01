@@ -1,0 +1,8 @@
+case	statistic	metric	unit	A	B
+661	value	Wet contacts	count	0	6
+661	value	Droplets	count	0	116
+661	value	Loudness	LUFS	-25.2	-24.8
+661	value	True peak	dBTP	-3.0	-5.0
+661	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+661	device	Gain	-	linked	linked
+661	file	Audio	sha256	8819b618c16c020e25d9149741f1f87aee34aa5c39cc0fea8d91c23b87a60005	02f01943893ae4feef0f6d06b687e6fd749e059b9c452781ea2a7bf2ce7f2980

@@ -1,0 +1,7 @@
+case	statistic	metric	unit	A	B
+672	value	Threat power share	%	50	99.1055722505489
+672	value	Loudness	LUFS	-20.0	-22.6
+672	value	True peak	dBTP	-11.0	-11.8
+672	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+672	device	Gain	-	linked	linked
+672	file	Audio	sha256	7f2bcdd21949bf9b2be071db228f21e42ba484f00798f8fac156ab09abbc2914	26da7dff434045d91c54e5c7ab61d2d40da0d948d0859d95286b1f661fb2c67d

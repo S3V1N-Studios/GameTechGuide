@@ -1,0 +1,7 @@
+case	statistic	metric	unit	A	B
+628	value	Final detour	m	0	4.86490058898926
+628	value	Loudness	LUFS	-20.7	-31.3
+628	value	True peak	dBTP	-3.0	-9.2
+628	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+628	device	Gain	-	linked	linked
+628	file	Audio	sha256	38d760e9412bdf693fa7dcf026f814ff0542442aec98ac89a4b4207542764110	2f2a132de5075aea9b67dd0a22762a26f2266fb6cfa4f6c87a4898b17a49ae31

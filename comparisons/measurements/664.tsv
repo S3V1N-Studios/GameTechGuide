@@ -1,0 +1,8 @@
+case	statistic	metric	unit	A	B
+664	value	Peak breathing rate	breaths/min	28	72.8541107177734
+664	value	Inhales	count	2	4
+664	value	Loudness	LUFS	-25.4	-20.0
+664	value	True peak	dBTP	-12.2	-4.0
+664	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+664	device	Gain	-	linked	linked
+664	file	Audio	sha256	b936e219790c14d492f2ae19e3df8962e39a709ff9b08f7437eaef04bfa1228f	c8eccb0668e224966b38e8b4d537d9ade5375ff757984ab5ee3957e75ce6cdba

@@ -39,6 +39,7 @@ Read **A on the left** and **B on the right**. Both sides use the same test. The
 - **Gameplay** shows the game doing the work. Select **Watch the GIF** for movement. Some loops hold the outcome to make a short event easier to spot. Use the local replay to judge timing.
 - **Measured in this scene** shows a count or duration from this particular test. When the pictures match, compare the numbers and their units. Fewer objects, fewer drawing requests and a faster frame are three different results.
 - **Teaching model** makes a process visible using a small simulation. See [all 5 remaining models and what each needs](IMPLEMENTATIONS.md#remaining-teaching-models). A named product can use a different method. A simulated timing chart cannot measure your computer, screen or network.
+- [**First-person sound**](wiki/acoustics/README.md) pairs each recording with a channel trace and measurements. Start with [water through a wall](wiki/acoustics/paths.md#item-625). Listen at a fixed volume. The moving line shows when each sound reaches the left and right channels.
 - **Listening test** gives you separate WAV files. Begin at low volume, then keep it fixed. Follow the captions or meters if you prefer to read. The GIFs are silent. Some tests deliberately keep the sound identical to show a difference in memory use or mixing work.
 
 Use the [replay guide](game/README.md#play-a-comparison) for interactive controls and controller vibration. A browser may offer a download when you open a WAV. The number beside each replay is the same ID used in the [index](INDEX.md).
@@ -73,6 +74,6 @@ For example, “Keep the character and camera unchanged. Let a jump count just a
 
 The starting vocabulary comes from [WorkflowShelf](https://workflowshelf.com/vocab/), using the index dated December 16, 2026. The guide includes all 236 names from [Games & Real-Time 3D](https://workflowshelf.com/vocab/?domain=games), plus 147 selected names from [camera](https://workflowshelf.com/vocab/?domain=film), [art styles](https://workflowshelf.com/vocab/?domain=story), [animation and game feel](https://workflowshelf.com/vocab/?domain=motion) and [audio](https://workflowshelf.com/vocab/?domain=audio). Links below the examples lead to the original cards. Some titles specify the method you can actually replay.
 
-The other 240 entries give separate explanations to topics without a standalone card in that index, including a few concepts mentioned under other names. The count includes aliases, artistic techniques, game design choices and ways of organizing work inside an engine. Some named products have hardware requirements.
+The other 296 entries give separate explanations to topics without a standalone card in that index, including a few concepts mentioned under other names. The count includes aliases, artistic techniques, game design choices and ways of organizing work inside an engine. Some named products have hardware requirements.
 
 The guide uses original explanations and reproducible game scenes. The links below the topic guides lead to engine documentation, research and worked examples. Outside gameplay contributions need permission and a source note.

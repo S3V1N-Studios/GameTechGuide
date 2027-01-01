@@ -1,0 +1,8 @@
+case	statistic	metric	unit	A	B
+656	value	Debris contacts	count	0	59
+656	value	Last bounce	ms	0	1527.1178483963
+656	value	Loudness	LUFS	-21.5	-25.1
+656	value	True peak	dBTP	-3.0	-3.0
+656	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+656	device	Gain	-	linked	linked
+656	file	Audio	sha256	197eaac5f354a5404ce5b19b8abec43c776f7c2c6b2c40a3eb8a43a0ff900397	2e1a6fbf9049b7ef3dd839b241b296280e83911a85db373731b1f07a7ab5d4a6

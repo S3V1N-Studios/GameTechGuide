@@ -1,0 +1,7 @@
+case	statistic	metric	unit	A	B
+667	value	Leaf impacts	count	0	245
+667	value	Loudness	LUFS	-28.1	-20.0
+667	value	True peak	dBTP	-17.6	-5.5
+667	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+667	device	Gain	-	linked	linked
+667	file	Audio	sha256	b5f3ce18be9a564a776dd7b32bb081ff1b909de2b27afaeab02f70f11b7e02ef	bc8068d080dffc75ca51aded4dc3fc56be61fbc923c5fbc52d19bd8ed991b074

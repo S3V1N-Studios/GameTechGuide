@@ -12,9 +12,11 @@ Watch the gold jump mark. Both couriers press jump four ticks after leaving the 
 
 Now try `./capture --play 521`. This time the press comes **before landing**. Only B remembers the tap long enough to jump again.
 
-**Beacon Run** has a built-in replay for all 623 entries. Replace `520` with the number beside any comparison. To look up a few at once, run `./capture --list --only 14,144,520,581`. The list includes a cue for where to look or what to listen for. You can also [browse the guide](../README.md) and open its pictures, loops and audio without installing the game.
+**Beacon Run** has a built-in replay for all 679 entries. Replace `520` with the number beside any comparison. To look up a few at once, run `./capture --list --only 14,144,520,581`. The list includes a cue for where to look or what to listen for. You can also [browse the guide](../README.md) and open its pictures, loops and audio without installing the game.
 
-For the new [voxel benchmark](#voxel-benchmark), run `./capture --benchmark` to time four laps or `./capture --play 585` to inspect the merged rectangles.
+Try [first-person sound](#first-person-audio-benchmark) with `./capture --play 625` to hear a wall open and close.
+
+For the [voxel benchmark](#voxel-benchmark), run `./capture --benchmark` to time four laps or `./capture --play 585` to inspect the merged rectangles.
 
 ## Take control
 
@@ -47,7 +49,7 @@ Start at a low volume. In `./capture --play 581`, listen to the wind and surf un
 - In 406 and 407, both views share one soundtrack. Compare the caption or direction cue.
 - In 409, press Space to enable menu narration. Use Up and Down to move, Left and Right to change a setting, and Space to repeat it.
 
-**GIFs are silent.** The 34 listening tests have separate **Hear A** and **Hear B** WAV links. In 420 and 421 the sound stays identical while the work or memory changes. In [573](../wiki/sound/mix.md#item-573) the game synthesizes an original bass loop. A second instrument enters on the beat when the courier crosses into danger.
+**GIFs are silent.** The 90 listening tests have separate **Hear A** and **Hear B** WAV links. In 420, 421, 675, 676 and 678 the sound stays identical while the work or memory changes. In [573](../wiki/sound/mix.md#item-573) the game synthesizes an original bass loop. A second instrument enters on the beat when the courier crosses into danger.
 
 ### Try controller rumble
 
@@ -75,6 +77,48 @@ Run these checks separately from the repository root.
 `--check` checks the guide’s entry and image mappings, exercises Markdown replacement in memory and steps both sides of every replay with drawing disabled. It can run without a display. You still need to record and review the result to check GPU shaders, pictures and sound.
 
 On Linux, a machine with a separate driver setup can use an optional executable at `~/.config/gametechguide/gpu-wrapper`. It takes a command followed by its arguments and runs that command with the local driver environment. The launcher tries the ordinary driver first and retries through this wrapper only if the probe fails to find physical hardware. An explicit `VK_DRIVER_FILES` or `VK_ICD_FILENAMES` selection takes precedence. The engine checks the selected GPU again before starting a scene.
+
+## First-person audio benchmark
+
+[Browse all 56 comparisons](../wiki/acoustics/README.md) · [Watch the first-person route](../comparisons/measurements/acoustics/route.mp4) · [Read the recorded results](../wiki/acoustics/README.md#what-can-we-skip-without-changing-the-sound)
+
+Run from the repository root on Linux x86-64. Install the [voxel benchmark dependencies](#voxel-benchmark), FFmpeg with EBU R128 metering and libmysofa with its headers and standard MIT KEMAR data. Debian packages include `ffmpeg`, `libmysofa-dev` and `libmysofa1`. The program looks for `/usr/share/libmysofa/MIT_KEMAR_normal_pinna.sofa`. The optional preview uses FFmpeg with libx264 and AAC. Replays and recording also use the [Godot and Vulkan tools](#what-you-need).
+
+```sh
+./capture --play 625
+./capture --audio-benchmark --preview
+./capture --audio-benchmark --seed 42 --laps 3 --voices 128
+./capture --audio-benchmark --preview --loopback
+```
+
+### Compare the sound
+
+Begin at low volume. The game loops each recording for four seconds. Listen to A, hold **Tab** to hear B at the same point and release to return. Both clips start together and keep looping on the audio thread. Tab changes their gains without seeking. **Up** and **Down** change meters, **R** restarts the loop and **Escape** closes it. Launch again for new measurements. The two traces plot peaks of the left and right channels in 375-sample windows using a square-root scale. The picture is a view from the benchmark. The test itself can use a smaller acoustic scene.
+
+The [native program](native/acoustics/main.cpp) creates original effects and mixes both sides at 48 kHz. The [capture step](native/acoustics/report.py) meters the signal before and after encoding to stereo 16-bit PCM. Both sides use one gain when the amount of sound is important. Comparisons marked `matched` in their TSVs use separate gains for similar integrated loudness, within 0.3 LU. The target is −20 LUFS with 3 dB of true-peak headroom. Loud transients can require a quieter target. LUFS measures loudness over the clip and dBTP estimates the highest peak including the signal between samples.
+
+For [644](../wiki/acoustics/spatial.md#item-644), audition a custom compatible two-ear SOFA file with `BEACON_HRTF=/path/to/ears.sofa ./capture --play 644`. Alternatively try `BEACON_HEAD_SCALE=1.1 ./capture --play 644`. The scale adjusts filter duration from 0.8 to 1.2. Use a value different from 1 with the reference ears. Recording always uses the default 0.88 profile. A scaled head is an approximation. [648](../wiki/acoustics/spatial.md#item-648) uses scripted turns. The [discrete 5.1 file](../comparisons/audio/649-surround.wav) in 649 uses front left, front right, center, bass, back left and back right channels. The two main WAVs remain stereo.
+
+The measured head responses come from Bill Gardner and Keith Martin’s [KEMAR measurements](https://sound.media.mit.edu/resources/KEMAR.html), copyright 1994 MIT Media Laboratory. [libmysofa](https://github.com/hoene/libmysofa) reads and resamples the installed data. The runner reads the SOFA data and any personal profile locally. The guide includes only the rendered clips.
+
+### Run the same workload again
+
+Each run creates its own `.captures/sound-*` folder. Choose a seed from 0 to 4,294,967,295, 1–12 paired laps and 32, 64, 128, 256 or 512 sources. Defaults are 73, two laps and 64 sources. The [route](native/acoustics/route.cpp) visits ten sites for four seconds each. One voxel spans a metre. Both listeners follow the same view, which resets at every cut. The tunnel and bridge change at local ticks 60 and 180 out of 240.
+
+- **Playback** — `a.wav` and `b.wav` let you hear the baseline and enhanced scenes. `levels.tsv` records the output levels. The optional `route.mp4` has B first, A second and a selectable location track. The 12 FPS preview, rain, water shading, encoding and readback run outside measurement.
+- **Mixer** — The [mixer test](native/acoustics/tour.cpp) compares all sources with distance-based culling on the same enhanced scene. It builds source clips first. Each block updates geometry, listener position, attenuation, stereo gains and filtering. A ray samples the intervening cells three times per metre and counts each traversed cell once. The optional cull skips only silent background sources outside 12 metres, after any fade. Both mixes must agree sample for sample on every block. Timing order alternates and the first pass warms both mixers. `blocks.tsv` records the individual steps. On edits, `edit_to_filter_us` stops once the new primary filter coefficients are ready. It excludes the gain ramp and sound device. `summary.tsv` includes buffer, cell and source payload sizes, excluding allocator, graphics and logging overhead. `capacity.tsv` repeats the village with five voice counts, skipping 20 warm-up blocks per count. The command prints the median and 99th percentile for both mixers at every count.
+- **Rendering** — [Frame timing](native/acoustics/frames.cpp) compares the same draw with the mixer off and with a full 800-sample optimized block on the CPU before each draw. Geometry and edits match. The GPU query covers the main draw. Wall time includes edits, shadow updates, mixing and the wait for GPU completion. `frames.tsv` contains individual steps. `frames-summary.tsv` divides the frame count by elapsed time and computes the same ratio for the slowest 1%. These figures describe this isolated pass. An interactive game runs additional work and can overlap threads.
+- **Software loopback** — Add `--loopback` to test a private PipeWire null sink at 128 and 512 frames. This requires PipeWire with SPA clock recovery flags, pw-link, pkg-config and libpipewire-0.3-dev. The [runner](native/acoustics/loopback/runner.py) launches its own server and never uses desktop speakers or microphone input. It sends the first four seconds of B at quarter amplitude and replaces the first stereo frame of each block with a marker. Each returned block is checked against its source. The logs separate missed returns, late callbacks and server recoveries. Physical button-to-ear latency needs separate hardware measurements.
+
+### Refresh the listening tests
+
+```sh
+./capture --only 674,675,676,677,678 --force
+./capture --only "$(seq -s, 624 679)" --force
+./capture --check
+```
+
+The optimization tests time paired operations with a monotonic CPU clock. Each TSV retains numbered samples in collection order and nearest-rank medians and 99th percentiles. Compare both clocks in [675](../wiki/acoustics/mix.md#item-675). One measures mixer work while the other includes waiting for the worker. Tests 675, 676 and 678 require identical output. The other 53 require different recordings. The guide verifies file hashes, levels, timing summaries and the recorded benchmark. Follow [the local review and apply steps](#apply-reviewed-results) after a capture. Recheck performance on the intended hardware.
 
 ## Voxel benchmark
 

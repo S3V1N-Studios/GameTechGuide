@@ -1,0 +1,7 @@
+case	statistic	metric	unit	A	B
+624	value	Reachable sources	count	0	1
+624	value	Loudness	LUFS	-36.7	-23.5
+624	value	True peak	dBTP	-18.6	-3.0
+624	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+624	device	Gain	-	linked	linked
+624	file	Audio	sha256	86586e9133b0cbdae8617a9ff92fbaa1c65c6d79975d71f128b8e476725dc031	232cba37180260815b9ee430fab814b640f2043c047bd02cf868c4e5e2d083c3

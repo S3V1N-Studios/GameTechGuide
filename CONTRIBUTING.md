@@ -66,6 +66,8 @@ For [presentation and latency](game/README.md#presentation-and-latency) and [Dir
 
 ### Voxel experiments
 
+For [624–679](wiki/acoustics/README.md), keep the two WAVs, preview, GIF and measurement log from the same run. The capture step checks their hashes and recomputes timing summaries. Test 649 also exports a six-channel WAV. Keep the custom ear profile in local playback only. When changing the [audio route](game/native/acoustics/route.cpp), run `./capture --audio-benchmark --preview --loopback` and review both soundtracks, timings and missing returns together before updating the [recorded results](comparisons/measurements/acoustics).
+
 For [584–623](wiki/voxel/README.md), keep the native image, measurement table and caption together. Run `./capture --only 585 --force` for a fresh sample, replacing 585 with the affected IDs. The launcher checks paired samples and generates the Markdown numbers from the same TSV as the replay. Keep correctness checks independent of which side wins a timing test.
 
 Changes to the [shared valley](game/native/voxel/valley.cpp) or [tour](game/native/voxel/tour.cpp) can change both paths. Rerun `./capture --benchmark --preview`, inspect the animation and compare the edit frames. Keep the example summary, frame log, preview and [route table](wiki/voxel/README.md#follow-the-benchmark-route) together when updating the recorded run.

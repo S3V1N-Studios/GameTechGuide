@@ -1,0 +1,7 @@
+case	statistic	metric	unit	A	B
+632	value	Largest pan step	% of span	94.8683242797852	0.0227689743041992
+632	value	Loudness	LUFS	-20.0	-20.0
+632	value	True peak	dBTP	-7.2	-7.2
+632	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+632	device	Gain	-	linked	linked
+632	file	Audio	sha256	984733fb1dfc3f0c736807bfe2fdb180bef03e7ef10702e1069ad7363028d94f	b76a1b75182cd3f55a0dc2182090a8418d5122fe871b38d5424f455f43441dca

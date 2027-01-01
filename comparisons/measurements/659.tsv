@@ -1,0 +1,8 @@
+case	statistic	metric	unit	A	B
+659	value	Warning lead	ms	0	1803
+659	value	Creaks	count	0	5
+659	value	Loudness	LUFS	-24.6	-23.9
+659	value	True peak	dBTP	-3.0	-3.0
+659	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+659	device	Gain	-	linked	linked
+659	file	Audio	sha256	13c57d3a182bc8a3a056263aeb5c510c342c14f970ee5a31c972b49b2f140bf2	43617cc9d66f7a51911a8432335a44e4ccf00d6b4497c99b1494100540be53cb

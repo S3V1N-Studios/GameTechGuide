@@ -1,0 +1,7 @@
+case	statistic	metric	unit	A	B
+642	value	Ear peak gap	us	0	479.166666666667
+642	value	Loudness	LUFS	-22.3	-22.3
+642	value	True peak	dBTP	-5.6	-3.0
+642	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+642	device	Gain	-	matched	matched
+642	file	Audio	sha256	7e8bf0cc48f0c4960150025e0f6249667dde32dc25f0ab1ada2f30fa4c0836aa	ec5d09e36083ee1b5626b8cb881c50d0aad1410d65a0e532313bf14ad10832f4

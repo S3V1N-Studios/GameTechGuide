@@ -144,7 +144,56 @@ func check_maze(level, n, side, f, last):
 					check(step.length_squared() == 1 and level.valid(level.route[i]), n, "walkable route")
 
 
+func check_audio_switch():
+	# Send the two rockfall recordings to separate ears so a bus tap can tell
+	# which clip is actually audible, independently of the on-screen highlight.
+	if AudioServer.get_driver_name() != "Dummy":
+		check(false, 674, "audio switch test requires the headless dummy driver")
+		return
+	var monitor = preload("res://acoustics.gd").Monitor.new()
+	root.add_child(monitor)
+	var path := ProjectSettings.globalize_path("res://").get_base_dir().get_base_dir()
+	var clips := []
+	for side in 2:
+		var filename := "comparisons/audio/674-%s.wav" % ("b" if side else "a")
+		var pcm := FileAccess.get_file_as_bytes(path.path_join(filename)).slice(-192000 * 4)
+		for i in 192000:
+			pcm.encode_s16(i * 4 + 2 * (1 - side), 0)
+		clips.append(pcm)
+	var tap := AudioEffectCapture.new()
+	tap.buffer_length = 1.0
+	var index := AudioServer.get_bus_effect_count(0)
+	AudioServer.add_bus_effect(0, tap)
+	monitor.start(clips[0], clips[1])
+	for side in [0, 1, 0]:
+		var key := InputEventKey.new()
+		key.keycode = KEY_TAB
+		key.pressed = side == 1
+		Input.parse_input_event(key)
+		await process_frame
+		monitor.position()
+		tap.clear_buffer()
+		var deadline := Time.get_ticks_msec() + 4000
+		while tap.get_frames_available() < 12288 and Time.get_ticks_msec() < deadline:
+			await process_frame
+		var samples := tap.get_buffer(tap.get_frames_available())
+		check(samples.size() >= 12288, 674, "live audio blocks")
+		var level := Vector2.ZERO
+		for frame in samples.slice(-4096):
+			level += frame.abs()
+		check(level[side] > 1 and level[1 - side] < 0.01, 674, "live Tab switch")
+		AudioServer.lock()
+		var a: float = monitor.voices[0].get_playback_position()
+		var b: float = monitor.voices[1].get_playback_position()
+		AudioServer.unlock()
+		check(a > 0 and a == b, 674, "synchronized playback clocks")
+	AudioServer.remove_bus_effect(0, index)
+	monitor.free()
+	auto_accept_quit = true
+
+
 func test():
+	await check_audio_switch()
 	var file = FileAccess.open("res://cases.tsv", FileAccess.READ)
 	file.get_line()
 	while not file.eof_reached():

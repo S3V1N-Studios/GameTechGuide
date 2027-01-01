@@ -1,0 +1,9 @@
+case	statistic	metric	unit	A	B
+649	value	Speaker layout	count	2	6
+649	value	Speaker filters	count	0	5
+649	value	Loudness	LUFS	-22.5	-22.5
+649	value	True peak	dBTP	-5.0	-3.0
+649	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+649	device	Gain	-	matched	matched
+649	file	Audio	sha256	2816f0dcb68531e5ce91237d4cd60f37b08213aaed65f225b7e820fde0518782	55f150f5859c6c2d26d0d7684091143935d1c58a2c849094d7a7e16860ab8216
+649	file	Surround	sha256	c5564357a6bb61cfd066331c38204bd9c4225ceb2894f5fd4ef1669e14a922a3	c5564357a6bb61cfd066331c38204bd9c4225ceb2894f5fd4ef1669e14a922a3

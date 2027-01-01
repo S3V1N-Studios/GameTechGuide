@@ -1,0 +1,8 @@
+case	statistic	metric	unit	A	B
+635	value	Second room volume	m3	60	2088
+635	value	Mean free path	m	2.55319142341614	8.0930233001709
+635	value	Loudness	LUFS	-20.3	-20.9
+635	value	True peak	dBTP	-3.0	-3.0
+635	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+635	device	Gain	-	linked	linked
+635	file	Audio	sha256	471218a22f5c2fb78538edbf731b934c31d60cbb39d22bbf9b12457714b49ceb	f1fe46f1d9c92857d87b45772fd20b24418b4994b6428f547edcbc3012d68bbc

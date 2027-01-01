@@ -303,10 +303,16 @@ def check(rows):
                 if report not in block or not (MEDIA / report).is_file():
                     raise ValueError(f"Missing measurements for {n} in {doc}")
                 if (
-                    c.scene == "voxel"
+                    c.scene in {"voxel", "acoustics"}
                     and voxel_table(MEDIA / report, c.id) not in block
                 ):
                     raise ValueError(f"Stale published voxel measurements for {n}")
+            if c.scene == "acoustics":
+                audio_reports()["validate"](
+                    MEDIA / measurement_path(c), c.id, MEDIA / "audio"
+                )
+                if c.id == 649 and "audio/649-surround.wav" not in block:
+                    raise ValueError("Missing 5.1 file link")
             if panel.kind == "audio":
                 for side in "ab":
                     name = f"audio/{c.key}-{side}.wav"
@@ -559,6 +565,12 @@ def native_sources(c):
             ".sh",
         }
     )
+    if c.scene == "acoustics":
+        sources = [p for p in sources if p.parent == folder]
+        sources.extend(
+            folder.parent / "voxel" / p
+            for p in ("bench.cpp", "bench.h", "runtime.h", "valley.cpp", "valley.h")
+        )
     if c.scene in {"vkngx", "vknrd"}:
         sources.append(GAME / "native/setup_rtx.py")
     if c.scene in WINDOWS_SCENES:
@@ -623,6 +635,214 @@ def verify_native_output(c, output):
         output / "gpu.rgba"
     ):
         raise RuntimeError("CPU and GPU decompression returned different tiles.")
+
+
+@lru_cache(maxsize=1)
+def audio_reports():
+    return runpy.run_path(str(GAME / "native/acoustics/report.py"))
+
+
+@lru_cache(maxsize=1)
+def audio_program():
+    src = GAME / "native/acoustics"
+    voxel = src.parent / "voxel"
+    sources = sorted(
+        [
+            *src.glob("*.cpp"),
+            *src.glob("*.h"),
+            voxel / "bench.cpp",
+            voxel / "bench.h",
+            voxel / "runtime.h",
+            voxel / "valley.cpp",
+            voxel / "valley.h",
+        ]
+    )
+    flags = ["-std=c++17", "-O2", "-pthread"]
+    key = hashlib.sha256(
+        repr((flags, [(p.name, digest(p)) for p in sources])).encode()
+    ).hexdigest()
+    directory = CACHE / "native/acoustics"
+    directory.mkdir(exist_ok=True, parents=True)
+    binary = directory / key / "demo"
+    if not binary.exists():
+        with tempfile.TemporaryDirectory(dir=directory) as tmp:
+            run(
+                [
+                    "g++",
+                    *flags,
+                    *[p for p in sources if p.suffix == ".cpp"],
+                    "-lmysofa",
+                    "-lGL",
+                    "-lEGL",
+                    "-o",
+                    Path(tmp) / "demo",
+                ],
+                timeout=240,
+                env=isolated_environment(),
+            )
+            try:
+                Path(tmp).rename(binary.parent)
+            except OSError:
+                if not binary.is_file():
+                    raise
+    return binary
+
+
+@lru_cache(maxsize=1)
+def sound_views():
+    binary = audio_program()
+    folder = binary.parent / "views"
+    if not folder.exists():
+        with tempfile.TemporaryDirectory(dir=binary.parent) as tmp:
+            run([binary, tmp, "stills", "73"], env=isolated_environment())
+            if any(
+                (Path(tmp) / f"{i}.rgb").stat().st_size != 576 * 324 * 3
+                for i in range(10)
+            ):
+                raise ValueError("Truncated sound scene")
+            try:
+                Path(tmp).rename(folder)
+            except OSError:
+                if not folder.is_dir():
+                    raise
+    return folder
+
+
+def audio_replay(c, folder, env):
+    out = folder.resolve() / "native"
+    out.mkdir()
+    # A personal profile may be auditioned locally. Public captures are reproducible.
+    process_env = isolated_environment()
+    if "BEACON_PERSONAL_AUDIO" not in env:
+        for key in ("BEACON_HEAD_SCALE", "BEACON_HRTF"):
+            process_env.pop(key, None)
+    log = run([audio_program(), out, str(c.id), "73"], env=process_env)
+    try:
+        audio_reports()["report"](out, c.id, log.startswith("MATCH"))
+    except ValueError as exc:
+        raise RuntimeError(f"Invalid audio for {c.key}: {exc}") from exc
+    env["BEACON_NATIVE_" + c.key] = str(out)
+    env["BEACON_SOUND_VIEWS"] = str(sound_views())
+    return log
+
+
+def audio_capacity(folder):
+    reports = audio_reports()
+    rows = reports["table"](folder, "capacity.tsv")
+    rank = reports["rank"]
+    timings = {}
+    for row in rows:
+        key = int(row["voices"]), row["side"]
+        timings.setdefault(key, []).append(float(row["block_us"]))
+    for count in sorted({n for n, _ in timings}):
+        full, culled = timings[count, "all"], timings[count, "culled"]
+        yield count, rank(full, 50), rank(culled, 50), rank(full, 99), rank(culled, 99)
+
+
+def acoustic_benchmark(seed, laps, voices, preview, loopback):
+    folder = Path(tempfile.mkdtemp(prefix=f"sound-{seed}-", dir=WORK))
+    print("First-person audio benchmark in", folder, flush=True)
+    binary = audio_program()
+    for op in ("tour", "frames"):
+        print(
+            run(
+                [binary, folder, op, str(seed), str(laps), str(voices)],
+                timeout=180 + 90 * laps,
+                env=isolated_environment(),
+            ).strip(),
+            flush=True,
+        )
+    reports = audio_reports()
+    summary = reports["validate_tour"](folder, seed, laps, voices)
+    print(f"Matched all {summary[0]['blocks']} timed stereo blocks sample for sample.")
+    print("Village mixer time in microseconds per block, 220 pairs per source count")
+    print("Sources   All median   Culled median     All p99   Culled p99")
+    for count, a, b, pa, pb in audio_capacity(folder):
+        print(f"{count:7} {a:12.3f} {b:15.3f} {pa:11.3f} {pb:12.3f}")
+    levels = reports["audio_pair"](folder, False, 40)
+    with (folder / "levels.tsv").open("w") as f:
+        f.write("track\tintegrated_lufs\ttrue_peak_dbtp\n")
+        for s, (l, p) in zip("ab", levels):
+            f.write(f"{s}\t{l}\t{p}\n")
+    if preview:
+        run([binary, folder, "film", str(seed)], env=isolated_environment())
+        shots = [folder / f"{i}.rgb" for i in range(10)]
+        with (folder / "route.rgb").open("wb") as out:
+            for p in shots:
+                if p.stat().st_size != 48 * 576 * 324 * 3:
+                    raise ValueError("Bad first-person frame count")
+                with p.open("rb") as stream:
+                    shutil.copyfileobj(stream, out)
+                p.unlink()
+        captions = folder / "sites.srt"
+        with captions.open("w") as f:
+            for i, label in enumerate(reports["SITES"]):
+                if i:
+                    f.write("\n")
+                f.write(
+                    f"{i + 1}\n00:00:{4 * i:02},000 --> 00:00:{4 * i + 4:02},000\n{label.title()}\n"
+                )
+        run(
+            [
+                "ffmpeg",
+                "-nostdin",
+                "-v",
+                "error",
+                "-f",
+                "rawvideo",
+                "-pixel_format",
+                "rgb24",
+                "-video_size",
+                "576x324",
+                "-framerate",
+                "12",
+                "-i",
+                folder / "route.rgb",
+                "-i",
+                folder / "b.wav",
+                "-i",
+                folder / "a.wav",
+                "-i",
+                captions,
+                "-map",
+                "0:v",
+                "-map",
+                "1:a",
+                "-map",
+                "2:a",
+                "-map",
+                "3:s",
+                "-c:v",
+                "libx264",
+                "-crf",
+                "17",
+                "-pix_fmt",
+                "yuv420p",
+                "-c:a",
+                "aac",
+                "-b:a",
+                "192k",
+                "-c:s",
+                "mov_text",
+                "-metadata:s:a:0",
+                "handler_name=B - Enhanced sound and voxel transmission",
+                "-metadata:s:a:1",
+                "handler_name=A - Baseline and unobstructed paths",
+                "-movflags",
+                "+faststart",
+                folder / "route.mp4",
+            ]
+        )
+        (folder / "route.rgb").unlink()
+    if loopback:
+        print(
+            run(
+                [sys.executable, GAME / "native/acoustics/loopback/runner.py", folder],
+                timeout=120,
+                env=isolated_environment(),
+            ).strip()
+        )
+    print("Verified first-person route in", folder)
 
 
 @lru_cache(maxsize=1)
@@ -725,6 +945,8 @@ def benchmark(seed, laps, preview):
 
 def native_result(c, folder, prefix, env):
     """Build and run the actual offscreen GPU experiment, before starting Godot."""
+    if c.scene == "acoustics":
+        return audio_replay(c, folder, env)
     if c.scene == "voxel":
         return voxel_replay(c, folder.resolve() / "native", env)
     sources = native_sources(c)
@@ -1235,6 +1457,10 @@ def measurement_path(c):
 def write_measurements(c, native):
     """Export the exact runs behind the time displays. Remove clock origins."""
 
+    if c.scene == "acoustics":
+        path = native / "measurements.tsv"
+        audio_reports()["validate"](path, c.id, native)
+        return path
     if c.scene == "voxel":
         path = native / "measurements.tsv"
         voxel_reports()["validate"](path, c.id)
@@ -1329,7 +1555,7 @@ def write_measurements(c, native):
     return target
 
 
-MEASURED_NATIVE = {"vklatency", "xpresent", "windstorage", "voxel"}
+MEASURED_NATIVE = {"vklatency", "xpresent", "windstorage", "voxel", "acoustics"}
 
 
 def extras(c, path, count, stats, imported):
@@ -1389,11 +1615,21 @@ def extras(c, path, count, stats, imported):
             left, right = aa.readframes(length), bb.readframes(length)
         if not any(left) and not any(right):
             raise ValueError("Both audio channels are silent.")
-        if c.id in {420, 421} and left != right:
+        if c.scene == "acoustics":
+            if (rate, channels, length) != (48000, 2, 192000) or any(
+                (path.parent / "native" / w.name).read_bytes() != w.read_bytes()
+                for w in (a, b)
+            ):
+                raise ValueError("Audio replay and measured PCM disagree")
+            if c.id == 649:
+                files["audio/649-surround.wav"] = (
+                    path.parent / "native" / "surround.wav"
+                )
+        if c.id in {420, 421, 675, 676, 678} and left != right:
             raise ValueError(
                 "The streaming examples should preserve identical audible output."
             )
-        if c.id not in {406, 407, 420, 421} and left == right:
+        if c.id not in {406, 407, 420, 421, 675, 676, 678} and left == right:
             raise ValueError("No audible difference between the A and B files.")
         files[f"audio/{c.key}-a.wav"] = a
         files[f"audio/{c.key}-b.wav"] = b
@@ -1460,6 +1696,8 @@ def prepared(c):
     expected = {f"previews/{c.key}.png"} if meta["frames"] > 1 else set()
     if meta["source"] != "external" and panels()[c.id].kind == "audio":
         expected.update(f"audio/{c.key}-{side}.wav" for side in "ab")
+        if c.id == 649:
+            expected.add("audio/649-surround.wav")
     if meta["source"] != "external" and c.scene in MEASURED_NATIVE:
         expected.add(measurement_path(c))
     if set(meta.get("files", {})) != expected or any(
@@ -1474,7 +1712,7 @@ def prepared(c):
 
 def voxel_table(path, case):
     """Publish numbers from the very same recording as the image."""
-    voxel_reports()["validate"](path, case)
+    (audio_reports() if 624 <= case <= 679 else voxel_reports())["validate"](path, case)
     with path.open(encoding="utf-8") as stream:
         rows = list(csv.DictReader(stream, delimiter="\t"))
     sizes = {}
@@ -1546,6 +1784,8 @@ def documents(docs, changes):
                         for key in "AB"
                     ]
                 )
+            if n == 649 and source == "acoustics":
+                actions.append(f"[Hear B · discrete 5.1]({m[2]}audio/649-surround.wav)")
             if source != "external" and c.scene in MEASURED_NATIVE:
                 actions.append(f"[Measurements (TSV)]({m[2]}{measurement_path(c)})")
             section = [f"**{kind}**" + (" · " + " · ".join(actions) if actions else "")]
@@ -1553,7 +1793,7 @@ def documents(docs, changes):
                 f"| A · {panel.left} | B · {panel.right} |\n| --- | --- |\n| {panel.a} | {panel.b} |"
             )
             section.append(meta["note"] + " " + panel.context)
-            if source == "voxel":
+            if source in {"voxel", "acoustics"}:
                 section.append(voxel_table(src.parent / measurement_path(c), n))
             if source != "external" and panel.kind == "model":
                 section.append(
@@ -1566,7 +1806,7 @@ def documents(docs, changes):
                 if native_sources(c):
                     label = (
                         "Native runner"
-                        if c.scene == "voxel"
+                        if c.scene in {"voxel", "acoustics"}
                         else "Direct3D source"
                         if c.scene in WINDOWS_SCENES
                         else "Vulkan source"
@@ -1574,6 +1814,10 @@ def documents(docs, changes):
                     section[-1] += (
                         f" · [{label}]({prefix}game/native/{c.scene}/main.cpp)"
                     )
+                    if c.scene == "acoustics":
+                        section[-1] += (
+                            f" · [Test setup]({prefix}game/README.md#first-person-audio-benchmark)"
+                        )
                     if c.scene == "voxel":
                         section[-1] += (
                             f" · [Test setup]({prefix}game/README.md#voxel-benchmark)"
@@ -1669,6 +1913,7 @@ def supplement_paths(c):
         f"audio/{c.key}-a.wav",
         f"audio/{c.key}-b.wav",
         measurement_path(c),
+        *(["audio/649-surround.wav"] if c.id == 649 else []),
     ]
 
 
@@ -1806,12 +2051,32 @@ def main():
     actions.add_argument(
         "--benchmark", action="store_true", help="time the voxel valley route"
     )
-    parser.add_argument("--seed", type=int, help="voxel benchmark seed (default 73)")
-    parser.add_argument(
-        "--laps", type=int, help="paired benchmark laps, 1 to 50 (default 4)"
+    actions.add_argument(
+        "--audio-benchmark",
+        action="store_true",
+        help="measure a first-person sound route and save both tracks",
     )
     parser.add_argument(
-        "--preview", action="store_true", help="save the untimed benchmark lap as a GIF"
+        "--voices",
+        type=int,
+        choices=(32, 64, 128, 256, 512),
+        help="audio route voices (default 64)",
+    )
+    parser.add_argument(
+        "--loopback",
+        action="store_true",
+        help="also measure isolated software output delay with PipeWire",
+    )
+    parser.add_argument("--seed", type=int, help="voxel benchmark seed (default 73)")
+    parser.add_argument(
+        "--laps",
+        type=int,
+        help="paired laps, audio 1–12 (default 2) or valley 1–50 (default 4)",
+    )
+    parser.add_argument(
+        "--preview",
+        action="store_true",
+        help="save a valley GIF or first-person MP4 with both soundtracks",
     )
     actions.add_argument(
         "--check", action="store_true", help="test logic and wiki links without drawing"
@@ -1869,16 +2134,19 @@ def main():
         help="recapture even when a verified file is staged",
     )
     args = parser.parse_args()
-    if not args.benchmark and (
+    if not args.audio_benchmark and (args.voices is not None or args.loopback):
+        parser.error("--voices and --loopback require --audio-benchmark")
+    if not (args.benchmark or args.audio_benchmark) and (
         args.preview or args.laps is not None or args.seed is not None
     ):
-        parser.error("--seed, --laps and --preview require --benchmark")
-    if args.benchmark:
+        parser.error("--seed, --laps and --preview require a benchmark")
+    if args.benchmark or args.audio_benchmark:
         seed = 73 if args.seed is None else args.seed
-        laps = 4 if args.laps is None else args.laps
-        if not 0 <= seed <= 4294967295 or not 1 <= laps <= 50 or args.only:
+        laps = (2 if args.audio_benchmark else 4) if args.laps is None else args.laps
+        limit = 12 if args.audio_benchmark else 50
+        if not 0 <= seed <= 4294967295 or not 1 <= laps <= limit or args.only:
             parser.error(
-                "Use a 32-bit unsigned seed and 1 to 50 laps. Omit --only for the route."
+                f"Use a 32-bit unsigned seed and 1 to {limit} laps. Omit --only for the route."
             )
     rows = load_cases()
     if args.only is not None and (
@@ -1919,6 +2187,10 @@ def main():
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError as exc:
             raise RuntimeError("Another capture or publication is running.") from exc
+    if args.audio_benchmark:
+        return acoustic_benchmark(
+            seed, laps, args.voices or 64, args.preview, args.loopback
+        )
     if args.benchmark:
         return benchmark(seed, laps, args.preview)
     if args.import_pair:
@@ -1956,6 +2228,8 @@ def main():
         WORK.mkdir(exist_ok=True)
         with tempfile.TemporaryDirectory(dir=WORK) as folder:
             env = os.environ.copy()
+            if cases[0].scene == "acoustics":
+                env["BEACON_PERSONAL_AUDIO"] = "1"
             native_result(cases[0], Path(folder), prefix, env)
             return subprocess.call(
                 [*prefix, *game_cmd(engine(), cases[0])], cwd=ROOT, env=env

@@ -1,0 +1,8 @@
+case	statistic	metric	unit	A	B
+638	value	Bass decay	ms	513.829772949219	1628.72082519531
+638	value	Treble decay	ms	428.191497802734	1357.26745605469
+638	value	Loudness	LUFS	-21.4	-21.6
+638	value	True peak	dBTP	-3.0	-3.0
+638	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+638	device	Gain	-	linked	linked
+638	file	Audio	sha256	2a51b94fafbb71d37241e7379736ded21416f7f3415daa2e5e15ea67eeb0ae62	ac9ad916706f34235497671c262c94c13f50faba95445b92315641ea93f28b11

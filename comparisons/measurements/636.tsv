@@ -1,0 +1,8 @@
+case	statistic	metric	unit	A	B
+636	value	Treble absorption	%	23.9999999999999	91.0000000000009
+636	value	Treble decay	ms	1087.83776855469	286.902282714844
+636	value	Loudness	LUFS	-20.7	-21.8
+636	value	True peak	dBTP	-3.0	-3.0
+636	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+636	device	Gain	-	linked	linked
+636	file	Audio	sha256	a2daeed5782deb7a58194fa66f43eb0e11fef1b131bcd7a60226cc2b0c207862	d06cda393d6d912d407edd3c45259eb9e1fed3f9c877dd2385bde7427ec0fa41

@@ -1,0 +1,8 @@
+case	statistic	metric	unit	A	B
+644	value	Head time scale	%	100	88
+644	value	Max filter length	samples	558	492
+644	value	Loudness	LUFS	-22.3	-22.3
+644	value	True peak	dBTP	-3.0	-3.7
+644	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+644	device	Gain	-	matched	matched
+644	file	Audio	sha256	ec5d09e36083ee1b5626b8cb881c50d0aad1410d65a0e532313bf14ad10832f4	91c29c176441a77b528b600a8b1352def87e331ff118cf4047a574d146bde46a

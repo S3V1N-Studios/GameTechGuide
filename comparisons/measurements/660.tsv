@@ -1,0 +1,7 @@
+case	statistic	metric	unit	A	B
+660	value	Ground voices	count	0	200
+660	value	Loudness	LUFS	-25.2	-25.2
+660	value	True peak	dBTP	-3.7	-3.0
+660	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+660	device	Gain	-	matched	matched
+660	file	Audio	sha256	cca72472741eaa92ba8575d34e8f3871ab6045e1d05faf3e75713829cd8ab159	8819b618c16c020e25d9149741f1f87aee34aa5c39cc0fea8d91c23b87a60005

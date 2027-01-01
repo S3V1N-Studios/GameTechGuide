@@ -622,3 +622,59 @@ id	scene	frames	start	name	method
 621	voxel	1	0	Shader divergence reduction	Compare mixed groups below the forest. Check that the light beneath the branches stays the same.
 622	voxel	1	0	Memory bandwidth profiling	Compare copy time and throughput. The tunnel shows the first valley reconstructed from each destination buffer.
 623	voxel	1	0	CPU/GPU bottleneck identification	Compare CPU work and GPU draw time below the panorama. The triangle count stays fixed.
+624	acoustics	48	0	Voxel sound propagation	Listen for alternating taps on the right and left.
+625	acoustics	48	0	Dynamic acoustic geometry	Listen between the chisel at one second and the thud at three.
+626	acoustics	48	0	Material-based sound transmission	Compare wood, glass, steel and stone in that order.
+627	acoustics	48	0	Wall thickness attenuation	Follow the deep thump and the bright grit at the start of each impact.
+628	acoustics	48	0	Sound diffraction	Listen for the sharp chips disappearing before the low thud.
+629	acoustics	48	0	Partial occlusion	Compare the three openings at half a second, one and a half seconds and two and a half seconds.
+630	acoustics	48	0	Portal-based directional audio	Use headphones and follow the ringing against the wall.
+631	acoustics	48	0	Multiple propagation paths	Listen for a sharp rightward answer after each tap.
+632	acoustics	48	0	Acoustic path smoothing	Follow the water as the listener steps across the midpoint every half second.
+633	acoustics	48	0	Speed-of-sound simulation	Hear the last click just after two seconds, then wait for the last boom.
+634	acoustics	48	0	Ray-traced audio reflections	Listen for a short burst of reflections after each of the three strikes.
+635	acoustics	48	0	Dynamic room-size detection	Compare the spacing of the echoes just after the strike at 1.92 seconds.
+636	acoustics	48	0	Material-based absorption	Compare the trailing hiss after each strike.
+637	acoustics	48	0	Directional early reflections	With headphones, listen just after each centred strike.
+638	acoustics	48	0	Dynamic reverberation decay	Compare how long the tail lasts after the strike at 1.92 seconds.
+639	acoustics	48	0	Connected-room reverberation	Follow the single strike at half a second into the quiet that follows.
+640	acoustics	48	0	Outdoor canyon echoes	After the last strike at 2.67 seconds, count the separate replies.
+641	acoustics	48	0	Air absorption	Compare the first and last strikes at 5 and 500 metres.
+642	acoustics	48	0	Measured binaural HRTF	Wear headphones and compare the first and second taps on the left, then the pair on the right.
+643	acoustics	48	0	Vertical sound localization	Listen for a change in color as the stone drops and rises directly ahead.
+644	acoustics	48	0	Personalized HRTF profiles	Compare the taps from front left, rear left, front right and rear right on headphones.
+645	acoustics	48	0	Near-field spatial audio	Listen for a close pass on your right at one second and on your left at three.
+646	acoustics	48	0	First-person and third-person sound perspectives	Listen just before each strike for the sleeve passing your ear.
+647	acoustics	48	0	Extended sound sources	Compare the width of the rushing water on headphones.
+648	acoustics	48	0	Head-orientation tracking	Listen for the strongest change of side between one and three seconds.
+649	acoustics	48	0	Surround and spatial output modes	Follow the taps from front left across the center to the right, then behind you, before a low thump.
+650	acoustics	48	0	Material-pair collision sounds	Listen to two blows on rock to the left, then two on glass to the right.
+651	acoustics	48	0	Impact energy scaling	Keep the volume fixed and compare the first and fourth hits on wood.
+652	acoustics	48	0	Progressive destruction audio	Listen for a splintering sound just after blows two through five.
+653	acoustics	48	0	Procedural fracture sounds	Compare the spacing and pitch of the small tinkling sounds after each break.
+654	acoustics	48	0	Object-size resonance	Follow the low wooden tone under each of the four initial taps.
+655	acoustics	48	0	Hollow versus solid resonance	Listen between taps for a lingering sound inside the box.
+656	acoustics	48	0	Debris impact simulation	After each of the two breaks, listen for a scatter of smaller impacts.
+657	acoustics	48	0	Sliding, scraping and rolling	Follow the three movements from left to right and listen to the widening gaps in the last roll.
+658	acoustics	48	0	Construction and placement feedback	Listen for hammer blows after the wood, a gritty crunch under the stone and a double click on the steel.
+659	acoustics	48	0	Structural stress sounds	Listen to the left for the first creak at about one second.
+660	acoustics	48	0	Layered procedural footsteps	Follow the left and right steps and listen for the short skitter after each heel strike.
+661	acoustics	48	0	Wetness-dependent footsteps	Use the identical first second as a reference. Listen for suction in the third second and the splash in the fourth.
+662	acoustics	48	0	Gait-dependent movement audio	Count the contacts during the third second. Follow the pitch of the slide as the player slows.
+663	acoustics	48	0	Weight and equipment Foley	Listen just before the boot lands for the rustle and just after it for a pair of metal tones.
+664	acoustics	48	0	Dynamic breathing and exertion	Follow the change from the brighter inhale to the lower exhale. Compare the rate after the first full second.
+665	acoustics	48	0	Physics-based landing sounds	Compare the matching second landing, the ring of wood on the third and the gravel spray on the last.
+666	acoustics	48	0	Procedural biome soundscapes	Follow the high bird calls through the first second and listen for the lower croaks near the end.
+667	acoustics	48	0	Weather-responsive acoustics	Follow the wind from the first half second through the low rumble just after two seconds.
+668	acoustics	48	0	Material-specific rainfall	Listen for the tail after each hit as the focus moves across the three surfaces.
+669	acoustics	48	0	Wind interaction with geometry	Listen at one and a third seconds as the window narrows, then again as it closes.
+670	acoustics	48	0	Dynamic wildlife sound systems	Follow the birds after the footfall at 1.4 seconds and listen for crickets and frogs in the final second.
+671	acoustics	48	0	Underwater acoustics	Listen for the same bird above the surface, during the dive from one to three seconds and after surfacing.
+672	acoustics	48	0	Context-aware sound prioritization	Listen for two warnings on the left and then two on the right.
+673	acoustics	48	0	Frequency-selective ducking	Listen to the bass between and beneath the warning pulses.
+674	acoustics	48	0	Audio level of detail	Listen behind the nearest stones for a change in the high-frequency crackle.
+675	acoustics	48	0	Asynchronous acoustic simulation	Listen for the pump through the opening twice, then compare both timing rows.
+676	acoustics	48	0	Incremental acoustic chunk updates	Hear the opening widen for two seconds and close again, then compare rebuild time.
+677	acoustics	48	0	Audio emitter clustering	Compare the position of the isolated stones at the start and end of the rockfall.
+678	acoustics	48	0	Real audio performance profiling	The sound should match exactly as the load doubles every 0.8 seconds.
+679	acoustics	48	0	Hearing accessibility and output calibration	Listen to the left channel for the first and third double beep.

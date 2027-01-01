@@ -1,6 +1,6 @@
 # Game Tech Guide
 
-Compare two versions of the same scene. See what changed, learn the name of the technique, then try it in your own game. **Browse all 623 comparisons without installing anything.**
+Compare two versions of the same scene. See what changed, learn the name of the technique, then try it in your own game. **Browse all 679 comparisons without installing anything.**
 
 [**Find a problem**](INDEX.md#find-a-problem) · [Browse A–Z](INDEX.md#letters) · [Play in Godot](game/README.md) · [How to read a comparison](READING.md)
 
@@ -38,6 +38,7 @@ Which object belongs in front? Look at the edge of the teal plank. The sphere dr
 | [Animation](wiki/movement/README.md) | Plant feet on uneven ground with [inverse kinematics](wiki/movement/feet.md#item-479). |
 | [Enemies](wiki/logic/README.md) | Route a character around a wall with [A* pathfinding](wiki/logic/routes.md#item-371). |
 | [Speed](wiki/speed/README.md) | Draw the same fence in fewer calls with [batching](wiki/speed/rendering.md#item-228). |
+| [First-person voxel audio](wiki/acoustics/README.md) | Hear water through a wall when you [open a tunnel](wiki/acoustics/paths.md#item-625). |
 | [Voxels](wiki/voxel/README.md) | Merge block faces with [binary greedy meshing](wiki/voxel/meshing.md#item-585). |
 
 Open a still to inspect the details. Select a motion preview to watch its silent loop. Listening examples have separate **Hear A** and **Hear B** links. [See what runs in each scene](IMPLEMENTATIONS.md), including the [five teaching models](IMPLEMENTATIONS.md#remaining-teaching-models).
@@ -60,12 +61,14 @@ Watch for the gold mark just past the ledge. Press **R** to replay or use the ar
 
 ## How much does it cost to break a bridge?
 
+[Listen to 56 first-person audio comparisons](wiki/acoustics/README.md) or [watch the 40-second tour](comparisons/measurements/acoustics/route.mp4). Break through a tunnel wall, dive into a lake and hear a timber bridge come apart. The video includes both soundtracks.
+
 [Explore 40 voxel comparisons](wiki/voxel/README.md) or [run the valley benchmark](game/README.md#voxel-benchmark). Follow the camera through a forest, a mine and a village. Compare the time for an ordinary frame with one that rebuilds the bridge.
 
 ## Contributing and credits
 
 [Report a confusing example or propose a change](CONTRIBUTING.md). Include the example number and the moment that was hard to see or hear.
 
-The [WorkflowShelf game vocabulary](https://workflowshelf.com/vocab/?domain=games) inspired 236 entries. Another 147 draw on its other sections, and 240 cover additional topics. [Sources and scope](READING.md#sources-and-scope) explain how the 77 guides fit together.
+The [WorkflowShelf game vocabulary](https://workflowshelf.com/vocab/?domain=games) inspired 236 entries. Another 147 draw on its other sections, and 296 cover additional topics. [Sources and scope](READING.md#sources-and-scope) explain how the 84 guides fit together.
 
-[S3V1N Studios](https://github.com/S3V1N-Studios) · [11 sections](#what-would-you-like-to-improve) · [623 comparisons](INDEX.md)
+[S3V1N Studios](https://github.com/S3V1N-Studios) · [12 sections](#what-would-you-like-to-improve) · [679 comparisons](INDEX.md)

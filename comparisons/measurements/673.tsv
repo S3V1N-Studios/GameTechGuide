@@ -1,0 +1,7 @@
+case	statistic	metric	unit	A	B
+673	value	Bass retained	%	12.7040168012511	99.7520087771898
+673	value	Loudness	LUFS	-21.9	-20.0
+673	value	True peak	dBTP	-12.5	-10.5
+673	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+673	device	Gain	-	linked	linked
+673	file	Audio	sha256	7253f31edd1ae26090b1a2aa7df79e81668a80781fe1d87e9b94adf534c4226c	6300237134d93dfc15dfb8358b142786a5733e39616fea74f23165e18e7c6bf5

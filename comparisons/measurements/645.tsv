@@ -1,0 +1,8 @@
+case	statistic	metric	unit	A	B
+645	value	Min spread radius	cm	16	7.25
+645	value	Peak ear contrast	dB	0	10.6647443771362
+645	value	Loudness	LUFS	-25.0	-25.0
+645	value	True peak	dBTP	-6.5	-3.0
+645	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+645	device	Gain	-	matched	matched
+645	file	Audio	sha256	da2e59ba1a2fc12e077d1c627b1a92e753a0defb05a47fe0657ff9252065e32b	3690e210375cf2a16e10b0c5c4586523ab63697205d3e0d33205e0de80644707

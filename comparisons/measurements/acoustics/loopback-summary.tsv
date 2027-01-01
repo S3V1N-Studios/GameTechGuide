@@ -1,0 +1,3 @@
+quantum_frames	sample_rate	blocks	received	missing	duplicate_returns	output_starved	xrun_recoveries	skipped_graph_frames	callback_overruns	median_delay_frames	median_ms	p99_ms	p99_callback_us	source_pcm_sha256
+128	48000	1500	1475	25	0	0	1	3712	0	128	2.666701	4.946256	2.737	5141149d38558c9a739eab824b8f37c0d5f5b93e55b5af9fc2c55595c366dfe3
+512	48000	375	372	3	0	0	0	1024	0	512	10.666403	18.626754	4.756	5141149d38558c9a739eab824b8f37c0d5f5b93e55b5af9fc2c55595c366dfe3

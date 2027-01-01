@@ -1,0 +1,8 @@
+case	statistic	metric	unit	A	B
+657	value	Stick-slip events	count	0	60
+657	value	Seam crossings	count	0	11
+657	value	Loudness	LUFS	-20.5	-20.0
+657	value	True peak	dBTP	-3.2	-3.2
+657	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+657	device	Gain	-	linked	linked
+657	file	Audio	sha256	27f7238cd2d8c0e97772760ba0bf82dee67f951b4b514d715d3c6e6bf5678b36	688490026cf79ea86b4a6b9544176e505065ed33116122024159ad2f6a63f21f

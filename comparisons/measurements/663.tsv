@@ -1,0 +1,8 @@
+case	statistic	metric	unit	A	B
+663	value	Pack strikes	count	0	8
+663	value	Peak strike speed	m/s	0	0.454362750053406
+663	value	Loudness	LUFS	-25.4	-22.5
+663	value	True peak	dBTP	-4.4	-3.0
+663	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+663	device	Gain	-	linked	linked
+663	file	Audio	sha256	04f858de03abbca136ff1348d81201b91fca4b518636d7860117f895bfa2c491	2a9f70e94c3f0034a5d5c3191b93a4d08964bf37f9071219b62841411d493e4f

@@ -1,0 +1,7 @@
+case	statistic	metric	unit	A	B
+669	value	Strong edge tone	ms	0	1339.97916666667
+669	value	Loudness	LUFS	-20.0	-20.1
+669	value	True peak	dBTP	-8.7	-8.7
+669	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+669	device	Gain	-	linked	linked
+669	file	Audio	sha256	f17108cd2cee7c22eb979faeb600ca093fce42007308181ca3a56f30acfe30e7	76b7a652d441e25aa5e78a89ca480e484d9b603b0fa86790240975fc0d939e42

@@ -1,0 +1,8 @@
+case	statistic	metric	unit	A	B
+643	value	Max elevation	deg	0	60
+643	value	Tap difference	%	0	162.145486535446
+643	value	Loudness	LUFS	-20.0	-20.0
+643	value	True peak	dBTP	-6.5	-4.3
+643	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+643	device	Gain	-	matched	matched
+643	file	Audio	sha256	8c6bdb2e6b63ca65e0a0572c8c8d17517e9651eb612f205520d736b8c1706377	a31cb7b1391a6be0c483110aaedc0afdfa9cfae098a4af7a141cd4d3bcf12616

@@ -1,0 +1,8 @@
+case	statistic	metric	unit	A	B
+648	value	Yaw range	deg	0	200
+648	value	Pose update rate	Hz	0	50
+648	value	Loudness	LUFS	-20.0	-20.0
+648	value	True peak	dBTP	-9.5	-7.0
+648	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+648	device	Gain	-	matched	matched
+648	file	Audio	sha256	a1af096f301ceefd28eb6f1f36e3d7dfca874007aed02519788b0c78ccecdbc0	8ed2c03fc79666fe00ed283501a5f471652eceb76c9e9ab4bcb4915587ff6dc7

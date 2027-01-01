@@ -1,0 +1,8 @@
+case	statistic	metric	unit	A	B
+646	value	Local hand layers	count	0	2
+646	value	Impact travel	ms	17.492712020874	2.09912538528442
+646	value	Loudness	LUFS	-28.2	-24.2
+646	value	True peak	dBTP	-7.1	-3.0
+646	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+646	device	Gain	-	linked	linked
+646	file	Audio	sha256	cbae7019bab8b8de6d69249223cf9e8f83cb4838b584c0412366b351e40d698f	b23ffd9aff273d9f57c5651e69cf76d4ea524c13d46befd88bfe4368793edd23

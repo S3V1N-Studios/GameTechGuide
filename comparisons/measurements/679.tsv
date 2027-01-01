@@ -1,0 +1,7 @@
+case	statistic	metric	unit	A	B
+679	value	R cue in left ear	%	0	69.9999989582774
+679	value	Loudness	LUFS	-20.0	-25.5
+679	value	True peak	dBTP	-8.0	-17.4
+679	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+679	device	Gain	-	linked	linked
+679	file	Audio	sha256	a9935997583612d512fd7b22267a0301dd8baa54a97b9debd92d013948efd021	7d5287975f0bfdf778cacfb460cf479aaceeb3d05b75c112d841539c2f1ca621

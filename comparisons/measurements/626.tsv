@@ -1,0 +1,7 @@
+case	statistic	metric	unit	A	B
+626	value	First high loss	dB	13.9999961853027	7.99999809265137
+626	value	Loudness	LUFS	-24.1	-22.8
+626	value	True peak	dBTP	-6.7	-3.0
+626	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+626	device	Gain	-	linked	linked
+626	file	Audio	sha256	6e6c5edca39830fac0ede55ea304166ef9311bee49717eb1ae7787c2d8f815e0	7085e3366e97f90d2fa87230199fc28ef0d9f5abe36e00a3f2ccbc60d52db2b0

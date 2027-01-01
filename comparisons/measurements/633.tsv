@@ -1,0 +1,7 @@
+case	statistic	metric	unit	A	B
+633	value	Final delay	ms	0	1000
+633	value	Loudness	LUFS	-23.5	-25.3
+633	value	True peak	dBTP	-3.0	-4.9
+633	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+633	device	Gain	-	linked	linked
+633	file	Audio	sha256	d6483a73ad36951d534e13f48cbb3588bdd07bf053d3e2fe93c6915b4a58ce34	636ec81f0576e62c2a47e3cb4269114d5a77992626f1c44c78620449a976f773

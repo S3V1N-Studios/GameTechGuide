@@ -1,0 +1,8 @@
+case	statistic	metric	unit	A	B
+629	value	First opening	%	100	0.740740716457367
+629	value	Rays per opening	count	1	135
+629	value	Loudness	LUFS	-20.0	-20.7
+629	value	True peak	dBTP	-9.1	-10.8
+629	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+629	device	Gain	-	linked	linked
+629	file	Audio	sha256	3cc87303cd18f1c63ae2f0ffb47e06460ec20ca4fdb70fb7c3e5ecea46b3fe81	7b0cfa309444669a77d38236d9dbf68f03785c904e35f30f2b2b2a04dbee1e9c

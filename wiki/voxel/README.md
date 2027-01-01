@@ -2,6 +2,8 @@
 
 # Voxel games
 
+[Hear how edits change sound](../acoustics/README.md) · [Compare audio cost and frame time](../acoustics/README.md#what-can-we-skip-without-changing-the-sound)
+
 **What happens when you break a bridge?** The game updates the blocks, rebuilds the mesh and sends new triangles to the GPU. Try [a single edit at the chunk boundary](updates.md#item-586) or [a queue of 32 chunks](updates.md#item-588).
 
 | I want to… | Try first | Examples |

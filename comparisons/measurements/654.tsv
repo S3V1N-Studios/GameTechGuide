@@ -1,0 +1,7 @@
+case	statistic	metric	unit	A	B
+654	value	Last body mode	Hz	173	92.0212783813477
+654	value	Loudness	LUFS	-21.9	-21.9
+654	value	True peak	dBTP	-3.8	-3.0
+654	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+654	device	Gain	-	matched	matched
+654	file	Audio	sha256	5f5912b0b9e212308e780504e4a9a15cbf92f7e8a156680b39538a8a144d8594	6331d790877c0ce071ec8c433574ccda1a750aaa723412a9955a9bb2e618b754

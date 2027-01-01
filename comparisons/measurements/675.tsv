@@ -1,0 +1,1511 @@
+case	statistic	metric	unit	A	B
+675	median	Mixer block	us	11.439	0.426
+675	median	Request to output	us	11.439	15.72
+675	value	Worker requests	count	0	750
+675	value	Loudness	LUFS	-20.0	-20.0
+675	value	True peak	dBTP	-8.3	-8.3
+675	p99	Mixer block	us	13.72	0.618
+675	p99	Request to output	us	13.72	561.484
+675	1	Mixer block	us	17.38	0.594
+675	2	Mixer block	us	8.925	0.426
+675	3	Mixer block	us	9.043	0.425
+675	4	Mixer block	us	8.925	0.424
+675	5	Mixer block	us	8.914	0.424
+675	6	Mixer block	us	8.838	0.426
+675	7	Mixer block	us	8.845	0.466
+675	8	Mixer block	us	8.817	0.466
+675	9	Mixer block	us	8.754	0.467
+675	10	Mixer block	us	8.789	0.466
+675	11	Mixer block	us	8.776	0.467
+675	12	Mixer block	us	8.729	0.465
+675	13	Mixer block	us	8.75	0.467
+675	14	Mixer block	us	8.798	0.465
+675	15	Mixer block	us	8.726	0.466
+675	16	Mixer block	us	8.803	0.465
+675	17	Mixer block	us	8.735	0.467
+675	18	Mixer block	us	8.74	0.465
+675	19	Mixer block	us	8.77	0.466
+675	20	Mixer block	us	8.962	0.464
+675	21	Mixer block	us	8.928	0.458
+675	22	Mixer block	us	8.733	0.423
+675	23	Mixer block	us	8.767	0.509
+675	24	Mixer block	us	8.757	0.46
+675	25	Mixer block	us	8.693	0.489
+675	26	Mixer block	us	11.75	0.449
+675	27	Mixer block	us	11.537	0.434
+675	28	Mixer block	us	11.487	0.435
+675	29	Mixer block	us	11.465	0.428
+675	30	Mixer block	us	11.494	0.429
+675	31	Mixer block	us	11.459	0.425
+675	32	Mixer block	us	11.461	0.453
+675	33	Mixer block	us	11.475	0.42
+675	34	Mixer block	us	11.459	0.427
+675	35	Mixer block	us	11.476	0.423
+675	36	Mixer block	us	11.458	0.424
+675	37	Mixer block	us	11.436	0.423
+675	38	Mixer block	us	11.478	0.423
+675	39	Mixer block	us	11.442	0.424
+675	40	Mixer block	us	11.461	0.422
+675	41	Mixer block	us	11.465	0.424
+675	42	Mixer block	us	11.434	0.423
+675	43	Mixer block	us	11.489	0.425
+675	44	Mixer block	us	11.431	0.424
+675	45	Mixer block	us	11.448	0.425
+675	46	Mixer block	us	11.495	0.423
+675	47	Mixer block	us	11.47	0.423
+675	48	Mixer block	us	11.48	0.426
+675	49	Mixer block	us	11.47	0.423
+675	50	Mixer block	us	11.458	0.423
+675	51	Mixer block	us	11.526	0.435
+675	52	Mixer block	us	11.493	0.425
+675	53	Mixer block	us	11.474	0.427
+675	54	Mixer block	us	11.473	0.426
+675	55	Mixer block	us	11.479	0.429
+675	56	Mixer block	us	11.498	0.444
+675	57	Mixer block	us	11.453	0.429
+675	58	Mixer block	us	13.72	0.425
+675	59	Mixer block	us	11.349	0.424
+675	60	Mixer block	us	11.309	0.428
+675	61	Mixer block	us	11.337	0.423
+675	62	Mixer block	us	11.329	0.428
+675	63	Mixer block	us	11.333	0.424
+675	64	Mixer block	us	11.312	0.424
+675	65	Mixer block	us	11.283	0.422
+675	66	Mixer block	us	11.322	0.426
+675	67	Mixer block	us	11.399	0.424
+675	68	Mixer block	us	11.434	0.426
+675	69	Mixer block	us	11.471	0.426
+675	70	Mixer block	us	11.452	0.422
+675	71	Mixer block	us	11.485	0.426
+675	72	Mixer block	us	11.492	0.424
+675	73	Mixer block	us	11.459	0.426
+675	74	Mixer block	us	11.47	0.427
+675	75	Mixer block	us	11.478	0.425
+675	76	Mixer block	us	9.133	0.431
+675	77	Mixer block	us	8.66	0.425
+675	78	Mixer block	us	8.646	0.423
+675	79	Mixer block	us	8.64	0.425
+675	80	Mixer block	us	8.638	0.423
+675	81	Mixer block	us	10.917	0.423
+675	82	Mixer block	us	8.646	0.488
+675	83	Mixer block	us	8.672	0.488
+675	84	Mixer block	us	8.612	0.419
+675	85	Mixer block	us	8.606	0.428
+675	86	Mixer block	us	8.637	0.461
+675	87	Mixer block	us	8.62	0.427
+675	88	Mixer block	us	8.586	0.493
+675	89	Mixer block	us	8.617	0.424
+675	90	Mixer block	us	8.608	0.423
+675	91	Mixer block	us	8.656	0.433
+675	92	Mixer block	us	8.639	0.427
+675	93	Mixer block	us	8.639	0.428
+675	94	Mixer block	us	8.623	0.424
+675	95	Mixer block	us	8.615	0.424
+675	96	Mixer block	us	8.644	0.514
+675	97	Mixer block	us	8.635	0.424
+675	98	Mixer block	us	8.747	0.426
+675	99	Mixer block	us	8.615	0.423
+675	100	Mixer block	us	8.588	0.424
+675	101	Mixer block	us	8.689	0.43
+675	102	Mixer block	us	8.723	0.425
+675	103	Mixer block	us	8.582	0.466
+675	104	Mixer block	us	8.808	0.466
+675	105	Mixer block	us	8.657	0.467
+675	106	Mixer block	us	8.683	0.466
+675	107	Mixer block	us	8.576	0.5
+675	108	Mixer block	us	8.891	0.467
+675	109	Mixer block	us	8.63	0.469
+675	110	Mixer block	us	8.727	0.465
+675	111	Mixer block	us	8.745	0.467
+675	112	Mixer block	us	8.686	0.466
+675	113	Mixer block	us	8.559	0.47
+675	114	Mixer block	us	8.591	0.465
+675	115	Mixer block	us	8.556	0.467
+675	116	Mixer block	us	8.607	0.468
+675	117	Mixer block	us	8.557	0.465
+675	118	Mixer block	us	8.605	0.465
+675	119	Mixer block	us	8.545	0.467
+675	120	Mixer block	us	8.634	0.424
+675	121	Mixer block	us	8.604	0.424
+675	122	Mixer block	us	8.562	0.424
+675	123	Mixer block	us	8.507	0.425
+675	124	Mixer block	us	8.648	0.424
+675	125	Mixer block	us	8.522	0.424
+675	126	Mixer block	us	11.623	0.424
+675	127	Mixer block	us	11.472	0.424
+675	128	Mixer block	us	11.461	0.424
+675	129	Mixer block	us	11.434	0.424
+675	130	Mixer block	us	11.573	0.528
+675	131	Mixer block	us	11.452	0.481
+675	132	Mixer block	us	11.451	0.425
+675	133	Mixer block	us	11.438	0.446
+675	134	Mixer block	us	11.437	0.522
+675	135	Mixer block	us	11.482	0.424
+675	136	Mixer block	us	11.454	0.425
+675	137	Mixer block	us	11.464	0.481
+675	138	Mixer block	us	11.445	0.616
+675	139	Mixer block	us	11.452	0.444
+675	140	Mixer block	us	11.452	0.422
+675	141	Mixer block	us	11.436	0.426
+675	142	Mixer block	us	11.457	0.423
+675	143	Mixer block	us	11.461	0.479
+675	144	Mixer block	us	11.644	0.605
+675	145	Mixer block	us	11.478	0.423
+675	146	Mixer block	us	11.568	0.426
+675	147	Mixer block	us	11.455	0.429
+675	148	Mixer block	us	11.731	0.422
+675	149	Mixer block	us	11.54	0.422
+675	150	Mixer block	us	11.471	0.44
+675	151	Mixer block	us	11.478	0.441
+675	152	Mixer block	us	11.423	0.425
+675	153	Mixer block	us	11.613	0.423
+675	154	Mixer block	us	11.444	0.423
+675	155	Mixer block	us	11.459	0.427
+675	156	Mixer block	us	11.464	0.426
+675	157	Mixer block	us	11.616	0.452
+675	158	Mixer block	us	11.469	0.423
+675	159	Mixer block	us	11.428	0.779
+675	160	Mixer block	us	11.447	0.432
+675	161	Mixer block	us	11.513	0.432
+675	162	Mixer block	us	11.445	0.589
+675	163	Mixer block	us	11.482	0.444
+675	164	Mixer block	us	11.476	0.544
+675	165	Mixer block	us	11.452	0.56
+675	166	Mixer block	us	11.452	0.434
+675	167	Mixer block	us	11.461	0.441
+675	168	Mixer block	us	25.211	0.427
+675	169	Mixer block	us	11.33	0.435
+675	170	Mixer block	us	11.326	0.427
+675	171	Mixer block	us	11.325	0.425
+675	172	Mixer block	us	11.315	0.426
+675	173	Mixer block	us	11.342	1.051
+675	174	Mixer block	us	11.316	0.428
+675	175	Mixer block	us	12.831	0.618
+675	176	Mixer block	us	11.935	0.437
+675	177	Mixer block	us	11.329	0.493
+675	178	Mixer block	us	11.311	0.539
+675	179	Mixer block	us	11.32	0.466
+675	180	Mixer block	us	11.294	0.424
+675	181	Mixer block	us	11.312	0.527
+675	182	Mixer block	us	11.289	0.537
+675	183	Mixer block	us	11.294	0.435
+675	184	Mixer block	us	11.421	0.472
+675	185	Mixer block	us	11.313	0.427
+675	186	Mixer block	us	11.317	0.423
+675	187	Mixer block	us	11.345	0.432
+675	188	Mixer block	us	11.297	0.421
+675	189	Mixer block	us	11.337	0.426
+675	190	Mixer block	us	11.305	0.427
+675	191	Mixer block	us	11.388	0.428
+675	192	Mixer block	us	11.37	0.436
+675	193	Mixer block	us	11.316	0.424
+675	194	Mixer block	us	11.342	0.424
+675	195	Mixer block	us	11.355	0.508
+675	196	Mixer block	us	11.292	0.424
+675	197	Mixer block	us	11.35	0.526
+675	198	Mixer block	us	11.329	0.429
+675	199	Mixer block	us	32.385	0.432
+675	200	Mixer block	us	11.477	0.426
+675	201	Mixer block	us	11.306	0.425
+675	202	Mixer block	us	11.284	0.424
+675	203	Mixer block	us	11.332	0.435
+675	204	Mixer block	us	11.302	0.423
+675	205	Mixer block	us	11.301	0.431
+675	206	Mixer block	us	11.318	0.423
+675	207	Mixer block	us	11.303	0.425
+675	208	Mixer block	us	11.521	0.422
+675	209	Mixer block	us	11.486	0.428
+675	210	Mixer block	us	11.456	0.423
+675	211	Mixer block	us	11.458	0.428
+675	212	Mixer block	us	11.454	0.498
+675	213	Mixer block	us	11.414	0.434
+675	214	Mixer block	us	11.448	0.462
+675	215	Mixer block	us	12.98	0.444
+675	216	Mixer block	us	11.56	0.436
+675	217	Mixer block	us	11.431	0.463
+675	218	Mixer block	us	11.458	0.447
+675	219	Mixer block	us	11.5	0.438
+675	220	Mixer block	us	11.496	0.479
+675	221	Mixer block	us	11.443	0.424
+675	222	Mixer block	us	11.465	0.426
+675	223	Mixer block	us	11.437	0.427
+675	224	Mixer block	us	11.485	0.481
+675	225	Mixer block	us	11.441	0.451
+675	226	Mixer block	us	11.659	0.427
+675	227	Mixer block	us	11.403	0.427
+675	228	Mixer block	us	11.373	0.421
+675	229	Mixer block	us	11.335	0.429
+675	230	Mixer block	us	11.329	0.421
+675	231	Mixer block	us	12.534	0.425
+675	232	Mixer block	us	11.424	0.535
+675	233	Mixer block	us	11.297	0.472
+675	234	Mixer block	us	11.369	0.424
+675	235	Mixer block	us	11.328	0.506
+675	236	Mixer block	us	11.314	0.546
+675	237	Mixer block	us	11.345	0.425
+675	238	Mixer block	us	11.309	0.426
+675	239	Mixer block	us	11.355	0.425
+675	240	Mixer block	us	11.435	0.437
+675	241	Mixer block	us	11.493	0.423
+675	242	Mixer block	us	11.461	0.423
+675	243	Mixer block	us	11.428	0.423
+675	244	Mixer block	us	11.438	0.424
+675	245	Mixer block	us	11.433	0.516
+675	246	Mixer block	us	11.451	0.43
+675	247	Mixer block	us	11.471	0.425
+675	248	Mixer block	us	11.538	0.522
+675	249	Mixer block	us	11.442	0.421
+675	250	Mixer block	us	11.464	0.463
+675	251	Mixer block	us	11.663	0.488
+675	252	Mixer block	us	11.51	0.427
+675	253	Mixer block	us	11.453	0.426
+675	254	Mixer block	us	11.437	0.424
+675	255	Mixer block	us	11.463	0.424
+675	256	Mixer block	us	11.458	0.423
+675	257	Mixer block	us	11.435	0.425
+675	258	Mixer block	us	11.476	0.422
+675	259	Mixer block	us	11.624	0.485
+675	260	Mixer block	us	13.265	0.425
+675	261	Mixer block	us	11.308	0.424
+675	262	Mixer block	us	11.5	0.424
+675	263	Mixer block	us	11.594	0.615
+675	264	Mixer block	us	11.627	0.425
+675	265	Mixer block	us	11.499	0.488
+675	266	Mixer block	us	11.457	0.43
+675	267	Mixer block	us	11.428	0.43
+675	268	Mixer block	us	11.48	0.427
+675	269	Mixer block	us	11.423	0.424
+675	270	Mixer block	us	11.484	0.426
+675	271	Mixer block	us	11.432	0.425
+675	272	Mixer block	us	11.431	0.453
+675	273	Mixer block	us	11.469	0.428
+675	274	Mixer block	us	11.475	0.425
+675	275	Mixer block	us	11.497	0.426
+675	276	Mixer block	us	9.153	0.472
+675	277	Mixer block	us	8.816	0.476
+675	278	Mixer block	us	8.659	0.475
+675	279	Mixer block	us	8.742	0.494
+675	280	Mixer block	us	8.61	0.478
+675	281	Mixer block	us	8.653	0.421
+675	282	Mixer block	us	8.766	0.457
+675	283	Mixer block	us	8.733	0.489
+675	284	Mixer block	us	8.624	0.428
+675	285	Mixer block	us	8.578	0.429
+675	286	Mixer block	us	8.605	0.425
+675	287	Mixer block	us	8.59	0.526
+675	288	Mixer block	us	8.514	0.44
+675	289	Mixer block	us	8.473	0.423
+675	290	Mixer block	us	8.481	0.423
+675	291	Mixer block	us	8.466	0.423
+675	292	Mixer block	us	10.498	0.501
+675	293	Mixer block	us	8.47	0.472
+675	294	Mixer block	us	8.553	0.47
+675	295	Mixer block	us	8.494	0.425
+675	296	Mixer block	us	8.458	0.428
+675	297	Mixer block	us	8.509	0.423
+675	298	Mixer block	us	8.414	0.424
+675	299	Mixer block	us	8.468	0.423
+675	300	Mixer block	us	8.621	0.46
+675	301	Mixer block	us	8.412	0.44
+675	302	Mixer block	us	8.438	0.425
+675	303	Mixer block	us	10.383	0.424
+675	304	Mixer block	us	8.458	0.538
+675	305	Mixer block	us	8.638	0.424
+675	306	Mixer block	us	8.48	0.476
+675	307	Mixer block	us	13.822	0.433
+675	308	Mixer block	us	8.493	0.426
+675	309	Mixer block	us	8.456	0.427
+675	310	Mixer block	us	8.568	0.424
+675	311	Mixer block	us	8.505	0.425
+675	312	Mixer block	us	8.6	0.423
+675	313	Mixer block	us	8.526	0.424
+675	314	Mixer block	us	8.643	0.422
+675	315	Mixer block	us	8.632	0.422
+675	316	Mixer block	us	8.417	0.425
+675	317	Mixer block	us	8.451	0.425
+675	318	Mixer block	us	8.551	0.423
+675	319	Mixer block	us	8.437	0.424
+675	320	Mixer block	us	8.445	0.476
+675	321	Mixer block	us	8.621	0.422
+675	322	Mixer block	us	8.551	0.453
+675	323	Mixer block	us	10.005	0.436
+675	324	Mixer block	us	8.599	0.428
+675	325	Mixer block	us	8.442	0.46
+675	326	Mixer block	us	11.756	0.592
+675	327	Mixer block	us	11.47	0.455
+675	328	Mixer block	us	11.526	0.423
+675	329	Mixer block	us	11.465	0.499
+675	330	Mixer block	us	11.482	0.572
+675	331	Mixer block	us	11.477	0.428
+675	332	Mixer block	us	11.437	0.428
+675	333	Mixer block	us	11.474	0.425
+675	334	Mixer block	us	11.444	0.433
+675	335	Mixer block	us	11.46	0.425
+675	336	Mixer block	us	11.46	0.449
+675	337	Mixer block	us	11.449	0.467
+675	338	Mixer block	us	11.46	0.447
+675	339	Mixer block	us	11.464	0.428
+675	340	Mixer block	us	11.538	0.425
+675	341	Mixer block	us	11.467	0.484
+675	342	Mixer block	us	11.479	0.423
+675	343	Mixer block	us	11.448	0.424
+675	344	Mixer block	us	11.697	0.425
+675	345	Mixer block	us	11.439	0.548
+675	346	Mixer block	us	11.479	0.542
+675	347	Mixer block	us	11.46	0.421
+675	348	Mixer block	us	11.448	0.425
+675	349	Mixer block	us	11.457	0.425
+675	350	Mixer block	us	11.441	0.437
+675	351	Mixer block	us	11.458	0.514
+675	352	Mixer block	us	11.487	0.421
+675	353	Mixer block	us	11.633	0.423
+675	354	Mixer block	us	11.47	0.425
+675	355	Mixer block	us	11.451	0.425
+675	356	Mixer block	us	11.469	0.424
+675	357	Mixer block	us	11.473	0.422
+675	358	Mixer block	us	11.552	0.427
+675	359	Mixer block	us	11.443	0.426
+675	360	Mixer block	us	11.557	0.425
+675	361	Mixer block	us	11.446	0.514
+675	362	Mixer block	us	29.147	0.423
+675	363	Mixer block	us	11.553	0.427
+675	364	Mixer block	us	11.541	0.423
+675	365	Mixer block	us	11.475	0.426
+675	366	Mixer block	us	11.492	0.423
+675	367	Mixer block	us	11.429	0.425
+675	368	Mixer block	us	11.456	0.445
+675	369	Mixer block	us	11.446	0.428
+675	370	Mixer block	us	11.434	0.428
+675	371	Mixer block	us	11.475	0.427
+675	372	Mixer block	us	11.452	0.423
+675	373	Mixer block	us	11.552	0.425
+675	374	Mixer block	us	11.471	0.423
+675	375	Mixer block	us	11.437	0.426
+675	376	Mixer block	us	12.197	0.428
+675	377	Mixer block	us	11.638	0.426
+675	378	Mixer block	us	11.513	0.429
+675	379	Mixer block	us	11.497	0.428
+675	380	Mixer block	us	11.444	0.426
+675	381	Mixer block	us	11.45	0.475
+675	382	Mixer block	us	11.483	0.429
+675	383	Mixer block	us	11.446	0.428
+675	384	Mixer block	us	11.454	0.582
+675	385	Mixer block	us	11.479	0.471
+675	386	Mixer block	us	11.43	0.425
+675	387	Mixer block	us	11.484	0.428
+675	388	Mixer block	us	11.467	0.437
+675	389	Mixer block	us	11.452	0.426
+675	390	Mixer block	us	11.477	0.483
+675	391	Mixer block	us	11.459	0.55
+675	392	Mixer block	us	11.522	0.463
+675	393	Mixer block	us	11.472	0.54
+675	394	Mixer block	us	11.446	0.43
+675	395	Mixer block	us	11.708	0.433
+675	396	Mixer block	us	11.424	0.426
+675	397	Mixer block	us	11.49	0.424
+675	398	Mixer block	us	11.482	0.424
+675	399	Mixer block	us	11.698	0.426
+675	400	Mixer block	us	11.734	0.422
+675	401	Mixer block	us	11.454	0.425
+675	402	Mixer block	us	11.455	0.428
+675	403	Mixer block	us	11.478	0.427
+675	404	Mixer block	us	11.441	0.424
+675	405	Mixer block	us	11.503	0.427
+675	406	Mixer block	us	11.487	0.426
+675	407	Mixer block	us	11.436	0.426
+675	408	Mixer block	us	11.749	0.423
+675	409	Mixer block	us	11.553	0.424
+675	410	Mixer block	us	11.461	0.426
+675	411	Mixer block	us	11.485	0.425
+675	412	Mixer block	us	11.428	0.426
+675	413	Mixer block	us	11.483	0.423
+675	414	Mixer block	us	11.456	0.423
+675	415	Mixer block	us	11.434	0.423
+675	416	Mixer block	us	11.472	0.426
+675	417	Mixer block	us	11.436	0.426
+675	418	Mixer block	us	11.485	0.428
+675	419	Mixer block	us	11.453	0.425
+675	420	Mixer block	us	11.696	0.423
+675	421	Mixer block	us	11.472	0.426
+675	422	Mixer block	us	11.686	0.426
+675	423	Mixer block	us	11.471	0.427
+675	424	Mixer block	us	11.483	0.524
+675	425	Mixer block	us	11.437	0.426
+675	426	Mixer block	us	11.63	0.425
+675	427	Mixer block	us	11.601	0.427
+675	428	Mixer block	us	11.48	0.426
+675	429	Mixer block	us	11.466	0.427
+675	430	Mixer block	us	11.591	0.423
+675	431	Mixer block	us	11.463	0.425
+675	432	Mixer block	us	11.487	0.427
+675	433	Mixer block	us	11.46	0.422
+675	434	Mixer block	us	11.567	0.426
+675	435	Mixer block	us	11.492	0.424
+675	436	Mixer block	us	11.447	0.425
+675	437	Mixer block	us	11.48	0.425
+675	438	Mixer block	us	11.435	0.428
+675	439	Mixer block	us	11.445	0.427
+675	440	Mixer block	us	11.478	0.422
+675	441	Mixer block	us	11.449	0.426
+675	442	Mixer block	us	11.467	0.426
+675	443	Mixer block	us	11.477	0.428
+675	444	Mixer block	us	11.45	0.426
+675	445	Mixer block	us	11.47	0.427
+675	446	Mixer block	us	11.447	0.424
+675	447	Mixer block	us	11.454	0.425
+675	448	Mixer block	us	11.475	0.424
+675	449	Mixer block	us	14.626	0.426
+675	450	Mixer block	us	11.386	0.425
+675	451	Mixer block	us	11.457	0.45
+675	452	Mixer block	us	11.462	0.421
+675	453	Mixer block	us	11.459	0.425
+675	454	Mixer block	us	11.468	0.424
+675	455	Mixer block	us	11.471	0.424
+675	456	Mixer block	us	11.533	0.501
+675	457	Mixer block	us	11.558	0.425
+675	458	Mixer block	us	11.479	0.423
+675	459	Mixer block	us	11.445	0.424
+675	460	Mixer block	us	11.485	0.428
+675	461	Mixer block	us	11.46	0.425
+675	462	Mixer block	us	11.441	0.42
+675	463	Mixer block	us	11.492	0.422
+675	464	Mixer block	us	13.278	0.425
+675	465	Mixer block	us	11.451	0.426
+675	466	Mixer block	us	11.478	0.422
+675	467	Mixer block	us	11.433	0.421
+675	468	Mixer block	us	11.452	0.422
+675	469	Mixer block	us	11.469	0.424
+675	470	Mixer block	us	11.608	0.425
+675	471	Mixer block	us	11.489	0.425
+675	472	Mixer block	us	11.508	0.421
+675	473	Mixer block	us	11.468	0.426
+675	474	Mixer block	us	11.567	0.426
+675	475	Mixer block	us	11.472	0.418
+675	476	Mixer block	us	11.611	0.426
+675	477	Mixer block	us	11.386	0.425
+675	478	Mixer block	us	11.467	0.425
+675	479	Mixer block	us	11.463	0.424
+675	480	Mixer block	us	11.478	0.432
+675	481	Mixer block	us	11.432	0.428
+675	482	Mixer block	us	11.459	0.503
+675	483	Mixer block	us	11.46	0.451
+675	484	Mixer block	us	11.455	0.579
+675	485	Mixer block	us	11.471	0.431
+675	486	Mixer block	us	11.448	0.427
+675	487	Mixer block	us	11.468	0.426
+675	488	Mixer block	us	11.471	0.425
+675	489	Mixer block	us	11.453	0.426
+675	490	Mixer block	us	11.484	0.425
+675	491	Mixer block	us	11.461	0.428
+675	492	Mixer block	us	11.463	0.426
+675	493	Mixer block	us	11.476	0.423
+675	494	Mixer block	us	11.423	0.426
+675	495	Mixer block	us	11.464	0.426
+675	496	Mixer block	us	11.461	0.423
+675	497	Mixer block	us	11.46	0.426
+675	498	Mixer block	us	11.461	0.422
+675	499	Mixer block	us	11.69	0.425
+675	500	Mixer block	us	11.683	0.423
+675	501	Mixer block	us	11.487	0.424
+675	502	Mixer block	us	11.421	0.429
+675	503	Mixer block	us	11.482	0.426
+675	504	Mixer block	us	11.437	0.506
+675	505	Mixer block	us	11.448	0.425
+675	506	Mixer block	us	11.452	0.426
+675	507	Mixer block	us	11.439	0.426
+675	508	Mixer block	us	11.574	0.426
+675	509	Mixer block	us	11.555	0.424
+675	510	Mixer block	us	11.433	0.428
+675	511	Mixer block	us	11.48	0.424
+675	512	Mixer block	us	11.465	0.428
+675	513	Mixer block	us	11.435	0.426
+675	514	Mixer block	us	11.471	0.425
+675	515	Mixer block	us	11.427	0.699
+675	516	Mixer block	us	11.472	0.423
+675	517	Mixer block	us	11.461	0.427
+675	518	Mixer block	us	11.443	0.423
+675	519	Mixer block	us	11.47	0.427
+675	520	Mixer block	us	11.684	0.511
+675	521	Mixer block	us	11.472	0.424
+675	522	Mixer block	us	11.475	0.454
+675	523	Mixer block	us	11.46	0.426
+675	524	Mixer block	us	11.451	0.455
+675	525	Mixer block	us	11.443	0.502
+675	526	Mixer block	us	11.555	0.761
+675	527	Mixer block	us	11.42	0.429
+675	528	Mixer block	us	11.333	0.425
+675	529	Mixer block	us	11.354	0.426
+675	530	Mixer block	us	11.361	0.423
+675	531	Mixer block	us	11.335	0.427
+675	532	Mixer block	us	11.352	0.427
+675	533	Mixer block	us	11.458	0.424
+675	534	Mixer block	us	11.439	0.427
+675	535	Mixer block	us	11.467	0.422
+675	536	Mixer block	us	11.505	0.425
+675	537	Mixer block	us	11.441	0.423
+675	538	Mixer block	us	11.453	0.426
+675	539	Mixer block	us	11.422	0.424
+675	540	Mixer block	us	11.44	0.457
+675	541	Mixer block	us	11.443	0.424
+675	542	Mixer block	us	11.426	0.422
+675	543	Mixer block	us	11.499	0.424
+675	544	Mixer block	us	11.669	0.425
+675	545	Mixer block	us	23.355	0.427
+675	546	Mixer block	us	11.336	0.426
+675	547	Mixer block	us	11.673	0.426
+675	548	Mixer block	us	11.546	0.688
+675	549	Mixer block	us	11.45	0.442
+675	550	Mixer block	us	11.435	0.436
+675	551	Mixer block	us	11.439	0.433
+675	552	Mixer block	us	11.429	0.426
+675	553	Mixer block	us	11.409	0.428
+675	554	Mixer block	us	11.433	0.495
+675	555	Mixer block	us	11.471	0.424
+675	556	Mixer block	us	11.443	0.427
+675	557	Mixer block	us	11.453	0.478
+675	558	Mixer block	us	11.45	0.431
+675	559	Mixer block	us	11.446	0.434
+675	560	Mixer block	us	11.465	0.424
+675	561	Mixer block	us	11.433	0.469
+675	562	Mixer block	us	11.459	0.431
+675	563	Mixer block	us	11.452	0.431
+675	564	Mixer block	us	11.417	0.472
+675	565	Mixer block	us	11.468	0.424
+675	566	Mixer block	us	11.436	0.457
+675	567	Mixer block	us	11.548	0.488
+675	568	Mixer block	us	11.581	0.424
+675	569	Mixer block	us	11.408	0.491
+675	570	Mixer block	us	11.437	0.535
+675	571	Mixer block	us	11.456	0.424
+675	572	Mixer block	us	11.526	0.425
+675	573	Mixer block	us	11.444	0.428
+675	574	Mixer block	us	11.45	0.427
+675	575	Mixer block	us	11.439	0.428
+675	576	Mixer block	us	10.084	0.425
+675	577	Mixer block	us	9.799	0.425
+675	578	Mixer block	us	9.853	0.425
+675	579	Mixer block	us	9.357	0.427
+675	580	Mixer block	us	9.349	0.426
+675	581	Mixer block	us	9.349	0.425
+675	582	Mixer block	us	9.261	0.428
+675	583	Mixer block	us	9.249	0.477
+675	584	Mixer block	us	9.222	0.424
+675	585	Mixer block	us	9.264	0.469
+675	586	Mixer block	us	9.473	0.436
+675	587	Mixer block	us	9.338	0.424
+675	588	Mixer block	us	8.91	0.52
+675	589	Mixer block	us	8.409	0.46
+675	590	Mixer block	us	8.514	0.424
+675	591	Mixer block	us	8.386	0.423
+675	592	Mixer block	us	8.493	0.505
+675	593	Mixer block	us	8.625	0.425
+675	594	Mixer block	us	8.412	0.462
+675	595	Mixer block	us	8.623	0.423
+675	596	Mixer block	us	8.462	0.424
+675	597	Mixer block	us	8.425	0.464
+675	598	Mixer block	us	8.41	0.47
+675	599	Mixer block	us	8.602	0.47
+675	600	Mixer block	us	8.422	0.467
+675	601	Mixer block	us	10.333	0.557
+675	602	Mixer block	us	8.456	0.471
+675	603	Mixer block	us	8.734	0.423
+675	604	Mixer block	us	8.428	0.424
+675	605	Mixer block	us	8.524	0.425
+675	606	Mixer block	us	8.61	0.456
+675	607	Mixer block	us	8.618	0.474
+675	608	Mixer block	us	8.44	0.428
+675	609	Mixer block	us	8.57	0.425
+675	610	Mixer block	us	8.485	0.423
+675	611	Mixer block	us	8.682	0.432
+675	612	Mixer block	us	8.867	0.425
+675	613	Mixer block	us	8.554	0.424
+675	614	Mixer block	us	8.45	0.425
+675	615	Mixer block	us	8.535	0.422
+675	616	Mixer block	us	8.672	0.424
+675	617	Mixer block	us	8.704	0.424
+675	618	Mixer block	us	8.511	0.424
+675	619	Mixer block	us	8.504	0.425
+675	620	Mixer block	us	8.541	0.427
+675	621	Mixer block	us	8.55	0.425
+675	622	Mixer block	us	8.496	0.478
+675	623	Mixer block	us	8.513	0.435
+675	624	Mixer block	us	8.53	0.431
+675	625	Mixer block	us	8.507	0.432
+675	626	Mixer block	us	9.233	0.499
+675	627	Mixer block	us	8.599	0.465
+675	628	Mixer block	us	8.558	0.893
+675	629	Mixer block	us	8.527	0.464
+675	630	Mixer block	us	8.543	0.426
+675	631	Mixer block	us	8.642	0.473
+675	632	Mixer block	us	8.548	0.432
+675	633	Mixer block	us	8.579	0.723
+675	634	Mixer block	us	8.549	0.423
+675	635	Mixer block	us	8.618	0.499
+675	636	Mixer block	us	8.52	0.423
+675	637	Mixer block	us	8.598	0.479
+675	638	Mixer block	us	8.644	0.431
+675	639	Mixer block	us	8.543	0.459
+675	640	Mixer block	us	8.563	0.425
+675	641	Mixer block	us	8.598	0.424
+675	642	Mixer block	us	8.596	0.424
+675	643	Mixer block	us	8.574	0.423
+675	644	Mixer block	us	8.577	0.425
+675	645	Mixer block	us	8.576	0.425
+675	646	Mixer block	us	8.629	0.422
+675	647	Mixer block	us	8.667	0.426
+675	648	Mixer block	us	8.682	0.425
+675	649	Mixer block	us	8.627	0.424
+675	650	Mixer block	us	8.744	0.424
+675	651	Mixer block	us	8.767	0.426
+675	652	Mixer block	us	8.603	0.477
+675	653	Mixer block	us	8.6	0.461
+675	654	Mixer block	us	8.594	0.429
+675	655	Mixer block	us	8.762	0.423
+675	656	Mixer block	us	8.672	0.425
+675	657	Mixer block	us	8.589	0.42
+675	658	Mixer block	us	8.619	0.428
+675	659	Mixer block	us	8.649	0.453
+675	660	Mixer block	us	8.606	0.429
+675	661	Mixer block	us	8.71	0.43
+675	662	Mixer block	us	8.658	0.436
+675	663	Mixer block	us	8.734	0.427
+675	664	Mixer block	us	8.62	0.425
+675	665	Mixer block	us	8.87	0.425
+675	666	Mixer block	us	8.663	0.426
+675	667	Mixer block	us	8.619	0.425
+675	668	Mixer block	us	8.623	0.426
+675	669	Mixer block	us	8.642	0.514
+675	670	Mixer block	us	8.661	0.422
+675	671	Mixer block	us	8.735	0.423
+675	672	Mixer block	us	8.667	0.425
+675	673	Mixer block	us	8.655	0.428
+675	674	Mixer block	us	8.621	0.426
+675	675	Mixer block	us	8.712	0.452
+675	676	Mixer block	us	11.707	0.476
+675	677	Mixer block	us	11.472	0.44
+675	678	Mixer block	us	11.55	0.429
+675	679	Mixer block	us	11.48	0.429
+675	680	Mixer block	us	11.454	0.434
+675	681	Mixer block	us	11.506	0.423
+675	682	Mixer block	us	11.461	0.424
+675	683	Mixer block	us	11.462	0.419
+675	684	Mixer block	us	11.492	0.424
+675	685	Mixer block	us	11.491	0.421
+675	686	Mixer block	us	11.47	0.426
+675	687	Mixer block	us	11.472	0.423
+675	688	Mixer block	us	11.448	0.426
+675	689	Mixer block	us	11.458	0.426
+675	690	Mixer block	us	11.44	0.426
+675	691	Mixer block	us	11.458	0.424
+675	692	Mixer block	us	11.472	0.42
+675	693	Mixer block	us	11.454	0.422
+675	694	Mixer block	us	11.467	0.426
+675	695	Mixer block	us	11.444	0.425
+675	696	Mixer block	us	11.462	0.426
+675	697	Mixer block	us	11.497	0.419
+675	698	Mixer block	us	11.459	0.424
+675	699	Mixer block	us	11.467	0.423
+675	700	Mixer block	us	11.478	0.423
+675	701	Mixer block	us	11.479	0.425
+675	702	Mixer block	us	11.635	0.421
+675	703	Mixer block	us	11.43	0.423
+675	704	Mixer block	us	11.486	0.426
+675	705	Mixer block	us	11.462	0.423
+675	706	Mixer block	us	11.466	0.423
+675	707	Mixer block	us	11.51	0.423
+675	708	Mixer block	us	11.468	0.434
+675	709	Mixer block	us	11.462	0.429
+675	710	Mixer block	us	11.496	0.425
+675	711	Mixer block	us	11.425	0.428
+675	712	Mixer block	us	11.47	0.518
+675	713	Mixer block	us	11.474	0.436
+675	714	Mixer block	us	11.462	0.434
+675	715	Mixer block	us	11.472	0.433
+675	716	Mixer block	us	11.453	0.422
+675	717	Mixer block	us	11.459	0.425
+675	718	Mixer block	us	11.477	0.425
+675	719	Mixer block	us	11.464	0.422
+675	720	Mixer block	us	11.474	0.423
+675	721	Mixer block	us	11.449	0.419
+675	722	Mixer block	us	11.564	0.429
+675	723	Mixer block	us	11.479	0.421
+675	724	Mixer block	us	11.439	0.423
+675	725	Mixer block	us	11.48	0.424
+675	726	Mixer block	us	9.332	0.422
+675	727	Mixer block	us	8.883	0.424
+675	728	Mixer block	us	8.813	0.421
+675	729	Mixer block	us	8.969	0.426
+675	730	Mixer block	us	8.937	0.424
+675	731	Mixer block	us	8.845	0.425
+675	732	Mixer block	us	8.885	0.436
+675	733	Mixer block	us	8.569	0.425
+675	734	Mixer block	us	8.529	0.42
+675	735	Mixer block	us	8.546	0.422
+675	736	Mixer block	us	8.556	0.48
+675	737	Mixer block	us	8.571	0.422
+675	738	Mixer block	us	8.529	0.427
+675	739	Mixer block	us	8.529	0.421
+675	740	Mixer block	us	8.523	0.425
+675	741	Mixer block	us	8.546	0.423
+675	742	Mixer block	us	8.561	0.423
+675	743	Mixer block	us	8.538	0.424
+675	744	Mixer block	us	8.561	0.504
+675	745	Mixer block	us	8.515	0.426
+675	746	Mixer block	us	8.546	0.424
+675	747	Mixer block	us	8.532	0.424
+675	748	Mixer block	us	8.514	0.489
+675	749	Mixer block	us	8.494	0.571
+675	750	Mixer block	us	8.545	0.422
+675	1	Request to output	us	17.38	32.439
+675	2	Request to output	us	8.925	29.931
+675	3	Request to output	us	9.043	16.679
+675	4	Request to output	us	8.925	16.694
+675	5	Request to output	us	8.914	15.315
+675	6	Request to output	us	8.838	18.471
+675	7	Request to output	us	8.845	15.5
+675	8	Request to output	us	8.817	15.673
+675	9	Request to output	us	8.754	15.4
+675	10	Request to output	us	8.789	15.289
+675	11	Request to output	us	8.776	15.283
+675	12	Request to output	us	8.729	15.467
+675	13	Request to output	us	8.75	15.285
+675	14	Request to output	us	8.798	15.382
+675	15	Request to output	us	8.726	15.406
+675	16	Request to output	us	8.803	15.358
+675	17	Request to output	us	8.735	15.189
+675	18	Request to output	us	8.74	15.337
+675	19	Request to output	us	8.77	15.309
+675	20	Request to output	us	8.962	15.459
+675	21	Request to output	us	8.928	15.658
+675	22	Request to output	us	8.733	15.123
+675	23	Request to output	us	8.767	20.498
+675	24	Request to output	us	8.757	18.06
+675	25	Request to output	us	8.693	18.746
+675	26	Request to output	us	11.75	14.712
+675	27	Request to output	us	11.537	13.459
+675	28	Request to output	us	11.487	15.614
+675	29	Request to output	us	11.465	13.423
+675	30	Request to output	us	11.494	13.905
+675	31	Request to output	us	11.459	14.001
+675	32	Request to output	us	11.461	13.986
+675	33	Request to output	us	11.475	13.853
+675	34	Request to output	us	11.459	13.959
+675	35	Request to output	us	11.476	12.603
+675	36	Request to output	us	11.458	13.714
+675	37	Request to output	us	11.436	13.846
+675	38	Request to output	us	11.478	13.849
+675	39	Request to output	us	11.442	14.194
+675	40	Request to output	us	11.461	13.835
+675	41	Request to output	us	11.465	14.164
+675	42	Request to output	us	11.434	13.812
+675	43	Request to output	us	11.489	14.516
+675	44	Request to output	us	11.431	16.574
+675	45	Request to output	us	11.448	14.549
+675	46	Request to output	us	11.495	14.306
+675	47	Request to output	us	11.47	14.157
+675	48	Request to output	us	11.48	14.173
+675	49	Request to output	us	11.47	14.182
+675	50	Request to output	us	11.458	13.867
+675	51	Request to output	us	11.526	16.366
+675	52	Request to output	us	11.493	14.441
+675	53	Request to output	us	11.474	14.247
+675	54	Request to output	us	11.473	14.323
+675	55	Request to output	us	11.479	14.143
+675	56	Request to output	us	11.498	76.701
+675	57	Request to output	us	11.453	76.359
+675	58	Request to output	us	13.72	14.896
+675	59	Request to output	us	11.349	14.617
+675	60	Request to output	us	11.309	14.995
+675	61	Request to output	us	11.337	14.668
+675	62	Request to output	us	11.329	14.877
+675	63	Request to output	us	11.333	14.645
+675	64	Request to output	us	11.312	14.51
+675	65	Request to output	us	11.283	14.582
+675	66	Request to output	us	11.322	14.685
+675	67	Request to output	us	11.399	14.772
+675	68	Request to output	us	11.434	14.545
+675	69	Request to output	us	11.471	14.7
+675	70	Request to output	us	11.452	14.456
+675	71	Request to output	us	11.485	14.619
+675	72	Request to output	us	11.492	14.783
+675	73	Request to output	us	11.459	14.558
+675	74	Request to output	us	11.47	14.465
+675	75	Request to output	us	11.478	13.935
+675	76	Request to output	us	9.133	14.339
+675	77	Request to output	us	8.66	14.624
+675	78	Request to output	us	8.646	14.449
+675	79	Request to output	us	8.64	14.52
+675	80	Request to output	us	8.638	14.411
+675	81	Request to output	us	10.917	14.685
+675	82	Request to output	us	8.646	19.212
+675	83	Request to output	us	8.672	34.73
+675	84	Request to output	us	8.612	17.208
+675	85	Request to output	us	8.606	17.637
+675	86	Request to output	us	8.637	16.085
+675	87	Request to output	us	8.62	15.83
+675	88	Request to output	us	8.586	19.41
+675	89	Request to output	us	8.617	15.586
+675	90	Request to output	us	8.608	15.186
+675	91	Request to output	us	8.656	43.265
+675	92	Request to output	us	8.639	15.877
+675	93	Request to output	us	8.639	18.437
+675	94	Request to output	us	8.623	17.005
+675	95	Request to output	us	8.615	16.777
+675	96	Request to output	us	8.644	16.979
+675	97	Request to output	us	8.635	16.983
+675	98	Request to output	us	8.747	16.843
+675	99	Request to output	us	8.615	18.956
+675	100	Request to output	us	8.588	15.499
+675	101	Request to output	us	8.689	20.671
+675	102	Request to output	us	8.723	17.141
+675	103	Request to output	us	8.582	16.421
+675	104	Request to output	us	8.808	16.186
+675	105	Request to output	us	8.657	15.35
+675	106	Request to output	us	8.683	15.175
+675	107	Request to output	us	8.576	15.235
+675	108	Request to output	us	8.891	15.186
+675	109	Request to output	us	8.63	15.216
+675	110	Request to output	us	8.727	15.357
+675	111	Request to output	us	8.745	15.474
+675	112	Request to output	us	8.686	15.419
+675	113	Request to output	us	8.559	15.432
+675	114	Request to output	us	8.591	15.289
+675	115	Request to output	us	8.556	15.338
+675	116	Request to output	us	8.607	15.81
+675	117	Request to output	us	8.557	15.934
+675	118	Request to output	us	8.605	15.304
+675	119	Request to output	us	8.545	15.337
+675	120	Request to output	us	8.634	15.051
+675	121	Request to output	us	8.604	15.242
+675	122	Request to output	us	8.562	17.963
+675	123	Request to output	us	8.507	15.317
+675	124	Request to output	us	8.648	15.159
+675	125	Request to output	us	8.522	15.168
+675	126	Request to output	us	11.623	15.131
+675	127	Request to output	us	11.472	15.062
+675	128	Request to output	us	11.461	15.078
+675	129	Request to output	us	11.434	14.95
+675	130	Request to output	us	11.573	21.216
+675	131	Request to output	us	11.452	89.724
+675	132	Request to output	us	11.451	22.957
+675	133	Request to output	us	11.438	31.537
+675	134	Request to output	us	11.437	230.202
+675	135	Request to output	us	11.482	17.809
+675	136	Request to output	us	11.454	16.937
+675	137	Request to output	us	11.464	16.005
+675	138	Request to output	us	11.445	15.706
+675	139	Request to output	us	11.452	15.13
+675	140	Request to output	us	11.452	15.181
+675	141	Request to output	us	11.436	15.163
+675	142	Request to output	us	11.457	14.994
+675	143	Request to output	us	11.461	17.85
+675	144	Request to output	us	11.644	14.858
+675	145	Request to output	us	11.478	14.08
+675	146	Request to output	us	11.568	13.983
+675	147	Request to output	us	11.455	13.888
+675	148	Request to output	us	11.731	13.886
+675	149	Request to output	us	11.54	16.003
+675	150	Request to output	us	11.471	15.316
+675	151	Request to output	us	11.478	34.182
+675	152	Request to output	us	11.423	31.037
+675	153	Request to output	us	11.613	30.905
+675	154	Request to output	us	11.444	16.622
+675	155	Request to output	us	11.459	15.264
+675	156	Request to output	us	11.464	14.674
+675	157	Request to output	us	11.616	45.721
+675	158	Request to output	us	11.469	19.319
+675	159	Request to output	us	11.428	2593.919
+675	160	Request to output	us	11.447	21.874
+675	161	Request to output	us	11.513	16.083
+675	162	Request to output	us	11.445	25.018
+675	163	Request to output	us	11.482	25.202
+675	164	Request to output	us	11.476	22.533
+675	165	Request to output	us	11.452	17.76
+675	166	Request to output	us	11.452	18.066
+675	167	Request to output	us	11.461	16.422
+675	168	Request to output	us	25.211	16.107
+675	169	Request to output	us	11.33	27.088
+675	170	Request to output	us	11.326	15.646
+675	171	Request to output	us	11.325	15.407
+675	172	Request to output	us	11.315	15.301
+675	173	Request to output	us	11.342	183.584
+675	174	Request to output	us	11.316	168.854
+675	175	Request to output	us	12.831	124.467
+675	176	Request to output	us	11.935	19.258
+675	177	Request to output	us	11.329	17.442
+675	178	Request to output	us	11.311	20.862
+675	179	Request to output	us	11.32	20.575
+675	180	Request to output	us	11.294	13.093
+675	181	Request to output	us	11.312	15.725
+675	182	Request to output	us	11.289	15.165
+675	183	Request to output	us	11.294	14.267
+675	184	Request to output	us	11.421	16.764
+675	185	Request to output	us	11.313	15.371
+675	186	Request to output	us	11.317	14.034
+675	187	Request to output	us	11.345	16.609
+675	188	Request to output	us	11.297	14.521
+675	189	Request to output	us	11.337	14.282
+675	190	Request to output	us	11.305	13.528
+675	191	Request to output	us	11.388	13.609
+675	192	Request to output	us	11.37	13.825
+675	193	Request to output	us	11.316	15.069
+675	194	Request to output	us	11.342	14.355
+675	195	Request to output	us	11.355	24.547
+675	196	Request to output	us	11.292	12.637
+675	197	Request to output	us	11.35	17.208
+675	198	Request to output	us	11.329	14.672
+675	199	Request to output	us	32.385	14.611
+675	200	Request to output	us	11.477	13.659
+675	201	Request to output	us	11.306	17.794
+675	202	Request to output	us	11.284	17.503
+675	203	Request to output	us	11.332	108.561
+675	204	Request to output	us	11.302	14.491
+675	205	Request to output	us	11.301	16.587
+675	206	Request to output	us	11.318	14.741
+675	207	Request to output	us	11.303	14.05
+675	208	Request to output	us	11.521	14.112
+675	209	Request to output	us	11.486	13.995
+675	210	Request to output	us	11.456	13.407
+675	211	Request to output	us	11.458	13.74
+675	212	Request to output	us	11.454	21.029
+675	213	Request to output	us	11.414	48.186
+675	214	Request to output	us	11.448	23.112
+675	215	Request to output	us	12.98	22.957
+675	216	Request to output	us	11.56	20.028
+675	217	Request to output	us	11.431	17.623
+675	218	Request to output	us	11.458	19.617
+675	219	Request to output	us	11.5	17.451
+675	220	Request to output	us	11.496	30.695
+675	221	Request to output	us	11.443	16.004
+675	222	Request to output	us	11.465	16.827
+675	223	Request to output	us	11.437	16.429
+675	224	Request to output	us	11.485	16.735
+675	225	Request to output	us	11.441	15.664
+675	226	Request to output	us	11.659	16.075
+675	227	Request to output	us	11.403	16.766
+675	228	Request to output	us	11.373	15.96
+675	229	Request to output	us	11.335	15.865
+675	230	Request to output	us	11.329	16.109
+675	231	Request to output	us	12.534	15.923
+675	232	Request to output	us	11.424	16.044
+675	233	Request to output	us	11.297	18.806
+675	234	Request to output	us	11.369	30.122
+675	235	Request to output	us	11.328	15.776
+675	236	Request to output	us	11.314	45.851
+675	237	Request to output	us	11.345	16.56
+675	238	Request to output	us	11.309	15.849
+675	239	Request to output	us	11.355	15.61
+675	240	Request to output	us	11.435	17.71
+675	241	Request to output	us	11.493	15.906
+675	242	Request to output	us	11.461	15.352
+675	243	Request to output	us	11.428	15.316
+675	244	Request to output	us	11.438	15.462
+675	245	Request to output	us	11.433	19.229
+675	246	Request to output	us	11.451	19.731
+675	247	Request to output	us	11.471	15.447
+675	248	Request to output	us	11.538	16.118
+675	249	Request to output	us	11.442	15.552
+675	250	Request to output	us	11.464	17.73
+675	251	Request to output	us	11.663	20.652
+675	252	Request to output	us	11.51	18.067
+675	253	Request to output	us	11.453	19.479
+675	254	Request to output	us	11.437	19.921
+675	255	Request to output	us	11.463	15.656
+675	256	Request to output	us	11.458	15.655
+675	257	Request to output	us	11.435	16.594
+675	258	Request to output	us	11.476	17.259
+675	259	Request to output	us	11.624	19.957
+675	260	Request to output	us	13.265	29.32
+675	261	Request to output	us	11.308	29.176
+675	262	Request to output	us	11.5	15.581
+675	263	Request to output	us	11.594	1102.848
+675	264	Request to output	us	11.627	21.989
+675	265	Request to output	us	11.499	22.054
+675	266	Request to output	us	11.457	16.689
+675	267	Request to output	us	11.428	15.414
+675	268	Request to output	us	11.48	15.338
+675	269	Request to output	us	11.423	15.778
+675	270	Request to output	us	11.484	15.111
+675	271	Request to output	us	11.432	15.063
+675	272	Request to output	us	11.431	16.66
+675	273	Request to output	us	11.469	15.379
+675	274	Request to output	us	11.475	15.311
+675	275	Request to output	us	11.497	14.544
+675	276	Request to output	us	9.153	15.393
+675	277	Request to output	us	8.816	15.292
+675	278	Request to output	us	8.659	15.174
+675	279	Request to output	us	8.742	20.207
+675	280	Request to output	us	8.61	32.248
+675	281	Request to output	us	8.653	17.289
+675	282	Request to output	us	8.766	17.567
+675	283	Request to output	us	8.733	20.55
+675	284	Request to output	us	8.624	17.003
+675	285	Request to output	us	8.578	12.388
+675	286	Request to output	us	8.605	12.422
+675	287	Request to output	us	8.59	17.4
+675	288	Request to output	us	8.514	24.104
+675	289	Request to output	us	8.473	16.051
+675	290	Request to output	us	8.481	17.006
+675	291	Request to output	us	8.466	16.686
+675	292	Request to output	us	10.498	18.257
+675	293	Request to output	us	8.47	16.956
+675	294	Request to output	us	8.553	16.863
+675	295	Request to output	us	8.494	16.949
+675	296	Request to output	us	8.458	16.803
+675	297	Request to output	us	8.509	16.818
+675	298	Request to output	us	8.414	16.662
+675	299	Request to output	us	8.468	16.526
+675	300	Request to output	us	8.621	16.04
+675	301	Request to output	us	8.412	17.708
+675	302	Request to output	us	8.438	16.658
+675	303	Request to output	us	10.383	16.642
+675	304	Request to output	us	8.458	16.586
+675	305	Request to output	us	8.638	16.587
+675	306	Request to output	us	8.48	20.611
+675	307	Request to output	us	13.822	15.599
+675	308	Request to output	us	8.493	14.274
+675	309	Request to output	us	8.456	14.196
+675	310	Request to output	us	8.568	14.67
+675	311	Request to output	us	8.505	14.002
+675	312	Request to output	us	8.6	13.748
+675	313	Request to output	us	8.526	13.95
+675	314	Request to output	us	8.643	13.757
+675	315	Request to output	us	8.632	13.722
+675	316	Request to output	us	8.417	13.935
+675	317	Request to output	us	8.451	14.174
+675	318	Request to output	us	8.551	14.213
+675	319	Request to output	us	8.437	14.774
+675	320	Request to output	us	8.445	18.634
+675	321	Request to output	us	8.621	18.934
+675	322	Request to output	us	8.551	467.397
+675	323	Request to output	us	10.005	21.68
+675	324	Request to output	us	8.599	18.092
+675	325	Request to output	us	8.442	14.016
+675	326	Request to output	us	11.756	19.416
+675	327	Request to output	us	11.47	14.311
+675	328	Request to output	us	11.526	12.622
+675	329	Request to output	us	11.465	226.589
+675	330	Request to output	us	11.482	20.719
+675	331	Request to output	us	11.477	15.462
+675	332	Request to output	us	11.437	14.19
+675	333	Request to output	us	11.474	14.179
+675	334	Request to output	us	11.444	18.763
+675	335	Request to output	us	11.46	17.763
+675	336	Request to output	us	11.46	17.2
+675	337	Request to output	us	11.449	15.082
+675	338	Request to output	us	11.46	15.702
+675	339	Request to output	us	11.464	14.13
+675	340	Request to output	us	11.538	30.188
+675	341	Request to output	us	11.467	17.977
+675	342	Request to output	us	11.479	21.268
+675	343	Request to output	us	11.448	16.865
+675	344	Request to output	us	11.697	16.271
+675	345	Request to output	us	11.439	16.898
+675	346	Request to output	us	11.479	14.486
+675	347	Request to output	us	11.46	13.968
+675	348	Request to output	us	11.448	13.844
+675	349	Request to output	us	11.457	13.979
+675	350	Request to output	us	11.441	15.147
+675	351	Request to output	us	11.458	22.836
+675	352	Request to output	us	11.487	15.65
+675	353	Request to output	us	11.633	15.397
+675	354	Request to output	us	11.47	15.359
+675	355	Request to output	us	11.451	15.284
+675	356	Request to output	us	11.469	15.426
+675	357	Request to output	us	11.473	15.421
+675	358	Request to output	us	11.552	15.445
+675	359	Request to output	us	11.443	15.411
+675	360	Request to output	us	11.557	15.518
+675	361	Request to output	us	11.446	15.656
+675	362	Request to output	us	29.147	15.38
+675	363	Request to output	us	11.553	15.382
+675	364	Request to output	us	11.541	15.432
+675	365	Request to output	us	11.475	16.062
+675	366	Request to output	us	11.492	15.805
+675	367	Request to output	us	11.429	15.453
+675	368	Request to output	us	11.456	72.088
+675	369	Request to output	us	11.446	18.015
+675	370	Request to output	us	11.434	15.901
+675	371	Request to output	us	11.475	15.328
+675	372	Request to output	us	11.452	16.084
+675	373	Request to output	us	11.552	16.988
+675	374	Request to output	us	11.471	14.386
+675	375	Request to output	us	11.437	13.482
+675	376	Request to output	us	12.197	13.805
+675	377	Request to output	us	11.638	13.841
+675	378	Request to output	us	11.513	13.789
+675	379	Request to output	us	11.497	13.571
+675	380	Request to output	us	11.444	13.455
+675	381	Request to output	us	11.45	15.423
+675	382	Request to output	us	11.483	13.675
+675	383	Request to output	us	11.446	13.525
+675	384	Request to output	us	11.454	1264.251
+675	385	Request to output	us	11.479	1265.721
+675	386	Request to output	us	11.43	13.297
+675	387	Request to output	us	11.484	14.226
+675	388	Request to output	us	11.467	12.606
+675	389	Request to output	us	11.452	12.162
+675	390	Request to output	us	11.477	20.622
+675	391	Request to output	us	11.459	20.146
+675	392	Request to output	us	11.522	17.89
+675	393	Request to output	us	11.472	22.145
+675	394	Request to output	us	11.446	16.219
+675	395	Request to output	us	11.708	15.666
+675	396	Request to output	us	11.424	15.754
+675	397	Request to output	us	11.49	15.491
+675	398	Request to output	us	11.482	15.356
+675	399	Request to output	us	11.698	15.338
+675	400	Request to output	us	11.734	14.811
+675	401	Request to output	us	11.454	20.503
+675	402	Request to output	us	11.455	16.42
+675	403	Request to output	us	11.478	16.124
+675	404	Request to output	us	11.441	15.831
+675	405	Request to output	us	11.503	15.781
+675	406	Request to output	us	11.487	15.769
+675	407	Request to output	us	11.436	15.629
+675	408	Request to output	us	11.749	15.809
+675	409	Request to output	us	11.553	15.727
+675	410	Request to output	us	11.461	15.628
+675	411	Request to output	us	11.485	15.664
+675	412	Request to output	us	11.428	15.63
+675	413	Request to output	us	11.483	15.758
+675	414	Request to output	us	11.456	36.854
+675	415	Request to output	us	11.434	16.074
+675	416	Request to output	us	11.472	16.132
+675	417	Request to output	us	11.436	15.787
+675	418	Request to output	us	11.485	15.879
+675	419	Request to output	us	11.453	15.733
+675	420	Request to output	us	11.696	15.704
+675	421	Request to output	us	11.472	15.75
+675	422	Request to output	us	11.686	15.714
+675	423	Request to output	us	11.471	15.948
+675	424	Request to output	us	11.483	15.889
+675	425	Request to output	us	11.437	15.729
+675	426	Request to output	us	11.63	15.358
+675	427	Request to output	us	11.601	15.648
+675	428	Request to output	us	11.48	15.775
+675	429	Request to output	us	11.466	15.738
+675	430	Request to output	us	11.591	15.727
+675	431	Request to output	us	11.463	15.751
+675	432	Request to output	us	11.487	15.599
+675	433	Request to output	us	11.46	15.507
+675	434	Request to output	us	11.567	15.72
+675	435	Request to output	us	11.492	15.862
+675	436	Request to output	us	11.447	15.693
+675	437	Request to output	us	11.48	15.702
+675	438	Request to output	us	11.435	15.758
+675	439	Request to output	us	11.445	15.553
+675	440	Request to output	us	11.478	16.124
+675	441	Request to output	us	11.449	15.759
+675	442	Request to output	us	11.467	15.955
+675	443	Request to output	us	11.477	15.72
+675	444	Request to output	us	11.45	15.658
+675	445	Request to output	us	11.47	15.77
+675	446	Request to output	us	11.447	15.551
+675	447	Request to output	us	11.454	15.573
+675	448	Request to output	us	11.475	15.781
+675	449	Request to output	us	14.626	15.724
+675	450	Request to output	us	11.386	15.555
+675	451	Request to output	us	11.457	89.163
+675	452	Request to output	us	11.462	32.908
+675	453	Request to output	us	11.459	29.899
+675	454	Request to output	us	11.468	29.74
+675	455	Request to output	us	11.471	29.648
+675	456	Request to output	us	11.533	29.712
+675	457	Request to output	us	11.558	29.83
+675	458	Request to output	us	11.479	30.038
+675	459	Request to output	us	11.445	30.159
+675	460	Request to output	us	11.485	30.059
+675	461	Request to output	us	11.46	29.926
+675	462	Request to output	us	11.441	29.798
+675	463	Request to output	us	11.492	29.668
+675	464	Request to output	us	13.278	29.857
+675	465	Request to output	us	11.451	29.919
+675	466	Request to output	us	11.478	29.772
+675	467	Request to output	us	11.433	29.656
+675	468	Request to output	us	11.452	29.615
+675	469	Request to output	us	11.469	29.731
+675	470	Request to output	us	11.608	29.881
+675	471	Request to output	us	11.489	29.802
+675	472	Request to output	us	11.508	29.67
+675	473	Request to output	us	11.468	29.779
+675	474	Request to output	us	11.567	29.855
+675	475	Request to output	us	11.472	15.339
+675	476	Request to output	us	11.611	30.135
+675	477	Request to output	us	11.386	16.555
+675	478	Request to output	us	11.467	27.413
+675	479	Request to output	us	11.463	16.186
+675	480	Request to output	us	11.478	33.546
+675	481	Request to output	us	11.432	15.843
+675	482	Request to output	us	11.459	1225.132
+675	483	Request to output	us	11.46	19.17
+675	484	Request to output	us	11.455	17.107
+675	485	Request to output	us	11.471	16.037
+675	486	Request to output	us	11.448	16.055
+675	487	Request to output	us	11.468	16.084
+675	488	Request to output	us	11.471	18.703
+675	489	Request to output	us	11.453	16.185
+675	490	Request to output	us	11.484	16.063
+675	491	Request to output	us	11.461	15.773
+675	492	Request to output	us	11.463	15.702
+675	493	Request to output	us	11.476	15.723
+675	494	Request to output	us	11.423	15.673
+675	495	Request to output	us	11.464	15.649
+675	496	Request to output	us	11.461	15.716
+675	497	Request to output	us	11.46	15.89
+675	498	Request to output	us	11.461	15.714
+675	499	Request to output	us	11.69	15.755
+675	500	Request to output	us	11.683	15.799
+675	501	Request to output	us	11.487	29.502
+675	502	Request to output	us	11.421	30.115
+675	503	Request to output	us	11.482	29.906
+675	504	Request to output	us	11.437	30.199
+675	505	Request to output	us	11.448	30.388
+675	506	Request to output	us	11.452	30.288
+675	507	Request to output	us	11.439	30.182
+675	508	Request to output	us	11.574	29.947
+675	509	Request to output	us	11.555	30.148
+675	510	Request to output	us	11.433	30.063
+675	511	Request to output	us	11.48	30.004
+675	512	Request to output	us	11.465	30.129
+675	513	Request to output	us	11.435	29.876
+675	514	Request to output	us	11.471	29.874
+675	515	Request to output	us	11.427	574.478
+675	516	Request to output	us	11.472	561.484
+675	517	Request to output	us	11.461	21.591
+675	518	Request to output	us	11.443	330.308
+675	519	Request to output	us	11.47	20.316
+675	520	Request to output	us	11.684	35.125
+675	521	Request to output	us	11.472	18.706
+675	522	Request to output	us	11.475	16.78
+675	523	Request to output	us	11.46	16.174
+675	524	Request to output	us	11.451	34.727
+675	525	Request to output	us	11.443	15.475
+675	526	Request to output	us	11.555	16.838
+675	527	Request to output	us	11.42	16.385
+675	528	Request to output	us	11.333	16.151
+675	529	Request to output	us	11.354	16.742
+675	530	Request to output	us	11.361	16.026
+675	531	Request to output	us	11.335	15.846
+675	532	Request to output	us	11.352	15.855
+675	533	Request to output	us	11.458	16.996
+675	534	Request to output	us	11.439	15.994
+675	535	Request to output	us	11.467	15.974
+675	536	Request to output	us	11.505	16.418
+675	537	Request to output	us	11.441	16.037
+675	538	Request to output	us	11.453	15.677
+675	539	Request to output	us	11.422	16.746
+675	540	Request to output	us	11.44	15.987
+675	541	Request to output	us	11.443	15.888
+675	542	Request to output	us	11.426	16.07
+675	543	Request to output	us	11.499	16.083
+675	544	Request to output	us	11.669	15.897
+675	545	Request to output	us	23.355	16.21
+675	546	Request to output	us	11.336	15.661
+675	547	Request to output	us	11.673	15.801
+675	548	Request to output	us	11.546	372.812
+675	549	Request to output	us	11.45	20.463
+675	550	Request to output	us	11.435	17.462
+675	551	Request to output	us	11.439	46.54
+675	552	Request to output	us	11.429	16.824
+675	553	Request to output	us	11.409	17.149
+675	554	Request to output	us	11.433	77.748
+675	555	Request to output	us	11.471	14.207
+675	556	Request to output	us	11.443	13.455
+675	557	Request to output	us	11.453	16.354
+675	558	Request to output	us	11.45	15.486
+675	559	Request to output	us	11.446	14.589
+675	560	Request to output	us	11.465	14.208
+675	561	Request to output	us	11.433	17.189
+675	562	Request to output	us	11.459	14.652
+675	563	Request to output	us	11.452	14.002
+675	564	Request to output	us	11.417	30.407
+675	565	Request to output	us	11.468	18.397
+675	566	Request to output	us	11.436	19.013
+675	567	Request to output	us	11.548	24.044
+675	568	Request to output	us	11.581	18.209
+675	569	Request to output	us	11.408	23.575
+675	570	Request to output	us	11.437	552.441
+675	571	Request to output	us	11.456	16.464
+675	572	Request to output	us	11.526	14.285
+675	573	Request to output	us	11.444	14.442
+675	574	Request to output	us	11.45	14.539
+675	575	Request to output	us	11.439	13.705
+675	576	Request to output	us	10.084	14.226
+675	577	Request to output	us	9.799	13.963
+675	578	Request to output	us	9.853	14.281
+675	579	Request to output	us	9.357	14.322
+675	580	Request to output	us	9.349	14.181
+675	581	Request to output	us	9.349	13.864
+675	582	Request to output	us	9.261	14.152
+675	583	Request to output	us	9.249	24.909
+675	584	Request to output	us	9.222	12.569
+675	585	Request to output	us	9.264	14.235
+675	586	Request to output	us	9.473	64.699
+675	587	Request to output	us	9.338	22.058
+675	588	Request to output	us	8.91	18.667
+675	589	Request to output	us	8.409	18.063
+675	590	Request to output	us	8.514	16.56
+675	591	Request to output	us	8.386	15.282
+675	592	Request to output	us	8.493	31.202
+675	593	Request to output	us	8.625	16.456
+675	594	Request to output	us	8.412	17.113
+675	595	Request to output	us	8.623	15.997
+675	596	Request to output	us	8.462	15.379
+675	597	Request to output	us	8.425	15.562
+675	598	Request to output	us	8.41	16.59
+675	599	Request to output	us	8.602	16.861
+675	600	Request to output	us	8.422	13.285
+675	601	Request to output	us	10.333	334.615
+675	602	Request to output	us	8.456	13.647
+675	603	Request to output	us	8.734	12.767
+675	604	Request to output	us	8.428	12.795
+675	605	Request to output	us	8.524	13.084
+675	606	Request to output	us	8.61	13.086
+675	607	Request to output	us	8.618	17.842
+675	608	Request to output	us	8.44	17.183
+675	609	Request to output	us	8.57	14.146
+675	610	Request to output	us	8.485	13.345
+675	611	Request to output	us	8.682	12.791
+675	612	Request to output	us	8.867	12.505
+675	613	Request to output	us	8.554	12.681
+675	614	Request to output	us	8.45	12.626
+675	615	Request to output	us	8.535	12.578
+675	616	Request to output	us	8.672	12.932
+675	617	Request to output	us	8.704	12.602
+675	618	Request to output	us	8.511	12.65
+675	619	Request to output	us	8.504	12.521
+675	620	Request to output	us	8.541	12.495
+675	621	Request to output	us	8.55	12.55
+675	622	Request to output	us	8.496	18.466
+675	623	Request to output	us	8.513	17.294
+675	624	Request to output	us	8.53	14.516
+675	625	Request to output	us	8.507	13.927
+675	626	Request to output	us	9.233	19.764
+675	627	Request to output	us	8.599	23.029
+675	628	Request to output	us	8.558	91.109
+675	629	Request to output	us	8.527	28.852
+675	630	Request to output	us	8.543	31.303
+675	631	Request to output	us	8.642	17.374
+675	632	Request to output	us	8.548	15.46
+675	633	Request to output	us	8.579	2766.043
+675	634	Request to output	us	8.549	18.259
+675	635	Request to output	us	8.618	15.859
+675	636	Request to output	us	8.52	13.468
+675	637	Request to output	us	8.598	18.206
+675	638	Request to output	us	8.644	15.243
+675	639	Request to output	us	8.543	13.862
+675	640	Request to output	us	8.563	12.793
+675	641	Request to output	us	8.598	15.877
+675	642	Request to output	us	8.596	12.754
+675	643	Request to output	us	8.574	12.473
+675	644	Request to output	us	8.577	12.117
+675	645	Request to output	us	8.576	12.292
+675	646	Request to output	us	8.629	11.913
+675	647	Request to output	us	8.667	19.413
+675	648	Request to output	us	8.682	12.275
+675	649	Request to output	us	8.627	12.048
+675	650	Request to output	us	8.744	11.728
+675	651	Request to output	us	8.767	17.368
+675	652	Request to output	us	8.603	19.781
+675	653	Request to output	us	8.6	21.253
+675	654	Request to output	us	8.594	16.579
+675	655	Request to output	us	8.762	14.429
+675	656	Request to output	us	8.672	15.029
+675	657	Request to output	us	8.589	14.319
+675	658	Request to output	us	8.619	14.373
+675	659	Request to output	us	8.649	16.606
+675	660	Request to output	us	8.606	16.363
+675	661	Request to output	us	8.71	15.366
+675	662	Request to output	us	8.658	15.608
+675	663	Request to output	us	8.734	15.591
+675	664	Request to output	us	8.62	15.384
+675	665	Request to output	us	8.87	15.122
+675	666	Request to output	us	8.663	15.195
+675	667	Request to output	us	8.619	15.367
+675	668	Request to output	us	8.623	15.082
+675	669	Request to output	us	8.642	15.251
+675	670	Request to output	us	8.661	16.939
+675	671	Request to output	us	8.735	17.088
+675	672	Request to output	us	8.667	14.915
+675	673	Request to output	us	8.655	14.963
+675	674	Request to output	us	8.621	15.251
+675	675	Request to output	us	8.712	89.692
+675	676	Request to output	us	11.707	25.034
+675	677	Request to output	us	11.472	19.505
+675	678	Request to output	us	11.55	16.145
+675	679	Request to output	us	11.48	15.607
+675	680	Request to output	us	11.454	29.981
+675	681	Request to output	us	11.506	16.577
+675	682	Request to output	us	11.461	15.511
+675	683	Request to output	us	11.462	15.499
+675	684	Request to output	us	11.492	15.318
+675	685	Request to output	us	11.491	14.908
+675	686	Request to output	us	11.47	15.171
+675	687	Request to output	us	11.472	15.496
+675	688	Request to output	us	11.448	15.525
+675	689	Request to output	us	11.458	15.525
+675	690	Request to output	us	11.44	15.81
+675	691	Request to output	us	11.458	15.793
+675	692	Request to output	us	11.472	15.928
+675	693	Request to output	us	11.454	15.302
+675	694	Request to output	us	11.467	15.323
+675	695	Request to output	us	11.444	15.232
+675	696	Request to output	us	11.462	15.762
+675	697	Request to output	us	11.497	16.241
+675	698	Request to output	us	11.459	15.557
+675	699	Request to output	us	11.467	15.564
+675	700	Request to output	us	11.478	14.678
+675	701	Request to output	us	11.479	17.882
+675	702	Request to output	us	11.635	16.104
+675	703	Request to output	us	11.43	14.984
+675	704	Request to output	us	11.486	14.697
+675	705	Request to output	us	11.462	15.337
+675	706	Request to output	us	11.466	14.168
+675	707	Request to output	us	11.51	14.521
+675	708	Request to output	us	11.468	94.653
+675	709	Request to output	us	11.462	14.705
+675	710	Request to output	us	11.496	14.461
+675	711	Request to output	us	11.425	14.409
+675	712	Request to output	us	11.47	14.882
+675	713	Request to output	us	11.474	16.853
+675	714	Request to output	us	11.462	14.916
+675	715	Request to output	us	11.472	13.8
+675	716	Request to output	us	11.453	13.754
+675	717	Request to output	us	11.459	13.937
+675	718	Request to output	us	11.477	13.713
+675	719	Request to output	us	11.464	13.959
+675	720	Request to output	us	11.474	14.735
+675	721	Request to output	us	11.449	13.811
+675	722	Request to output	us	11.564	13.735
+675	723	Request to output	us	11.479	14.089
+675	724	Request to output	us	11.439	14.158
+675	725	Request to output	us	11.48	13.84
+675	726	Request to output	us	9.332	14.362
+675	727	Request to output	us	8.883	14.213
+675	728	Request to output	us	8.813	14.199
+675	729	Request to output	us	8.969	15.037
+675	730	Request to output	us	8.937	14.404
+675	731	Request to output	us	8.845	14.171
+675	732	Request to output	us	8.885	14.121
+675	733	Request to output	us	8.569	14.276
+675	734	Request to output	us	8.529	14.432
+675	735	Request to output	us	8.546	14.261
+675	736	Request to output	us	8.556	14.284
+675	737	Request to output	us	8.571	14.252
+675	738	Request to output	us	8.529	14.587
+675	739	Request to output	us	8.529	14.123
+675	740	Request to output	us	8.523	14.194
+675	741	Request to output	us	8.546	14.358
+675	742	Request to output	us	8.561	14.133
+675	743	Request to output	us	8.538	14.369
+675	744	Request to output	us	8.561	14.329
+675	745	Request to output	us	8.515	14.276
+675	746	Request to output	us	8.546	14.138
+675	747	Request to output	us	8.532	14.226
+675	748	Request to output	us	8.514	19.315
+675	749	Request to output	us	8.494	17.345
+675	750	Request to output	us	8.545	14.85
+675	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+675	device	Gain	-	linked	linked
+675	file	Audio	sha256	d173c5e940fb827c91ed26ee236532e75b5f203a412fa8d08f40b1953e7c3dbd	d173c5e940fb827c91ed26ee236532e75b5f203a412fa8d08f40b1953e7c3dbd

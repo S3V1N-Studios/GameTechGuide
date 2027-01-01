@@ -1,0 +1,8 @@
+case	statistic	metric	unit	A	B
+662	value	Shortest step gap	ms	500	257.145833333333
+662	value	Braking interval	ms	0	750
+662	value	Loudness	LUFS	-27.9	-22.5
+662	value	True peak	dBTP	-7.3	-3.0
+662	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+662	device	Gain	-	linked	linked
+662	file	Audio	sha256	5335eb6c779213cee73e93b938c1a7640bd9976e39746d3aff8eb22e6f356403	306ae9ad1f1967f8d164b95f2588eedcc20f3a6e14f7453b4a8e641c55396e67

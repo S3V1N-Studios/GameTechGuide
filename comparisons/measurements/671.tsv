@@ -1,0 +1,7 @@
+case	statistic	metric	unit	A	B
+671	value	High band passed	%	100	10.4003097640984
+671	value	Loudness	LUFS	-20.0	-21.6
+671	value	True peak	dBTP	-7.0	-5.5
+671	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+671	device	Gain	-	linked	linked
+671	file	Audio	sha256	b5e2eeace6b1e3c849ff6bffd3e289457999e65db428f488cd3a3883888070cc	dc110445d5b81b2bfa55342b949921c85f18e3457e118dffca7ac1dced558a8c

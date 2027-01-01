@@ -12,6 +12,22 @@ Try [#79 Hardware Ray Tracing](wiki/lighting/rays.md#item-79) for hardware refle
 
 **Windows libraries on Linux** · [HBAO+](wiki/lighting/contact.md#item-58) · [XeSS](wiki/picture/upscaling.md#item-217) · [Setup and credits](game/README.md#windows-sdk-examples)
 
+## First-person audio
+
+All [56 listening tests](wiki/acoustics/README.md) run [native code](game/native/acoustics/main.cpp). Each one renders both sides to stereo. The [Godot replay](game/acoustics.gd) switches at the same sample position, displays both channel envelopes and exports the measured recordings.
+
+| Tests | How to check the change |
+| --- | --- |
+| [624–633](game/native/acoustics/paths.cpp) | Trace air paths, opening size, wall thickness, loss by frequency, arrival direction and delay in voxel grids. |
+| [634–641](game/native/acoustics/echoes.cpp) | Count valid reflection paths and exposed faces, measure connected volume and listen to decays across a doorway. |
+| [642–649](game/native/acoustics/spatial.cpp) | Compare measured KEMAR ear responses, a selectable listener profile and scripted turns. Inspect the six discrete channels in 649. |
+| [650–659](game/native/acoustics/impacts.cpp) | Change tool materials, virtual mass, fracture timing and loads. Follow the secondary impacts of falling fragments. |
+| [660–665](game/native/acoustics/motion.cpp) | Move across different surfaces and compare contact timing, pack motion, breathing and falls. |
+| [666–671](game/native/acoustics/nature.cpp) | Change habitats, gusts, rainfall surfaces, animal behavior and depth. |
+| [672–679](game/native/acoustics/mix.cpp) | Compare priority, filtering, distant voices, worker scheduling, edit caching, clustering, trace overhead and a simulated uneven output. |
+
+The [first-person benchmark](game/README.md#first-person-audio-benchmark) reruns a seeded path through ten scenes. The [mixer](game/native/acoustics/tour.cpp) and [frame timing](game/native/acoustics/frames.cpp) have separate controls. The [optional software loopback](game/native/acoustics/loopback/runner.py) records actual callback timing and lost returns. The examples use synthesized sound effects, approximate materials and a scripted listener. Human localization accuracy and hardware latency remain unmeasured.
+
 ## Voxel experiments
 
 All [40 voxel comparisons](wiki/voxel/README.md) run native algorithms. The [benchmark program](game/native/voxel/main.cpp) renders each side with OpenGL, records measured intervals and checks the results. [Godot](game/voxel.gd) replays the saved frames with matching numbers. The original 201-model inventory above is unchanged.

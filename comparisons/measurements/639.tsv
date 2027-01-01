@@ -1,0 +1,8 @@
+case	statistic	metric	unit	A	B
+639	value	Open area	m2	0	9
+639	value	Late energy	ppm	0.506980732375194	1288.95052528524
+639	value	Loudness	LUFS	-20.3	-21.8
+639	value	True peak	dBTP	-3.0	-3.0
+639	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+639	device	Gain	-	linked	linked
+639	file	Audio	sha256	d5abf4d2ae858df34ee53f57e054f784e688ca16851aaa294d87cd55e9b3e75e	758668e7543ce33bf70be07ecc87a18b7213336a07ffae7afec074e3a6b10991

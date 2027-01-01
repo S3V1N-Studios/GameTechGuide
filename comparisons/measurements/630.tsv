@@ -1,0 +1,7 @@
+case	statistic	metric	unit	A	B
+630	value	Left power	%	16.5517654418945	90.6866760253906
+630	value	Loudness	LUFS	-22.1	-22.1
+630	value	True peak	dBTP	-3.3	-3.0
+630	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+630	device	Gain	-	linked	linked
+630	file	Audio	sha256	00f13e3ae2a0ea9346da51e2eafa45d9ccf7a9a62390230cd513773e663edf6d	42f24fb5be9e47eea36fb9818fdaf273f94383e142f4af28422256c32fd1f92e

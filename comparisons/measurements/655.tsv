@@ -1,0 +1,8 @@
+case	statistic	metric	unit	A	B
+655	value	Interior air	cells	0	512
+655	value	After 100 ms	%	0.173438861555055	16.9816955447602
+655	value	Loudness	LUFS	-24.0	-24.0
+655	value	True peak	dBTP	-3.0	-5.4
+655	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+655	device	Gain	-	matched	matched
+655	file	Audio	sha256	a49a84a44d533984377c64cf342696729bf4208e91a36d35d23f3ef7cb9e6e0e	5e86f8809e5b2040ac5b04271bba88e5f4d29af32cc7e7b33f95aaa44870fdf9

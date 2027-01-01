@@ -1,0 +1,8 @@
+case	statistic	metric	unit	A	B
+668	value	Surface responses	count	1	3
+668	value	Drop impacts	count	360	360
+668	value	Loudness	LUFS	-24.0	-24.0
+668	value	True peak	dBTP	-3.0	-3.3
+668	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+668	device	Gain	-	matched	matched
+668	file	Audio	sha256	2782ced89b800864762d3b07f66458a372cae0600be1f1b09e0449e801b082c6	4c7d2a1f32629f60337de6588076f287fab1dddc76dc6d92f5a9e701d6fa2937

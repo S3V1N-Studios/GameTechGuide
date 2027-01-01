@@ -1,0 +1,8 @@
+case	statistic	metric	unit	A	B
+665	value	Peak descent speed	m/s	2.90458273887634	6.73217630386353
+665	value	Peak impact energy	J	316.372528076172	1699.58239746094
+665	value	Loudness	LUFS	-31.9	-25.8
+665	value	True peak	dBTP	-13.3	-3.0
+665	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+665	device	Gain	-	linked	linked
+665	file	Audio	sha256	033cd1200edbacccdfae14476ebc70c93c80b6c0fb3f30bd190b4334e6f6a24b	4fb71f0e6990c83abd2ab26ddf12d9ee79a5c896816422602aebe80472de7764
