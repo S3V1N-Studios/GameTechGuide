@@ -64,11 +64,13 @@ On Linux, a machine with a separate driver setup can use an optional executable 
 
 ## Native Vulkan examples
 
-Most examples only need the game. The following nine also use a small offscreen program in [native](native). On Linux install a C++17 compiler (g++), the Vulkan development headers and loader, and glslangValidator. On Debian these are available as `g++`, `libvulkan-dev` and `glslang-tools`. The launcher builds only selected helpers, caches them by source content in `.game-cache/native` and recreates their output for each recording or play session. Use a physical Vulkan 1.2 or newer GPU with the listed features.
+Most examples only need the game. The following 13 also use a small offscreen program in [native](native). On Linux install a C++17 compiler (g++), the Vulkan development headers and loader, and glslangValidator. On Debian these are available as `g++`, `libvulkan-dev` and `glslang-tools`. The launcher builds only selected helpers, caches them by source content in `.game-cache/native` and recreates their output for each recording or play session. Use a physical Vulkan 1.2 or newer GPU with the listed features.
 
 | Replay | What it runs | Extra requirements and scope |
 | --- | --- | --- |
 | [79 and 80](native/vkrays/main.cpp) | Water reflections and inline checks for blocked sunlight | Vulkan acceleration structures, ray queries and buffer device addresses. A second shader path checks the hits against every triangle. |
+| [91](native/vknrd/main.cpp) | NVIDIA Real-Time Denoisers (NRD), RELAX specular | [Install NRD](#nvidia-sdk-examples) to render the wet-floor reflection. |
+| [215, 291 and 292](native/vkngx/main.cpp) | NVIDIA DLSS Super Resolution, DLAA and Ray Reconstruction | [Install DLSS](#nvidia-sdk-examples). The driver must report support for the requested feature on an RTX GPU. |
 | [229](native/vkqueue/main.cpp) | Graphics and compute submissions on one queue or two | Separate graphics and compute families with timestamps. Each displayed trace comes from a median-duration run of 31 trials. Overlap varies with the workload and hardware. |
 | [232 and 299](native/vkrate/main.cpp) | Coarse shading around a fine region | Hardware fragment shading rate, a rate attachment and fragment invocation statistics. A script moves the focus in 299. |
 | [247 and 248](native/vkdepth/main.cpp) | Depth prepass and early depth tests | Fragment storage atomics. Color and depth must agree for the two views. The counters cover the color pass. |
@@ -78,6 +80,43 @@ Most examples only need the game. The following nine also use a small offscreen 
 For example, `./capture --only 79,80` records the two ray tests. If a required feature is missing, that example stops with a diagnostic and the remaining supported recordings can continue. The published images are still available on any device. No program needs to inspect another running game.
 
 The [implementation list](../IMPLEMENTATIONS.md) distinguishes a native product run from an independent example. Some techniques are implemented in software within the game to show intermediate data. The final game view still requires the GPU.
+
+## NVIDIA SDK examples
+
+**To see the results, open the pictures and GIFs.** You only need an SDK to record or play these four scenes locally. The wiki includes the original source for the demonstrations. NVIDIA supplies the separate software kits.
+
+| Want to see… | Open the comparison | What stays the same |
+| --- | --- | --- |
+| A small picture enlarged | [215 · DLSS Super Resolution](../wiki/picture/upscaling.md#item-215) | Both views start at 288 × 144 and end at 576 × 288. Follow the gold arrow. |
+| Thin lines at full size | [291 · DLAA](../wiki/picture/jaggies.md#item-291) | Both render at 576 × 288. Compare the crossing wires. |
+| Noise removed from the water | [292 · DLSS Ray Reconstruction](../wiki/lighting/noise.md#item-292) | Both use the same one-ray input at native resolution. |
+| Noise removed while moving | [91 · NRD](../wiki/lighting/noise.md#item-91) | Both use the same camera and wet-floor samples. |
+
+### Install locally
+
+Use Linux x86-64, Git and the [Vulkan tools](#native-vulkan-examples) above. For NRD also use Bash, CMake 3.30 or newer and Ninja. The build fetches ShaderMake, MathLib and the [DirectX Shader Compiler](https://github.com/microsoft/DirectXShaderCompiler/releases) version selected by ShaderMake. The original runs used a GeForce RTX 4060 Ti.
+
+1. Read the licenses for the kits you need. [DLSS 310.9.16 and NGX](https://github.com/NVIDIA/DLSS/blob/v310.9.16/LICENSE.txt) cover 215, 291 and 292. [NRD 4.18.0](https://github.com/NVIDIA-RTX/NRD/blob/v4.18.0/LICENSE.txt) covers 91. NVIDIA treats use as acceptance. Check that you have authority to accept the terms.
+2. Run `python3 game/native/setup_rtx.py` to display the links and options. This alone downloads nothing.
+3. If you accept both licenses, run the following from the repository root. For one kit, add `--only dlss` or `--only nrd` to the first command and select only its IDs in the second.
+
+```sh
+python3 game/native/setup_rtx.py --accept-licenses
+./capture --only 91,215,291,292
+```
+
+The [installer](native/setup_rtx.py) checks the pinned Git revisions and the DLSS library hashes. It builds NRD with embedded Vulkan shaders. It keeps the kits and build files under the ignored `.game-cache/rtx` directory without installing system packages. If a kit or hardware feature is unavailable, that capture stops with a diagnostic. The launcher never substitutes an imitation.
+
+To move the magnifier in `./capture --play 215` or `./capture --play 291` use the arrow keys. Space centers it on the example. The native scenes run offscreen before playback starts. The player then shows those recorded frames.
+
+### How the measurements work
+
+- [The tram](native/vkngx/tram.glsl) supplies one center sample per input pixel for A. B shifts sample positions slightly between ticks and submits color, depth, motion vectors and the shifts to NGX. Super Resolution runs in Performance mode. DLAA keeps the original dimensions. Both request NVIDIA’s transformer preset K.
+- [The harbor](native/vkngx/reflection.glsl) sends one noisy input to both views. Ray Reconstruction receives the same color plus depth, camera matrices, motion, surface normals, roughness, material colors and reflection distances. The camera stays still. Ray Reconstruction requests preset E and cycles through 32 sample positions. The check compares flicker in the lower third across frames.
+- [The moving camera](native/vknrd/pier.comp) samples a wet floor. [NRD RELAX](native/vknrd/main.cpp) filters the reflected light. An independent 64-ray estimate checks a subset of the floor pixels. That estimate never enters the denoiser. On the test machine, root mean square error in 8-bit display colors fell from 33.20 to 7.89 across 67,783 samples.
+- All four run the simulation at 60 ticks per second and save one frame in five. The ray examples use analytic intersections in Vulkan compute shaders. The GIFs compare the pictures. They cannot measure frame rate, hardware ray-tracing throughput or input lag. Check each local `.captures/ID.log` for the actual run. The explicit presets cleared Vulkan validation errors seen with automatic selection on the test machine. Driver overrides and GPU differences can change the results. Even on the same GPU, repeated Super Resolution and DLAA runs can differ slightly in pixel color.
+
+**Credits** — Beacon Run uses NVIDIA® DLSS, NVIDIA® NGX and NVIDIA® Real-Time Denoisers from NVIDIA Corporation. NVIDIA and the associated marks belong to NVIDIA Corporation. The project does not redistribute those SDKs. Before distributing your own application, review the terms for your build, including the [DLSS and NGX supplement](https://github.com/NVIDIA/DLSS/blob/v310.9.16/LICENSE.txt) on attribution and [notice before commercial release](https://developer.nvidia.com/sw-notification).
 
 ## Record a few examples
 
@@ -106,7 +145,7 @@ Each staged ID has a JSON file with validation results and file hashes. Look in 
 
 [The game](main.gd) runs two independent 576 × 324 views with a shared input timeline. A 48-pixel title strip sits above them. The simulation advances at 60 ticks per second. Stills keep the full 1152 × 372 image. Motion saves every fifth tick, scales the pair to 864 × 279 and plays at 12 frames per second with a 0.85-second final hold. Each motion preview keeps one full-size frame from before GIF encoding.
 
-A teaching model isolates an idea. For example, [215](screen.gd) combines four small images to explain reconstruction without running DLSS. A measurement describes the work in that scene. A lower node count alone tells you little about the frame rate on another machine. Use direct measurements on the target device for latency, display timing or performance decisions.
+A teaching model isolates an idea. For example, [217](screen.gd) combines four small images to explain reconstruction without running XeSS. A measurement describes the work in that scene. A lower node count alone tells you little about the frame rate on another machine. Use direct measurements on the target device for latency, display timing or performance decisions.
 
 ## Apply reviewed results
 

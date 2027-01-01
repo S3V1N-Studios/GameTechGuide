@@ -1,6 +1,6 @@
 extends Node2D
-## Small deterministic image experiments. Vendor SDK examples stay labeled as
-## models. CAS and local exposure process actual image data on the CPU.
+## Small deterministic image experiments. CAS and local exposure process
+## actual image data on the CPU.
 const Arm = preload("res://screen_arm.gd")
 const NAVY = Color("122539")
 const MINT = Color("39dfc6")
@@ -53,12 +53,10 @@ func build(n, side, vp):
 		return
 	vp.disable_3d = true
 	match id:
-		215, 217, 289, 290, 297:
+		217, 289, 290, 297:
 			prepare_sign()
 		269:
 			prepare_sky()
-		291:
-			prepare_cables()
 		294:
 			prepare_runner()
 		298, 446:
@@ -75,7 +73,7 @@ func tick(f, keys, manual):
 		else:
 			travel = clampf(f / 120., 0., 1.)
 		match id:
-			215, 217, 291:
+			217:
 				# Jitter in object space. Translation is known exactly, so previous
 				# samples land at the same local coordinates after motion compensation.
 				phase = f % samples.size()
@@ -134,14 +132,12 @@ func _draw():
 		return
 	block(0, 0, 576, 324, NAVY)
 	match id:
-		215, 217, 289, 290, 297:
+		217, 289, 290, 297:
 			draw_sign()
 		269:
 			draw_sky()
 		288:
 			draw_checker()
-		291:
-			draw_cables()
 		294:
 			draw_reveal()
 		295:
@@ -242,15 +238,6 @@ func prepare_sign():
 
 
 func resolve_samples() -> ImageTexture:
-	if id == 291:
-		var sum = Image.create_empty(288, 108, false, Image.FORMAT_RGBF)
-		sum.fill(Color.BLACK)
-		for index in history:
-			for x in 288:
-				for y in 108:
-					sum.set_pixel(x, y, sum.get_pixel(x, y) + samples[index].get_pixel(x, y) * .25)
-		sum.convert(Image.FORMAT_RGB8)
-		return ImageTexture.create_from_image(sum)
 	var assembled = Image.create_empty(256, 80, false, Image.FORMAT_RGB8)
 	for index in history:
 		var k = [0, 3, 1, 2][index]
@@ -342,8 +329,6 @@ func draw_sign():
 	var region = Rect2(135, 33, 58, 10)
 	var note = ("Temporal model" if enabled else "Single frame") + "     128 × 40 to 256 × 80"
 	match id:
-		215:
-			region.position = Vector2(188, 20)
 		217:
 			region.position = Vector2(118, 44)
 		289:
@@ -449,47 +434,6 @@ func draw_checker():
 	draw_arc(Vector2(173, 293), 7, 0, TAU, 18, GOLD, 2, true)
 	text_at(191, 299, "Filled")
 	text_at(405, 299, "Pattern %d" % [phase + 1], 18, MINT)
-
-
-# Cable coverages at native size. The four differently offset input frames
-# share a known camera translation and are averaged in the tram's space.
-func prepare_cables():
-	for k in 4:
-		var wire = Image.create_empty(288, 108, false, Image.FORMAT_RGB8)
-		for x in 288:
-			for y in 108:
-				var sky = Color("80bddc").lerp(Color("ffdfb8"), y / 108.)
-				var v = y + (k + .5) / 4. - .185 * x - 8. - 8. * sin(x * .011)
-				if absf(v) < .52 or absf(v - 5) < .42 or absf(v + 6) < .34:
-					sky = NAVY
-				wire.set_pixel(x, y, sky)
-		samples.append(wire)
-		cached.append(ImageTexture.create_from_image(wire))
-
-
-func draw_cables():
-	text_at(12, 23, "Smoothing model     288 × 108 in and out", 18, MINT)
-	var offset = roundi(travel * 36)
-	draw_texture_rect(picture, Rect2(-offset, 36, 576, 216), false)
-	# The station mast covers the edge of the moving cable sample grid.
-	block(538, 36, 38, 216, Color("325167"))
-	for y in range(44, 252, 30):
-		line(Vector2(541, y), Vector2(574, y + 26), NAVY, 4.)
-	var car_x = 288 - offset
-	var car_y = 36 + 2 * (8. + 144 * .185 + 8. * sin(144 * .011))
-	line(Vector2(car_x, car_y), Vector2(car_x, car_y + 26), NAVY, 7.)
-	disc(car_x, car_y, 7, NAVY)
-	block(car_x - 42, car_y + 21, 84, 62, Color("d64536"))
-	block(car_x - 47, car_y + 18, 94, 7, NAVY)
-	for x in [-35, -11, 13]:
-		block(car_x + x, car_y + 30, 21, 24, NAVY)
-		block(car_x + x + 2, car_y + 32, 16, 5, MINT)
-	block(car_x - 42, car_y + 63, 84, 5, GOLD)
-	var crop = Rect2(54, 20, 76, 11)
-	draw_rect(Rect2(Vector2(-offset, 36) + crop.position * 2., crop.size * 2.), WHITE, false, 2.)
-	draw_texture_rect_region(picture, Rect2(105, 252, 456, 66), crop)
-	text_at(19, 278, "Wire", 17)
-	text_at(19, 303, "3×", 20, GOLD)
 
 
 func brick_wall():
@@ -974,9 +918,7 @@ func verify_implementation() -> bool:
 			return verify_cas()
 		446:
 			return verify_exposure()
-		# Sanity checks for the other replays in this scene. Vendor examples
-		# verify only their illustrative sample grids and SDR pipeline.
-		215, 217, 291:
+		217:
 			return history.size() == 4 and (picture == resolved) == enabled
 		269:
 			var changes = 0

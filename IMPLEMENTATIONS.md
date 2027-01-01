@@ -2,9 +2,11 @@
 
 # Which examples run the real technique?
 
-Of the 201 examples originally marked as teaching models, **174 now run new implementations** and **13 already ran the technique and passed additional checks**. The remaining **14** are listed first. Each link opens the comparison.
+Of the 201 examples originally marked as teaching models, **178 now run new implementations** and **13 already ran the technique and passed additional checks**. The remaining **10** are listed first. Each link opens the comparison.
 
 Try [#79 Hardware Ray Tracing](wiki/lighting/rays.md#item-79) for hardware reflections, [#289 NVIDIA Image Scaling (NIS)](wiki/picture/upscaling.md#item-289) for NVIDIA’s actual scaling shader, [#324 Frame debugger (RenderDoc)](wiki/speed/measure.md#item-324) for a mistake caught in a recorded frame, or [#573 Adaptive Music](wiki/sound/mix.md#item-573) to hear the music change on the beat.
+
+**NVIDIA comparisons** · [DLSS Super Resolution](wiki/picture/upscaling.md#item-215) · [DLAA](wiki/picture/jaggies.md#item-291) · [Ray Reconstruction](wiki/lighting/noise.md#item-292) · [NRD](wiki/lighting/noise.md#item-91) · [Setup and credits](game/README.md#nvidia-sdk-examples)
 
 ## Remaining teaching models
 
@@ -19,17 +21,11 @@ These limits apply to this game and capture setup. A lookalike can explain the g
 
 ### Graphics libraries and the operating system
 
-The test PC has a GeForce RTX 4060 Ti. Running #91, #215, #291 or #292 also requires the relevant NVIDIA software kit and acceptance of its terms. The [NRD](https://github.com/NVIDIA-RTX/NRD/blob/master/LICENSE.txt) and [DLSS](https://github.com/NVIDIA/DLSS/blob/main/LICENSE.txt) kits are separate from the driver and from the image scaling shader used in #289.
-
 | Comparison | What you can see now | What is missing and why |
 | --- | --- | --- |
 | <a name="model-58"></a>[#58 HBAO+](wiki/lighting/contact.md#item-58) | A shader samples the height of nearby ridges. | The public [HBAO+ library](https://github.com/NVIDIAGameWorks/HBAOPlus/blob/master/include/GFSDK_SSAO.h) accepts Direct3D 11 or 12 inputs. This game supplies Vulkan images. A real run needs a compatible renderer and matching camera and depth data. |
-| <a name="model-91"></a>[#91 NRD-style Denoising](wiki/lighting/noise.md#item-91) | A filter uses nearby colors to smooth a noisy reflection. | The [NRD](https://github.com/NVIDIA-RTX/NRD) denoiser needs a supported integration with the scene’s motion, depth, surface normals and noisy lighting over time. The current filter has no NRD history. |
-| <a name="model-215"></a>[#215 DLSS](wiki/picture/upscaling.md#item-215) | Four low-resolution samples are aligned to reconstruct a sign. | This game lacks the [DLSS](https://github.com/NVIDIA/DLSS) Super Resolution runtime and a render pass that submits color, depth, motion vectors and camera jitter to it. |
 | <a name="model-217"></a>[#217 XeSS](wiki/picture/upscaling.md#item-217) | The sign uses a local reconstruction filter. | The [XeSS Super Resolution guide](https://github.com/intel/xess/blob/main/doc/xess_sr_developer_guide_english.md) specifies a Windows runtime even for Vulkan. A real run needs that runtime and a sequence of frames with depth and motion data. |
 | <a name="model-290"></a>[#290 MetalFX upscaling](wiki/picture/upscaling.md#item-290) | A spatial filter enlarges one small frame. | [MetalFX](https://developer.apple.com/documentation/metalfx) requires an Apple Metal environment. This Linux Vulkan capture cannot run that framework. |
-| <a name="model-291"></a>[#291 DLAA (Deep Learning Anti-Aliasing)](wiki/picture/jaggies.md#item-291) | Four offset samples smooth the sign at its display resolution. | The native-resolution [DLAA](https://github.com/NVIDIA/DLSS) mode needs NVIDIA’s runtime integrated in the renderer and a capture confirming the native input and output sizes. |
-| <a name="model-292"></a>[#292 Ray Reconstruction (DLSS RR)](wiki/lighting/noise.md#item-292) | A hand-built filter smooths a noisy reflection. | [DLSS Ray Reconstruction](https://github.com/NVIDIA/DLSS) needs the NVIDIA denoising path and correctly prepared ray, motion, depth and material buffers. The guide’s shader never invokes it. |
 | <a name="model-329"></a>[#329 DirectStorage and GPU decompression](wiki/speed/loading.md#item-329) | The same level is unpacked with CPU Zstandard along two illustrated routes. | [DirectStorage GPU decompression](https://github.com/microsoft/DirectStorage) requires a Windows DirectStorage run and verification of the GPU path. This capture runs on Linux. |
 
 ### Displays and latency
@@ -108,12 +104,14 @@ The test PC has a GeForce RTX 4060 Ti. Running #91, #215, #291 or #292 also requ
 | [#82 TLAS / BLAS](wiki/lighting/rays.md#item-82) | A shared triangle hierarchy and an instance hierarchy perform the ray search, with a fixed mesh checksum and hits matching the world triangles. | [Game](game/occlusion.gd) |
 | [#87 RT Caustics](wiki/lighting/rays.md#item-87) | Refracted rays intersect the pool floor from the animated wave surface, and the measured ray footprint both contracts and expands. | [Game](game/occlusion.gd) |
 | [#90 SVGF / Temporal Denoiser](wiki/lighting/noise.md#item-90) | The temporal pass reprojects earlier moments and rejects disoccluded pixels, with lower measured illumination noise before variance-guided filtering. | [Game](game/occlusion.gd) |
+| [#91 NRD (NVIDIA Real-Time Denoisers)](wiki/lighting/noise.md#item-91) | NRD 4.18.0 runs RELAX on a moving wet-floor reflection. The check compares both views to separately traced samples and verifies that the scene above the floor stays identical. | [Game](game/vknrd.gd) · [Vulkan](game/native/vknrd/main.cpp) |
 | [#92 Importance Sampling](wiki/lighting/noise.md#item-92) | Dividing each diffuse sample by its angular probability density gives a measured error of 54.1% versus 2.9% across 133 floor positions in this replay. | [Game](game/trace.gd) |
 | [#176 Cloud Shadow Projection](wiki/lighting/blockers.md#item-176) | The shader projects a cloud thickness texture along the scene sun direction and its dense center passes less than one fifth of the direct light. | [Game](game/harbor.gd) |
 | [#274 Inverse-square falloff](wiki/lighting/lamps.md#item-274) | The scene checks separate lighting masks and a doubled lamp distance, yielding a relative center intensity of 0.25 with inverse-square attenuation. | [Game](game/room.gd) |
 | [#278 Light propagation volumes (LPV)](wiki/lighting/indirect.md#item-278) | The volume carries four spherical harmonic coefficients per cell and the twelfth propagation reaches column 12 while column 13 stays dark. | [Game](game/illumination.gd) |
 | [#281 Variance shadow maps](wiki/lighting/shadows.md#item-281) | Independent sums at the interior seam match both filtered moments and the bright leak predicted by the variance bound. | [Game](game/illumination.gd) |
 | [#284 Screen-space directional occlusion (SSDO)](wiki/lighting/contact.md#item-284) | A 32-direction screen search weights blocked light by direction and uses the first hit color for the bounce from the moving crate. | [Game](game/occlusion.gd) |
+| [#292 Ray Reconstruction (DLSS RR)](wiki/lighting/noise.md#item-292) | NGX reconstructs the harbor at native resolution using the same one-ray input as A. The test checks for less variation between frames in the reflected light. | [Game](game/vkngx.gd) · [Vulkan](game/native/vkngx/main.cpp) |
 
 ### Materials and textures
 
@@ -141,9 +139,11 @@ The test PC has a GeForce RTX 4060 Ti. Running #91, #215, #291 or #292 also requ
 
 | Comparison | What the code does or checks | Source |
 | --- | --- | --- |
+| [#215 DLSS Super Resolution](wiki/picture/upscaling.md#item-215) | NVIDIA DLSS Performance mode reconstructs 576 × 288 from 288 × 144. A uses bilinear enlargement. The check rejects missing, nonfinite or unchanged results. | [Game](game/vkngx.gd) · [Vulkan](game/native/vkngx/main.cpp) |
 | [#221 Temporal Reprojection](wiki/picture/ghosting.md#item-221) | Per-pixel lookup uses the previous image and surface transforms. Checks recover every static color while the flashing lamp retains its weighted history. | [Game](game/lens.gd) |
 | [#223 Motion Vectors](wiki/picture/ghosting.md#item-223) | The shader projects each mesh at two successive ticks and three motion samples agree with independent camera projections within 0.001 pixel. | [Game](game/optics.gd) |
 | [#289 NVIDIA Image Scaling (NIS)](wiki/picture/upscaling.md#item-289) | The official NIS 1.0.3 shader uses both NVIDIA coefficient tables and the native program checks the enlarged sign against bilinear output from the same frame. | [Game](game/vknis.gd) · [Vulkan](game/native/vknis/main.cpp) |
+| [#291 DLAA (Deep Learning Anti-Aliasing)](wiki/picture/jaggies.md#item-291) | NGX runs in DLAA mode with matching 576 × 288 input and output. Both views show the same moving wires. The inset copies the resulting pixels at 3×. | [Game](game/vkngx.gd) · [Vulkan](game/native/vkngx/main.cpp) |
 | [#297 Contrast Adaptive Sharpening (CAS)](wiki/picture/upscaling.md#item-297) | The CPU filter produces the expected 0.75 red value on a known input, increases weave contrast and leaves the black seam unchanged. | [Game](game/screen.gd) |
 | [#444 Auto-Exposure / Eye Adaptation](wiki/picture/brightness.md#item-444) | The log average of 384 linear color samples on the displayed card drives exposure and restores brightness to within four percent of the starting level. | [Game](game/optics.gd) |
 | [#445 EV100 Exposure](wiki/picture/brightness.md#item-445) | The exposure calculation reads aperture, shutter time and ISO from the camera and the EV10 to EV9 change doubles the gain before display. | [Game](game/optics.gd) |

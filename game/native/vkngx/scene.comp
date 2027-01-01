@@ -1,0 +1,51 @@
+#version 460
+#extension GL_GOOGLE_include_directive : require
+#include "tram.glsl"
+#include "reflection.glsl"
+layout(local_size_x=8,local_size_y=8) in;
+layout(push_constant) uniform State { vec2 jitter; int tick; int id; } state;
+layout(set=0,binding=0,rgba16f) uniform writeonly image2D inputColor;
+layout(set=0,binding=1,r32f) uniform writeonly image2D deviceDepth;
+layout(set=0,binding=2,rg16f) uniform writeonly image2D motion;
+layout(set=0,binding=3,rgba16f) uniform writeonly image2D diffuseGuide;
+layout(set=0,binding=4,rgba16f) uniform writeonly image2D specularGuide;
+layout(set=0,binding=5,rgba16f) uniform writeonly image2D normalRoughness;
+layout(set=0,binding=6,r32f) uniform writeonly image2D reflectionDistance;
+layout(set=0,binding=7,rgba16f) uniform writeonly image2D baseline;
+
+void main() {
+    ivec2 q=ivec2(gl_GlobalInvocationID.xy);
+    if(any(greaterThanEqual(q,imageSize(inputColor))))return;
+    vec2 scale=vec2(imageSize(inputColor))/vec2(576,288);
+    vec2 center=vec2(q)+0.5;
+    // Jitter moves the projected scene, so intersect at the inverse offset.
+    vec2 p=(center-state.jitter)/scale;
+    float z;
+    vec3 color,plain;
+    vec2 mv=vec2(0);
+    if(state.id==292){
+        vec3 normal,diffuse,spec;
+        float roughness,distanceToHit;
+        reflection(p,float(state.tick),q,color,z,normal,roughness,diffuse,spec,distanceToHit);
+        // Both sides consume precisely the same noisy radiance. No clean reference.
+        plain=color;
+        imageStore(diffuseGuide,q,vec4(diffuse,1));
+        imageStore(specularGuide,q,vec4(spec,1));
+        imageStore(normalRoughness,q,vec4(normal,roughness));
+        imageStore(reflectionDistance,q,vec4(distanceToHit));
+    }else{
+        float frame=float(state.tick)/5.0;
+        tram(p,frame,state.id,color,z,mv);
+        // A has no temporal resolvers, so it samples the pixel center without
+        // a moving subpixel pattern. Its camera, geometry and time match B.
+        float unusedZ;
+        vec2 unusedVelocity;
+        tram(center/scale,frame,state.id,plain,unusedZ,unusedVelocity);
+    }
+    const float nearZ=.1, farZ=1000.;
+    float d=farZ/(farZ-nearZ)*(1.-nearZ/max(nearZ,z));
+    imageStore(deviceDepth,q,vec4(clamp(d,0.,1.)));
+    imageStore(inputColor,q,vec4(max(color,vec3(0)),1.));
+    imageStore(motion,q,vec4(mv*scale,0,0));
+    imageStore(baseline,q,vec4(max(plain,vec3(0)),1.));
+}

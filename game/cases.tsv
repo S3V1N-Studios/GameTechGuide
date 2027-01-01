@@ -89,7 +89,7 @@ id	scene	frames	start	name	method
 88	trace	26	0	Path Tracing	Watch the floor below the green ball as the count doubles.
 89	trace	1	70	Denoising	Compare the speckled floor close to the point of contact.
 90	occlusion	25	0	SVGF / Temporal Denoiser	Watch the left edge of the sphere and check the stripes when it stops.
-91	occlusion	17	0	NRD-style Denoising	Compare the reflected PIER 7 lettering below the sign.
+91	vknrd	17	0	NRD (NVIDIA Real-Time Denoisers)	Look below the sign as the camera slides past. Follow the cyan letters and the amber 7 across the wet floor.
 92	trace	24	0	Importance Sampling	Compare the strip under the rays and the floor error once all 24 rays appear.
 93	occlusion	1	60	Blue Noise Sampling	Compare the 124 dots and then the middle of each shaded ramp.
 94	surfaces	25	0	PBR (Physically Based Rendering)	Follow the lamp across the three samples and compare the color of the shine on copper.
@@ -213,7 +213,7 @@ id	scene	frames	start	name	method
 212	optics	1	70	Landscape Layers	Match the orange trail and gray bank in the inset to the slope.
 213	lens	28	0	TAA (Temporal Anti-Aliasing)	Compare the enlarged rail as the bright orange marker crosses it.
 214	lens	28	0	Temporal upscaling with FSR 2	Follow the thin line above the main beam in the enlarged patch.
-215	screen	23	10	DLSS	Follow the gold arrowhead in the enlarged strip below the sign.
+215	vkngx	24	0	DLSS Super Resolution	Watch the two thin gold strokes beside the arrow in the 3× detail view.
 216	lens	28	0	FSR	Compare the upper rail crop to the native reference directly below it.
 217	screen	23	10	XeSS	Watch the leg of the R and the stem of the 7 in the enlarged strip as the sign moves right.
 218	lens	1	70	MSAA	Compare the enlarged black rail and then the painted stripes on the sign.
@@ -289,8 +289,8 @@ id	scene	frames	start	name	method
 288	screen	24	0	Checkerboard rendering	Follow one diagonal edge as dots and circles trade places every few frames.
 289	vknis	1	70	NVIDIA Image Scaling (NIS)	Compare the curve of the P and the vertical stroke of the I in the 4× close-up.
 290	screen	1	60	MetalFX upscaling	Look at the gold hatching to the left of the P and compare the enlarged edges below.
-291	screen	23	10	DLAA (Deep Learning Anti-Aliasing)	Watch for gaps in the dark cables above the tram and in the enlarged wire below.
-292	occlusion	17	0	Ray Reconstruction (DLSS RR)	Compare the gaps in the reflected P and R at the same sample count.
+291	vkngx	24	0	DLAA (Deep Learning Anti-Aliasing)	Watch the crossing wires above the tram in the 3× detail view.
+292	vkngx	17	0	Ray Reconstruction (DLSS RR)	Compare the gold letters and turquoise 7 in the water with the sign above them.
 293	budget	25	0	Multi Frame Generation (MFG)	Watch the drone shrink during the turn and count the mint dots between gold ones.
 294	screen	22	0	Disocclusion detection	On the final frame, match the gold mask above to the patch just behind the courier.
 295	screen	24	0	History rejection and clamping	Compare the trailing edge on the lower panel with the current light directly above it.

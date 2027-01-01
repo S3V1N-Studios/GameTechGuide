@@ -80,6 +80,6 @@ Trace each shadow from the base of its post toward the far edge of the dock. The
 
 **[Clean up speckles in traced light](noise.md)**
 
-[Denoising](noise.md#item-89) · [SVGF / Temporal Denoiser](noise.md#item-90) · [NRD-style Denoising](noise.md#item-91) · [Ray Reconstruction (DLSS RR)](noise.md#item-292) · [Importance Sampling](noise.md#item-92) · [Blue Noise Sampling](noise.md#item-93)
+[Denoising](noise.md#item-89) · [SVGF / Temporal Denoiser](noise.md#item-90) · [NRD (NVIDIA Real-Time Denoisers)](noise.md#item-91) · [Ray Reconstruction (DLSS RR)](noise.md#item-292) · [Importance Sampling](noise.md#item-92) · [Blue Noise Sampling](noise.md#item-93)
 
 [Home](../../README.md) · [A–Z](../../INDEX.md) · [How to read the pictures](../../READING.md)

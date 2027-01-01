@@ -147,20 +147,20 @@ Inspect the upper cable and the stair steps in the sixfold crop. Doubling both d
 
 **In short** — NVIDIA’s DLAA uses AI to smooth jagged edges and reduce flicker in fine details while keeping the game at its target resolution.
 
-[![DLAA (Deep Learning Anti-Aliasing). A, left — Fine cables break up as their position changes within a pixel. B, right — Four aligned samples give partly covered pixels an intermediate color.](../../comparisons/previews/291.png)](../../comparisons/291.gif)
+[![DLAA (Deep Learning Anti-Aliasing). A, left — The fine diagonals break into moving dots and stairs. B, right — The wire edges look softer and more continuous in motion.](../../comparisons/previews/291.png)](../../comparisons/291.gif)
 
 <!-- capture 291 -->
-**Teaching model** · [Watch the GIF](../../comparisons/291.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/291.gif)
 
-| A · One sample per pixel | B · Edge smoothing model |
+| A · No anti-aliasing | B · NVIDIA DLAA |
 | --- | --- |
-| Fine cables break up as their position changes within a pixel. | Four aligned samples give partly covered pixels an intermediate color. |
+| The fine diagonals break into moving dots and stairs. | The wire edges look softer and more continuous in motion. |
 
-Watch for gaps in the dark cables above the tram and in the enlarged wire below. This teaching model averages four offset frames at 288 × 108 throughout, without running DLAA or testing GPU speed.
+Watch the crossing wires above the tram in the 3× detail view. Both sides draw and display 576 × 288. DLAA uses slightly shifted samples and motion from earlier frames to smooth the wires without enlarging the image.
 
-[What is missing from this test?](../../IMPLEMENTATIONS.md#model-291)
+`./capture --play 291` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/vkngx.gd) · [Vulkan source](../../game/native/vkngx/main.cpp)
 
-`./capture --play 291` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/screen.gd)
+[NVIDIA SDK setup and credits](../../game/README.md#nvidia-sdk-examples)
 <!-- /capture -->
 
 [↑ All options](#on-this-page)

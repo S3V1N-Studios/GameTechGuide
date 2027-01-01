@@ -19,7 +19,7 @@
 | [Audio and music](wiki/sound/README.md) | [Direction](wiki/sound/position.md) · [Dialogue](wiki/sound/mix.md) · [Footsteps](wiki/sound/life.md) | [Sidechain Ducking](wiki/sound/mix.md#item-581) · Listen |
 | [Performance and loading](wiki/speed/README.md) | [Stutter](wiki/speed/measure.md) · [Load times](wiki/speed/loading.md) · [Forests](wiki/speed/distance.md) | [Draw Call Batching](wiki/speed/rendering.md#item-228) · Measured |
 
-**A is on the left. B is on the right.** Each caption tells you what changed. Select a motion preview to watch its GIF. Listening examples have separate audio links. Measured examples report work in that scene. The [14 teaching models](IMPLEMENTATIONS.md#remaining-teaching-models) explain what a particular device or engine would do and why a full test is still missing.
+**A is on the left. B is on the right.** Each caption tells you what changed. Select a motion preview to watch its GIF. Listening examples have separate audio links. Measured examples report work in that scene. The [10 teaching models](IMPLEMENTATIONS.md#remaining-teaching-models) explain what a particular device or engine would do and why a full test is still missing.
 
 ## Which object is closer?
 

@@ -38,7 +38,7 @@ Read **A on the left** and **B on the right**. Both sides use the same test. The
 
 - **Gameplay** shows the game doing the work. Select **Watch the GIF** for movement. Some loops hold the outcome to make a short event easier to spot. Use the local replay to judge timing.
 - **Measured in this scene** shows a count or duration from this particular test. When the pictures match, compare the numbers and their units. Fewer objects, fewer drawing requests and a faster frame are three different results.
-- **Teaching model** makes a process visible using a small simulation. See [all 14 remaining models and what each needs](IMPLEMENTATIONS.md#remaining-teaching-models). A named product can use a different method. A simulated timing chart cannot measure your computer, screen or network.
+- **Teaching model** makes a process visible using a small simulation. See [all 10 remaining models and what each needs](IMPLEMENTATIONS.md#remaining-teaching-models). A named product can use a different method. A simulated timing chart cannot measure your computer, screen or network.
 - **Listening test** gives you separate WAV files. Begin at low volume, then keep it fixed. Follow the captions or meters if you prefer to read. The GIFs are silent. Some tests deliberately keep the sound identical to show a difference in memory use or mixing work.
 
 Use the [replay guide](game/README.md#play-a-comparison) for interactive controls and controller vibration. A browser may offer a download when you open a WAV. The number beside each replay is the same ID used in the [index](INDEX.md).

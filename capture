@@ -9,6 +9,7 @@ import json
 import os
 import platform
 import re
+import runpy
 import shlex
 import shutil
 import signal
@@ -517,7 +518,7 @@ def native_sources(c):
     folder = GAME / "native" / c.scene
     if not folder.is_dir():
         return []
-    return sorted(
+    sources = sorted(
         p
         for p in folder.rglob("*")
         if p.is_file()
@@ -533,8 +534,39 @@ def native_sources(c):
             ".geom",
             ".inc",
             ".py",
+            ".sh",
         }
     )
+    if c.scene in {"vkngx", "vknrd"}:
+        sources.append(GAME / "native/setup_rtx.py")
+    return sources
+
+
+@lru_cache(maxsize=2)
+def rtx_inputs(scene):
+    # This path never downloads SDKs or accepts a license. The installer and
+    # the runtime use the same pins. Only check a selected kit, once per run.
+    installer = runpy.run_path(str(GAME / "native/setup_rtx.py"))
+    sdk = "dlss" if scene == "vkngx" else "nrd"
+    path = CACHE / "rtx" / sdk.upper()
+    try:
+        installer["verify"](path, sdk, installer["SDKS"][sdk][2])
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        raise RuntimeError(
+            f"{sdk.upper()} SDK unavailable. See game/README.md for setup. {exc}"
+        ) from exc
+    if sdk == "nrd":
+        lib = path / "_Bin/libNRD.so"
+        if not lib.is_file():
+            raise RuntimeError("Build NRD before capturing #91. See game/README.md.")
+        return ["-I" + str(path / "Include"), str(lib)], {"libNRD.so": lib}
+    root = path / "lib/Linux_x86_64"
+    libs = {
+        Path(key).name.split(".so.")[0] + ".so": root / key
+        for key in installer["DLSS_HASHES"]
+        if ".so." in key
+    }
+    return ["-I" + str(path / "include"), str(root / "libnvsdk_ngx.a"), "-ldl"], libs
 
 
 def native_result(c, folder, prefix, env):
@@ -552,6 +584,11 @@ def native_result(c, folder, prefix, env):
     scratch.update(TMPDIR=str(folder))
     cc_args = []
     runner = []
+    libraries = {}
+    if c.scene in {"vkngx", "vknrd"}:
+        cc_args, libraries = rtx_inputs(c.scene)
+        for library in libraries.values():
+            fingerprint.update(digest(library).encode())
     if c.scene == "vkframe":
         # Only the frame-debugging case requires RenderDoc. Keep the capture
         # layer and replay interpreter out of the parent and every other game.
@@ -610,11 +647,19 @@ def native_result(c, folder, prefix, env):
                 ],
                 env=scratch,
             )
+            for name, library in libraries.items():
+                (stage / name).symlink_to(os.path.relpath(library, stage))
             try:
                 stage.rename(build)
             except OSError:
                 if not (build / "demo").is_file():
                     raise
+    if libraries:
+        # Only this isolated child sees the release runtimes. NGX also looks
+        # beside the executable for the unversioned Linux library filenames.
+        scratch["LD_LIBRARY_PATH"] = os.pathsep.join(
+            filter(None, (str(build), scratch.get("LD_LIBRARY_PATH")))
+        )
     p = subprocess.run(
         [*prefix, *runner, build / "demo", output, str(c.id)],
         check=False,
@@ -629,6 +674,12 @@ def native_result(c, folder, prefix, env):
         raise RuntimeError(
             f"Vulkan experiment {c.key} did not produce a verified result. {p.stdout[-1200:]}"
         )
+    if libraries:
+        expected = 576 * 288 * 4 * c.frames
+        for name in ("a.rgba", "b.rgba"):
+            stream = output / name
+            if not stream.is_file() or stream.stat().st_size != expected:
+                raise RuntimeError(f"Incomplete NVIDIA recording for #{c.id} ({name})")
     env["BEACON_NATIVE_" + str(c.id)] = str(output)
     return p.stdout + "\n"
 
@@ -1184,6 +1235,10 @@ def documents(docs, changes):
                 if native_sources(c):
                     section[-1] += (
                         f" · [Vulkan source]({prefix}game/native/{c.scene}/main.cpp)"
+                    )
+                if n in {91, 215, 291, 292}:
+                    section.append(
+                        f"[NVIDIA SDK setup and credits]({prefix}game/README.md#nvidia-sdk-examples)"
                     )
                 if n == 360:
                     section.append(

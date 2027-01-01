@@ -1,0 +1,26 @@
+#version 450
+layout(local_size_x=8, local_size_y=8) in;
+layout(binding=0, rgba16f) uniform readonly image2D base;
+layout(binding=1, rgba16f) uniform readonly image2D noisy;
+layout(binding=2, rgba16f) uniform readonly image2D cleaned;
+layout(binding=3, rgba16f) uniform readonly image2D reference;
+layout(binding=4, rgba8) uniform writeonly image2D resultA;
+layout(binding=5, rgba8) uniform writeonly image2D resultB;
+layout(binding=6, rgba8) uniform writeonly image2D checkImage;
+
+vec4 compose(vec4 surface, vec3 reflection) {
+    if (any(isnan(reflection)) || any(isinf(reflection)) || any(lessThan(reflection,vec3(0))))
+        return vec4(0);
+    vec3 hdr=max(vec3(0),surface.rgb+surface.w*reflection);
+    return vec4(pow(hdr/(1.+hdr),vec3(1./2.2)),1.);
+}
+void main() {
+    ivec2 p=ivec2(gl_GlobalInvocationID.xy);
+    vec4 surface=imageLoad(base,p);
+    vec4 raw=imageLoad(noisy,p);
+    vec4 denoised=imageLoad(cleaned,p);
+    vec4 ref=imageLoad(reference,p);
+    imageStore(resultA,p,(raw.w>=0. && !isinf(raw.w)) ? compose(surface,raw.xyz) : vec4(0));
+    imageStore(resultB,p,compose(surface,denoised.xyz));
+    imageStore(checkImage,p,ref.w>0. ? compose(surface,ref.xyz) : vec4(0));
+}

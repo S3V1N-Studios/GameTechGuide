@@ -12,7 +12,7 @@
 
 **Go deeper** · [Reuse information across frames](#item-90) — SVGF / Temporal Denoiser
 
-[Denoising](#item-89) · [SVGF / Temporal Denoiser](#item-90) · [NRD-style Denoising](#item-91) · [Ray Reconstruction (DLSS RR)](#item-292) · [Importance Sampling](#item-92) · [Blue Noise Sampling](#item-93)
+[Denoising](#item-89) · [SVGF / Temporal Denoiser](#item-90) · [NRD (NVIDIA Real-Time Denoisers)](#item-91) · [Ray Reconstruction (DLSS RR)](#item-292) · [Importance Sampling](#item-92) · [Blue Noise Sampling](#item-93)
 
 <a name="item-89"></a>
 
@@ -60,24 +60,24 @@ Watch the left edge of the sphere and check the stripes when it stops. Old sampl
 
 <a name="item-91"></a>
 
-## NRD-style Denoising
+## NRD (NVIDIA Real-Time Denoisers)
 
-**In short** — Filters like NVIDIA Real-Time Denoisers combine similar samples to reduce grain in shadows and reflections while keeping edges sharp.
+**In short** — NVIDIA’s denoisers combine noisy samples from nearby pixels and earlier frames. They use the shape and motion of surfaces to keep separate objects from blurring together.
 
-[![NRD-style Denoising. A, left — Speckles break up the reflected letters. B, right — Nearby samples with similar guide colors smooth the reflection.](../../comparisons/previews/091.png)](../../comparisons/091.gif)
+[![NRD (NVIDIA Real-Time Denoisers). A, left — Bright specks flicker across the reflected letters. B, right — The letters stay visible through a soft, steadier reflection.](../../comparisons/previews/091.png)](../../comparisons/091.gif)
 
 <!-- capture 091 -->
-**Teaching model** · [Watch the GIF](../../comparisons/091.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/091.gif)
 
-| A · Noisy reflection | B · Guided spatial filter |
+| A · Raw reflection | B · NVIDIA NRD · RELAX |
 | --- | --- |
-| Speckles break up the reflected letters. | Nearby samples with similar guide colors smooth the reflection. |
+| Bright specks flicker across the reflected letters. | The letters stay visible through a soft, steadier reflection. |
 
-Compare the reflected PIER 7 lettering below the sign. This cross-bilateral teaching filter uses a clean color guide and does not run NVIDIA NRD.
+Look below the sign as the camera slides past. Follow the cyan letters and the amber 7 across the wet floor. Both sides start with the same single ray per floor pixel. RELAX uses nearby pixels, earlier frames and surface information to reduce the grain.
 
-[What is missing from this test?](../../IMPLEMENTATIONS.md#model-91)
+`./capture --play 91` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/vknrd.gd) · [Vulkan source](../../game/native/vknrd/main.cpp)
 
-`./capture --play 91` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/occlusion.gd)
+[NVIDIA SDK setup and credits](../../game/README.md#nvidia-sdk-examples)
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#nrd-style-denoising) · [↑ All options](#on-this-page)
@@ -86,22 +86,22 @@ Compare the reflected PIER 7 lettering below the sign. This cross-bilateral teac
 
 ## Ray Reconstruction (DLSS RR)
 
-**In short** — Uses AI to turn sparse ray samples into steadier reflections and lighting, replacing several separate cleanup filters.
+**In short** — NVIDIA’s Ray Reconstruction uses AI to turn scattered ray samples into steadier reflections and lighting.
 
-[![Ray Reconstruction (DLSS RR). A, left — A box filter softens the lettering along with the grain. B, right — A clean guide helps separate letter strokes from the dark reflection.](../../comparisons/previews/292.png)](../../comparisons/292.gif)
+[![Ray Reconstruction (DLSS RR). A, left — Bright dots dance across the reflected sign. B, right — The reflection settles into recognizable, slightly blurred letters.](../../comparisons/previews/292.png)](../../comparisons/292.gif)
 
 <!-- capture 292 -->
-**Teaching model** · [Watch the GIF](../../comparisons/292.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/292.gif)
 
-| A · Conventional box filter | B · Guided reconstruction model |
+| A · Raw reflection | B · NVIDIA DLSS Ray Reconstruction |
 | --- | --- |
-| A box filter softens the lettering along with the grain. | A clean guide helps separate letter strokes from the dark reflection. |
+| Bright dots dance across the reflected sign. | The reflection settles into recognizable, slightly blurred letters. |
 
-Compare the gaps in the reflected P and R at the same sample count. This teaching model uses a hand-coded guided filter and does not run DLSS Ray Reconstruction.
+Compare the gold letters and turquoise 7 in the water with the sign above them. Both views use the same noisy input with one reflection ray per water pixel. Ray Reconstruction uses surface details, ray distances and earlier frames at the original resolution.
 
-[What is missing from this test?](../../IMPLEMENTATIONS.md#model-292)
+`./capture --play 292` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/vkngx.gd) · [Vulkan source](../../game/native/vkngx/main.cpp)
 
-`./capture --play 292` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/occlusion.gd)
+[NVIDIA SDK setup and credits](../../game/README.md#nvidia-sdk-examples)
 <!-- /capture -->
 
 [↑ All options](#on-this-page)

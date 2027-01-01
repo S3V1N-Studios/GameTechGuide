@@ -41,7 +41,7 @@ Compare the enlarged black rail and then the painted stripes on the sign. MSAA c
 
 **[Draw fewer pixels and keep the picture sharp](upscaling.md)**
 
-[Resolution scaling](upscaling.md#item-325) · [Dynamic Resolution](upscaling.md#item-224) · [Spatial upscaling](upscaling.md#item-286) · [Temporal upscaling](upscaling.md#item-287) · [Temporal upscaling with FSR 2](upscaling.md#item-214) · [DLSS](upscaling.md#item-215) · [FSR](upscaling.md#item-216) · [XeSS](upscaling.md#item-217) · [NVIDIA Image Scaling (NIS)](upscaling.md#item-289) · [MetalFX upscaling](upscaling.md#item-290) · [Checkerboard rendering](upscaling.md#item-288) · [Contrast Adaptive Sharpening (CAS)](upscaling.md#item-297)
+[Resolution scaling](upscaling.md#item-325) · [Dynamic Resolution](upscaling.md#item-224) · [Spatial upscaling](upscaling.md#item-286) · [Temporal upscaling](upscaling.md#item-287) · [Temporal upscaling with FSR 2](upscaling.md#item-214) · [DLSS Super Resolution](upscaling.md#item-215) · [FSR](upscaling.md#item-216) · [XeSS](upscaling.md#item-217) · [NVIDIA Image Scaling (NIS)](upscaling.md#item-289) · [MetalFX upscaling](upscaling.md#item-290) · [Checkerboard rendering](upscaling.md#item-288) · [Contrast Adaptive Sharpening (CAS)](upscaling.md#item-297)
 
 **[Stop trails behind moving objects](ghosting.md)**
 

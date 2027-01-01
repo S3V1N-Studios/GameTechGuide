@@ -262,7 +262,7 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #206 | [Dithered LOD Transition](wiki/speed/distance.md#item-206) | Swaps scattered pixels between two levels of detail so a tree changes shape gradually. |
 | #269 | [Dithering for color banding](wiki/picture/color.md#item-269) | Adds a tiny pattern or noise to hide visible stripes in smooth skies and dark gradients. |
 | #291 | [DLAA (Deep Learning Anti-Aliasing)](wiki/picture/jaggies.md#item-291) | NVIDIA’s DLAA uses AI to smooth jagged edges and reduce flicker in fine details while keeping the game at its target resolution. |
-| #215 | [DLSS](wiki/picture/upscaling.md#item-215) | NVIDIA’s DLSS Super Resolution uses AI and earlier frames to rebuild a larger, more detailed picture from a smaller one. |
+| #215 | [DLSS Super Resolution](wiki/picture/upscaling.md#item-215) | NVIDIA’s DLSS Super Resolution uses AI and earlier frames to rebuild a larger, more detailed picture from a smaller one. |
 | #576 | [Doppler Effect](wiki/sound/position.md#item-576) | Makes a passing sound seem higher in pitch as it approaches and lower as it moves away. |
 | #320 | [Double and triple buffering](wiki/speed/display.md#item-320) | Keep two or three image slots so one can be displayed while another is drawn. Queuing more finished frames can add delay. |
 | #228 | [Draw Call Batching](wiki/speed/rendering.md#item-228) | Groups objects into fewer drawing requests so the main processor can spend less time sending instructions to the graphics chip. |
@@ -532,7 +532,7 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #503 | [Niagara-style VFX](wiki/art/effects.md#item-503) | Let artists combine rules for visual effects, such as starting a puff of smoke when a spark slows down. |
 | #312 | [Nine-slice scaling](wiki/art/pixel.md#item-312) | Stretches the middle and sides of a panel while keeping its corners the same shape. |
 | #97 | [Normal Maps](wiki/surfaces/depth.md#item-97) | Change how light hits each spot to fake bumps without adding triangles or changing the outline. |
-| #91 | [NRD-style Denoising](wiki/lighting/noise.md#item-91) | Filters like NVIDIA Real-Time Denoisers combine similar samples to reduce grain in shadows and reflections while keeping edges sharp. |
+| #91 | [NRD (NVIDIA Real-Time Denoisers)](wiki/lighting/noise.md#item-91) | NVIDIA’s denoisers combine noisy samples from nearby pixels and earlier frames. They use the shape and motion of surfaces to keep separate objects from blurring together. |
 | #289 | [NVIDIA Image Scaling (NIS)](wiki/picture/upscaling.md#item-289) | Enlarges and sharpens a single frame without needing a record of how objects moved. |
 
 [↑ A–Z](#letters)
@@ -607,7 +607,7 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #181 | [Rain / Snow Particles](wiki/world/weather.md#item-181) | Animate lots of little streaks or flakes around the camera to show precipitation. |
 | #237 | [Rasterization](wiki/speed/drawing.md#item-237) | Finds which parts of the pixel grid a triangle covers so the game knows where to draw it. |
 | #80 | [Ray Queries / Inline Ray Tracing](wiki/lighting/rays.md#item-80) | Let a graphics program check what a ray hits while drawing a surface. It can ask whether anything blocks the path to a lamp. |
-| #292 | [Ray Reconstruction (DLSS RR)](wiki/lighting/noise.md#item-292) | Uses AI to turn sparse ray samples into steadier reflections and lighting, replacing several separate cleanup filters. |
+| #292 | [Ray Reconstruction (DLSS RR)](wiki/lighting/noise.md#item-292) | NVIDIA’s Ray Reconstruction uses AI to turn scattered ray samples into steadier reflections and lighting. |
 | #60 | [Ray-Traced AO (RTAO)](wiki/lighting/contact.md#item-60) | Sends short rays in many directions to check how enclosed a spot is, even outside the picture. |
 | #72 | [Ray-Traced Reflections](wiki/lighting/mirrors.md#item-72) | Follow a reflected ray into the 3D scene so a mirror can show a beacon behind the camera. |
 | #53 | [Ray-Traced Shadows](wiki/lighting/blockers.md#item-53) | Follow lines from a surface toward a light to see what gets in the way. |

@@ -12,7 +12,7 @@
 
 **Go deeper** · [Reuse previous views with FSR 2](#item-214) — Temporal upscaling with FSR 2
 
-[Resolution scaling](#item-325) · [Dynamic Resolution](#item-224) · [Spatial upscaling](#item-286) · [Temporal upscaling](#item-287) · [Temporal upscaling with FSR 2](#item-214) · [DLSS](#item-215) · [FSR](#item-216) · [XeSS](#item-217) · [NVIDIA Image Scaling (NIS)](#item-289) · [MetalFX upscaling](#item-290) · [Checkerboard rendering](#item-288) · [Contrast Adaptive Sharpening (CAS)](#item-297)
+[Resolution scaling](#item-325) · [Dynamic Resolution](#item-224) · [Spatial upscaling](#item-286) · [Temporal upscaling](#item-287) · [Temporal upscaling with FSR 2](#item-214) · [DLSS Super Resolution](#item-215) · [FSR](#item-216) · [XeSS](#item-217) · [NVIDIA Image Scaling (NIS)](#item-289) · [MetalFX upscaling](#item-290) · [Checkerboard rendering](#item-288) · [Contrast Adaptive Sharpening (CAS)](#item-297)
 
 <a name="item-325"></a>
 
@@ -142,24 +142,24 @@ Follow the thin line above the main beam in the enlarged patch. Godot demonstrat
 
 <a name="item-215"></a>
 
-## DLSS
+## DLSS Super Resolution
 
 **In short** — NVIDIA’s DLSS Super Resolution uses AI and earlier frames to rebuild a larger, more detailed picture from a smaller one.
 
-[![DLSS. A, left — Enlarging one small frame softens the arrow on the moving sign. B, right — Four frames supply different samples of the same arrow.](../../comparisons/previews/215.png)](../../comparisons/215.gif)
+[![DLSS Super Resolution. A, left — The arrow’s diagonal strokes look soft and break into steps. B, right — The strokes look finer and stay separated as the tram moves.](../../comparisons/previews/215.png)](../../comparisons/215.gif)
 
 <!-- capture 215 -->
-**Teaching model** · [Watch the GIF](../../comparisons/215.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/215.gif)
 
-| A · Plain enlargement | B · Four-frame model |
+| A · Bilinear enlargement | B · NVIDIA DLSS Super Resolution |
 | --- | --- |
-| Enlarging one small frame softens the arrow on the moving sign. | Four frames supply different samples of the same arrow. |
+| The arrow’s diagonal strokes look soft and break into steps. | The strokes look finer and stay separated as the tram moves. |
 
-Follow the gold arrowhead in the enlarged strip below the sign. This teaching model combines four aligned 128 × 40 samples into 256 × 80 with sharpening and frame generation off, without running DLSS or measuring speed.
+Watch the two thin gold strokes beside the arrow in the 3× detail view. Both sides draw at 288 × 144 and display at 576 × 288. B uses DLSS Performance mode with slightly shifted samples, depth and motion. This compares image quality. It does not measure speed.
 
-[What is missing from this test?](../../IMPLEMENTATIONS.md#model-215)
+`./capture --play 215` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/vkngx.gd) · [Vulkan source](../../game/native/vkngx/main.cpp)
 
-`./capture --play 215` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/screen.gd)
+[NVIDIA SDK setup and credits](../../game/README.md#nvidia-sdk-examples)
 <!-- /capture -->
 
 **Related choices**
@@ -192,7 +192,7 @@ Compare the upper rail crop to the native reference directly below it. FSR 1 wor
 
 **Related choices**
 
-- [DLSS](../../wiki/picture/upscaling.md#item-215) — NVIDIA’s DLSS Super Resolution uses AI and earlier frames to rebuild a larger, more detailed picture from a smaller one.
+- [DLSS Super Resolution](../../wiki/picture/upscaling.md#item-215) — NVIDIA’s DLSS Super Resolution uses AI and earlier frames to rebuild a larger, more detailed picture from a smaller one.
 - [XeSS](../../wiki/picture/upscaling.md#item-217) — Intel’s Xe Super Sampling uses AI and earlier frames to reconstruct a higher-resolution image.
 - [Spatial upscaling](../../wiki/picture/upscaling.md#item-286) — Enlarges just the current frame. It can’t leave trails from older frames but has fewer clues for tiny details.
 
@@ -222,7 +222,7 @@ Watch the leg of the R and the stem of the 7 in the enlarged strip as the sign m
 
 **Related choices**
 
-- [DLSS](../../wiki/picture/upscaling.md#item-215) — NVIDIA’s DLSS Super Resolution uses AI and earlier frames to rebuild a larger, more detailed picture from a smaller one.
+- [DLSS Super Resolution](../../wiki/picture/upscaling.md#item-215) — NVIDIA’s DLSS Super Resolution uses AI and earlier frames to rebuild a larger, more detailed picture from a smaller one.
 - [FSR](../../wiki/picture/upscaling.md#item-216) — AMD’s FidelityFX Super Resolution can enlarge a picture drawn at a lower resolution. FSR 1 uses just the current frame, while FSR 2 also uses earlier frames.
 - [Temporal upscaling](../../wiki/picture/upscaling.md#item-287) — The game enlarges a small frame using details from earlier frames. If the details don’t line up as objects move, they can leave trails.
 

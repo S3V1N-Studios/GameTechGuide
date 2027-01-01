@@ -13,7 +13,7 @@ const RED = Color("ec613a")
 const WHITE = Color("f3f9ff")
 const DARK = Color("0b1929")
 const LIGHT_CASES = [50, 51, 58, 59, 61, 62, 64, 284]
-const REFLECTION_CASES = [73, 74, 78, 87, 90, 91, 292]
+const REFLECTION_CASES = [73, 74, 78, 87, 90]
 
 var id: int
 var enabled: bool
@@ -75,7 +75,6 @@ var crate_center := Vector3.ZERO
 var wave_terms := PackedVector4Array()
 var rail_passed := false
 var offscreen_lamp := false
-var filter_radius := 0
 var contact_transition := false
 var left_rail_cast := false
 
@@ -95,9 +94,6 @@ func build(n: int, side: bool, _vp: SubViewport):
 			bake_flutes()
 		if id in [58, 59]:
 			rasterize_slots()
-		if id in [91, 292]:
-			filter_radius = 3 if id == 91 else 6
-			fx.set_shader_parameter("filter_radius", filter_radius)
 		if id == 51:
 			fx.set_shader_parameter("trees", PackedVector3Array(GROVE))
 		if id in [73, 74]:
@@ -185,9 +181,7 @@ func _draw():
 		90:
 			if frame >= 100:
 				tag(Vector2(16, 16), "Motion paused")
-		91: tag(Vector2(16, 14), "Cross-bilateral" if enabled else "One sample")
 		93: distribution()
-		292: tag(Vector2(16, 14), "Guided model" if enabled else "Box filter")
 
 
 func label(p: Vector2, s: String, size := 18, c := WHITE):
@@ -1221,9 +1215,6 @@ func verify_implementation() -> bool:
 			return verify_caustics()
 		90:
 			return verify_history()
-		91, 292:
-			# Check the fallback filter footprint, never a vendor SDK claim.
-			return (2 * filter_radius + 1) ** 2 == (49 if id == 91 else 169)
 		93:
 			return verify_distribution()
 		284:

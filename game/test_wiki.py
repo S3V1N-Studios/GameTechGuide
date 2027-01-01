@@ -1,7 +1,9 @@
 """Exercise every Markdown substitution in memory. No image encoding or game startup."""
 
+import io
 import re
 import runpy
+import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
@@ -196,6 +198,54 @@ class WikiTest(unittest.TestCase):
                         f"({doc.relative_to(api['ROOT']).as_posix()}#item-{n})",
                         inventory,
                     )
+
+    def test_nvidia_sources_and_output_contract(self):
+        panels = api["panels"]()
+        for n, scene, frames, shader in [
+            (91, "vknrd", 17, "pier.comp"),
+            (215, "vkngx", 24, "tram.glsl"),
+            (291, "vkngx", 24, "tram.glsl"),
+            (292, "vkngx", 17, "reflection.glsl"),
+        ]:
+            c = self.rows[n]
+            self.assertEqual((c.scene, c.frames, c.start), (scene, frames, 0))
+            self.assertEqual(panels[n].kind, "game")
+            names = {source.name for source in api["native_sources"](c)}
+            self.assertTrue({shader, "setup_rtx.py", "main.cpp"}.issubset(names))
+            self.assertFalse(
+                any(".so" in name or name.endswith(".a") for name in names)
+            )
+            self.assertIn(
+                "res://rtx_view.gd", (api["GAME"] / f"{scene}.gd").read_text()
+            )
+
+    def test_no_implicit_sdk_setup(self):
+        setup = runpy.run_path(str(api["GAME"] / "native/setup_rtx.py"))
+        with (
+            patch("sys.argv", ["setup_rtx.py"]),
+            patch("sys.stdout", new_callable=io.StringIO) as info,
+            patch("subprocess.run") as run,
+            patch("pathlib.Path.mkdir") as mkdir,
+        ):
+            setup["main"]()
+            run.assert_not_called()
+            mkdir.assert_not_called()
+            self.assertIn("--accept-licenses", info.getvalue())
+            for repo, tag, _ in setup["SDKS"].values():
+                self.assertIn(f"{repo}/blob/{tag}/LICENSE.txt", info.getvalue())
+
+    def test_missing_sdk_does_not_fall_back(self):
+        resolve = api["rtx_inputs"].__wrapped__
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            patch.dict(resolve.__globals__, CACHE=Path(tmp)),
+            patch("subprocess.run") as run,
+        ):
+            for scene in ("vknrd", "vkngx"):
+                with self.assertRaisesRegex(RuntimeError, "SDK unavailable"):
+                    resolve(scene)
+            run.assert_not_called()
+            self.assertEqual(list(Path(tmp).iterdir()), [])
 
     def test_native_capture_inputs(self):
         for case in self.rows.values():

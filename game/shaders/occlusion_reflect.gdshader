@@ -7,7 +7,6 @@ uniform float shift;
 uniform sampler2D screen_data : filter_nearest, repeat_disable;
 uniform vec2 aa_offsets[25];
 uniform vec4 waves[3];
-uniform int filter_radius;
 const vec3 navy=vec3(.07,.145,.224);
 const vec3 aqua=vec3(.224,.87,.776);
 const vec3 amber=vec3(1.,.72,.24);
@@ -21,10 +20,6 @@ float hash21(vec2 p) {
 float rect_d(vec2 p,vec2 r) {
 	vec2 q=abs(p)-r;
 	return length(max(q,vec2(0.)))+min(max(q.x,q.y),0.);
-}
-float segment(vec2 p,vec2 a,vec2 b) {
-	vec2 v=b-a;
-	return length(p-a-v*clamp(dot(p-a,v)/dot(v,v),0.,1.));
 }
 vec3 sea(vec2 p) {
 	return mix(navy,vec3(.11,.39,.53),.7+.25*sin(.095*p.y+.002*p.x));
@@ -223,58 +218,6 @@ vec3 temporal(vec2 p) {
 	return albedo*(total/weight);
 }
 
-// Glyphs cut into a dock sign and reflected in its floor. The reconstruction
-// exercise gives both filters the same single noisy value per source pixel.
-vec3 sign_color(vec2 p) {
-	vec2 q=p-vec2(288.+14.*sin(progress*4.),81.);
-	vec3 c=navy+.06*cos(p.x*.025);
-	if(rect_d(q,vec2(234.,69.))<0.) {c=vec3(.06,.24,.3);}
-	if(abs(rect_d(q,vec2(222.,61.)))<3.) {c=aqua;}
-	vec2 a=q+vec2(125.,0.);
-	// P
-	float d=segment(a,vec2(-20.,-33.),vec2(-20.,34.));
-	d=min(d,abs(rect_d(a-vec2(0.,-14.),vec2(20.,19.))));
-	// I
-	d=min(d,segment(q,vec2(-66.,-33.),vec2(-66.,34.)));
-	// E
-	d=min(d,segment(q,vec2(-26.,-33.),vec2(-26.,34.)));
-	for(int i=-1;i<=1;i++) {
-		d=min(d,segment(q,vec2(-26.,float(i)*33.),vec2(12.,float(i)*33.)));
-	}
-	// R
-	d=min(d,segment(q,vec2(50.,-33.),vec2(50.,34.)));
-	d=min(d,abs(rect_d(q-vec2(70.,-14.),vec2(20.,19.))));
-	d=min(d,segment(q,vec2(65.,4.),vec2(92.,34.)));
-	if(d<6.) {c=ivory;}
-	if(min(segment(q,vec2(125.,-33.),vec2(170.,-33.)),segment(q,vec2(170.,-33.),vec2(138.,34.)))<6.) {c=amber;}
-	return c;
-}
-vec3 sign_view(vec2 p) {
-	if(p.y<162.) {return sign_color(p);}
-	vec2 q=vec2(p.x,324.-p.y);
-	q.x+=2.*sin(q.y*.18+progress*5.);
-	vec3 guide=sign_color(q);
-	vec3 filtered=vec3(0.);
-	float weight=0.;
-	int extent=filter_radius;
-	for(int j=-6;j<=6;j++) {
-		for(int i=-6;i<=6;i++) {
-			if(abs(i)>extent || abs(j)>extent) {continue;}
-			if(mode==91 && !effect && (i!=0 || j!=0)) {continue;}
-			vec2 v=vec2(float(i),float(j));
-			vec3 paint=sign_color(q+v);
-			float seed=hash21(floor(q+v)+progress*234.);
-			float noise=seed>.55 ? 1.73 : .4;
-			float w=1.;
-			if(effect) {
-				w=exp(-9.*distance(guide,paint)-dot(v,v)*.032);
-			}
-			filtered+=paint*noise*w;
-			weight+=w;
-		}
-	}
-	return mix(sea(p),filtered/weight,.82);
-}
 void fragment() {
 	vec2 p=UV*vec2(576.,324.);
 	vec3 c=navy;
@@ -283,6 +226,5 @@ void fragment() {
 	else if(mode==78) {c=armor(p);}
 	else if(mode==87) {c=pool(p);}
 	else if(mode==90) {c=temporal(p);}
-	else {c=sign_view(p);}
 	COLOR=vec4(c,1.);
 }
