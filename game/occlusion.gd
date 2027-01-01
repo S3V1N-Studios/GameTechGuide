@@ -12,7 +12,7 @@ const GOLD = Color("ffb83e")
 const RED = Color("ec613a")
 const WHITE = Color("f3f9ff")
 const DARK = Color("0b1929")
-const LIGHT_CASES = [50, 51, 58, 59, 61, 62, 64, 284]
+const LIGHT_CASES = [50, 51, 59, 61, 62, 64, 284]
 const REFLECTION_CASES = [73, 74, 78, 87, 90]
 
 var id: int
@@ -92,7 +92,7 @@ func build(n: int, side: bool, _vp: SubViewport):
 		fx.set_shader_parameter("effect", enabled)
 		if id in [62, 64]:
 			bake_flutes()
-		if id in [58, 59]:
+		if id == 59:
 			rasterize_slots()
 		if id == 51:
 			fx.set_shader_parameter("trees", PackedVector3Array(GROVE))
@@ -162,7 +162,6 @@ func _draw():
 		49: boot()
 		51, 61: tag(Vector2(403, 10), "Field slice")
 		52: crouch()
-		58: tag(Vector2(17, 14), "Horizon model")
 		59: tag(Vector2(17, 14), "Shallow   →   deep")
 		64: tag(Vector2(18, 182), "Three grooves")
 		65: valley()
@@ -969,15 +968,6 @@ func update_history():
 func rasterize_slots():
 	screen = Image.create(W, H, false, Image.FORMAT_RF)
 	screen.fill(Color.BLACK)
-	if id == 58:
-		for y in H:
-			for x in W:
-				var r := Vector2((x + 0.5 - 288) * 0.7, y + 0.5 - 167).length()
-				var d := absf(fposmod(r + 22, 44.0) - 22.0)
-				var z := 22.0 * (1.0 - smoothstep(7, 11, d))
-				screen.set_pixel(x, y, Color(z, 0, 0))
-		upload_screen()
-		return
 	for slot in 5:
 		for y in range(-99, 99):
 			for x in range(-32, 32):
@@ -1180,8 +1170,6 @@ func verify_implementation() -> bool:
 				if Geometry2D.is_point_in_polygon(Vector2(elbow.x, 262), shape):
 					covered += 1
 			return covered >= LAMP_SAMPLES / 2
-		58:
-			return groove_slope(Vector2i(319, 167)) > 0.5 and groove_slope(Vector2i(288, 167)) == 0.0
 		59:
 			var prior := 0.0
 			for i in 5:

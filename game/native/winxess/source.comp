@@ -1,0 +1,76 @@
+#version 460
+#extension GL_GOOGLE_include_directive : require
+#include "../vkngx/tram.glsl"
+
+// One dispatch produces XeSS's three low-resolution planes. On capture
+// ticks a second dispatch reads the centered samples for the comparison.
+layout(local_size_x = 8, local_size_y = 8) in;
+layout(set=0,binding=0,std430) buffer Readback {
+    uint pixels[];
+};
+layout(push_constant) uniform State {
+    vec2 jitter;
+    ivec2 resolution;
+    int tick;
+    int save;
+    int enlarge;
+} state;
+const ivec2 target = ivec2(576, 288);
+
+void storeColor(int index, vec3 rgb) {
+    // Linear scRGB scene with a 160-nit peak (1.0 is 80 nits).
+    // Both paths operate at this same exposure until the final SDR conversion.
+    rgb *= 2.;
+    pixels[index] = packHalf2x16(rgb.rg);
+    pixels[index + 1] = packHalf2x16(vec2(rgb.b, 1.));
+}
+
+vec3 centered(ivec2 p, int count) {
+    ivec2 q = clamp(p, ivec2(0), state.resolution - 1);
+    int i = 4*count + 2*(q.y*state.resolution.x + q.x);
+    return vec3(unpackHalf2x16(pixels[i]), unpackHalf2x16(pixels[i+1]).x);
+}
+
+// Same center convention, bilinear linear-light filtering and sRGB
+// transfer as the DLSS comparison in ../vkngx/present.comp.
+void enlarge(ivec2 q, int count) {
+    vec2 uv = (vec2(q) + .5) * vec2(state.resolution) / vec2(target) - .5;
+    ivec2 p = ivec2(floor(uv));
+    vec2 f = fract(uv);
+    vec3 top = mix(centered(p,count), centered(p+ivec2(1,0),count), f.x);
+    vec3 bottom = mix(centered(p+ivec2(0,1),count), centered(p+1,count), f.x);
+    vec3 linear = clamp(mix(top,bottom,f.y) * .5, 0., 1.);
+    vec3 srgb = mix(1.055*pow(linear,vec3(1./2.4))-.055, 12.92*linear,
+                    lessThanEqual(linear,vec3(.0031308)));
+    pixels[6*count + q.y*target.x + q.x] = packUnorm4x8(vec4(srgb,1.));
+}
+
+void main() {
+    ivec2 q = ivec2(gl_GlobalInvocationID.xy);
+    int count = state.resolution.x * state.resolution.y;
+    if (state.enlarge != 0) {
+        if (all(lessThan(q,target))) enlarge(q,count);
+        return;
+    }
+    if (any(greaterThanEqual(q,state.resolution))) return;
+
+    int index = q.y*state.resolution.x + q.x;
+    vec2 scale = vec2(state.resolution)/vec2(target);
+    vec2 center = vec2(q)+.5;
+    float frame = float(state.tick)/5.;
+    float z;
+    vec3 rgb;
+    vec2 velocity;
+    // A positive projection offset moves the scene, so sample at its inverse.
+    tram((center-state.jitter)/scale,frame,217,rgb,z,velocity);
+    storeColor(2*index, rgb);
+    pixels[2*count+index] = packHalf2x16(velocity*scale);
+    const float nearZ = .1, farZ = 1000.;
+    float depth = farZ/(farZ-nearZ)*(1.-nearZ/max(nearZ,z));
+    pixels[3*count+index] = floatBitsToUint(clamp(depth,0.,1.));
+
+    if (state.save != 0) {
+        tram(center/scale,frame,217,rgb,z,velocity);
+        storeColor(4*count+2*index, rgb);
+    }
+}

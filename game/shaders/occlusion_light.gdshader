@@ -130,21 +130,16 @@ vec3 machined(vec2 p) {
 			vec2 dir=vec2(cos(a),sin(a));
 			float slope=0.;
 			for(int j=1;j<=16;j++) {
-				float r=float(j)*(mode==58 ? 2.6 : 5.);
+				float r=float(j)*5.;
 				slope=max(slope,(relief(p+dir*r)-h)/r);
 			}
 			float angle=atan(slope);
-			if(mode==58) {
-				visibility+=1.-sin(angle);
-			}
-			else {
-				// Integrate N dot omega times sin(theta) from the zenith
-				// to the nearer of the silhouette or the normal tangent.
-				float nt=dot(n.xy,dir);
-				float theta=min(1.570796-angle,1.570796+atan(nt,n.z));
-				float st=sin(theta);
-				visibility+=n.z*st*st+nt*(theta-st*cos(theta));
-			}
+			// Integrate N dot omega times sin(theta) from the zenith
+			// to the nearer of the silhouette or the normal tangent.
+			float nt=dot(n.xy,dir);
+			float theta=min(1.570796-angle,1.570796+atan(nt,n.z));
+			float st=sin(theta);
+			visibility+=n.z*st*st+nt*(theta-st*cos(theta));
 		}
 		c*=.16+.84*visibility/12.;
 	}
@@ -270,7 +265,7 @@ void fragment() {
 	vec3 c=navy;
 	if(mode==50) {c=rail(p);}
 	else if(mode==51) {c=orchard(p);}
-	else if(mode==58 || mode==59) {c=machined(p);}
+	else if(mode==59) {c=machined(p);}
 	else if(mode==64) {
 		c=embossed(p);
 		if(length(p-vec2(41.+494.*shift,28.))<16.) {c=gold;}

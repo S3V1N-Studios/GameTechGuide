@@ -252,7 +252,7 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #270 | [Direct lighting](wiki/lighting/lamps.md#item-270) | Comes straight from a source to a surface. A divider blocks direct light from a lamp on the other side. |
 | #22 | [Directional Light](wiki/lighting/lamps.md#item-22) | Sends parallel light across the whole world, like a distant sun. |
 | #413 | [Directional sound cones](wiki/sound/position.md#item-413) | Make a speaker or horn sound louder in front than behind it. |
-| #329 | [DirectStorage and GPU decompression](wiki/speed/loading.md#item-329) | On supported systems, the game can request many asset reads efficiently and let the graphics chip unpack compressed data. |
+| #329 | [DirectStorage and GPU decompression](wiki/speed/loading.md#item-329) | Loads many pieces of a game together and can let the graphics chip unpack them while the main processor does other work. |
 | #294 | [Disocclusion detection](wiki/picture/ghosting.md#item-294) | Detects areas that have just come into view so colors from a moving character don’t linger on the wall behind it. |
 | #102 | [Displacement](wiki/surfaces/depth.md#item-102) | Moves points on a model to raise ridges or lower valleys, changing the surface and its outline. |
 | #412 | [Distance attenuation](wiki/sound/position.md#item-412) | Makes a sound quieter as you move away from it. |
@@ -374,7 +374,7 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #493 | [Hair / Groom](wiki/movement/personality.md#item-493) | Describes the shape, direction and clumping of hair or fur so it follows a chosen style. |
 | #524 | [Haptics / Rumble](wiki/art/impact.md#item-524) | Let players feel a game event through the controller, such as a pulse when a heavy object lands. |
 | #79 | [Hardware Ray Tracing](wiki/lighting/rays.md#item-79) | Uses specialized graphics hardware to speed up finding what a ray hits. |
-| #58 | [HBAO+](wiki/lighting/contact.md#item-58) | NVIDIA’s horizon-based method looks for raised edges in the picture that block surrounding light. |
+| #58 | [HBAO+](wiki/lighting/contact.md#item-58) | NVIDIA’s HBAO+ darkens tight spaces where nearby surfaces block light, like the groove under a raised ring. |
 | #298 | [HDR display output (HDR10, scRGB)](wiki/picture/brightness.md#item-298) | Sends a wider brightness range to a compatible screen so a bright sky can really outshine the room beneath it. |
 | #437 | [HDR Rendering](wiki/picture/brightness.md#item-437) | Keeps a wide range of brightness inside the game, so a lamp can stay much brighter than a white wall. |
 | #20 | [HDRI Environment Lighting](wiki/surfaces/finish.md#item-20) | Uses a panorama that preserves differences in brightness even where the picture looks white. A bright window can still cast strong light into a room. |
@@ -475,7 +475,7 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #275 | [Linear lighting and sRGB](wiki/surfaces/finish.md#item-275) | Converts sRGB colors into values proportional to light before mixing them, then converts the result back for display. This keeps blends from looking too dark. |
 | #374 | [Local avoidance / RVO](wiki/logic/routes.md#item-374) | Local avoidance helps characters steer around nearby obstacles. RVO predicts a collision and assumes both moving characters will adjust their paths to avoid it. |
 | #446 | [Local Exposure](wiki/picture/brightness.md#item-446) | Adjusts brightness in different parts of the picture so you can see both a dark room and a bright window. |
-| #322 | [Low-latency scheduling (Reflex, Anti-Lag 2, XeLL)](wiki/speed/display.md#item-322) | Times the main processor’s work so fewer old frames wait for the graphics chip and newer input can appear sooner. |
+| #322 | [Low-latency scheduling (Reflex, Anti-Lag 2, XeLL)](wiki/speed/display.md#item-322) | Checks your controls closer to the moment the graphics chip starts drawing, so a shot can appear sooner. |
 | #414 | [Low-pass filtering](wiki/sound/position.md#item-414) | Lets low tones through while softening higher ones, taking the sharp edge off a click. |
 | #472 | [Low-Poly / Retro PS1 Aesthetic](wiki/art/style.md#item-472) | Makes simple angular models and coarse textures part of a deliberate retro style. |
 | #24 | [LTC Area Lights](wiki/lighting/many.md#item-24) | Estimates how a broad lamp lights a surface, including how the lamp’s shape stretches a highlight on shiny metal. |
@@ -798,7 +798,7 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #108 | [Vertex Color Blending](wiki/surfaces/age.md#item-108) | Uses colors painted on points of a model to control a material blend. The game fills in the values between points to spread moss across stone. |
 | #239 | [Vertex shader](wiki/speed/drawing.md#item-239) | A tiny program that moves each corner of a model into place for the camera. |
 | #198 | [Vertex Wind](wiki/world/weather.md#item-198) | Moves points on a plant model as it’s drawn, bending the tips while keeping roots still. |
-| #318 | [Vertical synchronization (VSync)](wiki/speed/display.md#item-318) | Waits for a screen refresh before swapping pictures to prevent a visible tear. It can add delay. |
+| #318 | [Vertical synchronization (VSync)](wiki/speed/display.md#item-318) | Waits for the screen to refresh before swapping pictures so the top and bottom stay together. Waiting can add delay. |
 | #563 | [Verticality & Multi-Level Design](wiki/world/layout.md#item-563) | Put useful routes at different heights so players can cross over or under other paths. |
 | #455 | [Vignette](wiki/picture/color.md#item-455) | Darkens the picture near the corners to draw attention inward. |
 | #140 | [Virtual Geometry (Nanite-style)](wiki/speed/distance.md#item-140) | Breaks detailed models into chunks and streams just enough triangles for the current view. |
@@ -840,6 +840,6 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 
 | ID | Name | What it does |
 | --- | --- | --- |
-| #217 | [XeSS](wiki/picture/upscaling.md#item-217) | Intel’s Xe Super Sampling uses AI and earlier frames to reconstruct a higher-resolution image. |
+| #217 | [XeSS](wiki/picture/upscaling.md#item-217) | Intel’s XeSS uses AI and earlier frames to rebuild fine details when enlarging a picture. |
 
 [↑ A–Z](#letters)

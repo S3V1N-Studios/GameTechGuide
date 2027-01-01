@@ -165,7 +165,7 @@ Watch the two thin gold strokes beside the arrow in the 3× detail view. Both si
 **Related choices**
 
 - [FSR](../../wiki/picture/upscaling.md#item-216) — AMD’s FidelityFX Super Resolution can enlarge a picture drawn at a lower resolution. FSR 1 uses just the current frame, while FSR 2 also uses earlier frames.
-- [XeSS](../../wiki/picture/upscaling.md#item-217) — Intel’s Xe Super Sampling uses AI and earlier frames to reconstruct a higher-resolution image.
+- [XeSS](../../wiki/picture/upscaling.md#item-217) — Intel’s XeSS uses AI and earlier frames to rebuild fine details when enlarging a picture.
 - [Frame Generation](../../wiki/speed/display.md#item-225) — Makes extra pictures between rendered frames. Motion can look smoother without the game reading your controls any faster.
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#dlss) · [↑ All options](#on-this-page)
@@ -193,7 +193,7 @@ Compare the upper rail crop to the native reference directly below it. FSR 1 wor
 **Related choices**
 
 - [DLSS Super Resolution](../../wiki/picture/upscaling.md#item-215) — NVIDIA’s DLSS Super Resolution uses AI and earlier frames to rebuild a larger, more detailed picture from a smaller one.
-- [XeSS](../../wiki/picture/upscaling.md#item-217) — Intel’s Xe Super Sampling uses AI and earlier frames to reconstruct a higher-resolution image.
+- [XeSS](../../wiki/picture/upscaling.md#item-217) — Intel’s XeSS uses AI and earlier frames to rebuild fine details when enlarging a picture.
 - [Spatial upscaling](../../wiki/picture/upscaling.md#item-286) — Enlarges just the current frame. It can’t leave trails from older frames but has fewer clues for tiny details.
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#fsr) · [↑ All options](#on-this-page)
@@ -202,22 +202,22 @@ Compare the upper rail crop to the native reference directly below it. FSR 1 wor
 
 ## XeSS
 
-**In short** — Intel’s Xe Super Sampling uses AI and earlier frames to reconstruct a higher-resolution image.
+**In short** — Intel’s XeSS uses AI and earlier frames to rebuild fine details when enlarging a picture.
 
-[![XeSS. A, left — One enlarged frame makes the slanted leg of the R wobble as the sign moves. B, right — Placing earlier samples at matching positions steadies the lettering.](../../comparisons/previews/217.png)](../../comparisons/217.gif)
+[![XeSS. A, left — The diagonal strokes look wide and uneven as the tram moves. B, right — The strokes look thinner and more distinct.](../../comparisons/previews/217.png)](../../comparisons/217.gif)
 
 <!-- capture 217 -->
-**Teaching model** · [Watch the GIF](../../comparisons/217.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/217.gif)
 
-| A · One small frame | B · Aligned samples model |
+| A · Bilinear enlargement | B · Intel XeSS Super Resolution |
 | --- | --- |
-| One enlarged frame makes the slanted leg of the R wobble as the sign moves. | Placing earlier samples at matching positions steadies the lettering. |
+| The diagonal strokes look wide and uneven as the tram moves. | The strokes look thinner and more distinct. |
 
-Watch the leg of the R and the stem of the 7 in the enlarged strip as the sign moves right. This teaching model uses the same sign and 128 × 40 to 256 × 80 route as the DLSS example, without running XeSS or testing any device.
+Watch the leg of the R and the stem of the 7 in the 3× detail view. Both views start at 288 × 144 and end at 576 × 288. XeSS Balanced uses slightly shifted samples, depth and motion from the tram scene. This compares picture quality on an RTX 4060 Ti.
 
-[What is missing from this test?](../../IMPLEMENTATIONS.md#model-217)
+`./capture --play 217` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/winxess.gd) · [Direct3D source](../../game/native/winxess/main.cpp) · [Tram inputs](../../game/native/winxess/source.cpp)
 
-`./capture --play 217` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/screen.gd)
+[SDK setup and credits](../../game/README.md#windows-sdk-examples)
 <!-- /capture -->
 
 **Related choices**

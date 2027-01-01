@@ -31,7 +31,7 @@ func open_pair(id: int, side: bool, viewport: SubViewport, folder: String, frame
 	stream = FileAccess.get_file_as_bytes(path)
 	if stream.size() != FRAME_BYTES * count:
 		stream.clear()
-		push_error("Incomplete NVIDIA comparison for #%d" % n)
+		push_error("Incomplete GPU comparison for #%d" % n)
 
 
 func tick(frame, _keys, _manual):

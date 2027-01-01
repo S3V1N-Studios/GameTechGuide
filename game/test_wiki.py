@@ -1,5 +1,6 @@
 """Exercise every Markdown substitution in memory. No image encoding or game startup."""
 
+import csv
 import io
 import re
 import runpy
@@ -247,13 +248,132 @@ class WikiTest(unittest.TestCase):
             run.assert_not_called()
             self.assertEqual(list(Path(tmp).iterdir()), [])
 
+    def test_windows_sdk_opt_in_and_offline_verification(self):
+        setup = runpy.run_path(str(api["GAME"] / "native/setup_windows.py"))
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            patch.dict(setup["main"].__globals__, CACHE=Path(tmp)),
+            patch("sys.argv", ["setup_windows.py"]),
+            patch("sys.stdout", new_callable=io.StringIO) as info,
+            patch("urllib.request.urlopen") as network,
+        ):
+            setup["main"]()
+            self.assertIn("--accept-licenses", info.getvalue())
+            for name, release in setup["SDKS"].items():
+                self.assertIn(release.license, info.getvalue())
+                with self.assertRaises(ValueError):
+                    setup["verify"](name)
+            self.assertEqual(list(Path(tmp).iterdir()), [])
+            # Even a complete-looking directory is rejected if a file differs.
+            dest = Path(tmp) / "hbao"
+            dest.mkdir()
+            release = setup["SDKS"]["hbao"]
+            (dest / "SOURCE.txt").write_text(release.url)
+            for name in release.files:
+                path = dest / name
+                path.parent.mkdir(exist_ok=True, parents=True)
+                path.write_bytes(b"test")
+            with self.assertRaises(ValueError):
+                setup["verify"]("hbao")
+            network.assert_not_called()
+
+    def test_private_native_experiments(self):
+        scenes = {
+            58: "winhbao",
+            217: "winxess",
+            318: "xpresent",
+            322: "vklatency",
+            329: "windstorage",
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            for n, scene in scenes.items():
+                case = self.rows[n]
+                self.assertEqual(case.scene, scene)
+                self.assertEqual(
+                    api["panels"]()[n].kind, "meter" if n >= 318 else "game"
+                )
+                with self.assertRaises(RuntimeError):
+                    api["verify_native_output"](case, Path(tmp))
+        names = {p.name for p in api["native_sources"](self.rows[217])}
+        self.assertTrue(
+            {"tram.glsl", "source.cpp", "source.comp", "storage.hpp"} <= names
+        )
+        self.assertIn(
+            "coast.h", {p.name for p in api["native_sources"](self.rows[329])}
+        )
+        with patch("shutil.which", return_value=None), self.assertRaises(RuntimeError):
+            api["private_display"]()
+
+    def test_measured_native_results(self):
+        def rows(n):
+            name = api["measurement_path"](self.rows[n])
+            with (api["MEDIA"] / name).open(encoding="ascii", newline="") as f:
+                return list(csv.DictReader(f, delimiter="\t"))
+
+        present = rows(318)
+        self.assertEqual(len(present), 50)
+        for mode in ("async", "sync"):
+            trace = [r for r in present if r["mode"] == mode]
+            self.assertEqual([int(r["picture"]) for r in trace], list(range(1, 26)))
+            for field in ("elapsed_us", "virtual_refreshes"):
+                values = [int(r[field]) for r in trace]
+                self.assertEqual(values[0], 0)
+                self.assertEqual(values, sorted(values))
+                if mode == "sync" and field == "virtual_refreshes":
+                    self.assertEqual(len(set(values)), 25)
+        latency = rows(322)
+        self.assertEqual(len(latency), 160)
+        for mode in ("early", "late"):
+            shots = []
+            for rank in range(1, 6):
+                trial = [
+                    r
+                    for r in latency
+                    if r["mode"] == mode and int(r["trial_rank"]) == rank
+                ]
+                self.assertEqual([int(r["frame"]) for r in trial], list(range(16)))
+                shots.append(int(trial[6]["input_to_gpu_end_us"]))
+                for row in trial:
+                    self.assertLessEqual(int(row["input_us"]), int(row["gpu_start_us"]))
+                    self.assertLess(int(row["gpu_start_us"]), int(row["gpu_end_us"]))
+                    self.assertEqual(
+                        int(row["gpu_end_us"]) - int(row["input_us"]),
+                        int(row["input_to_gpu_end_us"]),
+                    )
+                    self.assertGreater(float(row["draw_us"]), 0)
+            self.assertEqual(shots, sorted(shots))
+        storage = rows(329)
+        self.assertEqual(len(storage), 10)
+        self.assertEqual(
+            {(row["mode"], int(row["run"])) for row in storage},
+            {(mode, i) for mode in ("cpu", "gpu") for i in range(1, 6)},
+        )
+        sizes = set()
+        for row in storage:
+            path = int(row["path_flags"], 16) & 7
+            self.assertIn(path, (4,) if row["mode"] == "cpu" else (1, 2))
+            self.assertGreater(float(row["submit_to_fence_ms"]), 0)
+            self.assertEqual(int(row["decoded_bytes"]), 2304 * 768 * 4)
+            tiles = tuple(int(row[f"tile_{i}_compressed_bytes"]) for i in range(1, 13))
+            self.assertEqual(sum(tiles), int(row["compressed_bytes"]))
+            sizes.add(tiles)
+        self.assertEqual(len(sizes), 1)
+
     def test_native_capture_inputs(self):
         for case in self.rows.values():
             paths = api["native_sources"](case)
             if not paths:
                 continue
             self.assertIn("main.cpp", [p.name for p in paths])
-            self.assertTrue(any(p.suffix in {".comp", ".frag"} for p in paths))
+            if case.scene in api["WINDOWS_SCENES"]:
+                self.assertTrue(
+                    {"windows_runner.py", "setup_windows.py"} <= {p.name for p in paths}
+                )
+                self.assertFalse(
+                    any(p.suffix in {".lib", ".dll", ".exe"} for p in paths)
+                )
+            else:
+                self.assertTrue(any(p.suffix in {".comp", ".frag"} for p in paths))
             self.assertIn(
                 "BEACON_NATIVE_", (api["GAME"] / (case.scene + ".gd")).read_text()
             )

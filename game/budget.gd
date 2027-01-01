@@ -1,6 +1,6 @@
 extends Node2D
 ## A timing lab. Traces are measured once and replayed on a common clock.
-## Display and scheduling examples advance explicit, deliberately slow models.
+## Display examples advance explicit, deliberately slow models.
 const CPU = preload("res://budget_samples.gd")
 const GPU = preload("res://budget_gpu.gd")
 const INK = Color("122539")
@@ -11,7 +11,6 @@ const WHITE = Color("f6fbff")
 const GOLD = Color("ffb83e")
 const MINT = Color("39dfc6")
 const SKY = Color("69b2ff")
-const RED = Color("ff7459")
 var id: int
 var enabled: bool
 var cursor := 0
@@ -108,10 +107,8 @@ func _draw():
 		241: dust()
 		300: stereo()
 		315,317: pacing()
-		318: scanout()
 		319: refresh()
 		320: buffers()
-		322: scheduling()
 		324: debugger_steps()
 
 
@@ -543,30 +540,6 @@ func pacing():
 	note("ms      "+"     ".join(intervals))
 
 
-func scanout():
-	var y = 143+int(40*sin(cursor*.06))
-	var x = 45+cursor*3.35
-	var bottom = x if enabled else x+65
-	word(20,32,"Scanout model     /     top to bottom",20,GREY)
-	rect(0,54,576,191,SKY)
-	dot(460,122,45,Color("ffe0a0"))
-	for j in 15:
-		var height = 52 - 24*sin(j)
-		rect(40*j,220-height,40,height,BLUE)
-	rect(0,220,576,34,DARK)
-	for row in [[x,54,y-54],[bottom,y,254-y]]:
-		if row[2] > 0:
-			rect(row[0]-16,row[1],32,row[2],DARK)
-			rect(row[0]-12,row[1],24,row[2],GOLD)
-			rect(row[0]-10,row[1],5,row[2],WHITE)
-	if not enabled:
-		draw_dashed_line(Vector2(0,y),Vector2(576,y),RED,3,9)
-		var label_x = 25 if x>240 else 397
-		rect(label_x,y-16,152,32,DARK)
-		word(label_x+11,y+6,"Swap here",19,WHITE)
-	note("Next picture waits for a refresh boundary" if enabled else "Newer pole position appears below the tear")
-
-
 func refresh():
 	var ready = [0,13,32,44,60,79,93,110]
 	var scans = ready if enabled else range(0,111,10)
@@ -710,41 +683,6 @@ func check_buffers() -> bool:
 	if elapsed==38:
 		return queue.size()==(2 if enabled else 1) and visible.input==(12 if enabled else 20)
 	return true
-
-
-func scheduling():
-	var lead = 1 if enabled else 17
-	var click = 14
-	var response = 0
-	var queued = 0
-	var t = cursor*48./120
-	word(20,30,"Model    /    click at 14 ms    ·    8 ms per frame",19)
-	strip(41)
-	lane("Sample",187)
-	lane("Display",233)
-	for j in range(1,9):
-		var start = j*8
-		var sample = start-lead
-		var show = start+8
-		if sample>=click and response==0:
-			response = show
-		if sample+1<=t and start>t:
-			queued += 1
-		var c = MINT if sample>=click else GOLD
-		if sample>=0 and sample<=48:
-			dot(137+sample*8,187,6,c)
-		if show<=48:
-			dot(137+show*8,233,6,c)
-		if show == response:
-			line(137+sample*8,187,137+show*8,233,MINT,3)
-	drone(117,93)
-	if t>=response:
-		line(151,94,463,94,MINT,7)
-		dot(463,94,23,WHITE)
-	dot(463,94,17,MINT if t>=response else GOLD)
-	var x = 137+t*8
-	line(x,166,x,254,WHITE)
-	note("%d queued    /    click to beam   %d ms" % [queued,response-click])
 
 
 func overlap():

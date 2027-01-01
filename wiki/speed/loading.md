@@ -128,22 +128,22 @@ Compare the request and ready markers against the arrival marker. Both runs star
 
 ## DirectStorage and GPU decompression
 
-**In short** — On supported systems, the game can request many asset reads efficiently and let the graphics chip unpack compressed data.
+**In short** — Loads many pieces of a game together and can let the graphics chip unpack them while the main processor does other work.
 
-[![DirectStorage and GPU decompression. A, left — Queued rows follow the CPU path. B, right — The queue points to the modeled GPU decompressor.](../../comparisons/previews/329.png)](../../comparisons/329.gif)
+[![DirectStorage and GPU decompression. A, left — The CPU expands each tile before the game sends it to the graphics card. B, right — The game sends the smaller compressed tile and the GPU expands it.](../../comparisons/previews/329.png)](../../comparisons/329.gif)
 
 <!-- capture 329 -->
-**Teaching model** · [Watch the GIF](../../comparisons/329.gif)
+**Measured in this scene** · [Watch the GIF](../../comparisons/329.gif) · [Measurements (TSV)](../../comparisons/measurements/329.tsv)
 
-| A · CPU unpacking model | B · GPU offload model |
+| A · DirectStorage · CPU unpack | B · DirectStorage · GPU unpack |
 | --- | --- |
-| Queued rows follow the CPU path. | The queue points to the modeled GPU decompressor. |
+| The CPU expands each tile before the game sends it to the graphics card. | The game sends the smaller compressed tile and the GPU expands it. |
 
-Follow the highlighted path from the read queue and compare the packed and unpacked byte counts. Both sides decode real Zstd data on the CPU in Godot and illustrate DirectStorage routing without running the Windows API.
+Compare the two “GPU input” sizes, then check the picture that comes out. Both runs decode the same 12 GDeflate tiles under Wine and return identical pixels. The tiles replay at equal speed. Times show the median of five warm runs from submission to completion. Sizes describe each stage’s data.
 
-[What is missing from this test?](../../IMPLEMENTATIONS.md#model-329)
+`./capture --play 329` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/windstorage.gd) · [Direct3D source](../../game/native/windstorage/main.cpp)
 
-`./capture --play 329` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/streaming.gd)
+[SDK setup and credits](../../game/README.md#windows-sdk-examples)
 <!-- /capture -->
 
 [↑ All options](#on-this-page)

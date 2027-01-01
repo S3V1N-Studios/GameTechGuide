@@ -31,7 +31,6 @@ var finished_at := -1
 var walk := 0
 var stalled := 0
 var longest := 0
-var packed_rows := []
 var decoded := PackedByteArray()
 var imported := {}
 var detail := {}
@@ -141,7 +140,7 @@ func build(n, side, vp):
 		depth_levels()
 	elif id in [161,162,164,263,332]:
 		prepare_maps()
-	elif id in [327,328,329,545]:
+	elif id in [327,328,545]:
 		pack_level()
 	elif id == 331:
 		sign_asset()
@@ -199,7 +198,6 @@ func _draw():
 		233,247,248: shade_view()
 		263,332: texture_view()
 		327,328,545: loading()
-		329: unpack()
 		330,333: mesh_view()
 		331: sign_view()
 		334: vertex_order()
@@ -1074,11 +1072,7 @@ func row_content(y):
 func pack_level():
 	for y in 45:
 		var chunk=row_content(y).compress(FileAccess.COMPRESSION_ZSTD)
-		if id==329:
-			packed_rows.append(chunk)
-			payload.append_array(chunk)
-		else:
-			save_block(y,chunk)
+		save_block(y,chunk)
 
 
 func request_level(f):
@@ -1223,32 +1217,6 @@ func loading():
 	if id==327:
 		say(152,317,"%d rows placed" % (decoded.size()/64),16,accent())
 	say(342,317,"Door wait   %d ticks" % longest if id!=545 else "Area wait   %d ticks" % longest,16,accent())
-
-
-func unpack():
-	# This visualizes ownership, not a comparative execution time. Both sides
-	# actually call the same CPU codec and consume the same number of rows.
-	var data = PackedByteArray()
-	var n = int(45*t)
-	for i in n:
-		data.append_array(packed_rows[i].decompress(64,FileAccess.COMPRESSION_ZSTD))
-	box(19,49,256,180,SLATE)
-	draw_level(data,19,49,4)
-	say(19,32,"Level  •  %d bytes packed" % payload.size(),17)
-	say(19,258,"%d / 45 rows" % n,20,accent())
-	say(308,32,"Read queue",19)
-	for i in 45:
-		box(308+(i%15)*16,44+(i/15)*16,12,12,SLATE if i<n else GOLD)
-	for k in 2:
-		var x = 308+k*121
-		var active = k==int(enabled)
-		line(424,96,x+54,137,accent() if active else SLATE,4)
-		box(x,137,109,85,SLATE if active else INK)
-		say(x+32,165,["CPU","GPU"][k],19)
-		for i in 8:
-			box(x+14+i*11,181,7,23,accent() if active and (n+i)%8<4 else NAVY)
-	say(306,258,"%d bytes out" % data.size(),19,accent())
-	say(19,304,"Queue model    •    Zstd decoded in software on both sides",16,PALE)
 
 
 func rock_pixel(x,y):
@@ -2195,14 +2163,6 @@ func verify_implementation() -> bool:
 			if id==327:
 				return request==26 and arrival==80 and longest==maxi(0,finished_at-arrival-1)
 			return arrival==80 and (request<arrival)==enabled and longest==maxi(0,finished_at-arrival-1)
-		329:
-			var bytes=0
-			for y in packed_rows.size():
-				var block=packed_rows[y]
-				if block.decompress(64,FileAccess.COMPRESSION_ZSTD)!=row_content(y):
-					return false
-				bytes+=block.size()
-			return bytes==payload.size() and packed_rows.size()==45
 		330:
 			var original=read_gem(GEM)
 			return detail.v==original[0] and detail.i==original[1] and reads==(2 if enabled else 1) and payload.size()==written

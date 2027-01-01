@@ -28,16 +28,13 @@ var source: Image
 var picture: ImageTexture
 var output_image: Image
 var exposure_map: Image
-var samples: Array[Image] = []
 var history: Array = []
 var motion := 0.
 var frozen := 0.
 var angular_speed := 0.
 var frozen_speed := 0.
-var cached: Array[ImageTexture] = []
 var fresh_strip := []
 var trails := {}
-var resolved: ImageTexture
 var past_particles := {}
 var overlay: ImageTexture
 
@@ -53,7 +50,7 @@ func build(n, side, vp):
 		return
 	vp.disable_3d = true
 	match id:
-		217, 289, 290, 297:
+		289, 290, 297:
 			prepare_sign()
 		269:
 			prepare_sky()
@@ -73,20 +70,6 @@ func tick(f, keys, manual):
 		else:
 			travel = clampf(f / 120., 0., 1.)
 		match id:
-			217:
-				# Jitter in object space. Translation is known exactly, so previous
-				# samples land at the same local coordinates after motion compensation.
-				phase = f % samples.size()
-				history.push_back(phase)
-				if history.size() > samples.size():
-					history.pop_front()
-				picture = cached[phase]
-				if enabled and history.size() == samples.size():
-					# The four frames repeat exactly in local space. Reuse the
-					# result after the first complete cycle of aligned samples.
-					if resolved == null:
-						resolved = resolve_samples()
-					picture = resolved
 			288:
 				phase = (f / 20) % 2
 				update_checker()
@@ -132,7 +115,7 @@ func _draw():
 		return
 	block(0, 0, 576, 324, NAVY)
 	match id:
-		217, 289, 290, 297:
+		289, 290, 297:
 			draw_sign()
 		269:
 			draw_sky()
@@ -165,8 +148,7 @@ func draw_map():
 	text_at(412, 143, "Arm  %.1f m" % arm.pivot.distance_to(arm.cam.position), 17)
 
 
-# Sample a moving dock sign. Four different 128 x 40 sample phases interleave
-# into a 256 x 80 image. Zoom crops always read the actual output texture.
+# The enlarged dock sign detail reads the actual output texture.
 func prepare_sign():
 	source = Image.create_empty(256, 80, false, Image.FORMAT_RGB8)
 	source.fill(Color("0c394a"))
@@ -223,28 +205,6 @@ func prepare_sign():
 		scaled.resize(256, 80, Image.INTERPOLATE_LANCZOS if enabled else Image.INTERPOLATE_BILINEAR)
 		output_image = scaled
 		picture = ImageTexture.create_from_image(output_image)
-		return
-	for k in [0, 3, 1, 2]:
-		var sample = Image.create_empty(128, 40, false, Image.FORMAT_RGB8)
-		for y in 40:
-			for x in 128:
-				var sx = x * 2 + k % 2
-				var sy = y * 2 + k / 2
-				sample.set_pixel(x, y, source.get_pixel(sx, sy))
-		samples.append(sample)
-		var current = sample.duplicate()
-		current.resize(256, 80, Image.INTERPOLATE_BILINEAR)
-		cached.append(ImageTexture.create_from_image(current))
-
-
-func resolve_samples() -> ImageTexture:
-	var assembled = Image.create_empty(256, 80, false, Image.FORMAT_RGB8)
-	for index in history:
-		var k = [0, 3, 1, 2][index]
-		for y in 40:
-			for x in 128:
-				assembled.set_pixel(x * 2 + k % 2, y * 2 + k / 2, samples[index].get_pixel(x, y))
-	return ImageTexture.create_from_image(assembled)
 
 
 # The single-frame enlargement for #289 deliberately stays a plain unsharp
@@ -327,10 +287,8 @@ func draw_sign():
 	block(x - 3, y - 3, 518, 168, INK)
 	draw_texture_rect(picture, Rect2(x, y, 512, 160), false)
 	var region = Rect2(135, 33, 58, 10)
-	var note = ("Temporal model" if enabled else "Single frame") + "     128 × 40 to 256 × 80"
+	var note: String
 	match id:
-		217:
-			region.position = Vector2(118, 44)
 		289:
 			region.position = Vector2(35, 32)
 			note = "Spatial model     96 × 30 to 256 × 80"
@@ -918,8 +876,6 @@ func verify_implementation() -> bool:
 			return verify_cas()
 		446:
 			return verify_exposure()
-		217:
-			return history.size() == 4 and (picture == resolved) == enabled
 		269:
 			var changes = 0
 			for x in range(96, 188):

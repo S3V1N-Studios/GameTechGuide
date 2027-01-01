@@ -56,7 +56,7 @@ id	scene	frames	start	name	method
 55	room	27	0	Shadow Bias / Slope Bias	Watch the sole when the bias changes halfway through.
 56	room	1	70	Ambient Occlusion (AO)	Compare the seam where the two crates meet the floor.
 57	room	28	0	SSAO	Match the dark areas in the inset to the moving view of the crates.
-58	occlusion	1	60	HBAO+	Compare the bottoms of the channels around the center.
+58	winhbao	1	60	HBAO+	Compare the channel below the crystal with the pale upper edges of the rings.
 59	occlusion	1	60	GTAO	Compare the middle of the first recess with the middle of the last.
 60	trace	1	70	Ray-Traced AO (RTAO)	Look under the red ball cut off by the left edge.
 61	occlusion	25	0	Distance Field AO	Follow the patch of wall immediately behind the approaching crate.
@@ -215,7 +215,7 @@ id	scene	frames	start	name	method
 214	lens	28	0	Temporal upscaling with FSR 2	Follow the thin line above the main beam in the enlarged patch.
 215	vkngx	24	0	DLSS Super Resolution	Watch the two thin gold strokes beside the arrow in the 3× detail view.
 216	lens	28	0	FSR	Compare the upper rail crop to the native reference directly below it.
-217	screen	23	10	XeSS	Watch the leg of the R and the stem of the 7 in the enlarged strip as the sign moves right.
+217	winxess	24	0	XeSS	Watch the leg of the R and the stem of the 7 in the 3× detail view.
 218	lens	1	70	MSAA	Compare the enlarged black rail and then the painted stripes on the sign.
 219	lens	1	70	FXAA	Look at the tilted white letters and the diagonal beam above them.
 220	lens	1	70	SMAA	Compare the top edge of the black roof trim in the sixfold enlargement.
@@ -316,18 +316,18 @@ id	scene	frames	start	name	method
 315	budget	25	0	Frame pacing	Read the eight measured intervals as the white playhead crosses the markers.
 316	budget	1	70	Frame-time graph and 99th percentile	Compare the mean with the two values under the spikes.
 317	budget	25	0	Frame rate cap / FPS limiter	Read the measured intervals and compare their spacing with the unchanged 60 Hz row.
-318	budget	25	0	Vertical synchronization (VSync)	Trace the white stripe across the marked swap height.
+318	xpresent	25	0	Vertical synchronization (VSync)	Follow the flagpole and compare how the dots climb from the first picture to the last.
 319	budget	25	0	Variable refresh rate (VRR, FreeSync, G-SYNC)	Watch the playhead cross gold repeats and compare the gaps in the upper row.
 320	budget	24	0	Double and triple buffering	After the second refresh compare slot states, queue depth and input age.
 321	run	25	0	Input latency / input-to-photon latency	Watch the gold arrow, then compare the press and movement marks on the lower clock.
-322	budget	25	0	Low-latency scheduling (Reflex, Anti-Lag 2, XeLL)	Follow the first mint input marker to its display marker and watch when the beam lights.
+322	vklatency	25	0	Low-latency scheduling (Reflex, Anti-Lag 2, XeLL)	Watch for the laser after FIRE and compare the gold bars showing the wait before the GPU starts.
 323	budget	1	70	CPU profiling	Compare the gold bar with script and audio mixing times.
 324	vkframe	37	0	Frame debugger (RenderDoc)	Follow the outlined crate and its texture thumbnail through draws four, five and six.
 325	lens	1	70	Resolution scaling	Compare the thin rail with the boxed H in the top right.
 326	harbor	1	70	Graphics quality presets and scalability	Compare the rail edges and the shade around the crates against the settings card.
 327	streaming	35	0	Asynchronous loading	Follow the Main and Worker counters above the courier, then compare the room placement below.
 328	streaming	35	0	Prefetching	Compare the request and ready markers against the arrival marker.
-329	streaming	31	0	DirectStorage and GPU decompression	Follow the highlighted path from the read queue and compare the packed and unpacked byte counts.
+329	windstorage	31	0	DirectStorage and GPU decompression	Compare the two “GPU input” sizes, then check the picture that comes out.
 330	streaming	1	70	Asset cooking	Compare when the OBJ records are parsed and check that the six faces match.
 331	streaming	31	0	glTF / GLB	Compare the moving sign and inspect the Post and Sign hierarchy.
 332	streaming	1	70	KTX2 and Basis Universal	Compare the total input bytes with the BC1 and ETC2 output sizes.

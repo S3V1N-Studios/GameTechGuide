@@ -40,22 +40,22 @@ Read the measured intervals and compare their spacing with the unchanged 60 Hz r
 
 ## Vertical synchronization (VSync)
 
-**In short** — Waits for a screen refresh before swapping pictures to prevent a visible tear. It can add delay.
+**In short** — Waits for the screen to refresh before swapping pictures so the top and bottom stay together. Waiting can add delay.
 
-[![Vertical synchronization (VSync). A, left — A new pole position appears below the red line. B, right — The same pole stays whole for the entire scan.](../../comparisons/previews/318.png)](../../comparisons/318.gif)
+[![Vertical synchronization (VSync). A, left — The 25 pictures finish in a tight cluster. B, right — Each picture waits for a new virtual refresh.](../../comparisons/previews/318.png)](../../comparisons/318.gif)
 
 <!-- capture 318 -->
-**Teaching model** · [Watch the GIF](../../comparisons/318.gif)
+**Measured in this scene** · [Watch the GIF](../../comparisons/318.gif) · [Measurements (TSV)](../../comparisons/measurements/318.tsv)
 
-| A · Swap mid-refresh | B · Swap between refreshes |
+| A · Present when ready | B · Wait for refresh |
 | --- | --- |
-| A new pole position appears below the red line. | The same pole stays whole for the entire scan. |
+| The 25 pictures finish in a tight cluster. | Each picture waits for a new virtual refresh. |
 
-Trace the white stripe across the marked swap height. This model joins rows from two poses to illustrate scanout because an ordinary game capture can miss physical display tearing.
+Follow the flagpole and compare how the dots climb from the first picture to the last. The graph plots real X11 Present completion times on a virtual display. Both sides replay the same 25 GPU images at equal speed. The graph shows the waiting time. Physical screen tearing is outside this test.
 
-[What is missing from this test?](../../IMPLEMENTATIONS.md#model-318)
+`./capture --play 318` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/xpresent.gd) · [Vulkan source](../../game/native/xpresent/main.cpp)
 
-`./capture --play 318` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/budget.gd)
+[How the timing test works](../../game/README.md#presentation-and-latency)
 <!-- /capture -->
 
 [↑ All options](#on-this-page)
@@ -129,7 +129,7 @@ Watch the gold arrow, then compare the press and movement marks on the lower clo
 **Related choices**
 
 - [Frame Generation](../../wiki/speed/display.md#item-225) — Makes extra pictures between rendered frames. Motion can look smoother without the game reading your controls any faster.
-- [Low-latency scheduling (Reflex, Anti-Lag 2, XeLL)](../../wiki/speed/display.md#item-322) — Times the main processor’s work so fewer old frames wait for the graphics chip and newer input can appear sooner.
+- [Low-latency scheduling (Reflex, Anti-Lag 2, XeLL)](../../wiki/speed/display.md#item-322) — Checks your controls closer to the moment the graphics chip starts drawing, so a shot can appear sooner.
 - [Responsive Controls](../../wiki/play/input.md#item-525) — Make the character react promptly and predictably to what the player does.
 
 [↑ All options](#on-this-page)
@@ -138,22 +138,22 @@ Watch the gold arrow, then compare the press and movement marks on the lower clo
 
 ## Low-latency scheduling (Reflex, Anti-Lag 2, XeLL)
 
-**In short** — Times the main processor’s work so fewer old frames wait for the graphics chip and newer input can appear sooner.
+**In short** — Checks your controls closer to the moment the graphics chip starts drawing, so a shot can appear sooner.
 
-[![Low-latency scheduling (Reflex, Anti-Lag 2, XeLL). A, left — Two older commands wait ahead of new input. B, right — The next available GPU job picks up the click.](../../comparisons/previews/322.png)](../../comparisons/322.gif)
+[![Low-latency scheduling (Reflex, Anti-Lag 2, XeLL). A, left — The game reads the trigger before it presents the previous frame. B, right — The game waits, checks the trigger, then sends the work to the GPU.](../../comparisons/previews/322.png)](../../comparisons/322.gif)
 
 <!-- capture 322 -->
-**Teaching model** · [Watch the GIF](../../comparisons/322.gif)
+**Measured in this scene** · [Watch the GIF](../../comparisons/322.gif) · [Measurements (TSV)](../../comparisons/measurements/322.tsv)
 
-| A · Two frames waiting | B · Sample just before drawing |
+| A · Sample input early | B · Sample late + NVIDIA pacing |
 | --- | --- |
-| Two older commands wait ahead of new input. | The next available GPU job picks up the click. |
+| The game reads the trigger before it presents the previous frame. | The game waits, checks the trigger, then sends the work to the GPU. |
 
-Follow the first mint input marker to its display marker and watch when the beam lights. This queue model holds rendering at eight milliseconds per frame and reports simulated latency without testing a vendor product.
+Watch for the laser after FIRE and compare the gold bars showing the wait before the GPU starts. This slowed replay measures a scripted input sample to GPU completion. B combines later sampling with NVIDIA’s Vulkan low-latency mode. The median of five runs includes the wait to present the previous frame on A. It excludes mouse and monitor delay. Anti-Lag 2 and XeLL are not tested here.
 
-[What is missing from this test?](../../IMPLEMENTATIONS.md#model-322)
+`./capture --play 322` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/vklatency.gd) · [Vulkan source](../../game/native/vklatency/main.cpp)
 
-`./capture --play 322` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/budget.gd)
+[How the timing test works](../../game/README.md#presentation-and-latency)
 <!-- /capture -->
 
 [↑ All options](#on-this-page)

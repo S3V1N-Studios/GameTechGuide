@@ -64,7 +64,7 @@ On Linux, a machine with a separate driver setup can use an optional executable 
 
 ## Native Vulkan examples
 
-Most examples only need the game. The following 13 also use a small offscreen program in [native](native). On Linux install a C++17 compiler (g++), the Vulkan development headers and loader, and glslangValidator. On Debian these are available as `g++`, `libvulkan-dev` and `glslang-tools`. The launcher builds only selected helpers, caches them by source content in `.game-cache/native` and recreates their output for each recording or play session. Use a physical Vulkan 1.2 or newer GPU with the listed features.
+Most examples only need the game. The 13 below use small offscreen programs in [native](native). The [presentation tests](#presentation-and-latency) and the [Windows SDK examples](#windows-sdk-examples) have separate setup instructions. On Linux install a C++17 compiler (g++), the Vulkan development headers and loader, and glslangValidator. On Debian these are available as `g++`, `libvulkan-dev` and `glslang-tools`. The launcher builds only selected helpers, caches them by source content in `.game-cache/native` and recreates their output for each recording or play session. Use a physical Vulkan 1.2 or newer GPU with the listed features.
 
 | Replay | What it runs | Extra requirements and scope |
 | --- | --- | --- |
@@ -118,6 +118,53 @@ To move the magnifier in `./capture --play 215` or `./capture --play 291` use th
 
 **Credits** — Beacon Run uses NVIDIA® DLSS, NVIDIA® NGX and NVIDIA® Real-Time Denoisers from NVIDIA Corporation. NVIDIA and the associated marks belong to NVIDIA Corporation. The project does not redistribute those SDKs. Before distributing your own application, review the terms for your build, including the [DLSS and NGX supplement](https://github.com/NVIDIA/DLSS/blob/v310.9.16/LICENSE.txt) on attribution and [notice before commercial release](https://developer.nvidia.com/sw-notification).
 
+## Presentation and latency
+
+Open the GIFs to see what changed. Use the linked measurements if you want to check a number. These two tests run on a private Xvfb display even when you select interactive playback. They do not change the desktop refresh rate. Both require the [Vulkan build tools](#native-vulkan-examples) and Xvfb listed above.
+
+| Example | Additional requirements | What the recording shows |
+| --- | --- | --- |
+| [318 · VSync](../wiki/speed/display.md#item-318) | X11 Present, XCB headers and libraries (`libxcb1-dev`, `libxcb-present-dev`) | How long it takes to present 25 pictures with and without waiting for a virtual refresh. |
+| [322 · Low-latency scheduling](../wiki/speed/display.md#item-322) | Xlib headers (`libx11-dev`), NVIDIA GPU, [VK_NV_low_latency2](https://docs.vulkan.org/refpages/latest/refpages/source/VK_NV_low_latency2.html), present IDs, present waits, timeline semaphores and immediate presentation | How much time passes between checking the fire button and the GPU finishing the shot. |
+
+```sh
+./capture --only 318,322
+```
+
+**318.** [The renderer](native/xpresent/main.cpp) makes 25 pictures on the GPU. [X11 Present](https://man.archlinux.org/man/extra/libxpresent/XPresentPixmap.3.en) copies the ready pictures asynchronously on A and waits for a virtual refresh on B. It reports when each copy finishes. Both paths read back the same pixels. The animation steps through matching picture numbers so you can compare the dots on one time scale. In the [data](../comparisons/measurements/318.tsv), both elapsed microseconds and refresh counts start at zero for each side. The times exclude drawing. A virtual display cannot show a physical tear or measure the refresh performance of your monitor.
+
+**322.** [The shooter](native/vklatency/main.cpp) checks a scripted trigger before presenting the preceding frame on A. On B it first presents that frame, acquires the next image and waits for the NVIDIA driver’s pacing signal. It then checks the trigger. Both paths render the same sequence. A separate test with the driver switch alone showed little change here. The gold interval includes time spent waiting for the preceding Xvfb presentation on A. The green interval comes from the driver’s GPU start and end markers and can exceed the time spent drawing.
+
+The [timings](../comparisons/measurements/322.tsv) list 16 frames per trial, beginning at frame 0. The trigger fires at frame 6. Each trial uses its own first input sample as the time origin. Sort the five trigger latencies for each mode and take the middle run, marked `trial_rank = 3`. The GIF replays that whole run in slow motion. **These times combine input scheduling and NVIDIA pacing.** They exclude physical input and screen delay. The code calls NVIDIA’s Vulkan extension directly. It does not run the separate Reflex SDK, AMD Anti-Lag 2 or Intel XeLL.
+
+## Windows SDK examples
+
+**Viewing the guide requires no installation.** To record these scenes on Linux, the launcher compiles small Windows programs and runs them in Wine on a private X server. Only the selected SDKs need to be installed. These recordings used an RTX 4060 Ti, Wine 10, DXVK and VKD3D-Proton from Proton Experimental. This is a tested compatibility setup. Other drivers and versions can behave differently.
+
+| Scene | Local software and terms | How to check it |
+| --- | --- | --- |
+| [58 · HBAO+](../wiki/lighting/contact.md#item-58) | [NVIDIA HBAO+ license](https://github.com/NVIDIAGameWorks/HBAOPlus/blob/ea2885cfa9e07784648a028fdd0cb48a4c85da05/LICENSE.txt), Direct3D 11 feature level 11_0 | Compare the groove below the crystal with a raised edge. |
+| [217 · XeSS](../wiki/picture/upscaling.md#item-217) | [Intel XeSS 3.0.2 license](https://github.com/intel/xess/blob/v3.0.2/LICENSE.txt), compatible Direct3D 12 GPU, [Vulkan build tools](#native-vulkan-examples) | Compare the moving R and 7 in the magnifier. |
+| [329 · DirectStorage](../wiki/speed/loading.md#item-329) | [Microsoft DirectStorage 1.3.0 license](https://www.nuget.org/packages/Microsoft.Direct3D.DirectStorage/1.3.0/License), Direct3D 12 GPU decompression | Compare the GPU input size. Check that the same scene arrives. |
+
+1. Use Linux x86-64 with the [recording tools](#what-you-need), `wine64`, the MinGW-w64 C++ compiler `x86_64-w64-mingw32-g++` and Proton Experimental. The [runner](native/windows_runner.py) looks in `~/.local/share/Steam/steamapps/common/Proton - Experimental`. Set `BEACON_PROTON` to your installed Proton directory if it lives elsewhere.
+2. Review the licenses for the kits you plan to use. Run `python3 game/native/setup_windows.py` to print links and options without downloading anything.
+3. If authorized and you accept the terms, run these commands from the repository root. To select a single kit, append `--only hbao`, `--only xess` or `--only dstorage` to the setup command and select its ID in the capture command.
+
+```sh
+python3 game/native/setup_windows.py --accept-licenses
+./capture --only 58,217,329
+```
+
+[Setup](native/setup_windows.py) checks the selected files against pinned hashes and keeps the unchanged SDK files and notices in `.game-cache/windows`. The launcher checks them again before use. The first run creates its own Wine profile under `.game-cache/wine`. Allow about 2 GB for the profile, local runtimes and temporary frame data. The launcher never starts Steam or changes another game’s Wine profile. Each kit remains under its own terms and is excluded from this repository.
+
+### What the Windows runs measure
+
+- [HBAO+](native/winhbao/main.cpp) uses NVIDIA’s D3D11 library. It shades a common ambient-light buffer using depth from 23,848 triangles at 1152 × 648. Both sides use the same direct lighting and reduce to 576 × 324. The program checks that contact shadows darken the channel and preserve the sampled bright lip.
+- [XeSS Super Resolution](native/winxess/main.cpp) uses the Intel XeSS-SR runtime in the 3.0.2 package. [The Vulkan input pass](native/winxess/source.cpp) shares the [tram](native/vkngx/tram.glsl) with DLSS. A enlarges a centered sample with bilinear filtering. B gets jittered color, motion and depth for 236 ticks, including 120 warmup ticks. Both start at 288 × 144 with linear floating-point color and use the same conversion to SDR at 576 × 288. During `./capture --play 217`, use the arrows to move the magnifier and Space to reset it.
+- [DirectStorage](native/windstorage/main.cpp) packs [12 original coastal tiles](native/windstorage/coast.h) into one GDeflate file. The CPU and GPU configurations run in separate processes. Both use buffered reads and the same Direct3D 12 destination. The launcher checks identical decoded pixels. The program verifies [the selected decompressor](https://learn.microsoft.com/en-us/windows/win32/dstorage/dstorage/nf-dstorage-idstoragequeue2-getcompressionsupport) before and after processing. A CPU fallback on B fails the test.
+- The [DirectStorage data](../comparisons/measurements/329.tsv) includes the return flags, each tile’s compressed size and five runs per path after warmup. In the published run, `0x4` selects CPU decompression and `0x19` selects optimized GPU decompression with compute and copy queues. Times run from submission until the completion signal, excluding the validation readback. The replay reveals tiles at equal speed. Input sizes describe the logical data at that stage. The example cannot measure physical bus traffic or predict cold game loading time.
+
 ## Record a few examples
 
 Use `--only` with a comma-separated list of IDs.
@@ -145,7 +192,7 @@ Each staged ID has a JSON file with validation results and file hashes. Look in 
 
 [The game](main.gd) runs two independent 576 × 324 views with a shared input timeline. A 48-pixel title strip sits above them. The simulation advances at 60 ticks per second. Stills keep the full 1152 × 372 image. Motion saves every fifth tick, scales the pair to 864 × 279 and plays at 12 frames per second with a 0.85-second final hold. Each motion preview keeps one full-size frame from before GIF encoding.
 
-A teaching model isolates an idea. For example, [217](screen.gd) combines four small images to explain reconstruction without running XeSS. A measurement describes the work in that scene. A lower node count alone tells you little about the frame rate on another machine. Use direct measurements on the target device for latency, display timing or performance decisions.
+A teaching model isolates an idea. For example, [290](screen.gd) uses a spatial filter to explain enlargement without running Apple MetalFX. A measurement describes the work in that scene. A lower node count alone tells you little about the frame rate on another machine. Use direct measurements on the target device for latency, display timing or performance decisions.
 
 ## Apply reviewed results
 

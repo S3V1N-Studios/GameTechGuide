@@ -62,6 +62,8 @@ Inspect the actual files in `.captures/ready`. Automated checks can pass when a 
 
 As a proposed editorial exercise, hide the technical title and show the saved example to five people unfamiliar with the term. Ask each person what changed, where or when they noticed it, and why a player might care. For an optimization, ask what stayed the same and which number changed. If fewer than four can explain the result, revise the example and try again. Report the number of readers and their actual observations only if you ran the exercise.
 
+For [presentation and latency](game/README.md#presentation-and-latency) and [DirectStorage](game/README.md#windows-sdk-examples), compare the displayed numbers with the matching file in `.captures/ready/measurements`. Keep the data and recording from the same run. Use the capture command to regenerate them together. Leave downloaded SDKs and local build products in the ignored cache.
+
 ## Credit sources and submit
 
 Link technical claims to relevant documentation, research or reproducible code. Preserve existing attribution. For outside footage, include the creator, source, permission to redistribute, version and test settings. Use the [matched footage importer](game/README.md#import-matched-footage) only for material you can share publicly. Keep private messages, account details and unlicensed assets out of recordings. A link to the original is welcome when redistribution is unavailable.

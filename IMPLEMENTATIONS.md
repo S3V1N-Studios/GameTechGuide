@@ -2,11 +2,15 @@
 
 # Which examples run the real technique?
 
-Of the 201 examples originally marked as teaching models, **178 now run new implementations** and **13 already ran the technique and passed additional checks**. The remaining **10** are listed first. Each link opens the comparison.
+Of the 201 examples originally marked as teaching models, **183 now run new implementations** and **13 already ran the technique and passed additional checks**. The remaining **5** are listed first. Each link opens the comparison.
 
 Try [#79 Hardware Ray Tracing](wiki/lighting/rays.md#item-79) for hardware reflections, [#289 NVIDIA Image Scaling (NIS)](wiki/picture/upscaling.md#item-289) for NVIDIA’s actual scaling shader, [#324 Frame debugger (RenderDoc)](wiki/speed/measure.md#item-324) for a mistake caught in a recorded frame, or [#573 Adaptive Music](wiki/sound/mix.md#item-573) to hear the music change on the beat.
 
 **NVIDIA comparisons** · [DLSS Super Resolution](wiki/picture/upscaling.md#item-215) · [DLAA](wiki/picture/jaggies.md#item-291) · [Ray Reconstruction](wiki/lighting/noise.md#item-292) · [NRD](wiki/lighting/noise.md#item-91) · [Setup and credits](game/README.md#nvidia-sdk-examples)
+
+**Presentation and loading** · [VSync](wiki/speed/display.md#item-318) · [Low latency](wiki/speed/display.md#item-322) · [DirectStorage](wiki/speed/loading.md#item-329)
+
+**Windows libraries on Linux** · [HBAO+](wiki/lighting/contact.md#item-58) · [XeSS](wiki/picture/upscaling.md#item-217) · [Setup and credits](game/README.md#windows-sdk-examples)
 
 ## Remaining teaching models
 
@@ -19,23 +23,18 @@ These limits apply to this game and capture setup. A lookalike can explain the g
 | <a name="model-12"></a>[#12 Lumen-style Hybrid GI](wiki/lighting/indirect.md#item-12) | A mirror checks the screen and follows one ray when it misses. | A [Lumen](https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-global-illumination-and-reflections-in-unreal-engine) comparison needs the Unreal renderer, its scene representation and its lighting history. A single fallback ray cannot demonstrate the full lighting system. |
 | <a name="model-38"></a>[#38 MegaLights-style Stochastic Lighting](wiki/lighting/many.md#item-38) | Eight lamps share a small shadow budget. | [MegaLights](https://dev.epicgames.com/documentation/en-us/unreal-engine/megalights-in-unreal-engine) needs a supported Unreal rendering configuration. The local sampler cannot establish which lights that renderer picks or how it filters their shadows. |
 
-### Graphics libraries and the operating system
+### Apple hardware
 
 | Comparison | What you can see now | What is missing and why |
 | --- | --- | --- |
-| <a name="model-58"></a>[#58 HBAO+](wiki/lighting/contact.md#item-58) | A shader samples the height of nearby ridges. | The public [HBAO+ library](https://github.com/NVIDIAGameWorks/HBAOPlus/blob/master/include/GFSDK_SSAO.h) accepts Direct3D 11 or 12 inputs. This game supplies Vulkan images. A real run needs a compatible renderer and matching camera and depth data. |
-| <a name="model-217"></a>[#217 XeSS](wiki/picture/upscaling.md#item-217) | The sign uses a local reconstruction filter. | The [XeSS Super Resolution guide](https://github.com/intel/xess/blob/main/doc/xess_sr_developer_guide_english.md) specifies a Windows runtime even for Vulkan. A real run needs that runtime and a sequence of frames with depth and motion data. |
 | <a name="model-290"></a>[#290 MetalFX upscaling](wiki/picture/upscaling.md#item-290) | A spatial filter enlarges one small frame. | [MetalFX](https://developer.apple.com/documentation/metalfx) requires an Apple Metal environment. This Linux Vulkan capture cannot run that framework. |
-| <a name="model-329"></a>[#329 DirectStorage and GPU decompression](wiki/speed/loading.md#item-329) | The same level is unpacked with CPU Zstandard along two illustrated routes. | [DirectStorage GPU decompression](https://github.com/microsoft/DirectStorage) requires a Windows DirectStorage run and verification of the GPU path. This capture runs on Linux. |
 
-### Displays and latency
+### Displays
 
 | Comparison | What you can see now | What is missing and why |
 | --- | --- | --- |
 | <a name="model-298"></a>[#298 HDR display output (HDR10, scRGB)](wiki/picture/brightness.md#item-298) | An SDR preview illustrates the loss of bright detail. | The saved PNG and GIF path cannot establish HDR10 or scRGB presentation. A real test needs an HDR output chain, a suitable display and a way to verify its brightness. |
-| <a name="model-318"></a>[#318 Vertical synchronization (VSync)](wiki/speed/display.md#item-318) | Rows from successive images illustrate a tear. | The recorder reads the game frame before a monitor scans it out. Checking VSync needs presentation evidence or an external recording of the screen during a refresh. |
 | <a name="model-319"></a>[#319 Variable refresh rate (VRR, FreeSync, G-SYNC)](wiki/speed/display.md#item-319) | A timeline compares fixed and variable refresh intervals. | A private virtual display and fixed-rate GIF cannot demonstrate a panel changing its refresh. A VRR display and measured presentation intervals are needed. |
-| <a name="model-322"></a>[#322 Low-latency scheduling (Reflex, Anti-Lag 2, XeLL)](wiki/speed/display.md#item-322) | A queue illustrates the effect of sampling input later. | A test of Reflex, Anti-Lag 2 or XeLL needs the chosen vendor’s integration and a common clock from the input event to visible output. This replay uses simulated work times. |
 
 ## How to interpret the working examples
 
@@ -91,6 +90,7 @@ These limits apply to this game and capture setup. A lookalike can explain the g
 | [#50 Screen-Space Shadows](wiki/lighting/blockers.md#item-50) | The shader marches through a rasterized height buffer, and a test ray loses its blocker when the rail leaves the buffer. | [Game](game/occlusion.gd) |
 | [#51 Distance Field Shadows](wiki/lighting/blockers.md#item-51) | The camera and shadow rays march the same tree distance field, with a test ray through a crown and another through open space. | [Game](game/occlusion.gd) |
 | [#52 Capsule Shadows](wiki/lighting/blockers.md#item-52) | The software pass projects swept spheres and merges their silhouettes for each light sample, with a coverage test below the elbow. | [Game](game/occlusion.gd) |
+| [#58 HBAO+](wiki/lighting/contact.md#item-58) | The D3D11 scene sends the same depth and projection to NVIDIA HBAO+. A probe checks that the groove below the crystal darkens while the raised edge stays bright. | [Game](game/winhbao.gd) · [Native code](game/native/winhbao/main.cpp) |
 | [#59 GTAO](wiki/lighting/contact.md#item-59) | The fragment shader integrates cosine-weighted sky visibility to the horizon in twelve directions, and measured horizon slopes increase across all five slots. | [Game](game/occlusion.gd) |
 | [#61 Distance Field AO](wiki/lighting/contact.md#item-61) | Twenty cosine-distributed cones sample a signed box distance field, and the wall gap check distinguishes the moving crate from an empty span. | [Game](game/occlusion.gd) |
 | [#62 Baked AO](wiki/lighting/contact.md#item-62) | The setup pass integrates the horizons on both sides of each flute and verifies that the baked groove receives less sky light than a ridge. | [Game](game/occlusion.gd) |
@@ -140,6 +140,7 @@ These limits apply to this game and capture setup. A lookalike can explain the g
 | Comparison | What the code does or checks | Source |
 | --- | --- | --- |
 | [#215 DLSS Super Resolution](wiki/picture/upscaling.md#item-215) | NVIDIA DLSS Performance mode reconstructs 576 × 288 from 288 × 144. A uses bilinear enlargement. The check rejects missing, nonfinite or unchanged results. | [Game](game/vkngx.gd) · [Vulkan](game/native/vkngx/main.cpp) |
+| [#217 XeSS](wiki/picture/upscaling.md#item-217) | Intel XeSS-SR Balanced reconstructs the tram at twice the input width and height. Both views start with the same motion and geometry. The runner verifies the requested size, SDK mode and all 236 evaluations. | [Game](game/winxess.gd) · [Native code](game/native/winxess/main.cpp) |
 | [#221 Temporal Reprojection](wiki/picture/ghosting.md#item-221) | Per-pixel lookup uses the previous image and surface transforms. Checks recover every static color while the flashing lamp retains its weighted history. | [Game](game/lens.gd) |
 | [#223 Motion Vectors](wiki/picture/ghosting.md#item-223) | The shader projects each mesh at two successive ticks and three motion samples agree with independent camera projections within 0.001 pixel. | [Game](game/optics.gd) |
 | [#289 NVIDIA Image Scaling (NIS)](wiki/picture/upscaling.md#item-289) | The official NIS 1.0.3 shader uses both NVIDIA coefficient tables and the native program checks the enlarged sign against bilinear output from the same frame. | [Game](game/vknis.gd) · [Vulkan](game/native/vknis/main.cpp) |
@@ -281,10 +282,13 @@ These limits apply to this game and capture setup. A lookalike can explain the g
 | [#293 Multi Frame Generation (MFG)](wiki/speed/display.md#item-293) | Bidirectional warping inserts three images per interval. The test checks all thirteen output images and the contraction of the first rotating midpoint. | [Game](game/budget.gd) |
 | [#299 Foveated rendering](wiki/speed/hardware.md#item-299) | Vulkan renders 25 distinct rate maps centered along a scripted path. Each draw checks full detail pixels against the reference and measures fragment shader invocations. | [Game](game/vkrate.gd) · [Vulkan](game/native/vkrate/main.cpp) |
 | [#300 Stereo rendering and multiview](wiki/speed/hardware.md#item-300) | One two-layer framebuffer and a shader view index replace two draws. The game compares each layer byte for byte with its matching single-eye output. | [Game](game/budget.gd) |
+| [#318 Vertical synchronization (VSync)](wiki/speed/display.md#item-318) | The GPU produces 25 moving pictures. X11 Present reports the refresh counter and completion time of each copy on a private virtual display. Each pair of pictures matches byte for byte. | [Game](game/xpresent.gd) · [Native code](game/native/xpresent/main.cpp) · [Data](comparisons/measurements/318.tsv) |
 | [#320 Double and triple buffering](wiki/speed/display.md#item-320) | A producer paints six bands into each image. Slot ownership and ordered frame checks show one queued image with two slots and two with three slots at tick 38. | [Game](game/budget.gd) |
+| [#322 Low-latency scheduling (Reflex, Anti-Lag 2, XeLL)](wiki/speed/display.md#item-322) | A samples before the previous frame is presented. B samples later and uses NVIDIA Vulkan pacing. Driver timestamps measure input to GPU completion for identical laser shots. The experiment combines both changes and excludes the physical display. | [Game](game/vklatency.gd) · [Native code](game/native/vklatency/main.cpp) · [Data](comparisons/measurements/322.tsv) |
 | [#324 Frame debugger (RenderDoc)](wiki/speed/measure.md#item-324) | A native Vulkan capture yielded six RenderDoc draw events. Only draw five bound the alternate image. Every replayed tile matched its bound texture and the final replay matched all 129024 original pixels. | [Game](game/vkframe.gd) · [Vulkan](game/native/vkframe/main.cpp) |
 | [#327 Asynchronous loading](wiki/speed/loading.md#item-327) | The main thread calls the foreground reader directly or polls a background job, and all 45 rows are checked for their executing thread and decoded content. | [Game](game/streaming.gd) |
 | [#328 Prefetching](wiki/speed/loading.md#item-328) | The worker reads and decompresses 45 Zstd blocks off the main thread with the request scheduled either before arrival or at the door. | [Game](game/streaming.gd) |
+| [#329 DirectStorage and GPU decompression](wiki/speed/loading.md#item-329) | DirectStorage reports the CPU and GPU paths used for the same GDeflate file. Both paths decode 12 tiles. The test reads the results back and compares every byte. | [Game](game/windstorage.gd) · [Native code](game/native/windstorage/main.cpp) · [Data](comparisons/measurements/329.tsv) |
 | [#330 Asset cooking](wiki/speed/storage.md#item-330) | A separate build run serialized positions and indices into an embedded binary asset, and the runtime loader reads those arrays without parsing the OBJ. | [Game](game/streaming.gd) |
 | [#334 Vertex cache optimization](wiki/speed/storage.md#item-334) | Reordering the six faces reduces transforms from 18 to 8 for the processed strip, excluding the guide, and every output triangle is checked. | [Game](game/streaming.gd) |
 | [#337 Data-oriented design](wiki/speed/organizing.md#item-337) | The movement loop records actual float32 field offsets and the checks confirm matched movement with a 32-byte span instead of 200 bytes. | [Game](game/pipeline.gd) |

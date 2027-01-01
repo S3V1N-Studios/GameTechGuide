@@ -181,10 +181,6 @@ func test():
 					check_maze(level, n, side, f, length - 1)
 				if n == 357 and f == 75:
 					check((level.arm.cam.position.distance_to(level.arm.pivot) < 3.) == side, n, "camera clears wall")
-				if n == 217 and f == 10:
-					check((level.resolved != null) == side, n, "temporal resolve")
-					check(level.history.size() == 4, n, "four aligned samples")
-					check((level.picture == level.resolved) == side, n, "displayed sample")
 				if n == 470 and f % Registry.STRIDE == 0:
 					var angle = level.legs[1].rotation.z
 					if f > 0:

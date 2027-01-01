@@ -121,22 +121,22 @@ Match the dark areas in the inset to the moving view of the crates. The inset sh
 
 ## HBAO+
 
-**In short** — NVIDIA’s horizon-based method looks for raised edges in the picture that block surrounding light.
+**In short** — NVIDIA’s HBAO+ darkens tight spaces where nearby surfaces block light, like the groove under a raised ring.
 
-![HBAO+. A, left — The rings mostly differ along their beveled edges. B, right — Raised rings darken the narrow channels between them.](../../comparisons/058.png)
+![HBAO+. A, left — The grooves stay bright right up to the raised rings. B, right — Shadows deepen at the foot of each ring and between the outer blocks.](../../comparisons/058.png)
 
 <!-- capture 058 -->
-**Teaching model**
+**Gameplay**
 
-| A · Ridges alone | B · Horizon shading model |
+| A · Ambient light without AO | B · NVIDIA HBAO+ |
 | --- | --- |
-| The rings mostly differ along their beveled edges. | Raised rings darken the narrow channels between them. |
+| The grooves stay bright right up to the raised rings. | Shadows deepen at the foot of each ring and between the outer blocks. |
 
-Compare the bottoms of the channels around the center. This teaching model checks 12 directions on a height map and does not run NVIDIA HBAO+.
+Compare the channel below the crystal with the pale upper edges of the rings. Both views use the same geometry and direct light. HBAO+ reads the visible depth to darken the ambient light in tight spaces.
 
-[What is missing from this test?](../../IMPLEMENTATIONS.md#model-58)
+`./capture --play 58` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/winhbao.gd) · [Direct3D source](../../game/native/winhbao/main.cpp)
 
-`./capture --play 58` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/occlusion.gd)
+[SDK setup and credits](../../game/README.md#windows-sdk-examples)
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#hbao-plus) · [↑ All options](#on-this-page)
