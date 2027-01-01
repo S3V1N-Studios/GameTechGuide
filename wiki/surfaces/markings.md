@@ -6,23 +6,35 @@
 
 ## On this page
 
+**Try first** · [Place a single mark on a wall](#item-127) — Decals
+
+**If the problem persists** · [Reuse decorative borders](#item-123) — Trim Sheets
+
+**Go deeper** · [Pack several masks together](#item-262) — Channel packing
+
 [Decals](#item-127) · [Deferred Decals](#item-128) · [Mesh Decals](#item-129) · [Texture Atlases](#item-122) · [Trim Sheets](#item-123) · [Texture arrays](#item-261) · [Channel packing](#item-262)
 
 <a name="item-127"></a>
 
 ## Decals
 
-**In short** — Stamp details like tire tracks, graffiti or scorch marks onto existing surfaces.
+**In short** — Stamp markings onto existing surfaces, like a single warning emblem that spans two doors.
 
-![Decals screenshot. Without on the left, with on the right.](../../comparisons/127.png)
+![Decals. A, left — The painted doors meet at a narrow seam. B, right — A single lightning bolt emblem covers parts of both doors.](../../comparisons/127.png)
 
 <!-- capture 127 -->
-**Game capture** · [Replay 127](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+**Gameplay**
 
-Look for the red mark on the curved display.
+| A · Blank doors | B · Projected hazard emblem |
+| --- | --- |
+| The painted doors meet at a narrow seam. | A single lightning bolt emblem covers parts of both doors. |
+
+Follow the white ring and lightning bolt across the central seam. A Godot decal projects a generated texture onto two separate surfaces.
+
+`./capture --play 127` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/surfaces.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#decals) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#decals) · [↑ All options](#on-this-page)
 
 <a name="item-128"></a>
 
@@ -30,31 +42,43 @@ Look for the red mark on the curved display.
 
 **In short** — Add stamps to stored surface information before lighting, so a mark can change shine as well as color.
 
-![Deferred Decals screenshot. Without on the left, with on the right.](../../comparisons/128.png)
+[![Deferred Decals. A, left — A sharp reflection slides over the painted emblem. B, right — The reflection spreads out over the rougher emblem.](../../comparisons/previews/128.png)](../../comparisons/128.gif)
 
 <!-- capture 128 -->
-**Game capture** · [Replay 128](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+**Teaching model** · [Watch the GIF](../../comparisons/128.gif)
 
-Look for the red mark on the curved display.
+| A · Color stamp only | B · Color and roughness stamp |
+| --- | --- |
+| A sharp reflection slides over the painted emblem. | The reflection spreads out over the rougher emblem. |
+
+Follow the reflection across the emblem and compare the roughness maps beside the panels. This miniature deferred pass runs inside Godot Forward+ and stores surface data before lighting.
+
+`./capture --play 128` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/surfaces.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#deferred-decals) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#deferred-decals) · [↑ All options](#on-this-page)
 
 <a name="item-129"></a>
 
 ## Mesh Decals
 
-**In short** — Put a marking on a thin piece of geometry shaped to hug a surface, like a stripe along a curved hull.
+**In short** — Carry a marking on a thin surface shaped to fit the object, like a stripe that wraps around a curved hull.
 
-![Mesh Decals screenshot. Without on the left, with on the right.](../../comparisons/129.png)
+[![Mesh Decals. A, left — The flat strip touches the middle of the hull and its ends hang free. B, right — The strip bends around the hull and stays close to the metal.](../../comparisons/previews/129.png)](../../comparisons/129.gif)
 
 <!-- capture 129 -->
-**Game capture** · [Replay 129](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/129.gif)
 
-Look for the red mark on the curved display.
+| A · Flat stripe | B · Fitted mesh stripe |
+| --- | --- |
+| The flat strip touches the middle of the hull and its ends hang free. | The strip bends around the hull and stays close to the metal. |
+
+Watch the left end of the stripe as the camera swings around the cylinder. The two strips have the same length and use different vertex positions.
+
+`./capture --play 129` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/surfaces.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#mesh-decals) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#mesh-decals) · [↑ All options](#on-this-page)
 
 <a name="item-122"></a>
 
@@ -62,13 +86,21 @@ Look for the red mark on the curved display.
 
 **In short** — Pack several small pictures into one larger picture so objects can share a texture.
 
-![Texture Atlases. Without — Separate picture files. With — Several pictures share one sheet.](../../comparisons/122.png)
+![Texture Atlases. A, left — Each item uses its own texture. B, right — All four items read different parts of one texture.](../../comparisons/122.png)
 
 <!-- capture 122 -->
-*Illustration* · [Contribute footage for 122](../../game/README.md#import-matched-footage)
+**Gameplay**
+
+| A · Four separate textures | B · Four regions on one sheet |
+| --- | --- |
+| Each item uses its own texture. | All four items read different parts of one texture. |
+
+Compare the outlines around the source pictures below the same four prizes. A shared sheet can let a renderer group draws when their other settings also agree.
+
+`./capture --play 122` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/texture.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#texture-atlases) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#texture-atlases) · [↑ All options](#on-this-page)
 
 <a name="item-123"></a>
 
@@ -76,13 +108,21 @@ Look for the red mark on the curved display.
 
 **In short** — Put reusable strips of detail on one texture, like molding and metal edging for many buildings.
 
-![Trim Sheets. Without — One surface at a time. With — Reusable strips on a sheet.](../../comparisons/123.png)
+![Trim Sheets. A, left — Each full frame stores its own decorative edging. B, right — Both frames repeat one short piece of molding.](../../comparisons/123.png)
 
 <!-- capture 123 -->
-*Illustration* · [Contribute footage for 123](../../game/README.md#import-matched-footage)
+**Gameplay**
+
+| A · A texture for each doorframe | B · One strip fits both frames |
+| --- | --- |
+| Each full frame stores its own decorative edging. | Both frames repeat one short piece of molding. |
+
+Find the inset gems above both doors and compare the source artwork below. Repeating a strip saves artwork but a distinctive motif can reveal the repeats.
+
+`./capture --play 123` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/texture.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#trim-sheets) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#trim-sheets) · [↑ All options](#on-this-page)
 
 <a name="item-261"></a>
 
@@ -90,13 +130,21 @@ Look for the red mark on the curved display.
 
 **In short** — Store equally sized images in separate layers so a tile can repeat without picking up its neighbor’s border.
 
-![Texture arrays. Without — Tiles packed beside each other. With — Tiles on separate layers.](../../comparisons/261.png)
+![Texture arrays. A, left — The neighboring tile tints each repeat boundary. B, right — The filter wraps inside each layer.](../../comparisons/261.png)
 
 <!-- capture 261 -->
-*Illustration* · [Contribute footage for 261](../../game/README.md#import-matched-footage)
+**Gameplay**
+
+| A · Adjacent tiles on one sheet | B · Separate texture layers |
+| --- | --- |
+| The neighboring tile tints each repeat boundary. | The filter wraps inside each layer. |
+
+Look between the arrows for a green seam in the bricks and a rusty seam in the grass. The shader magnifies a smaller mip level of an unpadded sheet and two equally sized array layers.
+
+`./capture --play 261` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/texture.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-262"></a>
 
@@ -104,13 +152,21 @@ Look for the red mark on the curved display.
 
 **In short** — Stores several grayscale maps in the red, green and blue parts of one image, saving texture lookups.
 
-![Channel packing. Without — Three files for three properties. With — Share one image.](../../comparisons/262.png)
+![Channel packing. A, left — The hatch shader reads three separate masks. B, right — One read gives the same three masks.](../../comparisons/262.png)
 
 <!-- capture 262 -->
-*Illustration* · [Contribute footage for 262](../../game/README.md#import-matched-footage)
+**Gameplay**
+
+| A · Three grayscale textures | B · Three masks in one RGB texture |
+| --- | --- |
+| The hatch shader reads three separate masks. | One read gives the same three masks. |
+
+Compare the three gray outputs along the bottom with the texture or textures above. The counts describe texture lookups in this hatch shader and all three masks share the same coordinates.
+
+`./capture --play 262` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/texture.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 ## Further reading
 

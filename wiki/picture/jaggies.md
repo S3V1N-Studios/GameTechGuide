@@ -6,9 +6,13 @@
 
 ## On this page
 
-[MSAA](#item-218) · [FXAA](#item-219) · [SMAA](#item-220) · [TAA (Temporal Anti-Aliasing)](#item-213) · [Supersampling (SSAA)](#item-285) · [DLAA (Deep Learning Anti-Aliasing)](#item-291)
+**Try first** · [Jagged edges while standing still](#item-218) — MSAA
 
-The examples show the goal each option shares. Engines and devices can produce different results. Compare one option at a time in the same scene.
+**If the problem persists** · [Thin edges shimmer in motion](#item-213) — TAA (Temporal Anti-Aliasing)
+
+**Go deeper** · [Compare with extra samples](#item-285) — Supersampling (SSAA)
+
+[MSAA](#item-218) · [FXAA](#item-219) · [SMAA](#item-220) · [TAA (Temporal Anti-Aliasing)](#item-213) · [Supersampling (SSAA)](#item-285) · [DLAA (Deep Learning Anti-Aliasing)](#item-291)
 
 <a name="item-218"></a>
 
@@ -16,15 +20,27 @@ The examples show the goal each option shares. Engines and devices can produce d
 
 **In short** — Multisample anti-aliasing checks several spots in each pixel along triangle edges. It does less for shimmering textures.
 
-![MSAA screenshot. Without on the left, with on the right.](../../comparisons/218.png)
+![MSAA. A, left — The diagonal steel edge has hard steps. B, right — Four coverage samples soften the steel edge.](../../comparisons/218.png)
 
 <!-- capture 218 -->
-**Game capture** · [Replay 218](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+**Gameplay**
 
-Inspect the thin railings and far window edges.
+| A · One sample | B · 4× MSAA |
+| --- | --- |
+| The diagonal steel edge has hard steps. | Four coverage samples soften the steel edge. |
+
+Compare the enlarged black rail and then the painted stripes on the sign. MSAA checks triangle coverage and leaves most texture aliasing alone.
+
+`./capture --play 218` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/lens.gd)
 <!-- /capture -->
 
-Compare [FXAA](../../wiki/picture/jaggies.md#item-219) · [SMAA](../../wiki/picture/jaggies.md#item-220) · [TAA (Temporal Anti-Aliasing)](../../wiki/picture/jaggies.md#item-213) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#msaa) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+**Related choices**
+
+- [FXAA](../../wiki/picture/jaggies.md#item-219) — Fast approximate anti-aliasing smooths edges in the finished picture quickly, sometimes softening fine detail too.
+- [SMAA](../../wiki/picture/jaggies.md#item-220) — Subpixel morphological anti-aliasing recognizes patterns like stair steps and blends the edges they form.
+- [TAA (Temporal Anti-Aliasing)](../../wiki/picture/jaggies.md#item-213) — Combines information from several frames to calm flickering edges. Moving objects can leave faint trails.
+
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#msaa) · [↑ All options](#on-this-page)
 
 <a name="item-219"></a>
 
@@ -32,15 +48,21 @@ Compare [FXAA](../../wiki/picture/jaggies.md#item-219) · [SMAA](../../wiki/pict
 
 **In short** — Fast approximate anti-aliasing smooths edges in the finished picture quickly, sometimes softening fine detail too.
 
-![FXAA screenshot. Without on the left, with on the right.](../../comparisons/219.png)
+![FXAA. A, left — Hard steps outline the beam and sign lettering. B, right — A screen filter smooths steps and can soften the lettering.](../../comparisons/219.png)
 
 <!-- capture 219 -->
-**Game capture** · [Replay 219](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+**Gameplay**
 
-Inspect the thin railings and far window edges.
+| A · No edge filter | B · FXAA |
+| --- | --- |
+| Hard steps outline the beam and sign lettering. | A screen filter smooths steps and can soften the lettering. |
+
+Look at the tilted white letters and the diagonal beam above them. FXAA uses contrast in the finished picture to find edges.
+
+`./capture --play 219` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/lens.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#fxaa) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#fxaa) · [↑ All options](#on-this-page)
 
 <a name="item-220"></a>
 
@@ -48,15 +70,21 @@ Inspect the thin railings and far window edges.
 
 **In short** — Subpixel morphological anti-aliasing recognizes patterns like stair steps and blends the edges they form.
 
-![SMAA screenshot. Without on the left, with on the right.](../../comparisons/220.png)
+![SMAA. A, left — The roof edge forms dark steps against the sky. B, right — SMAA blends pixels along the diagonal.](../../comparisons/220.png)
 
 <!-- capture 220 -->
-**Game capture** · [Replay 220](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+**Gameplay**
 
-Inspect the thin railings and far window edges.
+| A · Unfiltered roof | B · Godot SMAA |
+| --- | --- |
+| The roof edge forms dark steps against the sky. | SMAA blends pixels along the diagonal. |
+
+Compare the top edge of the black roof trim in the sixfold enlargement. Pattern detection on one frame cannot recover all subpixel details.
+
+`./capture --play 220` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/lens.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#smaa) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#smaa) · [↑ All options](#on-this-page)
 
 <a name="item-213"></a>
 
@@ -64,45 +92,76 @@ Inspect the thin railings and far window edges.
 
 **In short** — Combines information from several frames to calm flickering edges. Moving objects can leave faint trails.
 
-![TAA (Temporal Anti-Aliasing) GIF. Without on the left, with on the right.](../../comparisons/213.gif)
+[![TAA (Temporal Anti-Aliasing). A, left — Thin cables sparkle during the pan. B, right — Godot blends samples across frames to steady the cable.](../../comparisons/previews/213.png)](../../comparisons/213.gif)
 
 <!-- capture 213 -->
-**Game capture** · [Replay 213](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/213.gif)
 
-Compare Godot temporal AA during the camera pan.
+| A · No temporal AA | B · Godot TAA |
+| --- | --- |
+| Thin cables sparkle during the pan. | Godot blends samples across frames to steady the cable. |
+
+Compare the enlarged rail as the bright orange marker crosses it. History can soften moving edges and GIF compression can add shimmer.
+
+`./capture --play 213` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/lens.gd)
 <!-- /capture -->
 
-Compare [MSAA](../../wiki/picture/jaggies.md#item-218) · [SMAA](../../wiki/picture/jaggies.md#item-220) · [Motion Vectors](../../wiki/picture/ghosting.md#item-223) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#taa-temporal-anti-aliasing) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+**Related choices**
+
+- [MSAA](../../wiki/picture/jaggies.md#item-218) — Multisample anti-aliasing checks several spots in each pixel along triangle edges. It does less for shimmering textures.
+- [SMAA](../../wiki/picture/jaggies.md#item-220) — Subpixel morphological anti-aliasing recognizes patterns like stair steps and blends the edges they form.
+- [Motion Vectors](../../wiki/picture/ghosting.md#item-223) — Give pixels little arrows showing how far and which way things moved between frames.
+
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#taa-temporal-anti-aliasing) · [↑ All options](#on-this-page)
 
 <a name="item-285"></a>
 
 ## Supersampling (SSAA)
 
-**In short** — Draws the whole picture larger and shrinks it down. Cleans up fine details but costs a lot of drawing time.
+**In short** — The game draws a larger picture and averages several samples into each final pixel. This smooths jagged edges but takes extra drawing work.
 
-![Supersampling (SSAA) screenshot. Without on the left, with on the right.](../../comparisons/285.png)
+![Supersampling (SSAA). A, left — Thin rail segments lose pixel coverage. B, right — The larger world image shrinks to a smoother diagonal.](../../comparisons/285.png)
 
 <!-- capture 285 -->
-**Game capture** · [Replay 285](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+**Gameplay**
 
-Inspect the thin railings and far window edges.
+| A · 576 × 324 | B · 2× each axis then downsample |
+| --- | --- |
+| Thin rail segments lose pixel coverage. | The larger world image shrinks to a smoother diagonal. |
+
+Inspect the upper cable and the stair steps in the sixfold crop. Doubling both dimensions draws four times as many world pixels.
+
+`./capture --play 285` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/lens.gd)
 <!-- /capture -->
 
-Compare [MSAA](../../wiki/picture/jaggies.md#item-218) · [DLAA (Deep Learning Anti-Aliasing)](../../wiki/picture/jaggies.md#item-291) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+**Related choices**
+
+- [MSAA](../../wiki/picture/jaggies.md#item-218) — Multisample anti-aliasing checks several spots in each pixel along triangle edges. It does less for shimmering textures.
+- [DLAA (Deep Learning Anti-Aliasing)](../../wiki/picture/jaggies.md#item-291) — NVIDIA’s DLAA uses AI to smooth jagged edges and reduce flicker in fine details while keeping the game at its target resolution.
+
+[↑ All options](#on-this-page)
 
 <a name="item-291"></a>
 
 ## DLAA (Deep Learning Anti-Aliasing)
 
-**In short** — Uses NVIDIA’s AI smoothing at the target resolution when picture quality matters more than saving drawing work.
+**In short** — NVIDIA’s DLAA uses AI to smooth jagged edges and reduce flicker in fine details while keeping the game at its target resolution.
 
-![DLAA (Deep Learning Anti-Aliasing). Without — Native resolution with jaggies. With — AI smooths edges at native size.](../../comparisons/291.png)
+[![DLAA (Deep Learning Anti-Aliasing). A, left — Fine cables break up as their position changes within a pixel. B, right — Four aligned samples give partly covered pixels an intermediate color.](../../comparisons/previews/291.png)](../../comparisons/291.gif)
 
 <!-- capture 291 -->
-*Illustration* · [Contribute footage for 291](../../game/README.md#import-matched-footage)
+**Teaching model** · [Watch the GIF](../../comparisons/291.gif)
+
+| A · One sample per pixel | B · Edge smoothing model |
+| --- | --- |
+| Fine cables break up as their position changes within a pixel. | Four aligned samples give partly covered pixels an intermediate color. |
+
+Watch for gaps in the dark cables above the tram and in the enlarged wire below. This teaching model averages four offset frames at 288 × 108 throughout, without running DLAA or testing GPU speed.
+
+`./capture --play 291` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/screen.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 ## Further reading
 

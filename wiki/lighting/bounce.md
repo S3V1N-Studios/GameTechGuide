@@ -6,39 +6,68 @@
 
 ## On this page
 
+**Try first** · [Shadows are pitch black](#item-1) — Global Illumination (GI)
+
+**If the problem persists** · [The shaded side lacks nearby color](#item-14) — Color Bleeding
+
+**Go deeper** · [Reuse lighting in a fixed room](#item-3) — Baked GI
+
 [Global Illumination (GI)](#item-1) · [Color Bleeding](#item-14) · [Multi-Bounce Indirect Light](#item-13) · [Real-time GI](#item-2) · [Baked GI](#item-3) · [Lightmaps](#item-4) · [Light Probes](#item-5) · [Irradiance Volumes](#item-6) · [Skylight Occlusion](#item-16) · [Light Leaking Prevention](#item-39)
 
 <a name="item-1"></a>
 
 ## Global Illumination (GI)
 
-**In short** — Lets light bounce around a scene, like sunlight hitting the floor and lighting the ceiling.
+**In short** — Includes light that bounces off other surfaces. Light reflected from the floor can brighten the underside of a ball.
 
-![Global Illumination (GI) screenshot. Without on the left, with on the right.](../../comparisons/001.png)
+![Global Illumination (GI). A, left — The lower half of the ball stays gray. B, right — Light reflected by the floor brightens the ball from below.](../../comparisons/001.png)
 
 <!-- capture 001 -->
-**Game capture** · [Replay 1](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+**Gameplay**
 
-Watch the white sphere beside the red wall as Godot SDFGI adds reflected light.
+| A · Direct light | B · Direct + bounced light |
+| --- | --- |
+| The lower half of the ball stays gray. | Light reflected by the floor brightens the ball from below. |
+
+Compare the underside of the white ball against the neutral floor. Godot estimates the bounce with SDFGI and both views keep the same soft fill.
+
+`./capture --play 1` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
 <!-- /capture -->
 
-Compare [Real-time GI](../../wiki/lighting/bounce.md#item-2) · [Baked GI](../../wiki/lighting/bounce.md#item-3) · [Color Bleeding](../../wiki/lighting/bounce.md#item-14) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#global-illumination-gi) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+**Related choices**
+
+- [Real-time GI](../../wiki/lighting/bounce.md#item-2) — Updates bounced light as you play, so switching on a lamp can brighten a spot around a corner.
+- [Baked GI](../../wiki/lighting/bounce.md#item-3) — Calculates bounced light ahead of time and saves the result. This saves work during play but makes lighting changes harder.
+- [Color Bleeding](../../wiki/lighting/bounce.md#item-14) — Happens when light bouncing off a colored surface tints nearby objects. A red wall can make one side of a white ball look pink.
+
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#global-illumination-gi) · [↑ All options](#on-this-page)
 
 <a name="item-14"></a>
 
 ## Color Bleeding
 
-**In short** — Lets a red carpet tint the underside of a white sofa pink.
+**In short** — Happens when light bouncing off a colored surface tints nearby objects. A red wall can make one side of a white ball look pink.
 
-![Color Bleeding screenshot. Without on the left, with on the right.](../../comparisons/014.png)
+![Color Bleeding. A, left — The gray wall reflects a neutral tone. B, right — The red wall lends the white ball a rosy tint.](../../comparisons/014.png)
 
 <!-- capture 014 -->
-**Game capture** · [Replay 14](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+**Gameplay**
 
-Watch the white sphere beside the red wall as Godot SDFGI adds reflected light.
+| A · Gray wall | B · Red wall |
+| --- | --- |
+| The gray wall reflects a neutral tone. | The red wall lends the white ball a rosy tint. |
+
+Compare the side of the ball facing the wall. Both walls have the same linear luminance and both views keep bounced light on.
+
+`./capture --play 14` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
 <!-- /capture -->
 
-Compare [Global Illumination (GI)](../../wiki/lighting/bounce.md#item-1) · [Subsurface Scattering (SSS)](../../wiki/surfaces/coatings.md#item-114) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#color-bleeding) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+**Related choices**
+
+- [Global Illumination (GI)](../../wiki/lighting/bounce.md#item-1) — Includes light that bounces off other surfaces. Light reflected from the floor can brighten the underside of a ball.
+- [Multi-Bounce Indirect Light](../../wiki/lighting/bounce.md#item-13) — Follows light through several bounces so daylight can reach farther down a hallway.
+
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#color-bleeding) · [↑ All options](#on-this-page)
 
 <a name="item-13"></a>
 
@@ -46,45 +75,71 @@ Compare [Global Illumination (GI)](../../wiki/lighting/bounce.md#item-1) · [Sub
 
 **In short** — Follows light through several bounces so daylight can reach farther down a hallway.
 
-![Multi-Bounce Indirect Light screenshot. Without on the left, with on the right.](../../comparisons/013.png)
+![Multi-Bounce Indirect Light. A, left — Light reaches the first turn in the corridor. B, right — Some of that light bounces toward the far turn.](../../comparisons/013.png)
 
 <!-- capture 013 -->
-**Game capture** · [Replay 13](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+**Gameplay**
 
-Compare SDFGI bounce feedback of zero and one in the same room.
+| A · First bounce | B · Repeated bounces |
+| --- | --- |
+| Light reaches the first turn in the corridor. | Some of that light bounces toward the far turn. |
+
+Compare the floor beyond the second divider at the bottom right. Godot’s SDFGI feedback controls how much indirect light feeds later bounces.
+
+`./capture --play 13` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#multi-bounce-indirect-light) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#multi-bounce-indirect-light) · [↑ All options](#on-this-page)
 
 <a name="item-2"></a>
 
 ## Real-time GI
 
-**In short** — Updates bounced light as you play, so opening a door can brighten the room.
+**In short** — Updates bounced light as you play, so switching on a lamp can brighten a spot around a corner.
 
-![Real-time GI GIF. Without on the left, with on the right.](../../comparisons/002.gif)
+[![Real-time GI. A, left — The lamp comes on behind a divider. B, right — Reflected light builds up around the corner.](../../comparisons/previews/002.png)](../../comparisons/002.gif)
 
 <!-- capture 002 -->
-**Game capture** · [Replay 2](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/002.gif)
 
-The light switches on. Watch the shaded side of the sphere with dynamic SDFGI.
+| A · Direct light only | B · Real-time bounce |
+| --- | --- |
+| The lamp comes on behind a divider. | Reflected light builds up around the corner. |
+
+When the lamp comes on at 0.75 seconds, look for light spreading onto the shaded ball. Godot updates the SDFGI probes over several frames.
+
+`./capture --play 2` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
 <!-- /capture -->
 
-Compare [Baked GI](../../wiki/lighting/bounce.md#item-3) · [Screen-Space GI (SSGI)](../../wiki/lighting/indirect.md#item-11) · [Lumen-style Hybrid GI](../../wiki/lighting/indirect.md#item-12) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#real-time-gi) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+**Related choices**
+
+- [Baked GI](../../wiki/lighting/bounce.md#item-3) — Calculates bounced light ahead of time and saves the result. This saves work during play but makes lighting changes harder.
+- [Screen-Space GI (SSGI)](../../wiki/lighting/indirect.md#item-11) — Estimates bounce light from what the camera sees. A bright wall can stop helping when you turn away.
+- [Lumen-style Hybrid GI](../../wiki/lighting/indirect.md#item-12) — Looks for reflected light in the current picture first. If the source is missing, it can search the 3D scene beyond the screen.
+
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#real-time-gi) · [↑ All options](#on-this-page)
 
 <a name="item-3"></a>
 
 ## Baked GI
 
-**In short** — Works out the bounce light ahead of time. Cheap to show, harder to change.
+**In short** — Calculates bounced light ahead of time and saves the result. This saves work during play but makes lighting changes harder.
 
-![Baked GI. Without — No stored bounce light. With — Soft light calculated earlier.](../../comparisons/003.png)
+![Baked GI. A, left — The sun lights a patch of floor while the ceiling stays dim. B, right — A stored texture adds a warm glow above the sunlit floor.](../../comparisons/003.png)
 
 <!-- capture 003 -->
-*Illustration* · [Contribute footage for 3](../../game/README.md#import-matched-footage)
+**Teaching model**
+
+| A · Direct sun only | B · Stored ceiling bounce |
+| --- | --- |
+| The sun lights a patch of floor while the ceiling stays dim. | A stored texture adds a warm glow above the sunlit floor. |
+
+Match the bright spot in the ceiling preview to the glow above the window. The model calculates one bounce from the floor at setup and runs no bounce calculations during play.
+
+`./capture --play 3` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/illumination.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#baked-gi) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#baked-gi) · [↑ All options](#on-this-page)
 
 <a name="item-4"></a>
 
@@ -92,13 +147,26 @@ Compare [Baked GI](../../wiki/lighting/bounce.md#item-3) · [Screen-Space GI (SS
 
 **In short** — Store lighting calculated ahead of time in pictures wrapped around walls, floors and other scenery.
 
-![Lightmaps. Without — Bare walls and floor. With — Lighting painted onto surfaces.](../../comparisons/004.png)
+![Lightmaps. A, left — The pale floor stays bright under the bench. B, right — The floor texture places soft shadows beside the legs.](../../comparisons/004.png)
 
 <!-- capture 004 -->
-*Illustration* · [Contribute footage for 4](../../game/README.md#import-matched-footage)
+**Teaching model**
+
+| A · Bare floor texture | B · Baked bench shadows |
+| --- | --- |
+| The pale floor stays bright under the bench. | The floor texture places soft shadows beside the legs. |
+
+Find the four dark marks in the inset and follow them to the bench feet. The model projects the seat and legs onto one flat texture that stays fixed if the bench moves.
+
+`./capture --play 4` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/illumination.gd)
 <!-- /capture -->
 
-Compare [Baked GI](../../wiki/lighting/bounce.md#item-3) · [Light Probes](../../wiki/lighting/bounce.md#item-5) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#lightmaps) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+**Related choices**
+
+- [Baked GI](../../wiki/lighting/bounce.md#item-3) — Calculates bounced light ahead of time and saves the result. This saves work during play but makes lighting changes harder.
+- [Light Probes](../../wiki/lighting/bounce.md#item-5) — Sample the light at points in the air so a moving character picks up the room’s colors.
+
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#lightmaps) · [↑ All options](#on-this-page)
 
 <a name="item-5"></a>
 
@@ -106,13 +174,26 @@ Compare [Baked GI](../../wiki/lighting/bounce.md#item-3) · [Light Probes](../..
 
 **In short** — Sample the light at points in the air so a moving character picks up the room’s colors.
 
-![Light Probes. Without — Ball ignores the room. With — Ball picks up nearby light.](../../comparisons/005.png)
+[![Light Probes. A, left — The courier crosses both window bays in the same gray coat. B, right — The coat turns from amber to blue as the courier passes the windows.](../../comparisons/previews/005.png)](../../comparisons/005.gif)
 
 <!-- capture 005 -->
-*Illustration* · [Contribute footage for 5](../../game/README.md#import-matched-footage)
+**Teaching model** · [Watch the GIF](../../comparisons/005.gif)
+
+| A · Fixed gray coat | B · Light probes tint the coat |
+| --- | --- |
+| The courier crosses both window bays in the same gray coat. | The coat turns from amber to blue as the courier passes the windows. |
+
+Follow the white ring across the probe dots and compare the coat beneath it. The coat uses the nearest of eight stored colors along a straight path.
+
+`./capture --play 5` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/illumination.gd)
 <!-- /capture -->
 
-Compare [Lightmaps](../../wiki/lighting/bounce.md#item-4) · [Irradiance Volumes](../../wiki/lighting/bounce.md#item-6) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#light-probes) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+**Related choices**
+
+- [Lightmaps](../../wiki/lighting/bounce.md#item-4) — Store lighting calculated ahead of time in pictures wrapped around walls, floors and other scenery.
+- [Irradiance Volumes](../../wiki/lighting/bounce.md#item-6) — Fill a region with light samples so objects between them can blend nearby readings.
+
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#light-probes) · [↑ All options](#on-this-page)
 
 <a name="item-6"></a>
 
@@ -120,29 +201,43 @@ Compare [Lightmaps](../../wiki/lighting/bounce.md#item-4) · [Irradiance Volumes
 
 **In short** — Fill a region with light samples so objects between them can blend nearby readings.
 
-![Irradiance Volumes. Without — Same light everywhere. With — Mix light from a 3D grid.](../../comparisons/006.png)
+[![Irradiance Volumes. A, left — The coat switches color abruptly near the middle of the hall. B, right — The coat changes gradually between the two window colors.](../../comparisons/previews/006.png)](../../comparisons/006.gif)
 
 <!-- capture 006 -->
-*Illustration* · [Contribute footage for 6](../../game/README.md#import-matched-footage)
+**Teaching model** · [Watch the GIF](../../comparisons/006.gif)
+
+| A · Nearest probe only | B · Blend eight nearby probes |
+| --- | --- |
+| The coat switches color abruptly near the middle of the hall. | The coat changes gradually between the two window colors. |
+
+Watch the coat as the camera tracks past the middle and compare the highlighted dots. This model blends eight corner samples in one box using the courier’s position along three axes.
+
+`./capture --play 6` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/illumination.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#irradiance-volumes) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#irradiance-volumes) · [↑ All options](#on-this-page)
 
 <a name="item-16"></a>
 
 ## Skylight Occlusion
 
-**In short** — Checks how much sky a spot can see so a cave stays darker than a field.
+**In short** — Checks how much of the sky a spot can see, so the ground under an awning stays darker than the open courtyard.
 
-![Skylight Occlusion screenshot. Without on the left, with on the right.](../../comparisons/016.png)
+![Skylight Occlusion. A, left — The courtyard floor receives the same light throughout. B, right — The floor grows darker beneath the awning.](../../comparisons/016.png)
 
 <!-- capture 016 -->
-**Game capture** · [Replay 16](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+**Teaching model**
 
-Compare SDFGI occlusion on either side of the wall.
+| A · Uniform sky light | B · Roof blocks sky light |
+| --- | --- |
+| The courtyard floor receives the same light throughout. | The floor grows darker beneath the awning. |
+
+Compare the ground on the left with the open ground on the right. A ray sampling model estimates how much sky each strip of floor can see under a long roof.
+
+`./capture --play 16` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#skylight-occlusion) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#skylight-occlusion) · [↑ All options](#on-this-page)
 
 <a name="item-39"></a>
 
@@ -150,15 +245,21 @@ Compare SDFGI occlusion on either side of the wall.
 
 **In short** — Keeps light from slipping through solid walls, for example by rejecting light samples from the next room.
 
-![Light Leaking Prevention screenshot. Without on the left, with on the right.](../../comparisons/039.png)
+![Light Leaking Prevention. A, left — Indirect light can leak through a thin wall. B, right — Probe occlusion reduces light crossing the wall.](../../comparisons/039.png)
 
 <!-- capture 039 -->
-**Game capture** · [Replay 39](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+**Gameplay**
 
-Compare SDFGI occlusion on either side of the wall.
+| A · Probe occlusion off | B · Probe occlusion on |
+| --- | --- |
+| Indirect light can leak through a thin wall. | Probe occlusion reduces light crossing the wall. |
+
+Look along the seam where the wall meets the floor. A hidden lamp tests Godot’s SDFGI occlusion at a fixed grid size.
+
+`./capture --play 39` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#light-leaking-prevention) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#light-leaking-prevention) · [↑ All options](#on-this-page)
 
 ## Further reading
 

@@ -6,6 +6,12 @@
 
 ## On this page
 
+**Try first** · [Spawning creates too many objects](#item-335) — Object pooling
+
+**If the problem persists** · [Reduce nearby object checks](#item-339) — Spatial partitioning (grid, quadtree, octree)
+
+**Go deeper** · [Keep frequently used data together](#item-337) — Data-oriented design
+
 [Object pooling](#item-335) · [Job system / task graph](#item-336) · [Data-oriented design](#item-337) · [Entity component system (ECS)](#item-338) · [Spatial partitioning (grid, quadtree, octree)](#item-339)
 
 <a name="item-335"></a>
@@ -14,15 +20,21 @@
 
 **In short** — Reuses things like bullets and sparks instead of constantly creating them and throwing them away.
 
-![Object pooling GIF. Without on the left, with on the right.](../../comparisons/335.gif)
+[![Object pooling. A, left — Each shot creates a fresh projectile and discards it after use. B, right — Spent projectiles return to a pool for later shots.](../../comparisons/previews/335.png)](../../comparisons/335.gif)
 
 <!-- capture 335 -->
-**Game capture** · [Replay 335](../../game/README.md#play-a-comparison) · [Scene code](../../game/swarm.gd)
+**Measured in this scene** · [Watch the GIF](../../comparisons/335.gif)
 
-Watch the live counter while the same turret fires. Counts describe this scene, not a measured speedup.
+| A · Create a node for every shot | B · Reuse spent projectiles |
+| --- | --- |
+| Each shot creates a fresh projectile and discards it after use. | Spent projectiles return to a pool for later shots. |
+
+At 22 shots fired, compare the two counts of projectile nodes created. The pool keeps idle nodes in memory so they can be used again.
+
+`./capture --play 335` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/swarm.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-336"></a>
 
@@ -30,13 +42,21 @@ Watch the live counter while the same turret fires. Counts describe this scene, 
 
 **In short** — Breaks work into jobs that can run on different processor cores when they don’t depend on one another.
 
-![Job system / task graph. Without — One job after another. With — Independent work runs together.](../../comparisons/336.png)
+[![Job system / task graph. A, left — One worker tests three routes in sequence before choosing the shortest. B, right — Three workers search concurrently and the final choice waits for all of them.](../../comparisons/previews/336.png)](../../comparisons/336.gif)
 
 <!-- capture 336 -->
-*Illustration* · [Contribute footage for 336](../../game/README.md#import-matched-footage)
+**Measured in this scene** · [Watch the GIF](../../comparisons/336.gif)
+
+| A · One worker at a time | B · Three workers together |
+| --- | --- |
+| One worker tests three routes in sequence before choosing the shortest. | Three workers search concurrently and the final choice waits for all of them. |
+
+Compare the colored worker spans and the white line where the route is chosen. Each timeline scales its own measured thread intervals to fit and scheduling can vary between runs.
+
+`./capture --play 336` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/pipeline.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-337"></a>
 
@@ -44,13 +64,21 @@ Watch the live counter while the same turret fires. Counts describe this scene, 
 
 **In short** — Keeps things that are processed together close in memory so the processor spends less time waiting for data.
 
-![Data-oriented design. Without — Scattered data requires jumps. With — Related data sits together.](../../comparisons/337.png)
+[![Data-oriented design. A, left — The four pairs of position values occupy four separate rows. B, right — All four position pairs fit into the same row.](../../comparisons/previews/337.png)](../../comparisons/337.gif)
 
 <!-- capture 337 -->
-*Illustration* · [Contribute footage for 337](../../game/README.md#import-matched-footage)
+**Teaching model** · [Watch the GIF](../../comparisons/337.gif)
+
+| A · Positions in separate records | B · Positions packed together |
+| --- | --- |
+| The four pairs of position values occupy four separate rows. | All four position pairs fit into the same row. |
+
+Follow the white outline from each courier to its x and y fields. The model groups 32-bit values into aligned 64-byte lines without measuring cache misses or speed.
+
+`./capture --play 337` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/pipeline.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-338"></a>
 
@@ -58,13 +86,21 @@ Watch the live counter while the same turret fires. Counts describe this scene, 
 
 **In short** — Builds objects from pieces of data like position and health. Shared routines update everything with the relevant pieces.
 
-![Entity component system (ECS). Without — Handle each type separately. With — Move everything with a position.](../../comparisons/338.png)
+[![Entity component system (ECS). A, left — Separate courier and drone loops update Pip and Zip. B, right — One loop moves every entity with both position and velocity.](../../comparisons/previews/338.png)](../../comparisons/338.gif)
 
 <!-- capture 338 -->
-*Illustration* · [Contribute footage for 338](../../game/README.md#import-matched-footage)
+**Gameplay** · [Watch the GIF](../../comparisons/338.gif)
+
+| A · Movement loops by type | B · One movement system |
+| --- | --- |
+| Separate courier and drone loops update Pip and Zip. | One loop moves every entity with both position and velocity. |
+
+Look for the missing velocity beside Crate and watch it stay put. This small component system uses a dictionary per entity and scans for matching fields.
+
+`./capture --play 338` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/pipeline.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-339"></a>
 
@@ -72,15 +108,21 @@ Watch the live counter while the same turret fires. Counts describe this scene, 
 
 **In short** — Divides space into neighborhoods so a nearby-object search can skip most of the world.
 
-![Spatial partitioning (grid, quadtree, octree) GIF. Without on the left, with on the right.](../../comparisons/339.gif)
+[![Spatial partitioning (grid, quadtree, octree). A, left — Each projectile searches the fleet until it hits a boat or runs out of candidates. B, right — Each projectile searches its own grid cell and the eight cells around it.](../../comparisons/previews/339.png)](../../comparisons/339.gif)
 
 <!-- capture 339 -->
-**Game capture** · [Replay 339](../../game/README.md#play-a-comparison) · [Scene code](../../game/swarm.gd)
+**Measured in this scene** · [Watch the GIF](../../comparisons/339.gif)
 
-Watch the live counter while the same turret fires. Counts describe this scene, not a measured speedup.
+| A · Search the whole fleet | B · Search nine grid cells |
+| --- | --- |
+| Each projectile searches the fleet until it hits a boat or runs out of candidates. | Each projectile searches its own grid cell and the eight cells around it. |
+
+Follow the white diamond around a projectile and compare the distance tests needed for the same 16 hits. The totals count distance tests and leave out the work of rebuilding the grid.
+
+`./capture --play 339` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/swarm.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 ## Further reading
 

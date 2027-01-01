@@ -6,21 +6,35 @@
 
 ## On this page
 
+**Try first** · [Textures fill memory](#item-164) — Texture Streaming
+
+**If the problem persists** · [Prepare assets for a device](#item-330) — Asset cooking
+
+**Go deeper** · [Choose a portable texture container](#item-332) — KTX2 and Basis Universal
+
 [Virtual Texturing](#item-161) · [Runtime Virtual Texturing](#item-162) · [Texture Streaming](#item-164) · [Texture compression (BCn, ASTC, ETC2)](#item-263) · [Asset cooking](#item-330) · [glTF / GLB](#item-331) · [KTX2 and Basis Universal](#item-332) · [Mesh compression and quantization](#item-333) · [Vertex cache optimization](#item-334)
 
 <a name="item-161"></a>
 
 ## Virtual Texturing
 
-**In short** — Cuts huge textures into pages and keeps the visible pieces at the detail they need.
+**In short** — Divides a large texture into small sections called pages so the game can load just the detail needed for the current view.
 
-![Virtual Texturing. Without — All image data kept ready. With — Only lit pages kept ready.](../../comparisons/161.png)
+[![Virtual Texturing. A, left — Every page of the cliff texture stays in the set. B, right — Only pages touched by the camera remain in the set.](../../comparisons/previews/161.png)](../../comparisons/161.gif)
 
 <!-- capture 161 -->
-*Illustration* · [Contribute footage for 161](../../game/README.md#import-matched-footage)
+**Teaching model** · [Watch the GIF](../../comparisons/161.gif)
+
+| A · Keep the entire cliff | B · Keep visible pages |
+| --- | --- |
+| Every page of the cliff texture stays in the set. | Only pages touched by the camera remain in the set. |
+
+Follow the white rectangle and check the page count while the cliff scrolls. The page count excludes the source image and the overview used for comparison.
+
+`./capture --play 161` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/streaming.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#virtual-texturing) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#virtual-texturing) · [↑ All options](#on-this-page)
 
 <a name="item-162"></a>
 
@@ -28,13 +42,21 @@
 
 **In short** — Saves details drawn by the game into reusable texture pages, helping roads and rocks blend into terrain.
 
-![Runtime Virtual Texturing. Without — Rock ends at a hard line. With — Share ground detail across edges.](../../comparisons/162.png)
+[![Runtime Virtual Texturing. A, left — Dirt and stone end sharply at the grass. B, right — Cached pages carry grit and stone colors across the joins.](../../comparisons/previews/162.png)](../../comparisons/162.gif)
 
 <!-- capture 162 -->
-*Illustration* · [Contribute footage for 162](../../game/README.md#import-matched-footage)
+**Teaching model** · [Watch the GIF](../../comparisons/162.gif)
+
+| A · Draw a hard road edge | B · Cache road and rock details |
+| --- | --- |
+| Dirt and stone end sharply at the grass. | Cached pages carry grit and stone colors across the joins. |
+
+Compare the road shoulders and watch pages fill inside the white rectangle. This model caches tiles of a procedural composite and leaves out engine-specific page scheduling.
+
+`./capture --play 162` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/streaming.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#runtime-virtual-texturing) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#runtime-virtual-texturing) · [↑ All options](#on-this-page)
 
 <a name="item-164"></a>
 
@@ -42,13 +64,21 @@
 
 **In short** — Brings in sharper or softer versions of textures as needed to stay within graphics memory limits.
 
-![Texture Streaming. Without — All pictures stay full size. With — Spend detail where it matters.](../../comparisons/164.png)
+[![Texture Streaming. A, left — Each sign keeps its sharpest picture. B, right — The closest sign gets a larger copy while the others soften.](../../comparisons/previews/164.png)](../../comparisons/164.gif)
 
 <!-- capture 164 -->
-*Illustration* · [Contribute footage for 164](../../game/README.md#import-matched-footage)
+**Teaching model** · [Watch the GIF](../../comparisons/164.gif)
+
+| A · Highest resolution everywhere | B · Select texture by distance |
+| --- | --- |
+| Each sign keeps its sharpest picture. | The closest sign gets a larger copy while the others soften. |
+
+Follow the yellow player marker and compare the pixel sizes under each sign. The byte total covers the active RGB copies only and the signs stay fixed in size for comparison.
+
+`./capture --play 164` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/streaming.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#texture-streaming) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#texture-streaming) · [↑ All options](#on-this-page)
 
 <a name="item-263"></a>
 
@@ -56,27 +86,43 @@
 
 **In short** — Stores picture blocks in compact formats the graphics chip can read directly, trading some detail for memory.
 
-![Texture compression (BCn, ASTC, ETC2). Without — Full texture in memory. With — Compact blocks in memory.](../../comparisons/263.png)
+![Texture compression (BCn, ASTC, ETC2). A, left — The sky uses three bytes per pixel. B, right — BC1 shares colors within blocks and reduces the payload.](../../comparisons/263.png)
 
 <!-- capture 263 -->
-*Illustration* · [Contribute footage for 263](../../game/README.md#import-matched-footage)
+**Teaching model**
+
+| A · Uncompressed RGB8 | B · BC1 texture blocks |
+| --- | --- |
+| The sky uses three bytes per pixel. | BC1 shares colors within blocks and reduces the payload. |
+
+Compare the enlarged sky near the sun and the bytes below the full image. The count measures the actual single-level texture payload and excludes driver allocation overhead.
+
+`./capture --play 263` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/streaming.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-330"></a>
 
 ## Asset cooking
 
-**In short** — Converts art, sound and models into formats the target device can load quickly before the game ships.
+**In short** — Prepares art, sound and models for the target device when the game is built, saving conversion work when it loads.
 
-![Asset cooking. Without — Convert at launch. With — Convert before shipping.](../../comparisons/330.png)
+![Asset cooking. A, left — Loading the gem requires parsing its text records. B, right — The prepared gem loads positions and indices from binary arrays.](../../comparisons/330.png)
 
 <!-- capture 330 -->
-*Illustration* · [Contribute footage for 330](../../game/README.md#import-matched-footage)
+**Teaching model**
+
+| A · Read source at first use | B · Prepare arrays at build time |
+| --- | --- |
+| Loading the gem requires parsing its text records. | The prepared gem loads positions and indices from binary arrays. |
+
+Compare when the OBJ records are parsed and check that the six faces match. The example counts records and input bytes for one mesh without estimating load times.
+
+`./capture --play 330` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/streaming.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-331"></a>
 
@@ -84,41 +130,65 @@
 
 **In short** — A common way to bring models, materials and animation into a game. GLB packs the data into a binary file.
 
-![glTF / GLB. Without — Several custom files. With — A shared format for a model.](../../comparisons/331.png)
+[![glTF / GLB. A, left — The scene binds the sign mesh, picture and motion separately. B, right — The GLB provides the same sign and animation together.](../../comparisons/previews/331.png)](../../comparisons/331.gif)
 
 <!-- capture 331 -->
-*Illustration* · [Contribute footage for 331](../../game/README.md#import-matched-footage)
+**Teaching model** · [Watch the GIF](../../comparisons/331.gif)
+
+| A · Bind separate resources | B · Import one GLB |
+| --- | --- |
+| The scene binds the sign mesh, picture and motion separately. | The GLB provides the same sign and animation together. |
+
+Compare the moving sign and inspect the Post and Sign hierarchy. Godot imports a generated glTF 2.0 binary with embedded PNG and motion data while a small player samples its translation track.
+
+`./capture --play 331` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/streaming.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-332"></a>
 
 ## KTX2 and Basis Universal
 
-**In short** — Package textures so one download can be converted into different graphics chips’ preferred formats.
+**In short** — A KTX2 file can store a texture compressed with Basis Universal. The same download can then be converted to the format each graphics chip needs.
 
-![KTX2 and Basis Universal. Without — Separate downloads to prepare. With — One package adapts on load.](../../comparisons/332.png)
+![KTX2 and Basis Universal. A, left — The two native block streams have separate payloads. B, right — One KTX2 input supplies both target formats.](../../comparisons/332.png)
 
 <!-- capture 332 -->
-*Illustration* · [Contribute footage for 332](../../game/README.md#import-matched-footage)
+**Teaching model**
+
+| A · Two native texture payloads | B · One Basis texture in KTX2 |
+| --- | --- |
+| The two native block streams have separate payloads. | One KTX2 input supplies both target formats. |
+
+Compare the total input bytes with the BC1 and ETC2 output sizes. Godot decodes the Basis Universal payload before re-encoding the target blocks in software so this example measures sizes only.
+
+`./capture --play 332` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/streaming.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-333"></a>
 
 ## Mesh compression and quantization
 
-**In short** — Store model data in fewer bits to shrink downloads and memory use, sometimes sacrificing tiny amounts of precision.
+**In short** — Mesh compression shrinks the data that describes a model. One method, quantization, rounds the positions of points and can leave gaps along a seam.
 
-![Mesh compression and quantization. Without — Keep full precision. With — Use fewer bits per point.](../../comparisons/333.png)
+![Mesh compression and quantization. A, left — The original coordinates preserve a thin seam. B, right — Rounding coordinates to bytes widens the seam.](../../comparisons/333.png)
 
 <!-- capture 333 -->
-*Illustration* · [Contribute footage for 333](../../game/README.md#import-matched-footage)
+**Teaching model**
+
+| A · 32-bit positions | B · 8-bit positions |
+| --- | --- |
+| The original coordinates preserve a thin seam. | Rounding coordinates to bytes widens the seam. |
+
+Compare the magnified gap and the largest vertex displacement. The byte count covers positions alone and error is measured in the mesh’s local units.
+
+`./capture --play 333` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/streaming.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-334"></a>
 
@@ -126,13 +196,21 @@
 
 **In short** — Orders triangles so the graphics chip can reuse corner calculations it just did.
 
-![Vertex cache optimization. Without — Calculate shared corner again. With — Reuse the previous result.](../../comparisons/334.png)
+[![Vertex cache optimization. A, left — The order pushes useful corners out of the cache. B, right — Nearby triangles can reuse recent corners.](../../comparisons/previews/334.png)](../../comparisons/334.gif)
 
 <!-- capture 334 -->
-*Illustration* · [Contribute footage for 334](../../game/README.md#import-matched-footage)
+**Teaching model** · [Watch the GIF](../../comparisons/334.gif)
+
+| A · Jump between triangles | B · Visit adjacent triangles |
+| --- | --- |
+| The order pushes useful corners out of the cache. | Nearby triangles can reuse recent corners. |
+
+Follow the numbered faces and check the lettered cache after each step. The counter models vertex shader runs with a three-entry least-recently-used cache.
+
+`./capture --play 334` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/streaming.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 ## Further reading
 

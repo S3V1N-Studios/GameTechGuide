@@ -1,87 +1,98 @@
 extends "res://base.gd"
-## Reach the moving brass ring. The shoulder and elbow share a two-link solver.
-var rig
-var fist
-var target
-var lids = []
-var cloth = []
-var previous = []
-var strips = []
-var arm_a = .395
-var arm_b = .37
-var animation
-var eye_glint = []
+## Orthographic workbench. The courier faces +X and all contact solves use XY.
+const Drawing = preload("res://rig_drawing.gd")
+const Ribbon = preload("res://rig_ribbon.gd")
+const UPPER = .395
+const FORE = .37
+const SHOULDER = Vector3(0, 1.03, .33)
+const FIRST = Vector2(-1.34, .75)
+const LAST = Vector2(.18, 1.17)
+const STEP = .23
+const HIP = .84
+const BOOT = .125
+var rig: Skeleton3D
+var target: Node3D
+var animation: Animation
+var overlay
 var stick = Vector2.ZERO
-var base_offset = Vector3(0, 1.03, .33)
-const CLOTH = [492, 493, 494]
-const FACE = [495, 497]
+var angles = FIRST
+var drag = Vector2.ZERO
+var lower_step
+var ribbon
+var eyes = []
+var iris
+var soles = []
 
 
 func build(n, side, vp):
 	super.build(n, side, vp)
-	box(Vector3(0, -.16, 0), Vector3(11, .32, 7), "a16239")
-	for i in range(-10, 11):
-		box(Vector3(i * .47, -.002, 0), Vector3(.011, .01, 7), "633c30")
-		if i % 3 == 0:
-			pipe(Vector3(i * .47, .78, -1.74), .075, .1, 1.56, "603946")
-			ball(Vector3(i * .47, 1.57, -1.74), .096, "cc8b37")
-		pipe(Vector3(i * .75, -.3, -7), .0, 2.2, 4.9 + sin(i * 2.) * 2.5, "498780")
-	for h in [.62, 1.22]:
-		beam(Vector3(-5, h, -1.74), Vector3(5, h, -1.74), .056, "613d32")
-	crate(Vector3(-2.14, 0, -.5), .92)
-	crate(Vector3(2.03, 0, -.8), 1.31)
-	lantern(Vector3(.7, 1.5, .54), "ffd67d", 1.4, 3.6)
+	cam.projection = Camera3D.PROJECTION_ORTHOGONAL
+	env.background_mode = Environment.BG_COLOR
+	env.background_color = Color("122539")
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color("daecff")
+	env.ambient_light_energy = .64
+	sun.rotation_degrees = Vector3(-36, 38, 0)
+	sun.shadow_enabled = false
+	if id == 497:
+		iris = ShaderMaterial.new()
+		iris.shader = preload("res://shaders/rig_eye.gdshader")
+		var frame = ColorRect.new()
+		frame.size = Vector2(576, 324)
+		frame.material = iris
+		add_child(frame)
+		return
+	if id in [359, 477, 478, 493, 494]:
+		overlay = Drawing.new()
+		add_child(overlay)
+		if id in [493, 494]:
+			return
+	# Dark slatted wall behind the reach keeps the silhouette and ring legible.
+	for i in range(-6, 7):
+		box(Vector3(i * .54, 1., -1.), Vector3(.527, 4., .1), "142d43" if i % 2 else "173248")
+	for h in [.24, 1.82]:
+		box(Vector3(0, h, -.91), Vector3(6, .051, .04), "0e233a")
+		for i in range(-5, 6):
+			ball(Vector3(i * .54, h, -.88), .013, "496275")
 	courier(Vector3.ZERO)
-	if id in FACE:
-		actor.rotation.y = -PI / 2
-		for s in [-1, 1]:
-			var p = Vector3(.436, 1.421, s * .123)
-			lids.append(ball(p, .071, "182e3c", actor))
-			lids.back().scale = Vector3(.41, .1, 1.)
-			var glint = ball(p + Vector3(.021, .022, -.015), .022, material("fffeeb", .19, 0., 2.), actor)
-			glint.visible = active([497])
-			eye_glint.append(glint)
-	if id in CLOTH:
-		scarf.visible = id != 492
-		var hair = id != 492
-		for row in 7 if hair else 3:
-			var chain = []
-			for k in 10:
-				var root = (
-					Vector3(-.255, 1.52 + (row % 3) * .026, (row - 3) * .07)
-					if hair
-					else Vector3(-.28, 1.23 - .059 * row, .05)
-				)
-				chain.append(root + Vector3(-.098 * k, 0, 0))
-			cloth.append(chain)
-			previous.append(chain.duplicate())
-			var line = []
-			for k in 9:
-				line.append(
-					beam(
-						chain[k],
-						chain[k + 1],
-						.019 if hair else .041,
-						("713921" if row % 2 else "ac5d35") if hair else "20bfb5",
-						actor
-					)
-				)
-			strips.append(line)
-		return
-	if id in [481]:
-		box(Vector3(.52, .09, 0), Vector3(1.03, .18, 2.), "ffc35c")
-		legs[0].position.x = .25
-		legs[1].position.x = -.19
-		actor.position.y = .18
-		return
-	if id in FACE:
-		return
+	match id:
+		481:
+			build_steps()
+		492:
+			frame_camera(-.69, 1.03, 1.63)
+			scarf.visible = false
+			sun.light_energy = .95
+			env.ambient_light_energy = .42
+			lantern(Vector3(-1.62, 1.86, .42), "cefff6", .52, 2.2)
+			ribbon = Ribbon.new()
+			actor.add_child(ribbon)
+			ribbon.setup()
+		495:
+			frame_camera(0., 1.395, .67)
+			for part in actor.get_children():
+				if part is MeshInstance3D and part.mesh is SphereMesh and is_equal_approx(part.mesh.radius, .057):
+					var lid = ShaderMaterial.new()
+					lid.shader = preload("res://shaders/rig_blink.gdshader")
+					part.material_override = lid
+					part.scale = Vector3(1., 1.16, 1.16)
+					eyes.append(lid)
+		_:
+			build_arm()
+
+
+func frame_camera(x, y, height):
+	cam.size = height
+	aim(Vector3(x, y, 3.), Vector3(x, y, 0.))
+
+
+func build_arm():
+	frame_camera(.13, 1.03 if id != 359 else .88, 1.78 if id != 359 else 2.0)
 	arms[1].visible = false
 	rig = Skeleton3D.new()
 	actor.add_child(rig)
 	for bone in 2:
 		rig.add_bone("shoulder" if bone == 0 else "elbow")
-		var rest = base_offset if bone == 0 else Vector3(arm_a, 0, 0)
+		var rest = SHOULDER if bone == 0 else Vector3(UPPER, 0, 0)
 		if bone:
 			rig.set_bone_parent(1, 0)
 		rig.set_bone_rest(bone, Transform3D(Basis.IDENTITY, rest))
@@ -89,93 +100,165 @@ func build(n, side, vp):
 		var part = BoneAttachment3D.new()
 		rig.add_child(part)
 		part.bone_idx = bone
-		var length = arm_a if bone == 0 else arm_b
-		beam(
-			Vector3.ZERO,
-			Vector3(length, 0, 0),
-			.109 if bone == 0 else .09,
-			"dc4223" if bone == 0 else "e7a840",
-			part
-		)
+		var length = UPPER if bone == 0 else FORE
+		beam(Vector3.ZERO, Vector3(length, 0, 0), .109 if bone == 0 else .09,
+			"dc4223" if bone == 0 else "e7a840", part)
 		ball(Vector3.ZERO, .119, "ba3525", part)
 		if bone:
-			fist = ball(Vector3(length, 0, 0), .139, "652e28", part)
-	target = ring(Vector3(.62, 1., .36))
-	target.scale = Vector3.ONE * .61
-	animation = Animation.new()
-	animation.length = 2.
-	var track = animation.add_track(Animation.TYPE_VALUE)
-	for time in [0., .45, .74, .99, 1.44, 2.]:
-		animation.track_insert_key(track, time, sin(time * 4.7) * .78 - .05)
-	animation.track_set_interpolation_type(track, Animation.INTERPOLATION_CUBIC)
-	hud.visible = true
+			beam(Vector3(.21, 0, 0), Vector3(.255, 0, 0), .102, "fff3b4", part)
+			ball(Vector3(length, 0, 0), .139, "652e28", part)
+			ball(Vector3(length - .035, .086, .06), .065, "804537", part)
+	if id == 359:
+		animation = Animation.new()
+		animation.length = 100. / 60.
+		var track = animation.add_track(Animation.TYPE_VALUE)
+		for i in 3:
+			animation.track_insert_key(track, i * 50. / 60., [FIRST, Vector2(-.82, 1.56), LAST][i])
+		animation.track_set_interpolation_type(track, Animation.INTERPOLATION_CUBIC)
+	if id == 478:
+		hud.visible = true
+		hud.text = "Arrows move the hand" if enabled else "Left/right turn shoulder     Up/down bend elbow"
+		drag = palm(FIRST)
+	if id == 479:
+		hud.visible = true
+		target = ring(Vector3.ZERO)
+		target.scale = Vector3.ONE * .65
+		var outline = TorusMesh.new()
+		outline.inner_radius = .186
+		outline.outer_radius = .359
+		# Offset in the ring's local Y points toward the orthographic camera.
+		mesh(outline, Vector3(0, -.064, 0), "091727", target)
+		target.material_override = material("ffb83e", .4, .1, 1.1)
 
 
-func tick_cloth():
-	for j in cloth.size():
-		var pts = cloth[j]
-		var old = previous[j]
-		for i in range(1, pts.size()):
-			var current = pts[i]
-			var wind = -.008 - .012 * (sin(clock * 6. + i * .22) + 1.)
-			var acceleration = Vector3(
-				wind, -.012 + .024 * cos(clock * 4.7 + i * .24), .003 * sin(j * 2. + clock)
-			)
-			pts[i] += (pts[i] - old[i]) * .945 + acceleration
-			old[i] = current
-		for k in 6:
-			for i in range(1, pts.size()):
-				var d = pts[i] - pts[i - 1]
-				var adjust = (d.length() - .098) * d.normalized()
-				pts[i] -= adjust if i == 1 else adjust * .5
-				if i > 1:
-					pts[i - 1] += adjust * .5
-		for k in 9:
-			var node = strips[j][k]
-			node.position = (pts[k] + pts[k + 1]) * .5
-			node.quaternion = Quaternion(Vector3.UP, (pts[k + 1] - pts[k]).normalized())
+func palm(pose):
+	return Vector2.from_angle(pose.x) * UPPER + Vector2.from_angle(pose.x + pose.y) * FORE
+
+
+# A signed bend selects a knee facing forward or an elbow pointing down.
+func solve(goal: Vector2, length_a: float, length_b: float, bend: float) -> Vector2:
+	var c = (goal.length_squared() - length_a * length_a - length_b * length_b) / (2. * length_a * length_b)
+	var b = bend * acos(clamp(c, -1., 1.))
+	var a = goal.angle() - atan2(length_b * sin(b), length_a + length_b * cos(b))
+	return Vector2(a, b)
+
+
+func tick_arm(f, input, manual):
+	var progress = pingpong(f / 100., 1.)
+	match id:
+		359:
+			if manual:
+				progress = clamp(.5 + stick.x, 0., 1.)
+			if enabled:
+				angles = animation.value_track_interpolate(0, progress * animation.length)
+			overlay.progress = progress
+		477:
+			if enabled:
+				var swing = .5 - .5 * cos(clock * PI)
+				angles.x = lerp(FIRST.x, .18, clamp(.5 + stick.y, 0., 1.) if manual else swing)
+		478:
+			if manual:
+				if enabled:
+					drag += input * .011
+					drag.x = max(.09, drag.x)
+					drag = drag.limit_length(UPPER + FORE)
+					angles = solve(drag, UPPER, FORE, 1.)
+				else:
+					angles = (angles + input * .026).clamp(Vector2(-1.4, 0), Vector2(.4, 1.8))
+				overlay.elbow = input.y != 0.
+			else:
+				# Both rigs hit the same poses. A turns one joint at a time.
+				overlay.elbow = progress > .5
+				if enabled:
+					drag = palm(FIRST).lerp(palm(LAST), smoothstep(0., 1., progress))
+					angles = solve(drag, UPPER, FORE, 1.)
+				else:
+					angles.x = lerp(FIRST.x, LAST.x, smoothstep(.0, .5, progress))
+					angles.y = lerp(FIRST.y, LAST.y, smoothstep(.5, 1., progress))
+		479:
+			var goal = Vector2(.56 + .055 * cos(clock * 3.), .08 + .35 * sin(clock * 4.1))
+			if manual:
+				goal = (Vector2(.55, .06) + stick).limit_length(UPPER + FORE)
+			target.position = SHOULDER + Vector3(goal.x, goal.y, .23)
+			if enabled:
+				angles = solve(goal, UPPER, FORE, 1.)
+			hud.text = "RING REACHED" if palm(angles).distance_to(goal) < .119 else "REACH THE RING"
+	rig.set_bone_pose_rotation(0, Quaternion(Vector3.BACK, angles.x))
+	rig.set_bone_pose_rotation(1, Quaternion(Vector3.BACK, angles.y))
+	if overlay:
+		var upper = rig.get_bone_global_pose(0)
+		var fore = rig.get_bone_global_pose(1)
+		overlay.pose = [cam.unproject_position(upper.origin), cam.unproject_position(fore.origin),
+			cam.unproject_position(fore * Vector3(FORE, 0, 0))]
+		overlay.queue_redraw()
+
+
+func build_steps():
+	frame_camera(0., .436, 1.18)
+	actor.position.y = HIP - .56
+	for i in 2:
+		legs[i].visible = false
+		arms[i].visible = false
+		var hip = joint(Vector3(.14 if i == 0 else -.14, HIP, -.06 if i == 0 else .06))
+		legs[i] = hip
+		var knee = joint(Vector3(.40, 0, 0), hip)
+		var foot = joint(Vector3(.39, 0, 0), knee)
+		soles.append(foot)
+		beam(Vector3.ZERO, knee.position, .104, "315375", hip)
+		beam(Vector3.ZERO, foot.position, .091, "234367", knee)
+		ball(Vector3.ZERO, .108, "23354b", knee)
+		ball(Vector3(0, 0, .067), .071, "dc8c2c", knee)
+		ball(Vector3(0, 0, .108), .035, "ffe391", knee)
+		box(Vector3(.048, -.024, 0), Vector3(.34, .148, .221), "894328", foot)
+		box(Vector3(0, .043, 0), Vector3(.22, .144, .219), "5c3228", foot)
+		box(Vector3(0, .09, 0), Vector3(.25, .044, .24), "e69f54", foot)
+		box(Vector3(.048, -.105, 0), Vector3(.352, .04, .236), "ffda83", foot)
+		var stage = joint(Vector3(.62 if i == 0 else -.62, STEP, 0))
+		if i == 1:
+			lower_step = stage
+		box(Vector3(0, -.26, 0), Vector3(1.235, .52, .56), "355879", stage)
+		box(Vector3(0, -.02, 0), Vector3(1.235, .04, .59), "35c6b4", stage)
+		for k in range(-4, 5):
+			var stripe = box(Vector3(k * .13, -.112, .29), Vector3(.064, .094, .01), "213a52", stage)
+			stripe.rotation.z = -.36
+
+
+func tick_steps(manual):
+	lower_step.position.y = .098 + (.18 * stick.y if manual else .09 * cos(clock * PI))
+	for i in 2:
+		var hip = legs[i]
+		var knee = hip.get_child(0)
+		var ground = lower_step.position.y if i == 1 and enabled else STEP
+		var ankle = Vector2(.315 if i == 0 else -.405, ground + BOOT)
+		var pose = solve(ankle - Vector2(hip.position.x, HIP), .40, .39, -1.)
+		hip.rotation.z = pose.x
+		knee.rotation.z = pose.y
+		soles[i].rotation.z = -pose.x - pose.y
 
 
 func tick(f, keys, manual):
 	clock = f / 60.
+	var input = Vector2.ZERO
 	if manual:
-		stick = (stick + Vector2(keys.x, -keys.z) * .026).limit_length(.44)
-	aim(Vector3(.22, 1.27, 2.81), Vector3(.0, 1.02, 0))
-	if id in [495, 497]:
-		aim(Vector3(.14, 1.45, 1.42), Vector3(0, 1.42, 0))
-		actor.rotation.y = -PI / 2 + sin(clock * 3.) * .25 + stick.x
-		for lid in lids:
-			lid.visible = active([495])
-			lid.scale.y = clamp(1. - abs(f % 52 - 26) * .19, .001, 1.25)
-		return
-	if id == 481:
-		if enabled:
-			legs[1].scale.y = 1. + .18 / .56
-		return
-	if id in CLOTH:
-		if enabled:
-			tick_cloth()
-		actor.rotation.y = .38 * sin(clock * 2.) + stick.x
-		return
-	var goal = Vector2(.56 + .094 * cos(clock * 3.), .13 + .335 * sin(clock * 4.1))
-	if manual:
-		goal = Vector2(.55, 0) + stick
-	target.position = base_offset + Vector3(goal.x, goal.y, 0)
-	var a = -1.14
-	var b = .55
-	if active([359, 477]):
-		a = animation.value_track_interpolate(0, fmod(clock, 2.))
-		b = .42 + sin(clock * 12.) * .35
-	if active([478, 479, 480]):
-		if id == 480:
-			actor.position.y = min(0., goal.y * .6)
-			actor.position.x = goal.x * .16
-			goal -= Vector2(actor.position.x, actor.position.y)
-		b = acos(
-			clamp((goal.length_squared() - arm_a * arm_a - arm_b * arm_b) / (2. * arm_a * arm_b), -1., 1.)
-		)
-		a = goal.angle() - atan2(arm_b * sin(b), arm_a + arm_b * cos(b))
-	rig.set_bone_pose_rotation(0, Quaternion(Vector3.BACK, a))
-	rig.set_bone_pose_rotation(1, Quaternion(Vector3.BACK, b))
-	var palm = Vector2(arm_a * cos(a) + arm_b * cos(a + b), arm_a * sin(a) + arm_b * sin(a + b))
-	hud.text = "RING REACHED" if palm.distance_to(goal) < .119 else "REACH THE RING"
+		input = Vector2(keys.x, -keys.z)
+		stick = (stick + input * .016).limit_length(.5)
+	match id:
+		481:
+			tick_steps(manual)
+		492:
+			if enabled and f > 0:
+				ribbon.step(f, input)
+		493, 494:
+			if overlay.bend != stick.x:
+				overlay.bend = stick.x
+				overlay.queue_redraw()
+		495:
+			actor.rotation.y = -PI / 2 + (.53 * stick.x if manual else sin(clock * 2.85) * .24)
+			var blink = max(1. - smoothstep(3., 17., abs(f - 45.)), 1. - smoothstep(1., 11., abs(f - 105.)))
+			for eye in eyes:
+				eye.set_shader_parameter("closed", blink if enabled else 0.)
+		497:
+			iris.set_shader_parameter("lamp", stick.x * 2. if manual else -cos(clock * PI * .9))
+			iris.set_shader_parameter("shine", enabled)
+		_:
+			tick_arm(f, input, manual)

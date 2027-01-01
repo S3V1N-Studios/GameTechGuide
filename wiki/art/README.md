@@ -4,24 +4,30 @@
 
 Sprites look blurry, silhouettes disappear or impacts feel weak. Pick the closest match below.
 
-| I want to… | Examples | Options |
-| --- | --- | --- |
-| [Keep pixel art crisp and build 2D levels](pixel.md) | Sprites, Tilemaps, Autotiling / terrain sets | 10 |
-| [Choose a look for your game](style.md) | Stylized PBR (Painterly Realism), Cel Shading / Toon Shading, Low-Poly / Retro PS1 Aesthetic | 8 |
-| [Improve the outlines of 3D models](shape.md) | Mesh Simplification, Bevel / Chamfer Edges, Weighted Normals | 5 |
-| [Make sparks, smoke and trails](effects.md) | Particle Systems, GPU Particles, Niagara-style VFX | 10 |
-| [Make hits feel powerful](impact.md) | Hit Stop, Impact Effects, Juice | 9 |
+| I want to… | Try first | Format | Options |
+| --- | --- | --- | --- |
+| [Keep pixel art crisp and build 2D levels](pixel.md) | [Pixel art turns fuzzy](pixel.md#item-305) | Model | 10 |
+| [Choose a look for your game](style.md) | [Turn smooth shading into bands](style.md#item-469) | Motion | 8 |
+| [Improve the outlines of 3D models](shape.md) | [A distant object loses its shape](shape.md#item-153) | Still | 5 |
+| [Make sparks, smoke and trails](effects.md) | [Add a burst of particles](effects.md#item-501) | Motion | 10 |
+| [Make hits feel powerful](impact.md) | [A hit feels weak](impact.md#item-516) | Motion | 9 |
 
-## One change to look for
+## What gives the tower a comic-book look?
 
-[Cel Shading / Toon Shading](../../wiki/art/style.md#item-469) — Turns gradual shading into a few crisp strips of light and shade for a cartoon look.
+[Comic Ink & Crosshatching](../../wiki/art/style.md#item-475) — Uses outlines and crossing pen strokes to show shapes and shadows like a comic artist.
 
-![Cel Shading / Toon Shading screenshot. Without on the left, with on the right.](../../comparisons/469.png)
+![Comic Ink & Crosshatching. A, left — The wall keeps its painted surface. B, right — Ink lines outline edges and crossing strokes deepen shadows.](../../comparisons/475.png)
 
-<!-- capture 469 -->
-**Game capture** · [Replay 469](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+<!-- capture 475 -->
+**Gameplay**
 
-Switch the sphere to Godot’s toon diffuse and specular response.
+| A · Colored harbor | B · Ink and crosshatching |
+| --- | --- |
+| The wall keeps its painted surface. | Ink lines outline edges and crossing strokes deepen shadows. |
+
+Check the wall crop for individual strokes and the tower for simplified colors. The shader reduces colors to an ink palette and adds diagonal strokes according to brightness.
+
+`./capture --play 475` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/lens.gd)
 <!-- /capture -->
 
 ## All options
@@ -44,6 +50,6 @@ Switch the sphere to Godot’s toon diffuse and specular response.
 
 **[Make hits feel powerful](impact.md)**
 
-[Hit Stop](impact.md#item-516) · [Impact Effects](impact.md#item-514) · [Juice](impact.md#item-523) · [Haptics / Rumble](impact.md#item-524) · [Squash & Stretch](impact.md#item-527) · [Anime Sakuga & Impact Frames](impact.md#item-471) · [Stepped Animation (On 2s & Halftone)](impact.md#item-470) · [Anticipation](impact.md#item-528) · [Follow-Through](impact.md#item-529)
+[Hit Stop](impact.md#item-516) · [Impact Effects](impact.md#item-514) · [Juice](impact.md#item-523) · [Haptics / Rumble](impact.md#item-524) · [Squash & Stretch](impact.md#item-527) · [Impact Frames](impact.md#item-471) · [Stepped Animation (On Twos)](impact.md#item-470) · [Anticipation](impact.md#item-528) · [Follow-Through](impact.md#item-529)
 
 [Home](../../README.md) · [A–Z](../../INDEX.md) · [How to read the pictures](../../READING.md)

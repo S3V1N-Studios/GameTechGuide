@@ -6,6 +6,12 @@
 
 ## On this page
 
+**Try first** · [A character blends into the background](#item-31) — Rim Light
+
+**If the problem persists** · [A face needs more shape](#item-30) — Three-Point Lighting
+
+**Go deeper** · [Match a real fixture](#item-25) — IES Light Profiles
+
 [Practical Lights](#item-28) · [Motivated Lighting](#item-29) · [Three-Point Lighting](#item-30) · [Rim Light](#item-31) · [Bounce Card / Fill Light](#item-32) · [Emissive Lighting](#item-27) · [Light Functions / Gobos / Cookies](#item-26) · [IES Light Profiles](#item-25) · [Light linking / lighting channels](#item-283)
 
 <a name="item-28"></a>
@@ -14,47 +20,70 @@
 
 **In short** — Put visible light sources in the scene, like a desk lamp beside a book.
 
-![Practical Lights screenshot. Without on the left, with on the right.](../../comparisons/028.png)
+![Practical Lights. A, left — A pool of light falls on an open book. B, right — A desk lamp shows where that light comes from.](../../comparisons/028.png)
 
 <!-- capture 028 -->
-**Game capture** · [Replay 28](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+**Gameplay**
 
-Add visible fixtures at the two light sources.
+| A · Hidden source | B · Visible desk lamp |
+| --- | --- |
+| A pool of light falls on an open book. | A desk lamp shows where that light comes from. |
+
+Compare the pages beneath the bulb and check that the pool stays in place. Only the fixture meshes change and the lamp casts no direct shadows.
+
+`./capture --play 28` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
 <!-- /capture -->
 
-Compare [Motivated Lighting](../../wiki/lighting/direction.md#item-29) · [Three-Point Lighting](../../wiki/lighting/direction.md#item-30) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#practical-lights) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+**Related choices**
+
+- [Motivated Lighting](../../wiki/lighting/direction.md#item-29) — Makes added light appear to come from something in the scene, like a desk lamp lighting the nearer cheek.
+- [Three-Point Lighting](../../wiki/lighting/direction.md#item-30) — Uses a main light to show shape, a softer light to fill shadows and a light from behind to outline the subject.
+
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#practical-lights) · [↑ All options](#on-this-page)
 
 <a name="item-29"></a>
 
 ## Motivated Lighting
 
-**In short** — Give added light a believable source, like a blue glow that appears to come from a TV.
+**In short** — Makes added light appear to come from something in the scene, like a desk lamp lighting the nearer cheek.
 
-![Motivated Lighting screenshot. Without on the left, with on the right.](../../comparisons/029.png)
+[![Motivated Lighting. A, left — The courier’s bright cheek faces away from the desk lamp. B, right — The bright cheek faces the visible lamp.](../../comparisons/previews/029.png)](../../comparisons/029.gif)
 
 <!-- capture 029 -->
-**Game capture** · [Replay 29](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/029.gif)
 
-Move the key light to line up with the lamp.
+| A · Key opposite the lamp | B · Key at the lamp |
+| --- | --- |
+| The courier’s bright cheek faces away from the desk lamp. | The bright cheek faces the visible lamp. |
+
+Follow the warm edge of the helmet through the turn. Both views move the courier through the same turn under one fixed light.
+
+`./capture --play 29` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#motivated-lighting) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#motivated-lighting) · [↑ All options](#on-this-page)
 
 <a name="item-30"></a>
 
 ## Three-Point Lighting
 
-**In short** — Uses a main light for shape, a softer fill for shadows and a backlight for separation.
+**In short** — Uses a main light to show shape, a softer light to fill shadows and a light from behind to outline the subject.
 
-![Three-Point Lighting screenshot. Without on the left, with on the right.](../../comparisons/030.png)
+[![Three-Point Lighting. A, left — One light shapes the left side of the face. B, right — Fill reveals the mask and a rim outlines the helmet.](../../comparisons/previews/030.png)](../../comparisons/030.gif)
 
 <!-- capture 030 -->
-**Game capture** · [Replay 30](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/030.gif)
 
-Look at the coat as the extra light reaches it.
+| A · Key alone | B · Key, then fill, then rim |
+| --- | --- |
+| One light shapes the left side of the face. | Fill reveals the mask and a rim outlines the helmet. |
+
+Watch for the second eye first and the bright edge above the shoulder next. The fill and rim each target the courier’s lighting layer.
+
+`./capture --play 30` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#three-point-lighting) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#three-point-lighting) · [↑ All options](#on-this-page)
 
 <a name="item-31"></a>
 
@@ -62,15 +91,21 @@ Look at the coat as the extra light reaches it.
 
 **In short** — Draws a bright edge along a character so they stand out against the background.
 
-![Rim Light screenshot. Without on the left, with on the right.](../../comparisons/031.png)
+![Rim Light. A, left — The dark coat blends into the wall. B, right — A thin light traces the helmet and shoulder.](../../comparisons/031.png)
 
 <!-- capture 031 -->
-**Game capture** · [Replay 31](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+**Gameplay**
 
-Look at the coat as the extra light reaches it.
+| A · No rim light | B · Rim light |
+| --- | --- |
+| The dark coat blends into the wall. | A thin light traces the helmet and shoulder. |
+
+Follow the courier’s right outline against the wall. A lighting mask keeps the rim light off the background.
+
+`./capture --play 31` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#rim-light) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#rim-light) · [↑ All options](#on-this-page)
 
 <a name="item-32"></a>
 
@@ -78,31 +113,43 @@ Look at the coat as the extra light reaches it.
 
 **In short** — Brightens the dark side of a subject with a reflector or an extra light.
 
-![Bounce Card / Fill Light screenshot. Without on the left, with on the right.](../../comparisons/032.png)
+![Bounce Card / Fill Light. A, left — Only a sliver of the right eye catches the key light. B, right — A broad fill lights the eye and the mask around it.](../../comparisons/032.png)
 
 <!-- capture 032 -->
-**Game capture** · [Replay 32](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+**Gameplay**
 
-Look at the coat as the extra light reaches it.
+| A · Key alone | B · Soft fill |
+| --- | --- |
+| Only a sliver of the right eye catches the key light. | A broad fill lights the eye and the mask around it. |
+
+Compare the eye on the right and the curve of the mask below it. The weaker fill leaves some shadow on the face.
+
+`./capture --play 32` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#bounce-card-fill-light) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#bounce-card-fill-light) · [↑ All options](#on-this-page)
 
 <a name="item-27"></a>
 
 ## Emissive Lighting
 
-**In short** — Lets a glowing surface, like a neon sign, light nearby objects when the renderer supports it.
+**In short** — Lets a glowing surface cast light onto nearby objects. A red panel can light the floor and tint a white ball.
 
-![Emissive Lighting screenshot. Without on the left, with on the right.](../../comparisons/027.png)
+![Emissive Lighting. A, left — The red panel looks bright by itself. B, right — The panel casts a red glow onto the floor and ball.](../../comparisons/027.png)
 
 <!-- capture 027 -->
-**Game capture** · [Replay 27](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+**Gameplay**
 
-SDFGI lets the glowing wall light its surroundings.
+| A · Glowing panel | B · Glow lights nearby objects |
+| --- | --- |
+| The red panel looks bright by itself. | The panel casts a red glow onto the floor and ball. |
+
+Compare the floor between the panel and the ball. Both panels emit equally and only the second scene computes the spill with SDFGI.
+
+`./capture --play 27` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#emissive-lighting) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#emissive-lighting) · [↑ All options](#on-this-page)
 
 <a name="item-26"></a>
 
@@ -110,15 +157,21 @@ SDFGI lets the glowing wall light its surroundings.
 
 **In short** — Put a stencil in front of a light to project patterns like moving leaves or window blinds.
 
-![Light Functions / Gobos / Cookies screenshot. Without on the left, with on the right.](../../comparisons/026.png)
+[![Light Functions / Gobos / Cookies. A, left — The beam sweeps across the wall in one solid patch. B, right — The projector cuts the moving beam into stripes.](../../comparisons/previews/026.png)](../../comparisons/026.gif)
 
 <!-- capture 026 -->
-**Game capture** · [Replay 26](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/026.gif)
 
-Project a window pattern from a spotlight.
+| A · Plain spotlight | B · Moving window stencil |
+| --- | --- |
+| The beam sweeps across the wall in one solid patch. | The projector cuts the moving beam into stripes. |
+
+Watch the dark slats slide across the middle of the wall. The spotlight uses a black and white projector texture.
+
+`./capture --play 26` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#light-functions-gobos-cookies) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#light-functions-gobos-cookies) · [↑ All options](#on-this-page)
 
 <a name="item-25"></a>
 
@@ -126,29 +179,43 @@ Project a window pattern from a spotlight.
 
 **In short** — Reproduce a real fixture’s measured light pattern, including the shape it casts on a wall.
 
-![IES Light Profiles. Without — Unshaped lamp. With — Fixture casts a pattern.](../../comparisons/025.png)
+![IES Light Profiles. A, left — The lamp makes a round pool on a plain wall. B, right — The fixture sends light above and below a dark central band.](../../comparisons/025.png)
 
 <!-- capture 025 -->
-*Illustration* · [Contribute footage for 25](../../game/README.md#import-matched-footage)
+**Teaching model**
+
+| A · Constant intensity | B · Measured light profile |
+| --- | --- |
+| The lamp makes a round pool on a plain wall. | The fixture sends light above and below a dark central band. |
+
+Compare the two lobes of the side profile with the bright patches on the wall. The point-source model interpolates candela samples from Precision Architectural Lighting’s Delgada report LTL 10333.
+
+`./capture --play 25` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/illumination.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#ies-light-profiles) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[Fixture measurements, LTL 10333, page 3](https://pal-lighting.com/files/Delgada/DCS02_4_OP_PBW_T5HO_LTL10333_PDF.pdf#page=3) · [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#ies-light-profiles) · [↑ All options](#on-this-page)
 
 <a name="item-283"></a>
 
 ## Light linking / lighting channels
 
-**In short** — Choose which objects a lamp affects, like lighting a character’s face without brightening the wall.
+**In short** — Let a lamp light selected objects, so one courier can keep a warm highlight while the other stays in shadow.
 
-![Light linking / lighting channels screenshot. Without on the left, with on the right.](../../comparisons/283.png)
+![Light linking / lighting channels. A, left — Both couriers receive the warm key light. B, right — The right courier loses only the key light.](../../comparisons/283.png)
 
 <!-- capture 283 -->
-**Game capture** · [Replay 283](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+**Gameplay**
 
-The key light excludes the courier’s render layer on the right.
+| A · Lamp reaches both layers | B · Lamp reaches layer 1 |
+| --- | --- |
+| Both couriers receive the warm key light. | The right courier loses only the key light. |
+
+Compare the helmets marked layer 1 and layer 2. The lamp’s mask includes or excludes the second courier’s mesh layer.
+
+`./capture --play 283` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 ## Further reading
 

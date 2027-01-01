@@ -6,6 +6,12 @@
 
 ## On this page
 
+**Try first** · [The player misses an action](#item-402) — Context-sensitive prompts
+
+**If the problem persists** · [The button icon is wrong](#item-403) — Input glyph switching
+
+**Go deeper** · [Put health on the character](#item-530) — Diegetic UI (In-World HUD)
+
 [Context-sensitive prompts](#item-402) · [Input glyph switching](#item-403) · [Diegetic UI (In-World HUD)](#item-530) · [Spatial UI / World-Space Markers](#item-531) · [Photo Mode & Free Cam](#item-543)
 
 <a name="item-402"></a>
@@ -14,15 +20,21 @@
 
 **In short** — Show the action available right now and the actual button assigned to it.
 
-![Context-sensitive prompts GIF. Without on the left, with on the right.](../../comparisons/402.gif)
+[![Context-sensitive prompts. A, left — The courier can take the gem without a hint. B, right — A Space prompt appears in reach and disappears on pickup.](../../comparisons/previews/402.png)](../../comparisons/402.gif)
 
 <!-- capture 402 -->
-**Game capture** · [Replay 402](../../game/README.md#play-a-comparison) · [Scene code](../../game/pixels.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/402.gif)
 
-Watch the controls, cues or targeting during the run.
+| A · Unmarked pickup | B · Pickup hint in reach |
+| --- | --- |
+| The courier can take the gem without a hint. | A Space prompt appears in reach and disappears on pickup. |
+
+Watch the space above the gem during the pause. Both views use the same pickup distance and collect the gem on the same key press.
+
+`./capture --play 402` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/pixels.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-403"></a>
 
@@ -30,63 +42,87 @@ Watch the controls, cues or targeting during the run.
 
 **In short** — Swaps button pictures when a player switches from a keyboard to a controller.
 
-![Input glyph switching GIF. Without on the left, with on the right.](../../comparisons/403.gif)
+[![Input glyph switching. A, left — The Space key stays visible after the controller takes over. B, right — The keycap changes to a round A button.](../../comparisons/previews/403.png)](../../comparisons/403.gif)
 
 <!-- capture 403 -->
-**Game capture** · [Replay 403](../../game/README.md#play-a-comparison) · [Scene code](../../game/pixels.gd)
+**Teaching model** · [Watch the GIF](../../comparisons/403.gif)
 
-Watch the controls, cues or targeting during the run.
+| A · Fixed keyboard hint | B · Device-specific hint |
+| --- | --- |
+| The Space key stays visible after the controller takes over. | The keycap changes to a round A button. |
+
+Watch the device label change first and then compare the jump symbols. This replay simulates a device change and pauses briefly before updating the hint.
+
+`./capture --play 403` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/pixels.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-530"></a>
 
 ## Diegetic UI (In-World HUD)
 
-**In short** — Puts information on something the character can see too, like a fuel gauge on the dashboard.
+**In short** — Builds information into the game world, like lights on a backpack that show how much health remains.
 
-![Diegetic UI (In-World HUD) GIF. Without on the left, with on the right.](../../comparisons/530.gif)
+[![Diegetic UI (In-World HUD). A, left — A corner display loses one heart at the spikes. B, right — One of four lights on the turning backpack goes dark.](../../comparisons/previews/530.png)](../../comparisons/530.gif)
 
 <!-- capture 530 -->
-**Game capture** · [Replay 530](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/530.gif)
 
-Watch the character, pickup or hazard for the in-world cue.
+| A · Health in the corner | B · Health lights on the pack |
+| --- | --- |
+| A corner display loses one heart at the spikes. | One of four lights on the turning backpack goes dark. |
+
+Follow the fourth indicator through the hit and the turn. The backpack indicator follows the model and can become harder to see from another angle.
+
+`./capture --play 530` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#diegetic-ui-in-world-hud) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#diegetic-ui-in-world-hud) · [↑ All options](#on-this-page)
 
 <a name="item-531"></a>
 
 ## Spatial UI / World-Space Markers
 
-**In short** — Pin information to places in the world, like a floating arrow above a destination.
+**In short** — Keep a prompt or marker attached to a place in the world as the camera moves, like a jump prompt above a ring.
 
-![Spatial UI / World-Space Markers GIF. Without on the left, with on the right.](../../comparisons/531.gif)
+[![Spatial UI / World-Space Markers. A, left — The ring crosses the view without a locator. B, right — A jump prompt stays above the ring as the camera pans.](../../comparisons/previews/531.png)](../../comparisons/531.gif)
 
 <!-- capture 531 -->
-**Game capture** · [Replay 531](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/531.gif)
 
-Watch the character, pickup or hazard for the in-world cue.
+| A · Ring alone | B · Marker follows the ring |
+| --- | --- |
+| The ring crosses the view without a locator. | A jump prompt stays above the ring as the camera pans. |
+
+Watch the pointer follow the ring from the right edge to the left. The game projects the ring’s position into the view each frame to place the prompt.
+
+`./capture --play 531` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#spatial-ui-world-space-markers) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#spatial-ui-world-space-markers) · [↑ All options](#on-this-page)
 
 <a name="item-543"></a>
 
 ## Photo Mode & Free Cam
 
-**In short** — Lets players move the camera away from the character to compose their own shots.
+**In short** — Photo mode lets players compose a shot, often with the action paused. A free camera can move independently of the character.
 
-![Photo Mode & Free Cam GIF. Without on the left, with on the right.](../../comparisons/543.gif)
+[![Photo Mode & Free Cam. A, left — The view stays behind the airborne courier. B, right — The camera orbits the same frozen jump.](../../comparisons/previews/543.png)](../../comparisons/543.gif)
 
 <!-- capture 543 -->
-**Game capture** · [Replay 543](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/543.gif)
 
-A camera orbit moves independently of the courier.
+| A · Paused follow camera | B · Paused free camera |
+| --- | --- |
+| The view stays behind the airborne courier. | The camera orbits the same frozen jump. |
+
+Compare the unchanged stride and rings while the camera moves. In play mode use Left and Right to orbit and Up and Down to change distance.
+
+`./capture --play 543` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/lens.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#photo-mode-and-free-cam) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#photo-mode-and-free-cam) · [↑ All options](#on-this-page)
 
 ## Further reading
 

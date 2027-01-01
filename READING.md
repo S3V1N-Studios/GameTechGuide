@@ -9,27 +9,39 @@ Start with something you can see, hear or feel. If you keep missing jumps, open 
 | Just **after leaving** the ledge | Nothing happens because you’re in the air. | [Coyote time](wiki/play/input.md#item-520) accepts a late press. |
 | Just **before landing** | Nothing happens because you haven’t landed yet. | [Input buffering](wiki/play/input.md#item-521) saves an early press. |
 
-## What the pictures mean
-
-Look below each picture. **Game capture** means a still or GIF from [Beacon Run](game/README.md). **Gameplay capture** means a matched pair from another game, with a note about its source. **Illustration** marks a teaching picture. A linked replay number tells you which example to play, even while the illustration is still in place.
-
-**Without** shows a simpler baseline, an earlier state or the problem you might see. **With** shows a change. The second choice can cost more, change the look or simply be a matter of taste. Many options are alternatives.
-
-- **Scenes** show where to look. Compare the same edge, surface or character on both sides. Some differences are exaggerated for small screens.
-- **Paths and shapes** reveal things the game usually hides, such as the area a guard can see or a collision shape.
-- **Timelines** run from left to right. A dot marks an event. A row of blocks marks work or a held action. Compare when the marks line up across rows. In the frame generation example, blue squares are inserted pictures.
-- **Charts** show a pattern. For frame time, taller bars mean more time spent on a picture. For audio, a bigger wave can mean a stronger sound, while closer waves mean higher pitch.
-- **Process diagrams** follow arrows from one step to the next. Rows inside a step show choices or work that can be handled together. They simplify what the software does.
-
-![Input Buffering GIF. Without on the left, with on the right.](comparisons/521.gif)
+[![Input Buffering. A, left — The courier lands and stays on the lower deck. B, right — The stored press launches a jump as soon as the courier can jump again.](comparisons/previews/521.png)](comparisons/521.gif)
 
 <!-- capture 521 -->
-**Game capture** · [Replay 521](game/README.md#play-a-comparison) · [Scene code](game/run.gd)
+**Gameplay** · [Watch the GIF](comparisons/521.gif)
 
-The button is pressed just before landing. The right view remembers it for nine ticks.
+| A · Early tap discarded | B · Remember the tap |
+| --- | --- |
+| The courier lands and stays on the lower deck. | The stored press launches a jump as soon as the courier can jump again. |
+
+Watch for the gold tap just before touchdown and compare the final height. The buffer keeps a press for up to nine ticks and this one waits four ticks before use.
+
+`./capture --play 521` · [How to replay](game/README.md#play-a-comparison) · [Scene code](game/run.gd)
 <!-- /capture -->
 
-The diagrams are original teaching illustrations. They share scenes when several techniques aim for the same visible result. They don’t show exact vendor output, measured speedups or recorded audio. For motion, try the suggested test in your own game. For a larger picture, open the image.
+## Which problem do you have?
+
+| Question | One possibility | Another possibility |
+| --- | --- | --- |
+| When does the image break up? | [The road looks blurry while still](wiki/surfaces/coverage.md#item-259). Compare how the texture is filtered at an angle. | [Edges shimmer as you move](wiki/picture/jaggies.md#item-213). Look at how much the view changes between frames. |
+| What feels slow? | [The player responds late](wiki/speed/display.md#item-321). Follow the wait between a press and a visible action. | [The picture looks choppy](wiki/speed/measure.md#item-315). Compare the spaces between updates. |
+| Why did the guard stop? | [It cannot find a route](wiki/logic/routes.md#item-371). Check the walkable path around the obstacle. | [It forgot the player](wiki/logic/decisions.md#item-381). Check the last sighting and how long it lasts. |
+| Why is the voice hard to hear? | [Other sounds cover the words](wiki/sound/mix.md#item-581). Turn the background down while the voice is speaking. | [The listener needs the words on screen](wiki/play/access.md#item-406). Keep dialogue readable with the volume off. |
+
+## What the pictures mean
+
+Read **A on the left** and **B on the right**. Both sides use the same test. The two headings identify the change. Sometimes both are good choices. If you prefer still images, the preview and the two sentences under it give you the result without playing a loop.
+
+- **Gameplay** shows the game doing the work. Select **Watch the GIF** for movement. Some loops hold the outcome to make a short event easier to spot. Use the local replay to judge timing.
+- **Measured in this scene** shows a count or duration from this particular test. When the pictures match, compare the numbers and their units. Fewer objects, fewer drawing requests and a faster frame are three different results.
+- **Teaching model** makes a process visible using a small simulation. A named product can use a different method. A simulated timing chart cannot measure your computer, screen or network.
+- **Listening test** gives you separate WAV files. Begin at low volume, then keep it fixed. Follow the captions or meters if you prefer to read. The GIFs are silent. Some tests deliberately keep the sound identical to show a difference in memory use or mixing work.
+
+Use the [replay guide](game/README.md#play-a-comparison) for interactive controls and controller vibration. A browser may offer a download when you open a WAV. The number beside each replay is the same ID used in the [index](INDEX.md).
 
 ## Words you’ll see often
 
@@ -57,8 +69,8 @@ For example, “Keep the character and camera unchanged. Let a jump count just a
 
 ## Sources and scope
 
-The starting vocabulary comes from [WorkflowShelf](https://workflowshelf.com/vocab/), using the index dated December 16, 2026. The guide includes all 236 names from [Games & Real-Time 3D](https://workflowshelf.com/vocab/?domain=games), plus 147 selected names from [camera](https://workflowshelf.com/vocab/?domain=film), [art styles](https://workflowshelf.com/vocab/?domain=story), [animation and game feel](https://workflowshelf.com/vocab/?domain=motion) and [audio](https://workflowshelf.com/vocab/?domain=audio). Those entries link back to the original cards.
+The starting vocabulary comes from [WorkflowShelf](https://workflowshelf.com/vocab/), using the index dated December 16, 2026. The guide includes all 236 names from [Games & Real-Time 3D](https://workflowshelf.com/vocab/?domain=games), plus 147 selected names from [camera](https://workflowshelf.com/vocab/?domain=film), [art styles](https://workflowshelf.com/vocab/?domain=story), [animation and game feel](https://workflowshelf.com/vocab/?domain=motion) and [audio](https://workflowshelf.com/vocab/?domain=audio). Links below the examples lead to the original cards. Some titles specify the method you can actually replay.
 
 The other 200 entries give separate explanations to topics without a standalone card in that index, including a few concepts mentioned under other names. The count includes aliases, artistic techniques, game design choices and ways of organizing work inside an engine. Some named products have hardware requirements.
 
-The guide uses original explanations, illustrations and game scenes. The links below the topic guides lead to engine documentation, research and worked examples. Outside gameplay contributions need permission and a source note.
+The guide uses original explanations and reproducible game scenes. The links below the topic guides lead to engine documentation, research and worked examples. Outside gameplay contributions need permission and a source note.

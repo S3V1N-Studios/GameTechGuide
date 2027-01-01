@@ -221,7 +221,7 @@ func collect():
 		if c.visible and c.position.distance_to(actor.position + Vector3.UP * .72) < .92:
 			c.visible = false
 			score += 1
-	if rings.size() > 0:
+	if rings.size() > 0 and (id in [402, 531] or Input.is_key_pressed(KEY_SPACE)):
 		hud.visible = true
 		hud.text = "RINGS    %d / %d" % [score, rings.size()]
 		if score == rings.size():

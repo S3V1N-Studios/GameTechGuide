@@ -6,7 +6,13 @@
 
 ## On this page
 
-[Hit Stop](#item-516) · [Impact Effects](#item-514) · [Juice](#item-523) · [Haptics / Rumble](#item-524) · [Squash & Stretch](#item-527) · [Anime Sakuga & Impact Frames](#item-471) · [Stepped Animation (On 2s & Halftone)](#item-470) · [Anticipation](#item-528) · [Follow-Through](#item-529)
+**Try first** · [A hit feels weak](#item-516) — Hit Stop
+
+**If the problem persists** · [The wind-up is hard to read](#item-528) — Anticipation
+
+**Go deeper** · [Give movement a stepped rhythm](#item-470) — Stepped Animation (On Twos)
+
+[Hit Stop](#item-516) · [Impact Effects](#item-514) · [Juice](#item-523) · [Haptics / Rumble](#item-524) · [Squash & Stretch](#item-527) · [Impact Frames](#item-471) · [Stepped Animation (On Twos)](#item-470) · [Anticipation](#item-528) · [Follow-Through](#item-529)
 
 <a name="item-516"></a>
 
@@ -14,15 +20,26 @@
 
 **In short** — Pauses the action for a split second on contact so a hit feels heavier.
 
-![Hit Stop GIF. Without on the left, with on the right.](../../comparisons/516.gif)
+[![Hit Stop. A, left — The crate flies away as soon as the glove reaches it. B, right — The glove and crate hold their contact pose while the clock runs.](../../comparisons/previews/516.png)](../../comparisons/516.gif)
 
 <!-- capture 516 -->
-**Game capture** · [Replay 516](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/516.gif)
 
-Follow the courier and camera at the moment of impact.
+| A · Motion continues | B · 12 ticks of hit stop |
+| --- | --- |
+| The crate flies away as soon as the glove reaches it. | The glove and crate hold their contact pose while the clock runs. |
+
+Follow the lower clock across the bracket, then compare the same contact at one-third speed. The pause adds 12 simulation ticks, or 200 ms, to the action.
+
+`./capture --play 516` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
 <!-- /capture -->
 
-Compare [Impact Effects](../../wiki/art/impact.md#item-514) · [Screen Shake](../../wiki/picture/motion.md#item-517) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#hit-stop) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+**Related choices**
+
+- [Impact Effects](../../wiki/art/impact.md#item-514) — Match a collision to a visible reaction, like sparks on metal and splinters on wood.
+- [Screen Shake](../../wiki/picture/motion.md#item-517) — Briefly moves the view to make an impact, like a punch, feel stronger. Players may need a way to reduce the shake.
+
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#hit-stop) · [↑ All options](#on-this-page)
 
 <a name="item-514"></a>
 
@@ -30,91 +47,144 @@ Compare [Impact Effects](../../wiki/art/impact.md#item-514) · [Screen Shake](..
 
 **In short** — Match a collision to a visible reaction, like sparks on metal and splinters on wood.
 
-![Impact Effects GIF. Without on the left, with on the right.](../../comparisons/514.gif)
+[![Impact Effects. A, left — Both surfaces give off the same dust. B, right — Wood sheds chips and metal throws sparks.](../../comparisons/previews/514.png)](../../comparisons/514.gif)
 
 <!-- capture 514 -->
-**Game capture** · [Replay 514](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/514.gif)
 
-Watch the crate fragments after contact.
+| A · Matching dust puffs | B · Material-specific impacts |
+| --- | --- |
+| Both surfaces give off the same dust. | Wood sheds chips and metal throws sparks. |
+
+Compare the two hits above the wood and metal labels. The surface selects which effect to spawn at the same instant of impact.
+
+`./capture --play 514` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/physics.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#impact-effects) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#impact-effects) · [↑ All options](#on-this-page)
 
 <a name="item-523"></a>
 
 ## Juice
 
-**In short** — Adds small reactions like a bounce, sparkle and click so an action feels satisfying.
+**In short** — Adds small reactions that make an action feel satisfying, like a burst of sparks and a bounce when you collect a ring.
 
-![Juice GIF. Without on the left, with on the right.](../../comparisons/523.gif)
+[![Juice. A, left — The ring disappears and the counter rises by one. B, right — The same point comes with a brief pause, sparks and a bounce.](../../comparisons/previews/523.png)](../../comparisons/523.gif)
 
 <!-- capture 523 -->
-**Game capture** · [Replay 523](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/523.gif)
 
-Follow the courier and camera at the moment of impact.
+| A · Simple pickup | B · Pause, spark and bounce |
+| --- | --- |
+| The ring disappears and the counter rises by one. | The same point comes with a brief pause, sparks and a bounce. |
+
+Watch the courier at collection and check that each counter ends on one. This combines a short hit stop like example 516 with particles like example 501 and a small bounce.
+
+`./capture --play 523` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
 <!-- /capture -->
 
-Compare [Hit Stop](../../wiki/art/impact.md#item-516) · [Haptics / Rumble](../../wiki/art/impact.md#item-524) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#juice) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+**Related choices**
+
+- [Hit Stop](../../wiki/art/impact.md#item-516) — Pauses the action for a split second on contact so a hit feels heavier.
+- [Haptics / Rumble](../../wiki/art/impact.md#item-524) — Let players feel a game event through the controller, such as a pulse when a heavy object lands.
+
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#juice) · [↑ All options](#on-this-page)
 
 <a name="item-524"></a>
 
 ## Haptics / Rumble
 
-**In short** — Send a physical cue through the controller, like a gentle buzz when tires touch gravel.
+**In short** — Let players feel a game event through the controller, such as a pulse when a heavy object lands.
 
-![Haptics / Rumble. Without — No physical cue. With — Controller buzzes on impact.](../../comparisons/524.png)
+[![Haptics / Rumble. A, left — The weight lands and the trace stays flat. B, right — A firm pulse and a light pulse follow impact.](../../comparisons/previews/524.png)](../../comparisons/524.gif)
 
 <!-- capture 524 -->
-*Illustration* · [Contribute footage for 524](../../game/README.md#import-matched-footage)
+**Teaching model** · [Watch the GIF](../../comparisons/524.gif)
+
+| A · Impact without rumble | B · Two rumble pulses |
+| --- | --- |
+| The weight lands and the trace stays flat. | A firm pulse and a light pulse follow impact. |
+
+Follow the motor request after impact, then try Up to enable rumble, Space to drop and Down to stop in play mode. The trace shows requested strength and actual vibration requires a supported controller with rumble enabled.
+
+`./capture --play 524` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/artlab.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#haptics-rumble) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#haptics-rumble) · [↑ All options](#on-this-page)
 
 <a name="item-527"></a>
 
 ## Squash & Stretch
 
-**In short** — Changes a shape briefly to show force, like a bouncing ball flattening as it lands.
+**In short** — Briefly changes a character’s proportions to show force, like stretching during a jump and flattening on landing.
 
-![Squash & Stretch GIF. Without on the left, with on the right.](../../comparisons/527.gif)
+[![Squash & Stretch. A, left — The body keeps its proportions throughout the jump. B, right — The courier stretches in flight and flattens on landing before recovering.](../../comparisons/previews/527.png)](../../comparisons/527.gif)
 
 <!-- capture 527 -->
-**Game capture** · [Replay 527](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/527.gif)
 
-Watch the coat just before takeoff and on landing.
+| A · Rigid landing | B · Stretch and compress |
+| --- | --- |
+| The body keeps its proportions throughout the jump. | The courier stretches in flight and flattens on landing before recovering. |
+
+Use the line under the boots to compare the held landing poses. The visual scale changes around the feet while the jump follows the same path.
+
+`./capture --play 527` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#squash-and-stretch) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#squash-and-stretch) · [↑ All options](#on-this-page)
 
 <a name="item-471"></a>
 
-## Anime Sakuga & Impact Frames
+## Impact Frames
 
-**In short** — Uses bursts of detailed animation or a very brief, bold drawing to sell a powerful hit.
+**In short** — A specially drawn pose at the instant of contact can make a blow look stronger.
 
-![Anime Sakuga & Impact Frames GIF. Without on the left, with on the right.](../../comparisons/471.gif)
+[![Impact Frames. A, left — The glove meets the crate in the normal pose. B, right — The limbs snap into a stronger pose and a starburst marks contact.](../../comparisons/previews/471.png)](../../comparisons/471.gif)
 
 <!-- capture 471 -->
-**Game capture** · [Replay 471](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/471.gif)
 
-Watch for the brief flash or particles as the crate breaks.
+| A · Ordinary contact pose | B · Drawn impact accent |
+| --- | --- |
+| The glove meets the crate in the normal pose. | The limbs snap into a stronger pose and a starburst marks contact. |
+
+Compare the same paused tick before the crate spins away. The replay holds a single impact drawing for inspection, while sakuga can span a whole sequence.
+
+`./capture --play 471` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=story#anime-sakuga-and-impact-frames) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+**Related choices**
+
+- [Stepped Animation (On Twos)](../../wiki/art/impact.md#item-470) — Holding each pose across two displayed frames gives motion a deliberate stepped rhythm.
+
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=story#anime-sakuga-and-impact-frames) · [↑ All options](#on-this-page)
 
 <a name="item-470"></a>
 
-## Stepped Animation (On 2s & Halftone)
+## Stepped Animation (On Twos)
 
-**In short** — Holds poses for multiple frames to make motion look deliberately hand-animated.
+**In short** — Holding each pose across two displayed frames gives motion a deliberate stepped rhythm.
 
-![Stepped Animation (On 2s & Halftone). Without — Every in-between pose. With — Fewer distinct poses.](../../comparisons/470.png)
+[![Stepped Animation (On Twos). A, left — The striped boot takes a new pose on each displayed frame. B, right — The same pose number and boot angle repeat in pairs.](../../comparisons/previews/470.png)](../../comparisons/470.gif)
 
 <!-- capture 470 -->
-*Illustration* · [Play example 470](../../game/README.md#play-a-comparison)
+**Gameplay** · [Watch the GIF](../../comparisons/470.gif)
+
+| A · New pose every frame | B · Hold each pose for two frames |
+| --- | --- |
+| The striped boot takes a new pose on each displayed frame. | The same pose number and boot angle repeat in pairs. |
+
+Watch the nearest boot as the frame number advances and the fence slides past. At 12 displayed frames per second, the replay samples every five game ticks and holds each stepped pose for ten ticks.
+
+`./capture --play 470` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=story#stepped-animation-on-2s-and-halftone) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+**Related choices**
+
+- [Impact Frames](../../wiki/art/impact.md#item-471) — A specially drawn pose at the instant of contact can make a blow look stronger.
+
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=story#stepped-animation-on-2s-and-halftone) · [↑ All options](#on-this-page)
 
 <a name="item-528"></a>
 
@@ -122,15 +192,21 @@ Watch for the brief flash or particles as the crate breaks.
 
 **In short** — Shows a preparatory motion, like bending the knees before a jump.
 
-![Anticipation GIF. Without on the left, with on the right.](../../comparisons/528.gif)
+[![Anticipation. A, left — The courier stays upright until launch. B, right — The knees bend and hold briefly before the same launch.](../../comparisons/previews/528.png)](../../comparisons/528.gif)
 
 <!-- capture 528 -->
-**Game capture** · [Replay 528](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/528.gif)
 
-Watch the coat just before takeoff and on landing.
+| A · Straight into the jump | B · Bend before takeoff |
+| --- | --- |
+| The courier stays upright until launch. | The knees bend and hold briefly before the same launch. |
+
+Compare the helmet height before tick 40 and at the top of the jump. The crouch anticipates a scheduled takeoff, so both jumps start on the same tick.
+
+`./capture --play 528` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#anticipation) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#anticipation) · [↑ All options](#on-this-page)
 
 <a name="item-529"></a>
 
@@ -138,15 +214,21 @@ Watch the coat just before takeoff and on landing.
 
 **In short** — Keeps parts moving after the main action ends, like a scarf swinging forward when a runner stops.
 
-![Follow-Through GIF. Without on the left, with on the right.](../../comparisons/529.gif)
+[![Follow-Through. A, left — The scarf holds its angle when the courier stops. B, right — The striped tip swings forward, comes back and settles.](../../comparisons/previews/529.png)](../../comparisons/529.gif)
 
 <!-- capture 529 -->
-**Game capture** · [Replay 529](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/529.gif)
 
-Watch the limbs and scarf during the run and jump.
+| A · Scarf stops with the body | B · Scarf swings and settles |
+| --- | --- |
+| The scarf holds its angle when the courier stops. | The striped tip swings forward, comes back and settles. |
+
+Watch the scarf tip after the boots stop and through the final second of stillness. A damped swing approximates the loose cloth after a sudden stop.
+
+`./capture --play 529` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#follow-through) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#follow-through) · [↑ All options](#on-this-page)
 
 ---
 

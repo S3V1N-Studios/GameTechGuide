@@ -6,6 +6,12 @@
 
 ## On this page
 
+**Try first** · [Follow a ray to its first hit](#item-80) — Ray Queries / Inline Ray Tracing
+
+**If the problem persists** · [Skip whole groups of objects](#item-81) — BVH (Bounding Volume Hierarchy)
+
+**Go deeper** · [Trace several bounces](#item-88) — Path Tracing
+
 [Hardware Ray Tracing](#item-79) · [Ray Queries / Inline Ray Tracing](#item-80) · [BVH (Bounding Volume Hierarchy)](#item-81) · [TLAS / BLAS](#item-82) · [RT Global Illumination (RTGI)](#item-83) · [RT Reflections](#item-84) · [RT Shadows](#item-85) · [RT Translucency](#item-86) · [RT Caustics](#item-87) · [Path Tracing](#item-88)
 
 <a name="item-79"></a>
@@ -14,27 +20,43 @@
 
 **In short** — Uses specialized graphics hardware to speed up finding what a ray hits.
 
-![Hardware Ray Tracing. Without — General calculations. With — Dedicated hardware finds hits.](../../comparisons/079.png)
+[![Hardware Ray Tracing. A, left — The model routes the ray to a shader for the intersection test. B, right — The model routes the same test to a dedicated ray unit.](../../comparisons/previews/079.png)](../../comparisons/079.gif)
 
 <!-- capture 079 -->
-*Illustration* · [Contribute footage for 79](../../game/README.md#import-matched-footage)
+**Teaching model** · [Watch the GIF](../../comparisons/079.gif)
+
+| A · Shader path model | B · Ray unit path model |
+| --- | --- |
+| The model routes the ray to a shader for the intersection test. | The model routes the same test to a dedicated ray unit. |
+
+Follow the gold dot through the middle stage and compare the identical tree hits. Both panels trace the same 2D ray on the CPU and provide no hardware speed measurement.
+
+`./capture --play 79` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/occlusion.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#hardware-ray-tracing) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#hardware-ray-tracing) · [↑ All options](#on-this-page)
 
 <a name="item-80"></a>
 
 ## Ray Queries / Inline Ray Tracing
 
-**In short** — Let an ordinary graphics program ask a question like “Is anything between this point and the lamp?”
+**In short** — Let a graphics program check what a ray hits while drawing a surface. It can ask whether anything blocks the path to a lamp.
 
-![Ray Queries / Inline Ray Tracing. Without — Separate search through objects. With — Ask for a hit while drawing.](../../comparisons/080.png)
+[![Ray Queries / Inline Ray Tracing. A, left — A pass checks many directions and stores their visibility. B, right — A direct query returns the first blocker for the highlighted direction.](../../comparisons/previews/080.png)](../../comparisons/080.gif)
 
 <!-- capture 080 -->
-*Illustration* · [Contribute footage for 80](../../game/README.md#import-matched-footage)
+**Teaching model** · [Watch the GIF](../../comparisons/080.gif)
+
+| A · Separate visibility pass | B · Inline query model |
+| --- | --- |
+| A pass checks many directions and stores their visibility. | A direct query returns the first blocker for the highlighted direction. |
+
+Match the white marker in the buffer with the reported hit on the gold ray. This CPU model uses 2D triangle tests and a real inline query can still traverse a hierarchy.
+
+`./capture --play 80` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/occlusion.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#ray-queries-inline-ray-tracing) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#ray-queries-inline-ray-tracing) · [↑ All options](#on-this-page)
 
 <a name="item-81"></a>
 
@@ -42,13 +64,21 @@
 
 **In short** — Groups objects inside nested boxes so a ray can skip whole groups it misses.
 
-![BVH (Bounding Volume Hierarchy). Without — Check each triangle. With — Skip entire boxes.](../../comparisons/081.png)
+[![BVH (Bounding Volume Hierarchy). A, left — The ray checks all 32 tree triangles. B, right — A missed parent box skips both trees inside it.](../../comparisons/previews/081.png)](../../comparisons/081.gif)
 
 <!-- capture 081 -->
-*Illustration* · [Contribute footage for 81](../../game/README.md#import-matched-footage)
+**Teaching model** · [Watch the GIF](../../comparisons/081.gif)
+
+| A · Check every triangle | B · Reject missed bounds |
+| --- | --- |
+| The ray checks all 32 tree triangles. | A missed parent box skips both trees inside it. |
+
+Compare the gray branches and triangle counts while the white hit ring moves. Counts include actual ray tests against 2D triangles and exclude box tests.
+
+`./capture --play 81` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/occlusion.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#bvh-bounding-volume-hierarchy) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#bvh-bounding-volume-hierarchy) · [↑ All options](#on-this-page)
 
 <a name="item-82"></a>
 
@@ -56,13 +86,21 @@
 
 **In short** — A bottom-level structure groups one model’s triangles. A top-level one organizes the copies placed around the world.
 
-![TLAS / BLAS. Without — Search loose triangles. With — Group models, then their copies.](../../comparisons/082.png)
+[![TLAS / BLAS. A, left — The moving tree changes all eight of its world triangles. B, right — One placement moves while the shared tree stays the same.](../../comparisons/previews/082.png)](../../comparisons/082.gif)
 
 <!-- capture 082 -->
-*Illustration* · [Contribute footage for 82](../../game/README.md#import-matched-footage)
+**Teaching model** · [Watch the GIF](../../comparisons/082.gif)
+
+| A · World-space triangles | B · One tree and its placements |
+| --- | --- |
+| The moving tree changes all eight of its world triangles. | One placement moves while the shared tree stays the same. |
+
+Watch the gold box around the third tree and the fixed tree at lower right. This 2D model shares one triangle mesh and tracks one bounding box per placement.
+
+`./capture --play 82` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/occlusion.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#tlas-blas) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#tlas-blas) · [↑ All options](#on-this-page)
 
 <a name="item-83"></a>
 
@@ -70,47 +108,80 @@
 
 **In short** — Tracks rays that bounce off surfaces to find where indirect light should go.
 
-![RT Global Illumination (RTGI) screenshot. Without on the left, with on the right.](../../comparisons/083.png)
+![RT Global Illumination (RTGI). A, left — The shaded side of the white ball stays gray. B, right — Light bouncing off the wall adds a red tint.](../../comparisons/083.png)
 
 <!-- capture 083 -->
-**Game capture** · [Replay 83](../../game/README.md#play-a-comparison) · [Scene code](../../game/trace.gd)
+**Gameplay**
 
-Inspect the spheres and floor. The analytic shader uses one indirect bounce for path sampling.
+| A · Direct light only | B · One bounce from the red wall |
+| --- | --- |
+| The shaded side of the white ball stays gray. | Light bouncing off the wall adds a red tint. |
+
+Inspect the left side of the ball next to the red wall. This test averages 48 diffuse rays per point and keeps only the light returned by the red wall.
+
+`./capture --play 83` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/trace.gd)
 <!-- /capture -->
 
-Compare [Global Illumination (GI)](../../wiki/lighting/bounce.md#item-1) · [Real-time GI](../../wiki/lighting/bounce.md#item-2) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#rt-global-illumination-rtgi) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+**Related choices**
+
+- [Global Illumination (GI)](../../wiki/lighting/bounce.md#item-1) — Includes light that bounces off other surfaces. Light reflected from the floor can brighten the underside of a ball.
+- [Real-time GI](../../wiki/lighting/bounce.md#item-2) — Updates bounced light as you play, so switching on a lamp can brighten a spot around a corner.
+
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#rt-global-illumination-rtgi) · [↑ All options](#on-this-page)
 
 <a name="item-84"></a>
 
 ## RT Reflections
 
-**In short** — Another name for ray-traced reflections. A shiny helmet can show what’s behind the camera.
+**In short** — Trace reflected rays from a shiny surface into the scene. The curve of a helmet visor can squeeze a wide reflection into a narrow strip.
 
-![RT Reflections GIF. Without on the left, with on the right.](../../comparisons/084.gif)
+[![RT Reflections. A, left — The curved helmet visor shows only sky. B, right — A striped red beacon moves across the visor.](../../comparisons/previews/084.png)](../../comparisons/084.gif)
 
 <!-- capture 084 -->
-**Game capture** · [Replay 84](../../game/README.md#play-a-comparison) · [Scene code](../../game/trace.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/084.gif)
 
-Watch light move across the spheres. A custom GPU shader intersects rays with geometry.
+| A · Sky on the visor | B · Beacon on the visor |
+| --- | --- |
+| The curved helmet visor shows only sky. | A striped red beacon moves across the visor. |
+
+Track the compressed red reflection across the curved band of glass. This second ray-traced reflection example uses a curved visor and a moving object behind the camera.
+
+`./capture --play 84` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/trace.gd)
 <!-- /capture -->
 
-Compare [Ray-Traced Reflections](../../wiki/lighting/mirrors.md#item-72) · [Screen-Space Reflections (SSR)](../../wiki/lighting/mirrors.md#item-66) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#rt-reflections) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+**Related choices**
+
+- [Ray-Traced Reflections](../../wiki/lighting/mirrors.md#item-72) — Follow a reflected ray into the 3D scene so a mirror can show a beacon behind the camera.
+- [Screen-Space Reflections (SSR)](../../wiki/lighting/mirrors.md#item-66) — Reuses visible pixels for reflections. A mirror can lose an object as soon as it leaves the screen.
+
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#rt-reflections) · [↑ All options](#on-this-page)
 
 <a name="item-85"></a>
 
 ## RT Shadows
 
-**In short** — Another name for ray-traced shadows. A fence can block sunlight even when the fence is off screen.
+**In short** — Trace rays toward a light to find what blocks it. Even a fence behind the camera can cast shadows across the floor.
 
-![RT Shadows GIF. Without on the left, with on the right.](../../comparisons/085.gif)
+[![RT Shadows. A, left — Light reaches the floor through every fence bar. B, right — The unseen bars cast moving stripes across the floor.](../../comparisons/previews/085.png)](../../comparisons/085.gif)
 
 <!-- capture 085 -->
-**Game capture** · [Replay 85](../../game/README.md#play-a-comparison) · [Scene code](../../game/trace.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/085.gif)
 
-Watch light move across the spheres. A custom GPU shader intersects rays with geometry.
+| A · Fence ignored | B · Offscreen fence casts stripes |
+| --- | --- |
+| Light reaches the floor through every fence bar. | The unseen bars cast moving stripes across the floor. |
+
+Follow the stripes across the gold ball and the tiles as the light moves. The shader checks the fence behind the camera on each shadow ray, adding a visibility test.
+
+`./capture --play 85` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/trace.gd)
 <!-- /capture -->
 
-Compare [Ray-Traced Shadows](../../wiki/lighting/blockers.md#item-53) · [Shadow Maps](../../wiki/lighting/shadows.md#item-43) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#rt-shadows) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+**Related choices**
+
+- [Ray-Traced Shadows](../../wiki/lighting/blockers.md#item-53) — Follow lines from a surface toward a light to see what gets in the way.
+- [Shadow Maps](../../wiki/lighting/shadows.md#item-43) — Store the distance to the first surface the light can see in each direction. A point farther along the same line falls in shadow.
+
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#rt-shadows) · [↑ All options](#on-this-page)
 
 <a name="item-86"></a>
 
@@ -118,29 +189,48 @@ Compare [Ray-Traced Shadows](../../wiki/lighting/blockers.md#item-53) · [Shadow
 
 **In short** — Traces light through see-through materials so thick glass can bend the view behind it.
 
-![RT Translucency GIF. Without on the left, with on the right.](../../comparisons/086.gif)
+[![RT Translucency. A, left — You can see straight through the clear shell. B, right — The thick glass bends and enlarges parts of the checkerboard.](../../comparisons/previews/086.png)](../../comparisons/086.gif)
 
 <!-- capture 086 -->
-**Game capture** · [Replay 86](../../game/README.md#play-a-comparison) · [Scene code](../../game/trace.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/086.gif)
 
-Watch light move across the spheres. A custom GPU shader intersects rays with geometry.
+| A · Thin clear shell | B · Thick refracting glass |
+| --- | --- |
+| You can see straight through the clear shell. | The thick glass bends and enlarges parts of the checkerboard. |
+
+Follow a tile edge across the glass rim as the camera moves. Both views keep the rim highlight while B bends the ray at entry and exit using a refractive index of 1.45.
+
+`./capture --play 86` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/trace.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#rt-translucency) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#rt-translucency) · [↑ All options](#on-this-page)
 
 <a name="item-87"></a>
 
 ## RT Caustics
 
-**In short** — Tracks light focused by glass or water to make bright shapes, like sunlight through a bottle.
+**In short** — Trace how glass or water bends and concentrates light, creating bright patterns like the moving bands on a pool floor.
 
-![RT Caustics. Without — Plain pool floor. With — Rays focus into bright lines.](../../comparisons/087.png)
+[![RT Caustics. A, left — The submerged tiles keep their usual colors. B, right — Waves overhead focus bright moving bands onto the tiles.](../../comparisons/previews/087.png)](../../comparisons/087.gif)
 
 <!-- capture 087 -->
-*Illustration* · [Contribute footage for 87](../../game/README.md#import-matched-footage)
+**Teaching model** · [Watch the GIF](../../comparisons/087.gif)
+
+| A · Even pool lighting | B · Refracted sunlight |
+| --- | --- |
+| The submerged tiles keep their usual colors. | Waves overhead focus bright moving bands onto the tiles. |
+
+Watch the light cross the dark lane marking on the pool floor. The shader refracts rays through a changing wave surface and estimates brightness from their spacing.
+
+`./capture --play 87` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/occlusion.gd)
 <!-- /capture -->
 
-Compare [Water Caustics](../../wiki/world/underwater.md#item-187) · [Refraction](../../wiki/world/underwater.md#item-189) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#rt-caustics) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+**Related choices**
+
+- [Water Caustics](../../wiki/world/underwater.md#item-187) — Make moving webs of light on a pool floor where ripples concentrate sunlight.
+- [Refraction](../../wiki/world/underwater.md#item-189) — Light changes direction as it passes between materials. That can make a straight post look bent at the waterline.
+
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#rt-caustics) · [↑ All options](#on-this-page)
 
 <a name="item-88"></a>
 
@@ -148,15 +238,26 @@ Compare [Water Caustics](../../wiki/world/underwater.md#item-187) · [Refraction
 
 **In short** — Follows many possible light paths through a scene. More paths reduce grain but take more time.
 
-![Path Tracing screenshot. Without on the left, with on the right.](../../comparisons/088.png)
+[![Path Tracing. A, left — One random path per pixel leaves grain across the room. B, right — Averaging more paths smooths the same view.](../../comparisons/previews/088.png)](../../comparisons/088.gif)
 
 <!-- capture 088 -->
-**Game capture** · [Replay 88](../../game/README.md#play-a-comparison) · [Scene code](../../game/trace.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/088.gif)
 
-Inspect the spheres and floor. The analytic shader uses one indirect bounce for path sampling.
+| A · One path per pixel | B · Average up to 64 paths |
+| --- | --- |
+| One random path per pixel leaves grain across the room. | Averaging more paths smooths the same view. |
+
+Watch the floor below the green ball as the count doubles. The shader recomputes the same growing set of paths with one diffuse bounce each.
+
+`./capture --play 88` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/trace.gd)
 <!-- /capture -->
 
-Compare [Hardware Ray Tracing](../../wiki/lighting/rays.md#item-79) · [Denoising](../../wiki/lighting/noise.md#item-89) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#path-tracing) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+**Related choices**
+
+- [Hardware Ray Tracing](../../wiki/lighting/rays.md#item-79) — Uses specialized graphics hardware to speed up finding what a ray hits.
+- [Denoising](../../wiki/lighting/noise.md#item-89) — Cleans up the grain left when there’s only time to trace a few rays.
+
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#path-tracing) · [↑ All options](#on-this-page)
 
 ## Further reading
 

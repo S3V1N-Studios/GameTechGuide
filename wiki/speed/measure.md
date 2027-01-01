@@ -6,6 +6,12 @@
 
 ## On this page
 
+**Try first** · [The game misses its frame budget](#item-226) — Frame Budget
+
+**If the problem persists** · [Find a sudden hitch](#item-316) — Frame-time graph and 99th percentile
+
+**Go deeper** · [Measure work on the graphics chip](#item-227) — GPU Profiling
+
 [Frame Budget](#item-226) · [Frame pacing](#item-315) · [Frame-time graph and 99th percentile](#item-316) · [GPU Profiling](#item-227) · [CPU profiling](#item-323) · [Frame debugger (RenderDoc)](#item-324) · [Graphics quality presets and scalability](#item-326)
 
 <a name="item-226"></a>
@@ -14,27 +20,55 @@
 
 **In short** — The time available for each picture. At 60 frames per second, you get about 16.7 milliseconds.
 
-![Frame Budget. Without — Slow frames cross the target. With — Frames fit the time available.](../../comparisons/226.png)
+![Frame Budget. A, left — Two CPU frames cross the 60 fps budget. B, right — All 16 CPU frames fit after a grid narrows the search.](../../comparisons/226.png)
 
 <!-- capture 226 -->
-*Illustration* · [Contribute footage for 226](../../game/README.md#import-matched-footage)
+**Measured in this scene**
+
+| A · Check every target | B · Check nearby cells |
+| --- | --- |
+| Two CPU frames cross the 60 fps budget. | All 16 CPU frames fit after a grid narrows the search. |
+
+Compare frame 12 with the dashed line and read its margin below the graph. Both measured Godot runs found 751 hits against 4,096 targets and exclude rendering and grid setup.
+
+`./capture --play 226` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/budget.gd)
 <!-- /capture -->
 
-Compare [Frame pacing](../../wiki/speed/measure.md#item-315) · [Frame-time graph and 99th percentile](../../wiki/speed/measure.md#item-316) · [GPU Profiling](../../wiki/speed/measure.md#item-227) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#frame-budget) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+**Related choices**
+
+- [Frame pacing](../../wiki/speed/measure.md#item-315) — Frame pacing describes the gaps in time between displayed frames. Uneven gaps can make motion look jerky even when the average frame rate is high.
+- [Frame-time graph and 99th percentile](../../wiki/speed/measure.md#item-316) — A graph shows individual slow frames. At the 99th percentile, about 1 frame in 100 takes longer.
+- [GPU Profiling](../../wiki/speed/measure.md#item-227) — Measures how much time the graphics chip spends on each part of a frame, such as drawing the sky, clouds and hills.
+
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#frame-budget) · [↑ All options](#on-this-page)
 
 <a name="item-315"></a>
 
 ## Frame pacing
 
-**In short** — Spaces pictures evenly. A steady 60 frames per second can feel smoother than a higher average with frequent pauses.
+**In short** — Frame pacing describes the gaps in time between displayed frames. Uneven gaps can make motion look jerky even when the average frame rate is high.
 
-![Frame pacing. Without — Frames arrive in bursts. With — Frames arrive evenly.](../../comparisons/315.png)
+[![Frame pacing. A, left — The dot makes alternating small and large jumps. B, right — The dot covers the same distance in even steps.](../../comparisons/previews/315.png)](../../comparisons/315.gif)
 
 <!-- capture 315 -->
-*Illustration* · [Contribute footage for 315](../../game/README.md#import-matched-footage)
+**Measured in this scene** · [Watch the GIF](../../comparisons/315.gif)
+
+| A · Short and long intervals | B · Even intervals |
+| --- | --- |
+| The dot makes alternating small and large jumps. | The dot covers the same distance in even steps. |
+
+Read the eight measured intervals as the white playhead crosses the markers. This slow replay uses timed CPU updates with deliberate waits and the same 120 ms duration.
+
+`./capture --play 315` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/budget.gd)
 <!-- /capture -->
 
-Compare [Frame-time graph and 99th percentile](../../wiki/speed/measure.md#item-316) · [Frame rate cap / FPS limiter](../../wiki/speed/display.md#item-317) · [Variable refresh rate (VRR, FreeSync, G-SYNC)](../../wiki/speed/display.md#item-319) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+**Related choices**
+
+- [Frame-time graph and 99th percentile](../../wiki/speed/measure.md#item-316) — A graph shows individual slow frames. At the 99th percentile, about 1 frame in 100 takes longer.
+- [Frame rate cap / FPS limiter](../../wiki/speed/display.md#item-317) — Sets a top speed for drawing frames, which can leave spare processing power and reduce heat.
+- [Variable refresh rate (VRR, FreeSync, G-SYNC)](../../wiki/speed/display.md#item-319) — Lets a compatible screen follow the game’s changing frame rate within a supported range, reducing tearing and judder.
+
+[↑ All options](#on-this-page)
 
 <a name="item-316"></a>
 
@@ -42,27 +76,43 @@ Compare [Frame-time graph and 99th percentile](../../wiki/speed/measure.md#item-
 
 **In short** — A graph shows individual slow frames. At the 99th percentile, about 1 frame in 100 takes longer.
 
-![Frame-time graph and 99th percentile. Without — Average hides the hitch. With — Tall bar reveals the slow frame.](../../comparisons/316.png)
+![Frame-time graph and 99th percentile. A, left — A single average hides the collision bursts. B, right — The full trace exposes spikes and separates the 99th percentile from the maximum.](../../comparisons/316.png)
 
 <!-- capture 316 -->
-*Illustration* · [Contribute footage for 316](../../game/README.md#import-matched-footage)
+**Measured in this scene**
+
+| A · One average | B · All 480 frame times |
+| --- | --- |
+| A single average hides the collision bursts. | The full trace exposes spikes and separates the 99th percentile from the maximum. |
+
+Compare the mean with the two values under the spikes. Both panels use the same measured CPU run with the 476th sorted frame time as the nearest-rank 99th percentile.
+
+`./capture --play 316` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/budget.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-227"></a>
 
 ## GPU Profiling
 
-**In short** — Measures which drawing jobs take the graphics chip the most time, like shadows or water.
+**In short** — Measures how much time the graphics chip spends on each part of a frame, such as drawing the sky, clouds and hills.
 
-![GPU Profiling. Without — Only the total time is known. With — Find the expensive drawing job.](../../comparisons/227.png)
+![GPU Profiling. A, left — One total covers the sunset, clouds and hills. B, right — Gold marks the slowest of the three passes.](../../comparisons/227.png)
 
 <!-- capture 227 -->
-*Illustration* · [Contribute footage for 227](../../game/README.md#import-matched-footage)
+**Measured in this scene**
+
+| A · Total GPU job time | B · Time each pass |
+| --- | --- |
+| One total covers the sunset, clouds and hills. | Gold marks the slowest of the three passes. |
+
+Find the longest bar and read its time beside the same fixed view. Each compute pass includes CPU submission and waiting for the GPU to finish, so these times include synchronization overhead.
+
+`./capture --play 227` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/budget.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#gpu-profiling) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#gpu-profiling) · [↑ All options](#on-this-page)
 
 <a name="item-323"></a>
 
@@ -70,13 +120,21 @@ Compare [Frame-time graph and 99th percentile](../../wiki/speed/measure.md#item-
 
 **In short** — Times game logic, physics and other work on the main processor to find out what’s keeping a frame waiting.
 
-![CPU profiling. Without — Only total time is known. With — Identify expensive game logic.](../../comparisons/323.png)
+![CPU profiling. A, left — One total covers the full burst of shots. B, right — Collision tests dominate the measured frame.](../../comparisons/323.png)
 
 <!-- capture 323 -->
-*Illustration* · [Contribute footage for 323](../../game/README.md#import-matched-footage)
+**Measured in this scene**
+
+| A · Whole CPU frame | B · Individual CPU jobs |
+| --- | --- |
+| One total covers the full burst of shots. | Collision tests dominate the measured frame. |
+
+Compare the gold bar with script and audio mixing times. Both views use frame 12 from the same Godot CPU trace with custom collision checks and four test voices mixed into memory.
+
+`./capture --play 323` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/budget.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-324"></a>
 
@@ -84,13 +142,21 @@ Compare [Frame-time graph and 99th percentile](../../wiki/speed/measure.md#item-
 
 **In short** — Lets you step through the drawing of one frame to see exactly when a texture, shadow or object went wrong.
 
-![Frame debugger (RenderDoc). Without — Only the broken result is visible. With — Find the draw that went wrong.](../../comparisons/324.png)
+[![Frame debugger (RenderDoc). A, left — The finished wall has one checkerboard panel. B, right — The fifth draw binds a checker pattern instead of wood.](../../comparisons/previews/324.png)](../../comparisons/324.gif)
 
 <!-- capture 324 -->
-*Illustration* · [Contribute footage for 324](../../game/README.md#import-matched-footage)
+**Teaching model** · [Watch the GIF](../../comparisons/324.gif)
+
+| A · Completed image | B · Step through draw commands |
+| --- | --- |
+| The finished wall has one checkerboard panel. | The fifth draw binds a checker pattern instead of wood. |
+
+Watch the lower middle slot before and after draw five and check its bound texture. The scene replays its own draw records to teach frame inspection without running RenderDoc.
+
+`./capture --play 324` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/budget.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-326"></a>
 
@@ -98,15 +164,21 @@ Compare [Frame-time graph and 99th percentile](../../wiki/speed/measure.md#item-
 
 **In short** — Bundle settings like shadows, view distance and effects so players can trade detail for speed on their hardware.
 
-![Graphics quality presets and scalability screenshot. Without on the left, with on the right.](../../comparisons/326.png)
+![Graphics quality presets and scalability. A, left — The low preset draws fewer pixels and skips shadows and edge smoothing. B, right — The high preset restores full scale, shadows, smoother edges and darker corners.](../../comparisons/326.png)
 
 <!-- capture 326 -->
-**Game capture** · [Replay 326](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+**Gameplay**
 
-Inspect the railing and distant trees. The HUD stays at full resolution.
+| A · Low quality preset | B · High quality preset |
+| --- | --- |
+| The low preset draws fewer pixels and skips shadows and edge smoothing. | The high preset restores full scale, shadows, smoother edges and darker corners. |
+
+Compare the rail edges and the shade around the crates against the settings card. This preset deliberately changes resolution scale, shadows, multisample anti-aliasing and ambient occlusion together.
+
+`./capture --play 326` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 ## Further reading
 

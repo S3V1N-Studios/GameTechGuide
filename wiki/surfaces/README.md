@@ -4,26 +4,32 @@
 
 Everything looks plastic, blurry, repetitive or too clean. Pick the closest match below.
 
-| I want to… | Examples | Options |
-| --- | --- | --- |
-| [Make metal, plastic and chalk look different](finish.md) | PBR (Physically Based Rendering), Metallic / Roughness Workflow, Albedo / Base Color | 12 |
-| [Give flat stone a rough surface](depth.md) | Normal Maps, Detail Normal Maps, Height Maps | 8 |
-| [Make paint, cloth, skin and glass believable](coatings.md) | Clear Coat, Anisotropy, Sheen | 8 |
-| [Keep roads sharp and hide texture seams](coverage.md) | UV mapping, Texel density, Triplanar Mapping | 13 |
-| [Add age, dirt and weather to surfaces](age.md) | Layered Materials, Material Blending, Vertex Color Blending | 11 |
-| [Add signs, tracks and painted details](markings.md) | Decals, Deferred Decals, Mesh Decals | 7 |
-| [Fix see-through layers and fringes](alpha.md) | Alpha testing / cutout, Alpha blending, Premultiplied alpha | 6 |
+| I want to… | Try first | Format | Options |
+| --- | --- | --- | --- |
+| [Make metal, plastic and chalk look different](finish.md) | [Shiny plastic everywhere](finish.md#item-99) | Model | 12 |
+| [Give flat stone a rough surface](depth.md) | [Flat stone needs bumps](depth.md#item-97) | Still | 8 |
+| [Make paint, cloth, skin and glass believable](coatings.md) | [Car paint needs a top coat](coatings.md#item-110) | Model | 8 |
+| [Keep roads sharp and hide texture seams](coverage.md) | [A pattern stretches around corners](coverage.md#item-254) | Still | 13 |
+| [Add age, dirt and weather to surfaces](age.md) | [Edges look factory new](age.md#item-130) | Still | 11 |
+| [Add signs, tracks and painted details](markings.md) | [Place a single mark on a wall](markings.md#item-127) | Still | 7 |
+| [Fix see-through layers and fringes](alpha.md) | [Cut holes in a leaf](alpha.md#item-264) | Still | 6 |
 
-## One change to look for
+## Will the bumps change the outline?
 
 [Normal Maps](../../wiki/surfaces/depth.md#item-97) — Change how light hits each spot to fake bumps without adding triangles or changing the outline.
 
-![Normal Maps screenshot. Without on the left, with on the right.](../../comparisons/097.png)
+![Normal Maps. A, left — Light rolls smoothly across the sphere. B, right — A pattern of tilted surface directions makes the sphere look bumpy.](../../comparisons/097.png)
 
 <!-- capture 097 -->
-**Game capture** · [Replay 97](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+**Gameplay**
 
-Look at the surface of the central sphere.
+| A · Smooth normals | B · Tiled normal map |
+| --- | --- |
+| Light rolls smoothly across the sphere. | A pattern of tilted surface directions makes the sphere look bumpy. |
+
+Follow the gold arc along the right edge and check whether the bumps cross it. Displacement can move the outline by moving vertices while this normal map changes only the shading.
+
+`./capture --play 97` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/surfaces.gd)
 <!-- /capture -->
 
 ## All options

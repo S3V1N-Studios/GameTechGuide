@@ -6,6 +6,12 @@
 
 ## On this page
 
+**Try first** · [A pattern stretches around corners](#item-254) — UV mapping
+
+**If the problem persists** · [A road looks blurry in the distance](#item-259) — Anisotropic filtering (AF)
+
+**Go deeper** · [Texture bands pop as you move](#item-258) — Trilinear filtering
+
 [UV mapping](#item-254) · [Texel density](#item-255) · [Triplanar Mapping](#item-105) · [Mipmapping](#item-163) · [Nearest-neighbor filtering](#item-256) · [Bilinear filtering](#item-257) · [Trilinear filtering](#item-258) · [Anisotropic filtering (AF)](#item-259) · [Mipmap bias](#item-260) · [Tileable Textures](#item-124) · [Texture Bombing / Anti-Tiling](#item-125) · [Stochastic Texturing](#item-126) · [Procedural Materials](#item-137)
 
 <a name="item-254"></a>
@@ -14,47 +20,65 @@
 
 **In short** — Tells the game how to wrap a flat picture around a 3D shape, like a label on a bottle.
 
-![UV mapping screenshot. Without on the left, with on the right.](../../comparisons/254.png)
+![UV mapping. A, left — The emblem stretches and splits across the ends of the label. B, right — The emblem sits together on the bottle front.](../../comparisons/254.png)
 
 <!-- capture 254 -->
-**Game capture** · [Replay 254](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+**Gameplay**
 
-Look at the surface of the central sphere.
+| A · Stretched label across seam | B · Unwrapped label |
+| --- | --- |
+| The emblem stretches and splits across the ends of the label. | The emblem sits together on the bottle front. |
+
+Compare the flat label with the bottle and follow the gold marker where the texture wraps. Both bottles use the same image and shape while their texture coordinates differ.
+
+`./capture --play 254` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/stone.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-255"></a>
 
 ## Texel density
 
-**In short** — Controls how many texture dots cover a meter of surface so one wall doesn’t look blurrier than its neighbor.
+**In short** — Measures how many texture pixels fit along a meter of surface. Matching that number helps neighboring walls look equally sharp.
 
-![Texel density screenshot. Without on the left, with on the right.](../../comparisons/255.png)
+![Texel density. A, left — The right wall uses fewer texture dots per meter and looks soft. B, right — Both walls show equally sharp brick edges.](../../comparisons/255.png)
 
 <!-- capture 255 -->
-**Game capture** · [Replay 255](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+**Gameplay**
 
-Look at the surface of the central sphere.
+| A · Mismatched texel density | B · Matched texel density |
+| --- | --- |
+| The right wall uses fewer texture dots per meter and looks soft. | Both walls show equally sharp brick edges. |
+
+Compare the mortar and tiny clay pits on the two equal walls, then read the counts below them. Both walls use the same brick image, reduced from 192 to 24 texels per meter on the softer wall.
+
+`./capture --play 255` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/stone.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-105"></a>
 
 ## Triplanar Mapping
 
-**In short** — Projects a texture from three directions and blends them, keeping grass from stretching down a cliff.
+**In short** — Projects the same texture from three directions and blends the results so bricks keep their shape on both flat ground and steep walls.
 
-![Triplanar Mapping screenshot. Without on the left, with on the right.](../../comparisons/105.png)
+![Triplanar Mapping. A, left — The top pattern stretches into streaks on the cliff faces. B, right — Rows of bricks continue across the front and side.](../../comparisons/105.png)
 
 <!-- capture 105 -->
-**Game capture** · [Replay 105](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+**Gameplay**
 
-Look at the surface of the central sphere.
+| A · Projection from above | B · Triplanar projection |
+| --- | --- |
+| The top pattern stretches into streaks on the cliff faces. | Rows of bricks continue across the front and side. |
+
+Follow a mortar joint over the lip of the terrace. Three projections use the same brick scale and blend according to the surface direction.
+
+`./capture --play 105` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/stone.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#triplanar-mapping) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#triplanar-mapping) · [↑ All options](#on-this-page)
 
 <a name="item-163"></a>
 
@@ -62,15 +86,26 @@ Look at the surface of the central sphere.
 
 **In short** — Stores smaller copies of a texture so distant patterns flicker less as you move.
 
-![Mipmapping screenshot. Without on the left, with on the right.](../../comparisons/163.png)
+[![Mipmapping. A, left — The small checks flicker as the camera moves. B, right — Smaller texture copies let distant checks settle into a softer patch.](../../comparisons/previews/163.png)](../../comparisons/163.gif)
 
 <!-- capture 163 -->
-**Game capture** · [Replay 163](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/163.gif)
 
-Look along the tiled road toward the distance.
+| A · Full texture at every distance | B · Mipmaps on |
+| --- | --- |
+| The small checks flicker as the camera moves. | Smaller texture copies let distant checks settle into a softer patch. |
+
+Watch the enlarged road during the walk and when the camera stops. The extra texture sizes take memory and can hide tiny details.
+
+`./capture --play 163` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/lens.gd)
 <!-- /capture -->
 
-Compare [Trilinear filtering](../../wiki/surfaces/coverage.md#item-258) · [Anisotropic filtering (AF)](../../wiki/surfaces/coverage.md#item-259) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#mipmapping) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+**Related choices**
+
+- [Trilinear filtering](../../wiki/surfaces/coverage.md#item-258) — Blends two sizes of the same texture so detail changes gradually as a road stretches into the distance.
+- [Anisotropic filtering (AF)](../../wiki/surfaces/coverage.md#item-259) — Keeps textures sharp at shallow angles, especially roads and floors stretching into the distance.
+
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#mipmapping) · [↑ All options](#on-this-page)
 
 <a name="item-256"></a>
 
@@ -78,15 +113,21 @@ Compare [Trilinear filtering](../../wiki/surfaces/coverage.md#item-258) · [Anis
 
 **In short** — Picks one texture dot without mixing. Good for crisp pixel art at whole-number zoom levels.
 
-![Nearest-neighbor filtering screenshot. Without on the left, with on the right.](../../comparisons/256.png)
+![Nearest-neighbor filtering. A, left — The yellow helmet blends into its dark outline. B, right — The same edge has square steps of solid color.](../../comparisons/256.png)
 
 <!-- capture 256 -->
-**Game capture** · [Replay 256](../../game/README.md#play-a-comparison) · [Scene code](../../game/pixels.gd)
+**Gameplay**
 
-Look at the courier, tiles and interface.
+| A · Blended helmet edge | B · Nearest texture pixel |
+| --- | --- |
+| The yellow helmet blends into its dark outline. | The same edge has square steps of solid color. |
+
+Look at the sloped left side of the helmet and the white eyes. Both views enlarge the same source pixels forty times.
+
+`./capture --play 256` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/pixels.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-257"></a>
 
@@ -94,31 +135,43 @@ Look at the courier, tiles and interface.
 
 **In short** — Mixes the four closest texture dots so a close-up looks smoother.
 
-![Bilinear filtering screenshot. Without on the left, with on the right.](../../comparisons/257.png)
+![Bilinear filtering. A, left — One texture pixel supplies each screen color. B, right — Four nearby texture pixels blend across the corner.](../../comparisons/257.png)
 
 <!-- capture 257 -->
-**Game capture** · [Replay 257](../../game/README.md#play-a-comparison) · [Scene code](../../game/pixels.gd)
+**Gameplay**
 
-Look at the courier, tiles and interface.
+| A · One neighbor | B · Four blended neighbors |
+| --- | --- |
+| One texture pixel supplies each screen color. | Four nearby texture pixels blend across the corner. |
+
+Compare the transition between the four marked pixel centers near the top of the helmet. The dots mark the same neighborhood at the same zoom in both views.
+
+`./capture --play 257` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/pixels.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-258"></a>
 
 ## Trilinear filtering
 
-**In short** — Blends between two mipmap sizes so the floor doesn’t show a sudden line where detail changes.
+**In short** — Blends two sizes of the same texture so detail changes gradually as a road stretches into the distance.
 
-![Trilinear filtering screenshot. Without on the left, with on the right.](../../comparisons/258.png)
+![Trilinear filtering. A, left — The road changes color abruptly at a mip boundary. B, right — Adjacent levels blend into a gradual transition.](../../comparisons/258.png)
 
 <!-- capture 258 -->
-**Game capture** · [Replay 258](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+**Gameplay**
 
-Look along the tiled road toward the distance.
+| A · Nearest mip level | B · Trilinear blend |
+| --- | --- |
+| The road changes color abruptly at a mip boundary. | Adjacent levels blend into a gradual transition. |
+
+Follow the tinted bands from the near edge of the road into the distance. The shader gives each texture size a tint so its contribution is visible.
+
+`./capture --play 258` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/lens.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-259"></a>
 
@@ -126,31 +179,48 @@ Look along the tiled road toward the distance.
 
 **In short** — Keeps textures sharp at shallow angles, especially roads and floors stretching into the distance.
 
-![Anisotropic filtering (AF) screenshot. Without on the left, with on the right.](../../comparisons/259.png)
+![Anisotropic filtering (AF). A, left — The tilted road loses detail across the stripes and digits. B, right — Filtering along the viewing angle keeps the paint clearer.](../../comparisons/259.png)
 
 <!-- capture 259 -->
-**Game capture** · [Replay 259](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+**Gameplay**
 
-Look along the tiled road toward the distance.
+| A · Isotropic mip filtering | B · Anisotropic filtering |
+| --- | --- |
+| The tilted road loses detail across the stripes and digits. | Filtering along the viewing angle keeps the paint clearer. |
+
+Compare the enlarged 17 at the same distance and camera height. Anisotropic filtering may use more texture samples at shallow angles.
+
+`./capture --play 259` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/lens.gd)
 <!-- /capture -->
 
-Compare [Mipmapping](../../wiki/surfaces/coverage.md#item-163) · [Trilinear filtering](../../wiki/surfaces/coverage.md#item-258) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+**Related choices**
+
+- [Mipmapping](../../wiki/surfaces/coverage.md#item-163) — Stores smaller copies of a texture so distant patterns flicker less as you move.
+- [Trilinear filtering](../../wiki/surfaces/coverage.md#item-258) — Blends two sizes of the same texture so detail changes gradually as a road stretches into the distance.
+
+[↑ All options](#on-this-page)
 
 <a name="item-260"></a>
 
 ## Mipmap bias
 
-**In short** — Asks for a sharper or softer texture size. Too much sharpening can make distant details sparkle.
+**In short** — Changes which size of a texture the game chooses. Positive bias favors a softer version, while negative bias favors finer detail that can shimmer in motion.
 
-![Mipmap bias screenshot. Without on the left, with on the right.](../../comparisons/260.png)
+[![Mipmap bias. A, left — The road uses its usual texture level throughout. B, right — Positive bias softens the checks and negative bias brings back finer detail.](../../comparisons/previews/260.png)](../../comparisons/260.gif)
 
 <!-- capture 260 -->
-**Game capture** · [Replay 260](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/260.gif)
 
-Look along the tiled road toward the distance.
+| A · Zero mip bias | B · Positive then negative bias |
+| --- | --- |
+| The road uses its usual texture level throughout. | Positive bias softens the checks and negative bias brings back finer detail. |
+
+Watch the enlarged patch as the bias switches from +2.0 to −1.5. Pushing toward sharper texture levels can produce shimmer during motion.
+
+`./capture --play 260` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/lens.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-124"></a>
 
@@ -158,15 +228,21 @@ Look along the tiled road toward the distance.
 
 **In short** — Match at opposite edges so one small image can cover an entire floor without seams.
 
-![Tileable Textures screenshot. Without on the left, with on the right.](../../comparisons/124.png)
+![Tileable Textures. A, left — Repeating the image leaves bright and dark seams. B, right — Matching edges let the grain continue into the next copy.](../../comparisons/124.png)
 
 <!-- capture 124 -->
-**Game capture** · [Replay 124](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+**Gameplay**
 
-Look at the surface of the central sphere.
+| A · Mismatched tile edges | B · Matching tile edges |
+| --- | --- |
+| Repeating the image leaves bright and dark seams. | Matching edges let the grain continue into the next copy. |
+
+Look for straight breaks through the curved stone pattern. Both panels repeat one image six times across and three times down.
+
+`./capture --play 124` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/stone.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#tileable-textures) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#tileable-textures) · [↑ All options](#on-this-page)
 
 <a name="item-125"></a>
 
@@ -174,47 +250,65 @@ Look at the surface of the central sphere.
 
 **In short** — Scatter little patches or rotate repeated pieces so the same stain doesn’t appear every few steps.
 
-![Texture Bombing / Anti-Tiling screenshot. Without on the left, with on the right.](../../comparisons/125.png)
+![Texture Bombing / Anti-Tiling. A, left — The same stain appears in the same place on every tile. B, right — The stains vary in number, position, size and angle.](../../comparisons/125.png)
 
 <!-- capture 125 -->
-**Game capture** · [Replay 125](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+**Gameplay**
 
-Look at the tile boundaries and coverage on the sloping slab.
+| A · One stain per tile | B · Scattered stain stamps |
+| --- | --- |
+| The same stain appears in the same place on every tile. | The stains vary in number, position, size and angle. |
+
+Check for empty tiles and marks that cross horizontal or vertical joints. Checking neighboring cells lets a stain continue beyond the area where it started.
+
+`./capture --play 125` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/stone.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#texture-bombing-anti-tiling) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#texture-bombing-anti-tiling) · [↑ All options](#on-this-page)
 
 <a name="item-126"></a>
 
 ## Stochastic Texturing
 
-**In short** — Randomly choose and blend texture samples to hide repeating patterns across large surfaces.
+**In short** — Chooses and blends random patches of a texture to hide repeating patterns across large surfaces.
 
-![Stochastic Texturing screenshot. Without on the left, with on the right.](../../comparisons/126.png)
+![Stochastic Texturing. A, left — The same dark stone appears in straight rows. B, right — Three offset samples break up the repeating marks.](../../comparisons/126.png)
 
 <!-- capture 126 -->
-**Game capture** · [Replay 126](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+**Gameplay**
 
-Look at the tile boundaries and coverage on the sloping slab.
+| A · Repeated rock pattern | B · Stochastic texture samples |
+| --- | --- |
+| The same dark stone appears in straight rows. | Three offset samples break up the repeating marks. |
+
+Compare the position of the dark inclusions while the grout stays straight. Blending extra samples costs texture reads and can soften the stone pattern.
+
+`./capture --play 126` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/stone.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#stochastic-texturing) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#stochastic-texturing) · [↑ All options](#on-this-page)
 
 <a name="item-137"></a>
 
 ## Procedural Materials
 
-**In short** — Build surface patterns from rules, so changing a number can make marble veins wider.
+**In short** — Build surface patterns from rules so changing one setting can give each marble tile a different pattern of veins.
 
-![Procedural Materials screenshot. Without on the left, with on the right.](../../comparisons/137.png)
+[![Procedural Materials. A, left — The same veins repeat in every tile. B, right — Changing one value shifts the veins differently on each tile.](../../comparisons/previews/137.png)](../../comparisons/137.gif)
 
 <!-- capture 137 -->
-**Game capture** · [Replay 137](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/137.gif)
 
-Look at the tile boundaries and coverage on the sloping slab.
+| A · One vein pattern | B · Variable marble veins |
+| --- | --- |
+| The same veins repeat in every tile. | Changing one value shifts the veins differently on each tile. |
+
+Watch the vein variation slider rise and check that the tile borders stay fixed. A formula generates each vein and a fixed seed makes the variation repeatable.
+
+`./capture --play 137` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/stone.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#procedural-materials) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#procedural-materials) · [↑ All options](#on-this-page)
 
 ## Further reading
 

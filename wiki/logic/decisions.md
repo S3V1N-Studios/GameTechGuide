@@ -6,51 +6,79 @@
 
 ## On this page
 
+**Try first** · [A guard forgets the player](#item-381) — AI perception and memory
+
+**If the problem persists** · [Share a clue between decisions](#item-378) — Blackboard
+
+**Go deeper** · [Score competing actions](#item-379) — Utility AI
+
 [Behavior trees](#item-377) · [Blackboard](#item-378) · [Utility AI](#item-379) · [Goal-oriented action planning (GOAP)](#item-380) · [AI perception and memory](#item-381) · [Environment query system (EQS)](#item-382)
 
 <a name="item-377"></a>
 
 ## Behavior trees
 
-**In short** — Organize decisions into branches, like looking for cover if hurt and patrolling when all is quiet.
+**In short** — Organize decisions into branches so a guard can take cover when an enemy appears and resume patrol when the area clears.
 
-![Behavior trees. Without — One fixed action. With — Choose an action by condition.](../../comparisons/377.png)
+[![Behavior trees. A, left — The guard keeps walking past the crate. B, right — The guard takes cover until the enemy leaves.](../../comparisons/previews/377.png)](../../comparisons/377.gif)
 
 <!-- capture 377 -->
-*Illustration* · [Contribute footage for 377](../../game/README.md#import-matched-footage)
+**Gameplay** · [Watch the GIF](../../comparisons/377.gif)
+
+| A · Always patrol | B · Check for danger |
+| --- | --- |
+| The guard keeps walking past the crate. | The guard takes cover until the enemy leaves. |
+
+Watch which branch lights up when the red enemy arrives and again when it leaves. This small tree checks for an enemy every tick and falls back to patrol when the area clears.
+
+`./capture --play 377` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/strategy.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-378"></a>
 
 ## Blackboard
 
-**In short** — Gives decision-making routines a shared notebook, like the last spot where a guard heard footsteps.
+**In short** — A blackboard stores facts that different decisions or characters can share. One guard can record a sighting so another knows where to look.
 
-![Blackboard GIF. Without on the left, with on the right.](../../comparisons/378.gif)
+[![Blackboard. A, left — Pip sees the courier while Kit stays on patrol. B, right — Kit reads Pip’s sighting and turns toward the opening.](../../comparisons/previews/378.png)](../../comparisons/378.gif)
 
 <!-- capture 378 -->
-**Game capture** · [Replay 378](../../game/README.md#play-a-comparison) · [Scene code](../../game/maze.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/378.gif)
 
-Watch what the guards can see, remember and share.
+| A · Private sighting | B · Shared blackboard |
+| --- | --- |
+| Pip sees the courier while Kit stays on patrol. | Kit reads Pip’s sighting and turns toward the opening. |
+
+Watch blue Kit turn while the wall still blocks the view of the courier. The board stores the writer, position and time of the latest sighting.
+
+`./capture --play 378` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/maze.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-379"></a>
 
 ## Utility AI
 
-**In short** — Scores possible actions by how useful each one is right now, so hunger can outweigh curiosity.
+**In short** — Scores possible actions based on current needs. As hunger grows, finding food can score higher than staying on patrol.
 
-![Utility AI. Without — Always patrol first. With — Choose the highest score.](../../comparisons/379.png)
+[![Utility AI. A, left — The courier stays on patrol even as hunger rises. B, right — The courier turns toward the apple once hunger beats 60.](../../comparisons/previews/379.png)](../../comparisons/379.gif)
 
 <!-- capture 379 -->
-*Illustration* · [Contribute footage for 379](../../game/README.md#import-matched-footage)
+**Gameplay** · [Watch the GIF](../../comparisons/379.gif)
+
+| A · Patrol always comes first | B · Choose the higher score |
+| --- | --- |
+| The courier stays on patrol even as hunger rises. | The courier turns toward the apple once hunger beats 60. |
+
+Watch the mint food score cross the gold patrol line and compare the next move. Hunger supplies the food score directly, while the patrol score stays fixed at 60.
+
+`./capture --play 379` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/strategy.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-380"></a>
 
@@ -58,13 +86,21 @@ Watch what the guards can see, remember and share.
 
 **In short** — Works out a sequence of actions to reach a goal, like finding a key before unlocking a door.
 
-![Goal-oriented action planning (GOAP). Without — Goal blocked by a locked door. With — Plan steps to reach the goal.](../../comparisons/380.png)
+[![Goal-oriented action planning (GOAP). A, left — The courier reaches the door empty-handed and stops. B, right — The courier switches to key 2 and opens the door.](../../comparisons/previews/380.png)](../../comparisons/380.gif)
 
 <!-- capture 380 -->
-*Illustration* · [Contribute footage for 380](../../game/README.md#import-matched-footage)
+**Gameplay** · [Watch the GIF](../../comparisons/380.gif)
+
+| A · Try the door directly | B · Replan when a key disappears |
+| --- | --- |
+| The courier reaches the door empty-handed and stops. | The courier switches to key 2 and opens the door. |
+
+Watch the plan change as key 1 disappears before the courier can reach it. The planner searches actions that change two facts, whether a key is held and whether the door is open.
+
+`./capture --play 380` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/strategy.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-381"></a>
 
@@ -72,15 +108,21 @@ Watch what the guards can see, remember and share.
 
 **In short** — Let characters notice sights and sounds, remember clues for a while and lose track of a hiding player.
 
-![AI perception and memory GIF. Without on the left, with on the right.](../../comparisons/381.gif)
+[![AI perception and memory. A, left — The guard stops when the courier slips behind cover. B, right — The guard checks the last sighting and then forgets it.](../../comparisons/previews/381.png)](../../comparisons/381.gif)
 
 <!-- capture 381 -->
-**Game capture** · [Replay 381](../../game/README.md#play-a-comparison) · [Scene code](../../game/maze.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/381.gif)
 
-Watch what the guards can see, remember and share.
+| A · Live sight only | B · Remember the last sighting |
+| --- | --- |
+| The guard stops when the courier slips behind cover. | The guard checks the last sighting and then forgets it. |
+
+Follow the mint marker until the countdown reaches zero. This guard remembers one position for 100 simulation ticks after the last sighting.
+
+`./capture --play 381` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/maze.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-382"></a>
 
@@ -88,13 +130,21 @@ Watch what the guards can see, remember and share.
 
 **In short** — Compares possible places to act, like picking cover that’s nearby and out of the enemy’s sight.
 
-![Environment query system (EQS). Without — Try the nearest spot. With — Score possible places to stand.](../../comparisons/382.png)
+[![Environment query system (EQS). A, left — The courier picks nearby spot 2 in plain sight. B, right — The courier picks spot 1 behind the crate.](../../comparisons/previews/382.png)](../../comparisons/382.gif)
 
 <!-- capture 382 -->
-*Illustration* · [Contribute footage for 382](../../game/README.md#import-matched-footage)
+**Teaching model** · [Watch the GIF](../../comparisons/382.gif)
+
+| A · Choose the nearest spot | B · Add the cost of exposure |
+| --- | --- |
+| The courier picks nearby spot 2 in plain sight. | The courier picks spot 1 behind the crate. |
+
+Trace the enemy’s red sight lines and compare the travel and risk columns. This miniature query adds 10 cost units for a clear sight line and picks the lowest total.
+
+`./capture --play 382` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/strategy.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 ## Further reading
 

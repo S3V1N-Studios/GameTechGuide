@@ -18,6 +18,132 @@ func check(ok, n, reason):
 		failures += 1
 
 
+func check_work(level, n, side):
+	var count = {144: 28, 200: 540, 228: 24}[n]
+	check(level.population == level.expected, n, "same visible population")
+	check(level.expected == count, n, "full scene population")
+	check(level.target_nodes == (1 if side else count), n, "mesh nodes")
+	var parts = level.group.get_children()
+	if n == 228:
+		check(level.triangles == 12 * count, n, "same fence triangle count")
+		check((parts[0].mesh is ArrayMesh) == side, n, "combined fence surface")
+	elif side:
+		check(parts[0] is MultiMeshInstance3D, n, "instanced group")
+		if parts[0] is MultiMeshInstance3D:
+			var batch = parts[0].multimesh
+			check(batch.instance_count == count, n, "all transforms allocated")
+			check(batch.mesh is BoxMesh if n == 144 else batch.mesh is CylinderMesh, n, "instanced shape")
+	else:
+		for part in parts:
+			check(part is MeshInstance3D and part.mesh == parts[0].mesh, n, "shared source mesh")
+
+
+func check_lighthouse(level, side):
+	var roof = false
+	var flag = false
+	var posts = 0
+	for child in level.get_children():
+		if not child is Node3D or not child.position.is_equal_approx(Vector3(3.25, .42, -8.95)):
+			continue
+		for part in child.get_children():
+			if not part is MeshInstance3D or not part.visible:
+				continue
+			if part.mesh is CylinderMesh and part.position.y > 8.:
+				roof = roof or level.cam.is_position_in_frustum(part.global_position)
+			if part.mesh is BoxMesh and part.position.y > 10.:
+				flag = level.cam.is_position_in_frustum(part.global_position)
+			if part.mesh is CylinderMesh and is_equal_approx(part.position.y, 7.47):
+				posts += 1
+	check(roof, 153, "lighthouse roof in view")
+	check(flag == side, 153, "flag above roof in view")
+	check(posts == (14 if side else 0), 153, "railing posts")
+
+
+func check_timestep(level, side):
+	# Constant horizontal speed lets us recover the step lengths without reading a HUD.
+	var path = level.history
+	check(path.size() == 13, 343, "two physics steps per 20 ticks")
+	for i in range(1, path.size()):
+		var dt = (path[i].x - path[i - 1].x) / 208. * 60.
+		var expected = 10 if side else (17 if i % 2 else 3)
+		check(is_equal_approx(dt, float(expected)), 343, "physics step duration")
+	check(is_equal_approx(level.p.x, 470.), 343, "same travel over 120 ticks")
+	check((level.p.y < 175.) == side, 343, "different heights after bounce")
+
+
+func check_maze(level, n, side, f, last):
+	match n:
+		371:
+			if f == last:
+				check((level.score == 1) == side, n, "ring reached")
+				check(level.settled.has(level.goal) == side, n, "A* explored the goal")
+		372:
+			if f == last:
+				var cost = 0
+				for tile in level.route.slice(1):
+					cost += level.cost(tile)
+				check(level.route.size() - 1 == (18 if side else 14), n, "terrain detour")
+				check(cost == (18 if side else 59), n, "sand cost at destination")
+		374:
+			if f == last:
+				check((level.nearest >= 39.) == side, n, "clearance between passing couriers")
+				check(level.guards[0].x > level.guards[1].x, n, "both couriers passed")
+		376:
+			if f == 40:
+				check((level.jump_height > 0.) == side, n, "airborne over barrier")
+			if f == last:
+				check(level.score == 1 and level.effort == (14 if side else 20), n, "shortcut cost")
+		381:
+			if f == 60:
+				check(not level.spotted and level.board.is_empty() != side, n, "lost sight memory")
+			if f == last:
+				check(level.board.is_empty(), n, "last sighting expired")
+		425:
+			if f == 150:
+				check(level.server_steps == (50 if side else 10), n, "fixed server step count")
+				check(is_equal_approx(level.actor.position.x, level.ghost.position.x), n, "equal distance")
+		426:
+			if f == 55 or f == 70:
+				check(level.local_open, n, "switch opens the local door")
+				check(level.remote_open == (side and f == 70), n, "delayed door replication")
+		427:
+			if f == 25 or f == last:
+				check((level.actor.position.x > level.ghost.position.x) == side, n, "prediction")
+		428:
+			if f == 75:
+				check(level.actor.position.x > 248., n, "prediction crosses unknown wall")
+			if f == 90:
+				check((level.actor.position.x < 248.) == side, n, "replayed reversal")
+				check(level.replayed == (14 if side else 0), n, "only pending moves replayed")
+		430:
+			if f == 85:
+				check((level.ghost.position.x > level.server) == side, n, "overshoot after stop")
+			if f == last:
+				check(is_equal_approx(level.ghost.position.x, level.server), n, "stop confirmed")
+		431:
+			if f == last:
+				check(level.landed == side, n, "rewind at shot timestamp")
+		432:
+			if f == 75 or f == 80:
+				var matched = level.actor.position.is_equal_approx(level.ghost.position)
+				check(matched == (side and f == 80), n, "late command corrects path")
+		433:
+			if f == 60 or f == 100:
+				check((level.peers[0] == level.peers[1]) == side, n, "peer state agreement")
+				check((level.ticks[1] == 40) == (f == 60), n, "wait for command and resume")
+		434:
+			if f % 10 == 0:
+				check(level.baseline == level.replica, n, "decoded state matches sender")
+				check(level.payload == (10 if side and f else 32), n, "baseline and update sizes")
+				check(level.total == 32 + f / 10 * (10 if side else 32), n, "payload total")
+		537:
+			if f == 80 or f == last:
+				check(level.score == 1 and not level.doors.is_empty(), n, "dungeon exit reached")
+				for i in range(1, level.route.size()):
+					var step = level.route[i] - level.route[i - 1]
+					check(step.length_squared() == 1 and level.valid(level.route[i]), n, "walkable route")
+
+
 func test():
 	var file = FileAccess.open("res://cases.tsv", FileAccess.READ)
 	file.get_line()
@@ -34,11 +160,29 @@ func test():
 			vp.own_world_3d = true
 			vp.world_2d = World2D.new()
 			root.add_child(vp)
-			var level = Registry.Scenes[row[1]].new()
+			var level = Registry.scene_for(row[1]).new()
 			vp.add_child(level)
 			level.build(n, side, vp)
+			var boot_angle = 0.
+			var runner_x = 0.
 			for f in length:
 				level.tick(f, {}, false)
+				if row[1] == "maze":
+					check_maze(level, n, side, f, length - 1)
+				if n == 357 and f == 75:
+					check((level.arm.cam.position.distance_to(level.arm.pivot) < 3.) == side, n, "camera clears wall")
+				if n in [215, 217, 291] and f == 10:
+					check((level.resolved != null) == side, n, "temporal resolve")
+					check(level.history.size() == 4, n, "four aligned samples")
+					check((level.picture == level.resolved) == side, n, "displayed sample")
+				if n == 470 and f % Registry.STRIDE == 0:
+					var angle = level.legs[1].rotation.z
+					if f > 0:
+						var held = side and f % (2 * Registry.STRIDE) != 0
+						check(is_equal_approx(angle, boot_angle) == held, n, "boot pose cadence")
+						check(level.actor.position.x > runner_x, n, "motion continues between poses")
+					boot_angle = angle
+					runner_x = level.actor.position.x
 				if n == 521 and f == 54:
 					check((level.actor.position.y > .34) == side, n, "landing jump")
 			if n in [520, 521]:
@@ -51,18 +195,33 @@ func test():
 				)
 			if n in [345, 348, 350]:
 				check((level.puck.position.x < 0.) == side, n, "thin barrier")
-			if n == 371:
-				check((level.score == 1) == side, n, "ring reached")
-			if n == 427:
-				check((level.actor.position.x > level.ghost.position.x) == side, n, "prediction")
+			if n == 321:
+				check(level.command == 15, n, "same input tick")
+				check(level.response == (15 if side else 27), n, "first movement tick")
+			if n == 343:
+				check_timestep(level, side)
+			if n == 153:
+				check_lighthouse(level, side)
+			if n == 438:
+				var mode = Environment.TONE_MAPPER_REINHARDT if side else Environment.TONE_MAPPER_LINEAR
+				check(level.env.tonemap_mode == mode, n, "highlight curve")
+				check(level.env.tonemap_exposure == 1. and level.env.tonemap_white == 4., n, "fixed exposure and white")
 			if n == 14:
-				check(level.env.sdfgi_enabled == side, n, "SDFGI toggle")
+				check(level.env.sdfgi_enabled, n, "Keep GI on for both wall hues")
+			if n in [144, 200, 228]:
+				check_work(level, n, side)
+			if n in [312, 404]:
+				var text = level.panel.get_node("Instruction")
+				check(text.position.x + text.size.x <= level.panel.size.x, n, "bounded width")
+				check(text.size.y >= text.get_minimum_size().y, n, "text height")
+				if n == 404:
+					check(text.text.ends_with("comes in."), n, "complete delivery instruction")
+					check(text.get_line_count() == (2 if side else 1), n, "larger letters reflow")
+					check(text.get_visible_line_count() == text.get_line_count(), n, "no clipped lines")
 			if n == 218:
 				check((vp.msaa_3d == Viewport.MSAA_4X) == side, n, "MSAA toggle")
 			if n == 335:
 				check((level.spawned < 20) == side, n, "projectile reuse")
-			if n == 431:
-				check(level.landed == side, n, "rewind at shot timestamp")
 			if n == 530:
 				check(level.shield.visible == side, n, "in-world health")
 			if n == 308:

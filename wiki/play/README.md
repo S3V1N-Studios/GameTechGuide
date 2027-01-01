@@ -4,24 +4,30 @@
 
 Jumps feel unfair, menus are hard to read or players miss cues. Pick the closest match below.
 
-| I want to… | Examples | Options |
-| --- | --- | --- |
-| [Make buttons and aiming feel right](input.md) | Responsive Controls, Coyote Time, Input Buffering | 10 |
-| [Make hits, dodges and warnings feel fair](combat.md) | Telegraphing & Anticipation Cues, Hitboxes & Hurtboxes, I-Frames (Invincibility Frames) | 6 |
-| [Show players what to do](interface.md) | Context-sensitive prompts, Input glyph switching, Diegetic UI (In-World HUD) | 5 |
-| [Make the game easier to see, hear and operate](access.md) | UI scaling and text reflow, Color-independent cues, Subtitles and closed captions | 7 |
-| [Balance challenge and choice](challenge.md) | Emergent Gameplay / Systemic Physics, Dynamic Difficulty Adjustment (DDA), Environmental Hazards & Interactive Props | 5 |
+| I want to… | Try first | Format | Options |
+| --- | --- | --- | --- |
+| [Make buttons and aiming feel right](input.md) | [Missed jump just after the edge](input.md#item-520) | Motion | 10 |
+| [Make hits, dodges and warnings feel fair](combat.md) | [An attack gives too little warning](combat.md#item-532) | Motion | 6 |
+| [Show players what to do](interface.md) | [The player misses an action](interface.md#item-402) | Motion | 5 |
+| [Make the game easier to see, hear and operate](access.md) | [Large text gets cut off](access.md#item-404) | Still | 7 |
+| [Balance challenge and choice](challenge.md) | [Give the player another way past a pursuer](challenge.md#item-540) | Motion | 5 |
 
-## One change to look for
+## How late is too late to jump?
 
 [Coyote Time](../../wiki/play/input.md#item-520) — Lets a jump still count just after you’ve run off a ledge.
 
-![Coyote Time GIF. Without on the left, with on the right.](../../comparisons/520.gif)
+[![Coyote Time. A, left — The courier walks off the edge and misses a jump pressed four ticks later. B, right — The same jump clears the gap and lands on the far side.](../../comparisons/previews/520.png)](../../comparisons/520.gif)
 
 <!-- capture 520 -->
-**Game capture** · [Replay 520](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/520.gif)
 
-The jump button is pressed four ticks after walking off the edge. The right view grants seven ticks of grace.
+| A · Too late to jump | B · Seven ticks of grace |
+| --- | --- |
+| The courier walks off the edge and misses a jump pressed four ticks later. | The same jump clears the gap and lands on the far side. |
+
+Watch for the gold jump mark just beyond the lip and compare the landings. The game accepts jumps for seven ticks after leaving the ground, about 117 ms at 60 ticks per second.
+
+`./capture --play 520` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
 <!-- /capture -->
 
 ## All options

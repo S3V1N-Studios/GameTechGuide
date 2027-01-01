@@ -6,6 +6,12 @@
 
 ## On this page
 
+**Try first** · [The picture tears during movement](#item-318) — Vertical synchronization (VSync)
+
+**If the problem persists** · [Controls feel slow](#item-321) — Input latency / input-to-photon latency
+
+**Go deeper** · [Match screen updates to delivery](#item-319) — Variable refresh rate (VRR, FreeSync, G-SYNC)
+
 [Frame rate cap / FPS limiter](#item-317) · [Vertical synchronization (VSync)](#item-318) · [Variable refresh rate (VRR, FreeSync, G-SYNC)](#item-319) · [Double and triple buffering](#item-320) · [Input latency / input-to-photon latency](#item-321) · [Low-latency scheduling (Reflex, Anti-Lag 2, XeLL)](#item-322) · [Frame Generation](#item-225) · [Multi Frame Generation (MFG)](#item-293)
 
 <a name="item-317"></a>
@@ -14,13 +20,21 @@
 
 **In short** — Sets a top speed for drawing frames, which can leave spare processing power and reduce heat.
 
-![Frame rate cap / FPS limiter. Without — Draw whenever possible. With — Leave space between frames.](../../comparisons/317.png)
+[![Frame rate cap / FPS limiter. A, left — Eight CPU frames finish in a short cluster. B, right — The limiter holds successive updates ten milliseconds apart.](../../comparisons/previews/317.png)](../../comparisons/317.gif)
 
 <!-- capture 317 -->
-*Illustration* · [Contribute footage for 317](../../game/README.md#import-matched-footage)
+**Measured in this scene** · [Watch the GIF](../../comparisons/317.gif)
+
+| A · Uncapped CPU loop | B · 100 fps limit |
+| --- | --- |
+| Eight CPU frames finish in a short cluster. | The limiter holds successive updates ten milliseconds apart. |
+
+Read the measured intervals and compare their spacing with the unchanged 60 Hz row. The replay measures a CPU limiter and uses a separate reference clock to represent the display.
+
+`./capture --play 317` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/budget.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-318"></a>
 
@@ -28,13 +42,21 @@
 
 **In short** — Waits for a screen refresh before swapping pictures to prevent a visible tear. It can add delay.
 
-![Vertical synchronization (VSync). Without — Swap during refresh. With — Swap at refresh boundaries.](../../comparisons/318.png)
+[![Vertical synchronization (VSync). A, left — A new pole position appears below the red line. B, right — The same pole stays whole for the entire scan.](../../comparisons/previews/318.png)](../../comparisons/318.gif)
 
 <!-- capture 318 -->
-*Illustration* · [Contribute footage for 318](../../game/README.md#import-matched-footage)
+**Teaching model** · [Watch the GIF](../../comparisons/318.gif)
+
+| A · Swap mid-refresh | B · Swap between refreshes |
+| --- | --- |
+| A new pole position appears below the red line. | The same pole stays whole for the entire scan. |
+
+Trace the white stripe across the marked swap height. This model joins rows from two poses to illustrate scanout because an ordinary game capture can miss physical display tearing.
+
+`./capture --play 318` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/budget.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-319"></a>
 
@@ -42,13 +64,21 @@
 
 **In short** — Lets a compatible screen follow the game’s changing frame rate within a supported range, reducing tearing and judder.
 
-![Variable refresh rate (VRR, FreeSync, G-SYNC). Without — Fixed display rhythm. With — Display follows the game.](../../comparisons/319.png)
+[![Variable refresh rate (VRR, FreeSync, G-SYNC). A, left — Some fixed refreshes show the same drone twice. B, right — Every refresh follows a new picture within the modeled range.](../../comparisons/previews/319.png)](../../comparisons/319.gif)
 
 <!-- capture 319 -->
-*Illustration* · [Contribute footage for 319](../../game/README.md#import-matched-footage)
+**Teaching model** · [Watch the GIF](../../comparisons/319.gif)
+
+| A · Fixed 100 Hz | B · Refresh when ready |
+| --- | --- |
+| Some fixed refreshes show the same drone twice. | Every refresh follows a new picture within the modeled range. |
+
+Watch the playhead cross gold repeats and compare the gaps in the upper row. This model schedules ready times 12 to 19 ms apart within a 50 to 100 Hz range and cannot switch your screen into VRR.
+
+`./capture --play 319` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/budget.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-320"></a>
 
@@ -56,13 +86,21 @@
 
 **In short** — Keep two or three image slots so one can be displayed while another is drawn. Queuing more finished frames can add delay.
 
-![Double and triple buffering. Without — Wait for one image slot. With — Draw while another is visible.](../../comparisons/320.png)
+[![Double and triple buffering. A, left — Drawing waits while the second slot holds a finished picture. B, right — A third slot lets drawing continue and can increase the age of displayed input.](../../comparisons/previews/320.png)](../../comparisons/320.gif)
 
 <!-- capture 320 -->
-*Illustration* · [Contribute footage for 320](../../game/README.md#import-matched-footage)
+**Teaching model** · [Watch the GIF](../../comparisons/320.gif)
+
+| A · Two image slots | B · Three image slots |
+| --- | --- |
+| Drawing waits while the second slot holds a finished picture. | A third slot lets drawing continue and can increase the age of displayed input. |
+
+After the second refresh compare slot states, queue depth and input age. This first-in, first-out model starts drawing whenever a slot frees up and presents one waiting picture every ten milliseconds.
+
+`./capture --play 320` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/budget.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-321"></a>
 
@@ -70,15 +108,27 @@
 
 **In short** — The time from pressing a button to seeing the result. Game updates, drawing and the display all contribute.
 
-![Input latency / input-to-photon latency GIF. Without on the left, with on the right.](../../comparisons/321.gif)
+[![Input latency / input-to-photon latency. A, left — The stick moves at tick 15 and the courier starts at 27. B, right — The courier moves on the same tick as the stick.](../../comparisons/previews/321.png)](../../comparisons/321.gif)
 
 <!-- capture 321 -->
-**Game capture** · [Replay 321](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/321.gif)
 
-The same stick changes direction with a twelve-tick input queue or immediate response.
+| A · Input queued for 12 ticks | B · Input applied this tick |
+| --- | --- |
+| The stick moves at tick 15 and the courier starts at 27. | The courier moves on the same tick as the stick. |
+
+Watch the gold arrow, then compare the press and movement marks on the lower clock. The queue simulates 200 ms at 60 ticks per second, while full input-to-photon latency requires a device test.
+
+`./capture --play 321` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
 <!-- /capture -->
 
-Compare [Frame Generation](../../wiki/speed/display.md#item-225) · [Low-latency scheduling (Reflex, Anti-Lag 2, XeLL)](../../wiki/speed/display.md#item-322) · [Responsive Controls](../../wiki/play/input.md#item-525) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+**Related choices**
+
+- [Frame Generation](../../wiki/speed/display.md#item-225) — Makes extra pictures between rendered frames. Motion can look smoother without the game reading your controls any faster.
+- [Low-latency scheduling (Reflex, Anti-Lag 2, XeLL)](../../wiki/speed/display.md#item-322) — Times the main processor’s work so fewer old frames wait for the graphics chip and newer input can appear sooner.
+- [Responsive Controls](../../wiki/play/input.md#item-525) — Make the character react promptly and predictably to what the player does.
+
+[↑ All options](#on-this-page)
 
 <a name="item-322"></a>
 
@@ -86,13 +136,21 @@ Compare [Frame Generation](../../wiki/speed/display.md#item-225) · [Low-latency
 
 **In short** — Times the main processor’s work so fewer old frames wait for the graphics chip and newer input can appear sooner.
 
-![Low-latency scheduling (Reflex, Anti-Lag 2, XeLL). Without — Commands sit in the queue. With — Newer input just before drawing.](../../comparisons/322.png)
+[![Low-latency scheduling (Reflex, Anti-Lag 2, XeLL). A, left — Two older commands wait ahead of new input. B, right — The next available GPU job picks up the click.](../../comparisons/previews/322.png)](../../comparisons/322.gif)
 
 <!-- capture 322 -->
-*Illustration* · [Contribute footage for 322](../../game/README.md#import-matched-footage)
+**Teaching model** · [Watch the GIF](../../comparisons/322.gif)
+
+| A · Two frames waiting | B · Sample just before drawing |
+| --- | --- |
+| Two older commands wait ahead of new input. | The next available GPU job picks up the click. |
+
+Follow the first mint input marker to its display marker and watch when the beam lights. This queue model holds rendering at eight milliseconds per frame and reports simulated latency without testing a vendor product.
+
+`./capture --play 322` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/budget.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-225"></a>
 
@@ -100,13 +158,27 @@ Compare [Frame Generation](../../wiki/speed/display.md#item-225) · [Low-latency
 
 **In short** — Makes extra pictures between rendered frames. Motion can look smoother without the game reading your controls any faster.
 
-![Frame Generation. Without — Only real frames shown. With — Extra pictures, same inputs.](../../comparisons/225.png)
+[![Frame Generation. A, left — The drone holds still between input samples. B, right — An estimated pose splits each step in two.](../../comparisons/previews/225.png)](../../comparisons/225.gif)
 
 <!-- capture 225 -->
-*Illustration* · [Contribute footage for 225](../../game/README.md#import-matched-footage)
+**Teaching model** · [Watch the GIF](../../comparisons/225.gif)
+
+| A · Only rendered pictures | B · One pose in between |
+| --- | --- |
+| The drone holds still between input samples. | An estimated pose splits each step in two. |
+
+Follow the white playhead past a mint dot and check the input row above it. This slow model interpolates 30 rendered poses per second and the GIF cannot show input latency.
+
+`./capture --play 225` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/budget.gd)
 <!-- /capture -->
 
-Compare [Multi Frame Generation (MFG)](../../wiki/speed/display.md#item-293) · [Input latency / input-to-photon latency](../../wiki/speed/display.md#item-321) · [Frame pacing](../../wiki/speed/measure.md#item-315) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#frame-generation) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+**Related choices**
+
+- [Multi Frame Generation (MFG)](../../wiki/speed/display.md#item-293) — Inserts several estimated pictures between game-rendered ones. A low underlying frame rate can still feel sluggish.
+- [Input latency / input-to-photon latency](../../wiki/speed/display.md#item-321) — The time from pressing a button to seeing the result. Game updates, drawing and the display all contribute.
+- [Frame pacing](../../wiki/speed/measure.md#item-315) — Frame pacing describes the gaps in time between displayed frames. Uneven gaps can make motion look jerky even when the average frame rate is high.
+
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#frame-generation) · [↑ All options](#on-this-page)
 
 <a name="item-293"></a>
 
@@ -114,13 +186,26 @@ Compare [Multi Frame Generation (MFG)](../../wiki/speed/display.md#item-293) · 
 
 **In short** — Inserts several estimated pictures between game-rendered ones. A low underlying frame rate can still feel sluggish.
 
-![Multi Frame Generation (MFG). Without — Only rendered frames. With — Several pictures inserted per gap.](../../comparisons/293.png)
+[![Multi Frame Generation (MFG). A, left — The drone turns in large jumps. B, right — Three intermediate poses divide each turn.](../../comparisons/previews/293.png)](../../comparisons/293.gif)
 
 <!-- capture 293 -->
-*Illustration* · [Contribute footage for 293](../../game/README.md#import-matched-footage)
+**Teaching model** · [Watch the GIF](../../comparisons/293.gif)
+
+| A · Only rendered rotation | B · Three estimated poses |
+| --- | --- |
+| The drone turns in large jumps. | Three intermediate poses divide each turn. |
+
+Watch the drone shrink during the turn while the input markers stay aligned. This slow model blends rotating axes to expose an interpolation error and makes no timing claim about a commercial implementation.
+
+`./capture --play 293` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/budget.gd)
 <!-- /capture -->
 
-Compare [Frame Generation](../../wiki/speed/display.md#item-225) · [Input latency / input-to-photon latency](../../wiki/speed/display.md#item-321) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+**Related choices**
+
+- [Frame Generation](../../wiki/speed/display.md#item-225) — Makes extra pictures between rendered frames. Motion can look smoother without the game reading your controls any faster.
+- [Input latency / input-to-photon latency](../../wiki/speed/display.md#item-321) — The time from pressing a button to seeing the result. Game updates, drawing and the display all contribute.
+
+[↑ All options](#on-this-page)
 
 ## Further reading
 

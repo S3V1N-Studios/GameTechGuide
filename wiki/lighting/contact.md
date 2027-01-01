@@ -6,9 +6,13 @@
 
 ## On this page
 
-[Blob shadows](#item-282) · [Contact Shadows](#item-49) · [Ambient Occlusion (AO)](#item-56) · [SSAO](#item-57) · [HBAO+](#item-58) · [GTAO](#item-59) · [Ray-Traced AO (RTAO)](#item-60) · [Distance Field AO](#item-61) · [Baked AO](#item-62) · [Specular Occlusion](#item-63) · [Micro-Shadowing](#item-64) · [Horizon-Based Occlusion](#item-65) · [Screen-space directional occlusion (SSDO)](#item-284)
+**Try first** · [Feet look like they float](#item-282) — Blob shadows
 
-The examples show the goal each option shares. Engines and devices can produce different results. Compare one option at a time in the same scene.
+**If the problem persists** · [A tiny contact shadow is missing](#item-49) — Contact Shadows
+
+**Go deeper** · [Ground objects in creases](#item-59) — GTAO
+
+[Blob shadows](#item-282) · [Contact Shadows](#item-49) · [Ambient Occlusion (AO)](#item-56) · [SSAO](#item-57) · [HBAO+](#item-58) · [GTAO](#item-59) · [Ray-Traced AO (RTAO)](#item-60) · [Distance Field AO](#item-61) · [Baked AO](#item-62) · [Specular Occlusion](#item-63) · [Micro-Shadowing](#item-64) · [Horizon-Based Occlusion](#item-65) · [Screen-space directional occlusion (SSDO)](#item-284)
 
 <a name="item-282"></a>
 
@@ -16,15 +20,25 @@ The examples show the goal each option shares. Engines and devices can produce d
 
 **In short** — Put a soft dark patch beneath an object so you can tell where a jump will land.
 
-![Blob shadows GIF. Without on the left, with on the right.](../../comparisons/282.gif)
+[![Blob shadows. A, left — The jumping courier loses contact with the dock. B, right — A soft oval stays below the boots.](../../comparisons/previews/282.png)](../../comparisons/282.gif)
 
 <!-- capture 282 -->
-**Game capture** · [Replay 282](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/282.gif)
 
-A dark flattened mesh tracks the courier’s feet.
+| A · No ground mark | B · Blob shadow |
+| --- | --- |
+| The jumping courier loses contact with the dock. | A soft oval stays below the boots. |
+
+Follow the mark beneath both feet at the top of the jump. A textured plane follows the courier without tracing any light rays.
+
+`./capture --play 282` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
 <!-- /capture -->
 
-Compare [Contact Shadows](../../wiki/lighting/contact.md#item-49) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+**Related choices**
+
+- [Contact Shadows](../../wiki/lighting/contact.md#item-49) — Add tiny shadows where objects almost touch, like the line under a boot.
+
+[↑ All options](#on-this-page)
 
 <a name="item-49"></a>
 
@@ -32,13 +46,26 @@ Compare [Contact Shadows](../../wiki/lighting/contact.md#item-49) &nbsp; · &nbs
 
 **In short** — Add tiny shadows where objects almost touch, like the line under a boot.
 
-![Contact Shadows. Without — Ball seems to float. With — A dark seam under the ball.](../../comparisons/049.png)
+[![Contact Shadows. A, left — The sole meets the floor without a dark edge. B, right — A dark seam grows from heel to toe as the boot lands.](../../comparisons/previews/049.png)](../../comparisons/049.gif)
 
 <!-- capture 049 -->
-*Illustration* · [Contribute footage for 49](../../game/README.md#import-matched-footage)
+**Teaching model** · [Watch the GIF](../../comparisons/049.gif)
+
+| A · Broad shadow only | B · Contact at the sole |
+| --- | --- |
+| The sole meets the floor without a dark edge. | A dark seam grows from heel to toe as the boot lands. |
+
+Follow the tread as the heel lands and the toe rolls down. The seam uses the height of each tread above the ground.
+
+`./capture --play 49` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/occlusion.gd)
 <!-- /capture -->
 
-Compare [Ambient Occlusion (AO)](../../wiki/lighting/contact.md#item-56) · [Blob shadows](../../wiki/lighting/contact.md#item-282) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#contact-shadows) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+**Related choices**
+
+- [Ambient Occlusion (AO)](../../wiki/lighting/contact.md#item-56) — Darkens sheltered places like corners and seams because less surrounding light reaches them.
+- [Blob shadows](../../wiki/lighting/contact.md#item-282) — Put a soft dark patch beneath an object so you can tell where a jump will land.
+
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#contact-shadows) · [↑ All options](#on-this-page)
 
 <a name="item-56"></a>
 
@@ -46,31 +73,49 @@ Compare [Ambient Occlusion (AO)](../../wiki/lighting/contact.md#item-56) · [Blo
 
 **In short** — Darkens sheltered places like corners and seams because less surrounding light reaches them.
 
-![Ambient Occlusion (AO) screenshot. Without on the left, with on the right.](../../comparisons/056.png)
+![Ambient Occlusion (AO). A, left — Ambient light reaches every crate seam equally. B, right — Sheltered corners darken around the crate bases.](../../comparisons/056.png)
 
 <!-- capture 056 -->
-**Game capture** · [Replay 56](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+**Gameplay**
 
-Godot SSAO darkens recesses around the stand and crates.
+| A · Uniform ambient light | B · Ambient occlusion |
+| --- | --- |
+| Ambient light reaches every crate seam equally. | Sheltered corners darken around the crate bases. |
+
+Compare the seam where the two crates meet the floor. Godot’s screen-space method in example 57 supplies the shading here without direct shadows.
+
+`./capture --play 56` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
 <!-- /capture -->
 
-Compare [Contact Shadows](../../wiki/lighting/contact.md#item-49) · [SSAO](../../wiki/lighting/contact.md#item-57) · [Ray-Traced AO (RTAO)](../../wiki/lighting/contact.md#item-60) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#ambient-occlusion-ao) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+**Related choices**
+
+- [Contact Shadows](../../wiki/lighting/contact.md#item-49) — Add tiny shadows where objects almost touch, like the line under a boot.
+- [SSAO](../../wiki/lighting/contact.md#item-57) — Screen-space ambient occlusion uses the depth of visible surfaces to estimate where nearby objects block surrounding light.
+- [Ray-Traced AO (RTAO)](../../wiki/lighting/contact.md#item-60) — Sends short rays in many directions to check how enclosed a spot is, even outside the picture.
+
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#ambient-occlusion-ao) · [↑ All options](#on-this-page)
 
 <a name="item-57"></a>
 
 ## SSAO
 
-**In short** — Uses distances in the current picture to guess which corners need darkening. Short for screen-space ambient occlusion.
+**In short** — Screen-space ambient occlusion uses the depth of visible surfaces to estimate where nearby objects block surrounding light.
 
-![SSAO screenshot. Without on the left, with on the right.](../../comparisons/057.png)
+[![SSAO. A, left — A white mask leaves all ambient light intact. B, right — A depth-based mask darkens visible crevices.](../../comparisons/previews/057.png)](../../comparisons/057.gif)
 
 <!-- capture 057 -->
-**Game capture** · [Replay 57](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/057.gif)
 
-Godot SSAO darkens recesses around the stand and crates.
+| A · No occlusion mask | B · Screen-space mask |
+| --- | --- |
+| A white mask leaves all ambient light intact. | A depth-based mask darkens visible crevices. |
+
+Match the dark areas in the inset to the moving view of the crates. The inset shows the central part of Godot’s SSAO mask as the camera passes the post.
+
+`./capture --play 57` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#ssao) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#ssao) · [↑ All options](#on-this-page)
 
 <a name="item-58"></a>
 
@@ -78,13 +123,21 @@ Godot SSAO darkens recesses around the stand and crates.
 
 **In short** — NVIDIA’s horizon-based method looks for raised edges in the picture that block surrounding light.
 
-![HBAO+. Without — Open and sheltered look alike. With — Raised edges shade the gaps.](../../comparisons/058.png)
+![HBAO+. A, left — The rings mostly differ along their beveled edges. B, right — Raised rings darken the narrow channels between them.](../../comparisons/058.png)
 
 <!-- capture 058 -->
-*Illustration* · [Contribute footage for 58](../../game/README.md#import-matched-footage)
+**Teaching model**
+
+| A · Ridges alone | B · Horizon shading model |
+| --- | --- |
+| The rings mostly differ along their beveled edges. | Raised rings darken the narrow channels between them. |
+
+Compare the bottoms of the channels around the center. This teaching model checks 12 directions on a height map and does not run NVIDIA HBAO+.
+
+`./capture --play 58` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/occlusion.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#hbao-plus) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#hbao-plus) · [↑ All options](#on-this-page)
 
 <a name="item-59"></a>
 
@@ -92,13 +145,21 @@ Godot SSAO darkens recesses around the stand and crates.
 
 **In short** — Ground-truth ambient occlusion estimates how enclosed a spot is by measuring the angles blocked around it.
 
-![GTAO. Without — Bright cracks. With — Blocked angles darken the cracks.](../../comparisons/059.png)
+![GTAO. A, left — The five slot floors receive the same light. B, right — Deeper slots lose more sky light toward the right.](../../comparisons/059.png)
 
 <!-- capture 059 -->
-*Illustration* · [Contribute footage for 59](../../game/README.md#import-matched-footage)
+**Teaching model**
+
+| A · Even light in each slot | B · Blocked sky angles |
+| --- | --- |
+| The five slot floors receive the same light. | Deeper slots lose more sky light toward the right. |
+
+Compare the middle of the first recess with the middle of the last. This GTAO model integrates 12 sky sectors above a flat receiver without a reference render.
+
+`./capture --play 59` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/occlusion.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#gtao) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#gtao) · [↑ All options](#on-this-page)
 
 <a name="item-60"></a>
 
@@ -106,15 +167,21 @@ Godot SSAO darkens recesses around the stand and crates.
 
 **In short** — Sends short rays in many directions to check how enclosed a spot is, even outside the picture.
 
-![Ray-Traced AO (RTAO) screenshot. Without on the left, with on the right.](../../comparisons/060.png)
+![Ray-Traced AO (RTAO). A, left — The balls meet a uniformly lit floor. B, right — Small dark patches anchor the balls to the tiles.](../../comparisons/060.png)
 
 <!-- capture 060 -->
-**Game capture** · [Replay 60](../../game/README.md#play-a-comparison) · [Scene code](../../game/trace.gd)
+**Gameplay**
 
-Inspect the spheres and floor. The analytic shader uses one indirect bounce for path sampling.
+| A · Even ambient light | B · Short rays find blockers |
+| --- | --- |
+| The balls meet a uniformly lit floor. | Small dark patches anchor the balls to the tiles. |
+
+Look under the red ball cut off by the left edge. The shader tests 48 short rays per point against the entire scene, including the hidden part of the ball.
+
+`./capture --play 60` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/trace.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#ray-traced-ao-rtao) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#ray-traced-ao-rtao) · [↑ All options](#on-this-page)
 
 <a name="item-61"></a>
 
@@ -122,13 +189,21 @@ Inspect the spheres and floor. The analytic shader uses one indirect bounce for 
 
 **In short** — Uses distances to nearby objects to estimate how much sky they hide.
 
-![Distance Field AO. Without — No nearby shelter detected. With — Surfaces shield each other.](../../comparisons/061.png)
+[![Distance Field AO. A, left — The wall stays bright as the crate approaches. B, right — The wall darkens near the crate and the gap closes in the slice.](../../comparisons/previews/061.png)](../../comparisons/061.gif)
 
 <!-- capture 061 -->
-*Illustration* · [Contribute footage for 61](../../game/README.md#import-matched-footage)
+**Teaching model** · [Watch the GIF](../../comparisons/061.gif)
+
+| A · No nearby shading | B · Distance field AO |
+| --- | --- |
+| The wall stays bright as the crate approaches. | The wall darkens near the crate and the gap closes in the slice. |
+
+Follow the patch of wall immediately behind the approaching crate. The model samples distances to a box along the wall and floor normals.
+
+`./capture --play 61` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/occlusion.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#distance-field-ao) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#distance-field-ao) · [↑ All options](#on-this-page)
 
 <a name="item-62"></a>
 
@@ -136,29 +211,43 @@ Inspect the spheres and floor. The analytic shader uses one indirect bounce for 
 
 **In short** — Paints crevice shading into an asset ahead of time, so a moving box won’t change it.
 
-![Baked AO. Without — Unpainted crevices. With — Shading stored on the model.](../../comparisons/062.png)
+[![Baked AO. A, left — The light panel has plain raised strips. B, right — Dark seams remain fixed to the panel as the crate moves away.](../../comparisons/previews/062.png)](../../comparisons/062.gif)
 
 <!-- capture 062 -->
-*Illustration* · [Contribute footage for 62](../../game/README.md#import-matched-footage)
+**Teaching model** · [Watch the GIF](../../comparisons/062.gif)
+
+| A · Plain fluted panel | B · Stored crevice shading |
+| --- | --- |
+| The light panel has plain raised strips. | Dark seams remain fixed to the panel as the crate moves away. |
+
+Watch the newly uncovered grooves and compare them with the exposed ones. The groove shading is baked into a texture before the replay and ignores the crate.
+
+`./capture --play 62` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/occlusion.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#baked-ao) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#baked-ao) · [↑ All options](#on-this-page)
 
 <a name="item-63"></a>
 
 ## Specular Occlusion
 
-**In short** — Dials down shiny reflections in sheltered spots, so the underside of a car doesn’t gleam like open sky.
+**In short** — Weakens bright reflections where other objects block incoming light, such as the part of a shiny wheel tucked under a fender.
 
-![Specular Occlusion screenshot. Without on the left, with on the right.](../../comparisons/063.png)
+![Specular Occlusion. A, left — The hub reflects bright sky under the fender. B, right — The sheltered part reflects less light.](../../comparisons/063.png)
 
 <!-- capture 063 -->
-**Game capture** · [Replay 63](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+**Gameplay**
 
-Compare specular occlusion on the metal.
+| A · Full sky reflection | B · Occluded reflection |
+| --- | --- |
+| The hub reflects bright sky under the fender. | The sheltered part reflects less light. |
+
+Check the upper half of the hub in the isolated reflection view. A painted occlusion map marks the shelter and Godot applies it to the metal’s specular light.
+
+`./capture --play 63` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#specular-occlusion) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#specular-occlusion) · [↑ All options](#on-this-page)
 
 <a name="item-64"></a>
 
@@ -166,13 +255,21 @@ Compare specular occlusion on the metal.
 
 **In short** — Uses tiny surface bumps to reduce direct light in little pits and folds.
 
-![Micro-Shadowing. Without — Flat light on tiny details. With — Each bump shades its base.](../../comparisons/064.png)
+[![Micro-Shadowing. A, left — Direct light reaches the flat bottoms of the tiny grooves. B, right — The rims shade their grooves when light arrives at a low angle.](../../comparisons/previews/064.png)](../../comparisons/064.gif)
 
 <!-- capture 064 -->
-*Illustration* · [Contribute footage for 64](../../game/README.md#import-matched-footage)
+**Teaching model** · [Watch the GIF](../../comparisons/064.gif)
+
+| A · Normal shading only | B · Grooves block the light |
+| --- | --- |
+| Direct light reaches the flat bottoms of the tiny grooves. | The rims shade their grooves when light arrives at a low angle. |
+
+Follow the bright spot overhead and compare the enlarged grooves below. Both panels use the same surface slopes while one also tests the height profile toward the light.
+
+`./capture --play 64` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/occlusion.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#micro-shadowing) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#micro-shadowing) · [↑ All options](#on-this-page)
 
 <a name="item-65"></a>
 
@@ -180,27 +277,43 @@ Compare specular occlusion on the metal.
 
 **In short** — Looks for the highest obstacle in each direction, like checking how much sky a ring of mountains hides.
 
-![Horizon-Based Occlusion. Without — Same brightness in the hollows. With — Nearby ridges hide the sky.](../../comparisons/065.png)
+[![Horizon-Based Occlusion. A, left — The strip under the white point stays bright as the ridge rises. B, right — The strip dims as the visible angle of sky narrows.](../../comparisons/previews/065.png)](../../comparisons/065.gif)
 
 <!-- capture 065 -->
-*Illustration* · [Contribute footage for 65](../../game/README.md#import-matched-footage)
+**Teaching model** · [Watch the GIF](../../comparisons/065.gif)
+
+| A · Fixed probe brightness | B · Sky opening controls light |
+| --- | --- |
+| The strip under the white point stays bright as the ridge rises. | The strip dims as the visible angle of sky narrows. |
+
+Compare the arc above the white point with the strip directly below it. The model measures the two highest sight lines in a single valley cross section.
+
+`./capture --play 65` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/occlusion.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#horizon-based-occlusion) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#horizon-based-occlusion) · [↑ All options](#on-this-page)
 
 <a name="item-284"></a>
 
 ## Screen-space directional occlusion (SSDO)
 
-**In short** — Estimates which directions are blocked and where nearby color may bounce, instead of just darkening a corner.
+**In short** — Uses visible surfaces to estimate which directions lose light and which pick up bounced color. A red crate can shade nearby tiles and tint them red.
 
-![Screen-space directional occlusion (SSDO). Without — Bright in every gap. With — Shade from nearby shapes.](../../comparisons/284.png)
+[![Screen-space directional occlusion (SSDO). A, left — The red crate dims every side of its surroundings equally. B, right — Shade varies by direction and nearby tiles pick up red light.](../../comparisons/previews/284.png)](../../comparisons/284.gif)
 
 <!-- capture 284 -->
-*Illustration* · [Contribute footage for 284](../../game/README.md#import-matched-footage)
+**Teaching model** · [Watch the GIF](../../comparisons/284.gif)
+
+| A · Uniform occlusion | B · Directional color bounce |
+| --- | --- |
+| The red crate dims every side of its surroundings equally. | Shade varies by direction and nearby tiles pick up red light. |
+
+Compare opposite edges of the moving crate on the same pale tiles. This screen-space model weights distance and direction to one visible red blocker.
+
+`./capture --play 284` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/occlusion.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 ## Further reading
 

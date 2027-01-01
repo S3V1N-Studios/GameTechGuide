@@ -4,25 +4,31 @@
 
 Feet slide, bodies look stiff or objects pass through walls. Pick the closest match below.
 
-| I want to… | Examples | Options |
-| --- | --- | --- |
-| [Keep movement consistent at different frame rates](timing.md) | Fixed timestep, Physics interpolation, Substepping | 6 |
-| [Stop objects going through walls](collision.md) | Collider / collision proxy, Broad phase and narrow phase, Continuous collision detection (CCD) | 7 |
-| [Make objects fall, bounce and break](physics.md) | Friction and restitution, Joints and constraints, Sleeping bodies | 9 |
-| [Bring a character model to life](rig.md) | Keyframe animation, Motion capture (mocap), Skeletal Animation | 9 |
-| [Plant feet and connect movements](feet.md) | IK (Inverse Kinematics), Full-Body IK, Foot IK / Foot Placement | 13 |
-| [Make faces, hair and clothing react](personality.md) | Facial Animation, Blend Shapes / Morph Targets, Eye Shading | 10 |
+| I want to… | Try first | Format | Options |
+| --- | --- | --- | --- |
+| [Keep movement consistent at different frame rates](timing.md) | [Physics changes with frame rate](timing.md#item-343) | Motion | 6 |
+| [Stop objects going through walls](collision.md) | [A character catches on a wall](collision.md#item-346) | Motion | 7 |
+| [Make objects fall, bounce and break](physics.md) | [Objects slide too far](physics.md#item-354) | Motion | 9 |
+| [Bring a character model to life](rig.md) | [Pose a character over time](rig.md#item-359) | Motion | 9 |
+| [Plant feet and connect movements](feet.md) | [Foot sliding on uneven ground](feet.md#item-481) | Motion | 13 |
+| [Make faces, hair and clothing react](personality.md) | [Eyes look lifeless](personality.md#item-497) | Model | 10 |
 
-## One change to look for
+## Can the glove stay on the moving ring?
 
-[Foot IK / Foot Placement](../../wiki/movement/feet.md#item-481) — Adjusts the legs to keep feet planted on steps or uneven ground.
+[IK (Inverse Kinematics)](../../wiki/movement/feet.md#item-479) — Works backward from a target to find how the joints should bend. A moving ring can guide the hand while the shoulder and elbow adjust.
 
-![Foot IK / Foot Placement screenshot. Without on the left, with on the right.](../../comparisons/481.png)
+[![IK (Inverse Kinematics). A, left — The ring moves past the resting glove. B, right — The elbow bends to keep the glove centered in the ring.](../../comparisons/previews/479.png)](../../comparisons/479.gif)
 
-<!-- capture 481 -->
-**Game capture** · [Replay 481](../../game/README.md#play-a-comparison) · [Scene code](../../game/rig.gd)
+<!-- capture 479 -->
+**Gameplay** · [Watch the GIF](../../comparisons/479.gif)
 
-The rear leg extends to the lower surface.
+| A · Fixed arm misses ring | B · Hand follows ring |
+| --- | --- |
+| The ring moves past the resting glove. | The elbow bends to keep the glove centered in the ring. |
+
+Watch the glove as the ring changes direction and check the contact message at the top. The solver bends two fixed-length bones in one plane and the scripted ring stays within reach.
+
+`./capture --play 479` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/rig.gd)
 <!-- /capture -->
 
 ## All options

@@ -4,30 +4,36 @@
 
 Rooms look flat, objects float or mirrors lose reflections. Pick the closest match below.
 
-| I want to… | Examples | Options |
-| --- | --- | --- |
-| [Give a flat scene depth](lamps.md) | Directional Light, Point / Spot / Rect / Area Lights, Direct lighting | 9 |
-| [Draw attention to a character](direction.md) | Practical Lights, Motivated Lighting, Three-Point Lighting | 9 |
-| [Brighten dark rooms naturally](bounce.md) | Global Illumination (GI), Color Bleeding, Multi-Bounce Indirect Light | 10 |
-| [Compare ways to bounce light](indirect.md) | Screen-Space GI (SSGI), Lumen-style Hybrid GI, DDGI (Dynamic Diffuse Global Illumination) | 11 |
-| [Keep many lamps running smoothly](many.md) | LTC Area Lights, Clustered Forward / Deferred Lighting, Tiled Lighting | 6 |
-| [Make objects feel grounded](contact.md) | Blob shadows, Contact Shadows, Ambient Occlusion (AO) | 13 |
-| [Fix stair-stepped or floating shadows](shadows.md) | Shadow Maps, Shadow Bias / Slope Bias, PCF Soft Shadows | 9 |
-| [Decide what can cast a shadow](blockers.md) | Screen-Space Shadows, Distance Field Shadows, Capsule Shadows | 6 |
-| [Make water, glass and metal reflect the world](mirrors.md) | Screen-Space Reflections (SSR), Reflection Probes, Reflection Captures | 13 |
-| [See what tracing rays can add](rays.md) | Hardware Ray Tracing, Ray Queries / Inline Ray Tracing, BVH (Bounding Volume Hierarchy) | 10 |
-| [Clean up speckles in traced light](noise.md) | Denoising, SVGF / Temporal Denoiser, NRD-style Denoising | 6 |
+| I want to… | Try first | Format | Options |
+| --- | --- | --- | --- |
+| [Give a flat scene depth](lamps.md) | [Flat outdoor light](lamps.md#item-22) | Still | 9 |
+| [Draw attention to a character](direction.md) | [A character blends into the background](direction.md#item-31) | Still | 9 |
+| [Brighten dark rooms naturally](bounce.md) | [Shadows are pitch black](bounce.md#item-1) | Still | 10 |
+| [Compare ways to bounce light](indirect.md) | [Bounced light vanishes at the edge](indirect.md#item-11) | Motion | 11 |
+| [Keep many lamps running smoothly](many.md) | [Too many lamps affect one spot](many.md#item-34) | Model | 6 |
+| [Make objects feel grounded](contact.md) | [Feet look like they float](contact.md#item-282) | Motion | 13 |
+| [Fix stair-stepped or floating shadows](shadows.md) | [Missing cast shadows](shadows.md#item-43) | Still | 9 |
+| [Decide what can cast a shadow](blockers.md) | [Ground a moving character](blockers.md#item-52) | Model | 6 |
+| [Make water, glass and metal reflect the world](mirrors.md) | [Reflections disappear near the edge](mirrors.md#item-66) | Motion | 13 |
+| [See what tracing rays can add](rays.md) | [Follow a ray to its first hit](rays.md#item-80) | Model | 10 |
+| [Clean up speckles in traced light](noise.md) | [Speckles cover the image](noise.md#item-89) | Still | 6 |
 
-## One change to look for
+## Which way does sunlight fall?
 
-[Global Illumination (GI)](../../wiki/lighting/bounce.md#item-1) — Lets light bounce around a scene, like sunlight hitting the floor and lighting the ceiling.
+[Directional Light](../../wiki/lighting/lamps.md#item-22) — Sends parallel light across the whole world, like a distant sun.
 
-![Global Illumination (GI) screenshot. Without on the left, with on the right.](../../comparisons/001.png)
+![Directional Light. A, left — Soft ambient light reaches both posts. B, right — Both posts cast long parallel shadows across the dock.](../../comparisons/022.png)
 
-<!-- capture 001 -->
-**Game capture** · [Replay 1](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+<!-- capture 022 -->
+**Gameplay**
 
-Watch the white sphere beside the red wall as Godot SDFGI adds reflected light.
+| A · Ambient light alone | B · Directional sunlight |
+| --- | --- |
+| Soft ambient light reaches both posts. | Both posts cast long parallel shadows across the dock. |
+
+Trace each shadow from the base of its post toward the far edge of the dock. The overhead camera keeps parallel lines parallel on screen.
+
+`./capture --play 22` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
 <!-- /capture -->
 
 ## All options

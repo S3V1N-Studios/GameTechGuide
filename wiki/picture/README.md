@@ -4,27 +4,33 @@
 
 Edges shimmer, the image looks washed out or the camera feels wrong. Pick the closest match below.
 
-| I want to… | Examples | Options |
-| --- | --- | --- |
-| [Smooth jagged and shimmering edges](jaggies.md) | MSAA, FXAA, SMAA | 6 |
-| [Draw fewer pixels and keep the picture sharp](upscaling.md) | Resolution scaling, Dynamic Resolution, Spatial upscaling | 12 |
-| [Stop trails behind moving objects](ghosting.md) | Temporal Reprojection, Jitter, Motion Vectors | 6 |
-| [See inside a dark room and out the window](brightness.md) | HDR Rendering, Tone Mapping, ACES | 9 |
-| [Give the scene a consistent mood](color.md) | White Balance, Color Grading, LUTs | 8 |
-| [Control glow, focus and lens effects](lens.md) | Bloom, Lens Flare, Anamorphic Flare | 7 |
-| [Choose what the player can see](framing.md) | Perspective projection and field of view (FOV), Focal Length / Sensor Size, Physical Camera (Aperture, Shutter, ISO) | 7 |
-| [Make a moving camera comfortable](motion.md) | Camera Lag / Smoothing, Camera Look-Ahead, Camera collision / spring arm | 8 |
+| I want to… | Try first | Format | Options |
+| --- | --- | --- | --- |
+| [Smooth jagged and shimmering edges](jaggies.md) | [Jagged edges while standing still](jaggies.md#item-218) | Still | 6 |
+| [Draw fewer pixels and keep the picture sharp](upscaling.md) | [Lower the drawing resolution](upscaling.md#item-325) | Still | 12 |
+| [Stop trails behind moving objects](ghosting.md) | [Ghost trails follow a moving object](ghosting.md#item-221) | Model | 6 |
+| [See inside a dark room and out the window](brightness.md) | [Bright stripes turn solid white](brightness.md#item-438) | Still | 9 |
+| [Give the scene a consistent mood](color.md) | [White surfaces look tinted](color.md#item-463) | Model | 8 |
+| [Control glow, focus and lens effects](lens.md) | [Lamps lack a halo](lens.md#item-447) | Still | 7 |
+| [Choose what the player can see](framing.md) | [Near objects look too large](framing.md#item-242) | Still | 7 |
+| [Make a moving camera comfortable](motion.md) | [A following camera feels stiff](motion.md#item-518) | Motion | 8 |
 
-## One change to look for
+## Does smoothing a rail also fix the painted stripes?
 
-[Bloom](../../wiki/picture/lens.md#item-447) — Spreads a soft halo around bright spots. A sign can look luminous without lighting the wall beside it.
+[MSAA](../../wiki/picture/jaggies.md#item-218) — Multisample anti-aliasing checks several spots in each pixel along triangle edges. It does less for shimmering textures.
 
-![Bloom screenshot. Without on the left, with on the right.](../../comparisons/447.png)
+![MSAA. A, left — The diagonal steel edge has hard steps. B, right — Four coverage samples soften the steel edge.](../../comparisons/218.png)
 
-<!-- capture 447 -->
-**Game capture** · [Replay 447](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+<!-- capture 218 -->
+**Gameplay**
 
-Bright windows and bulbs spread a halo into the darker room.
+| A · One sample | B · 4× MSAA |
+| --- | --- |
+| The diagonal steel edge has hard steps. | Four coverage samples soften the steel edge. |
+
+Compare the enlarged black rail and then the painted stripes on the sign. MSAA checks triangle coverage and leaves most texture aliasing alone.
+
+`./capture --play 218` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/lens.gd)
 <!-- /capture -->
 
 ## All options
@@ -35,7 +41,7 @@ Bright windows and bulbs spread a halo into the darker room.
 
 **[Draw fewer pixels and keep the picture sharp](upscaling.md)**
 
-[Resolution scaling](upscaling.md#item-325) · [Dynamic Resolution](upscaling.md#item-224) · [Spatial upscaling](upscaling.md#item-286) · [Temporal upscaling](upscaling.md#item-287) · [TSR (Temporal Super Resolution)](upscaling.md#item-214) · [DLSS](upscaling.md#item-215) · [FSR](upscaling.md#item-216) · [XeSS](upscaling.md#item-217) · [NVIDIA Image Scaling (NIS)](upscaling.md#item-289) · [MetalFX upscaling](upscaling.md#item-290) · [Checkerboard rendering](upscaling.md#item-288) · [Contrast Adaptive Sharpening (CAS)](upscaling.md#item-297)
+[Resolution scaling](upscaling.md#item-325) · [Dynamic Resolution](upscaling.md#item-224) · [Spatial upscaling](upscaling.md#item-286) · [Temporal upscaling](upscaling.md#item-287) · [Temporal upscaling with FSR 2](upscaling.md#item-214) · [DLSS](upscaling.md#item-215) · [FSR](upscaling.md#item-216) · [XeSS](upscaling.md#item-217) · [NVIDIA Image Scaling (NIS)](upscaling.md#item-289) · [MetalFX upscaling](upscaling.md#item-290) · [Checkerboard rendering](upscaling.md#item-288) · [Contrast Adaptive Sharpening (CAS)](upscaling.md#item-297)
 
 **[Stop trails behind moving objects](ghosting.md)**
 

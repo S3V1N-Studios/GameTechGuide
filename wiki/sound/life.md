@@ -6,131 +6,194 @@
 
 ## On this page
 
+**Try first** · [Footsteps ignore the ground](#item-575) — Footstep Surface Detection
+
+**If the problem persists** · [Repeated hits sound identical](#item-418) — Sound variations / round robin
+
+**Go deeper** · [Make a sound from changing inputs](#item-572) — Procedural Audio
+
 [Ambient Soundscapes](#item-577) · [Room Tone & Walla](#item-583) · [Foley Sound Effects](#item-578) · [Footstep Surface Detection](#item-575) · [Sound variations / round robin](#item-418) · [Procedural Audio](#item-572) · [Diegetic vs Non-Diegetic Sound](#item-579) · [Sub-Bass / LFE Impact](#item-582)
 
 <a name="item-577"></a>
 
 ## Ambient Soundscapes
 
-**In short** — Combine background sounds like wind, distant voices and insects to give a place a sense of life.
+**In short** — Combine background sounds like wind and surf to make a place feel alive even when the player stands still.
 
-![Ambient Soundscapes GIF. Without on the left, with on the right.](../../comparisons/577.gif)
+[![Ambient Soundscapes. A, left — The pier falls silent while the courier stands still. B, right — Wind and rolling surf continue during the pause.](../../comparisons/previews/577.png)](../../comparisons/577.gif)
 
 <!-- capture 577 -->
-**Game capture** · [Replay 577](../../game/README.md#play-a-comparison) · [Scene code](../../game/sound.gd)
+**Listening test** · [Watch the GIF](../../comparisons/577.gif) · [Hear A · WAV](../../comparisons/audio/577-a.wav) · [Hear B · WAV](../../comparisons/audio/577-b.wav)
 
-Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
+| A · Footsteps alone | B · Wind and surf |
+| --- | --- |
+| The pier falls silent while the courier stands still. | Wind and rolling surf continue during the pause. |
+
+Compare the background meter between the last step and the restart. Two filtered noise layers simulate the wind and the waves.
+
+`./capture --play 577` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/sound.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=audio#ambient-soundscapes) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=audio#ambient-soundscapes) · [↑ All options](#on-this-page)
 
 <a name="item-583"></a>
 
 ## Room Tone & Walla
 
-**In short** — Fill quiet gaps with the natural sound of a room or the indistinct murmur of a crowd.
+**In short** — Room tone is the quiet background sound of a space. Walla is the murmur of a crowd whose words are hard to make out.
 
-![Room Tone & Walla. Without — Silent gaps. With — Low room or crowd sound.](../../comparisons/583.png)
+[![Room Tone & Walla. A, left — The sound cuts to silence between character calls. B, right — A quiet hum fills the first gap and a crowd fills the next one.](../../comparisons/previews/583.png)](../../comparisons/583.gif)
 
 <!-- capture 583 -->
-*Illustration* · [Contribute footage for 583](../../game/README.md#import-matched-footage)
+**Listening test** · [Watch the GIF](../../comparisons/583.gif) · [Hear A · WAV](../../comparisons/audio/583-a.wav) · [Hear B · WAV](../../comparisons/audio/583-b.wav)
+
+| A · Silent gaps between calls | B · Room tone and crowd murmur |
+| --- | --- |
+| The sound cuts to silence between character calls. | A quiet hum fills the first gap and a crowd fills the next one. |
+
+Listen between the call and reply in the empty lobby, then compare the gap at rush hour. Synthesized character syllables and overlapping vowel sounds stand in for recorded dialogue and crowd voices.
+
+`./capture --play 583` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/ears.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=audio#room-tone-and-walla) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=audio#room-tone-and-walla) · [↑ All options](#on-this-page)
 
 <a name="item-578"></a>
 
 ## Foley Sound Effects
 
-**In short** — Recreate everyday movement sounds like clothes rustling or keys jingling, often by recording real props.
+**In short** — Recreate everyday sounds in time with on-screen movements, like a buckle rattling with each step. Artists often perform these sounds with real props.
 
-![Foley Sound Effects GIF. Without on the left, with on the right.](../../comparisons/578.gif)
+[![Foley Sound Effects. A, left — Each landing produces a boot thud. B, right — The same thud also shakes a metal buckle.](../../comparisons/previews/578.png)](../../comparisons/578.gif)
 
 <!-- capture 578 -->
-**Game capture** · [Replay 578](../../game/README.md#play-a-comparison) · [Scene code](../../game/sound.gd)
+**Listening test** · [Watch the GIF](../../comparisons/578.gif) · [Hear A · WAV](../../comparisons/audio/578-a.wav) · [Hear B · WAV](../../comparisons/audio/578-b.wav)
 
-Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
+| A · Footsteps alone | B · Footsteps and gear |
+| --- | --- |
+| Each landing produces a boot thud. | The same thud also shakes a metal buckle. |
+
+Listen for a short rattle just after each footfall and watch the buckle inset. This Foley demonstration models the prop with three metallic strikes synthesized in code.
+
+`./capture --play 578` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/sound.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=audio#foley-sound-effects) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=audio#foley-sound-effects) · [↑ All options](#on-this-page)
 
 <a name="item-575"></a>
 
 ## Footstep Surface Detection
 
-**In short** — Checks what’s under each foot to choose a crunch, splash or tap.
+**In short** — Checks the material under each foot as it lands to choose a sound, such as a thud on wood or a click on stone.
 
-![Footstep Surface Detection GIF. Without on the left, with on the right.](../../comparisons/575.gif)
+[![Footstep Surface Detection. A, left — The same wooden thud plays on both sides of the seam. B, right — A bright stone click replaces the thud at the first stone landing.](../../comparisons/previews/575.png)](../../comparisons/575.gif)
 
 <!-- capture 575 -->
-**Game capture** · [Replay 575](../../game/README.md#play-a-comparison) · [Scene code](../../game/sound.gd)
+**Listening test** · [Watch the GIF](../../comparisons/575.gif) · [Hear A · WAV](../../comparisons/audio/575-a.wav) · [Hear B · WAV](../../comparisons/audio/575-b.wav)
 
-Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
+| A · One footstep everywhere | B · Footsteps by surface |
+| --- | --- |
+| The same wooden thud plays on both sides of the seam. | A bright stone click replaces the thud at the first stone landing. |
+
+Watch the contact mark below the boot as the courier crosses from wood to stone. The landing position selects between two synthesized footstep clips.
+
+`./capture --play 575` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/sound.gd)
 <!-- /capture -->
 
-Compare [Sound variations / round robin](../../wiki/sound/life.md#item-418) · [Foley Sound Effects](../../wiki/sound/life.md#item-578) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=audio#footstep-surface-detection) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+**Related choices**
+
+- [Sound variations / round robin](../../wiki/sound/life.md#item-418) — Rotates through several versions of a sound in a set order so each footstep can sound a little different.
+- [Foley Sound Effects](../../wiki/sound/life.md#item-578) — Recreate everyday sounds in time with on-screen movements, like a buckle rattling with each step. Artists often perform these sounds with real props.
+
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=audio#footstep-surface-detection) · [↑ All options](#on-this-page)
 
 <a name="item-418"></a>
 
 ## Sound variations / round robin
 
-**In short** — Picks different recordings of the same action so ten footsteps don’t sound like the same tap repeated.
+**In short** — Rotates through several versions of a sound in a set order so each footstep can sound a little different.
 
-![Sound variations / round robin GIF. Without on the left, with on the right.](../../comparisons/418.gif)
+[![Sound variations / round robin. A, left — Every landing replays the first footstep. B, right — The same walk cycles through a tap, a scuff and a heel strike.](../../comparisons/previews/418.png)](../../comparisons/418.gif)
 
 <!-- capture 418 -->
-**Game capture** · [Replay 418](../../game/README.md#play-a-comparison) · [Scene code](../../game/sound.gd)
+**Listening test** · [Watch the GIF](../../comparisons/418.gif) · [Hear A · WAV](../../comparisons/audio/418-a.wav) · [Hear B · WAV](../../comparisons/audio/418-b.wav)
 
-Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
+| A · One repeated step | B · Three steps in rotation |
+| --- | --- |
+| Every landing replays the first footstep. | The same walk cycles through a tap, a scuff and a heel strike. |
+
+Watch the highlighted waveform change at each landing. These are three individually synthesized clips played in a fixed order.
+
+`./capture --play 418` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/sound.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-572"></a>
 
 ## Procedural Audio
 
-**In short** — Makes or changes sounds using rules, like an engine note that follows the motor’s speed.
+**In short** — Uses rules to create or change sounds during play, like raising an engine’s pitch as you press the accelerator.
 
-![Procedural Audio GIF. Without on the left, with on the right.](../../comparisons/572.gif)
+[![Procedural Audio. A, left — The engine runs at one pitch as the vehicle accelerates. B, right — Engine pitch climbs with throttle and drops as the driver eases off.](../../comparisons/previews/572.png)](../../comparisons/572.gif)
 
 <!-- capture 572 -->
-**Game capture** · [Replay 572](../../game/README.md#play-a-comparison) · [Scene code](../../game/sound.gd)
+**Listening test** · [Watch the GIF](../../comparisons/572.gif) · [Hear A · WAV](../../comparisons/audio/572-a.wav) · [Hear B · WAV](../../comparisons/audio/572-b.wav)
 
-Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
+| A · Fixed engine pitch | B · Engine follows throttle |
+| --- | --- |
+| The engine runs at one pitch as the vehicle accelerates. | Engine pitch climbs with throttle and drops as the driver eases off. |
+
+Compare the throttle trace with the pitch trace over the same drive. This simple motor model ties the sound frequency and vehicle speed directly to one throttle control.
+
+`./capture --play 572` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/sound.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=audio#procedural-audio) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=audio#procedural-audio) · [↑ All options](#on-this-page)
 
 <a name="item-579"></a>
 
 ## Diegetic vs Non-Diegetic Sound
 
-**In short** — Distinguishes sounds the character can hear, like a radio, from ones only the player hears, like a menu chime.
+**In short** — Diegetic sound comes from inside the game world, like an alert on a radio. Non-diegetic sound goes straight to the player, like a warning from the interface.
 
-![Diegetic vs Non-Diegetic Sound. Without — All sounds grouped together. With — Separate world and player cues.](../../comparisons/579.png)
+[![Diegetic vs Non-Diegetic Sound. A, left — The radio fades with distance and sounds muffled through the door. B, right — The same alert reaches the player directly at a steady level.](../../comparisons/previews/579.png)](../../comparisons/579.gif)
 
 <!-- capture 579 -->
-*Illustration* · [Contribute footage for 579](../../game/README.md#import-matched-footage)
+**Listening test** · [Watch the GIF](../../comparisons/579.gif) · [Hear A · WAV](../../comparisons/audio/579-a.wav) · [Hear B · WAV](../../comparisons/audio/579-b.wav)
+
+| A · Radio in the room | B · Alert for the player |
+| --- | --- |
+| The radio fades with distance and sounds muffled through the door. | The same alert reaches the player directly at a steady level. |
+
+Listen to the repeated alert before and after the courier crosses the door. A distance gain and a low-pass filter stand in for the room acoustics.
+
+`./capture --play 579` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/ears.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=audio#diegetic-vs-non-diegetic-sound) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=audio#diegetic-vs-non-diegetic-sound) · [↑ All options](#on-this-page)
 
 <a name="item-582"></a>
 
 ## Sub-Bass / LFE Impact
 
-**In short** — Adds a low thump you can feel. LFE is a separate channel for low-frequency effects.
+**In short** — Sub-bass is very low sound that gives a hit a deep thump. LFE is a separate channel for low-frequency effects in a surround mix.
 
-![Sub-Bass / LFE Impact GIF. Without on the left, with on the right.](../../comparisons/582.gif)
+[![Sub-Bass / LFE Impact. A, left — The hit has a short, sharp crack. B, right — The same hit carries a longer low thump.](../../comparisons/previews/582.png)](../../comparisons/582.gif)
 
 <!-- capture 582 -->
-**Game capture** · [Replay 582](../../game/README.md#play-a-comparison) · [Scene code](../../game/sound.gd)
+**Listening test** · [Watch the GIF](../../comparisons/582.gif) · [Hear A · WAV](../../comparisons/audio/582-a.wav) · [Hear B · WAV](../../comparisons/audio/582-b.wav)
 
-Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
+| A · Sharp impact | B · Impact with sub-bass |
+| --- | --- |
+| The hit has a short, sharp crack. | The same hit carries a longer low thump. |
+
+Compare the low band after each hit, especially on speakers that reproduce bass. The example mixes 48 Hz into both stereo channels and uses no separate LFE channel.
+
+`./capture --play 582` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/sound.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=audio#sub-bass-lfe-impact) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=audio#sub-bass-lfe-impact) · [↑ All options](#on-this-page)
 
 ## Further reading
 

@@ -6,39 +6,62 @@
 
 ## On this page
 
+**Try first** · [Players disagree about the result](#item-424) — Server authority
+
+**If the problem persists** · [The server checks too rarely](#item-425) — Tick rate
+
+**Go deeper** · [Send only the changes](#item-434) — Delta compression
+
 [Server authority](#item-424) · [Tick rate](#item-425) · [State replication](#item-426) · [Deterministic lockstep](#item-433) · [Delta compression](#item-434) · [Interest management](#item-435) · [Matchmaking](#item-436)
 
 <a name="item-424"></a>
 
 ## Server authority
 
-**In short** — Makes one machine responsible for deciding what happened so players can agree on scores, hits and positions.
+**In short** — Gives the server the final say on moves, hits and scores. It can reject a move that would take a player too far in one step.
 
-![Server authority GIF. Without on the left, with on the right.](../../comparisons/424.gif)
+[![Server authority. A, left — The server accepts a 226-pixel jump. B, right — The server keeps the previous position.](../../comparisons/previews/424.png)](../../comparisons/424.gif)
 
 <!-- capture 424 -->
-**Game capture** · [Replay 424](../../game/README.md#play-a-comparison) · [Scene code](../../game/maze.gd)
+**Teaching model** · [Watch the GIF](../../comparisons/424.gif)
 
-Local simulation. Gold shows the client. Blue tracks the latest delivered server position one lane over.
+| A · Trust the requested position | B · Check the move on the server |
+| --- | --- |
+| The server accepts a 226-pixel jump. | The server keeps the previous position. |
+
+Compare the blue courier with the gold request circle on tick 45. The local server model allows at most three pixels of movement per tick.
+
+`./capture --play 424` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/maze.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-425"></a>
 
 ## Tick rate
 
-**In short** — How often the game or server advances its simulation. The screen can draw more or fewer times than this.
+**In short** — Counts how many times per second the game or server updates the simulation. The screen can draw frames at a different rate.
 
-![Tick rate GIF. Without on the left, with on the right.](../../comparisons/425.gif)
+[![Tick rate. A, left — The blue courier moves in large steps. B, right — Smaller steps track the gold courier more closely.](../../comparisons/previews/425.png)](../../comparisons/425.gif)
 
 <!-- capture 425 -->
-**Game capture** · [Replay 425](../../game/README.md#play-a-comparison) · [Scene code](../../game/maze.gd)
+**Teaching model** · [Watch the GIF](../../comparisons/425.gif)
 
-Local simulation. Gold shows the client. Blue tracks the latest delivered server position one lane over.
+| A · 4 simulation ticks per second | B · 20 simulation ticks per second |
+| --- | --- |
+| The blue courier moves in large steps. | Smaller steps track the gold courier more closely. |
+
+Watch how often the blue position changes during the same run. Both local simulations send positions 20 times a second with no transmission delay.
+
+`./capture --play 425` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/maze.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+**Related choices**
+
+- [State replication](../../wiki/logic/network.md#item-426) — Sends important changes like a door opening from one machine to the others.
+- [Snapshot interpolation](../../wiki/logic/lag.md#item-429) — Smooths other players’ movement by showing a point between two received updates, at the cost of a little delay.
+
+[↑ All options](#on-this-page)
 
 <a name="item-426"></a>
 
@@ -46,31 +69,43 @@ Local simulation. Gold shows the client. Blue tracks the latest delivered server
 
 **In short** — Sends important changes like a door opening from one machine to the others.
 
-![State replication GIF. Without on the left, with on the right.](../../comparisons/426.gif)
+[![State replication. A, left — The observer still sees a closed gate. B, right — The observer sees the gate open after the update.](../../comparisons/previews/426.png)](../../comparisons/426.gif)
 
 <!-- capture 426 -->
-**Game capture** · [Replay 426](../../game/README.md#play-a-comparison) · [Scene code](../../game/maze.gd)
+**Teaching model** · [Watch the GIF](../../comparisons/426.gif)
 
-Local simulation. Gold shows the client. Blue tracks the latest delivered server position one lane over.
+| A · No door update | B · Replicate the door state |
+| --- | --- |
+| The observer still sees a closed gate. | The observer sees the gate open after the update. |
+
+Watch the lower gate after the gold courier steps on the switch. A local queue delivers one open-door message after 14 ticks.
+
+`./capture --play 426` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/maze.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-433"></a>
 
 ## Deterministic lockstep
 
-**In short** — Sends player commands and has each machine run the same simulation. Everyone must agree on the result.
+**In short** — Each machine waits for the same set of player commands before advancing a step. Given the same starting point and commands, all machines must produce the same result.
 
-![Deterministic lockstep GIF. Without on the left, with on the right.](../../comparisons/433.gif)
+[![Deterministic lockstep. A, left — Peer one moves ahead while peer two waits. B, right — Both peers pause and resume together.](../../comparisons/previews/433.png)](../../comparisons/433.gif)
 
 <!-- capture 433 -->
-**Game capture** · [Replay 433](../../game/README.md#play-a-comparison) · [Scene code](../../game/maze.gd)
+**Teaching model** · [Watch the GIF](../../comparisons/433.gif)
 
-Two local peers advance independently or wait for the same input tick.
+| A · Peers advance independently | B · Wait for both commands |
+| --- | --- |
+| Peer one moves ahead while peer two waits. | Both peers pause and resume together. |
+
+Compare the tick counts and state check when command 40 arrives late. The two local queues process one command per step and compare the resulting positions directly.
+
+`./capture --play 433` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/maze.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-434"></a>
 
@@ -78,15 +113,21 @@ Two local peers advance independently or wait for the same input tick.
 
 **In short** — Sends what changed since a known earlier update, like one player’s position instead of the whole match.
 
-![Delta compression GIF. Without on the left, with on the right.](../../comparisons/434.gif)
+[![Delta compression. A, left — Each update sends 32 bytes. B, right — Two changed fields take 10 bytes after the first full state.](../../comparisons/previews/434.png)](../../comparisons/434.gif)
 
 <!-- capture 434 -->
-**Game capture** · [Replay 434](../../game/README.md#play-a-comparison) · [Scene code](../../game/maze.gd)
+**Teaching model** · [Watch the GIF](../../comparisons/434.gif)
 
-Compare bytes written for eight 32-bit values with sending only changed fields and their indices.
+| A · Send all eight values | B · Send only changed values |
+| --- | --- |
+| Each update sends 32 bytes. | Two changed fields take 10 bytes after the first full state. |
+
+Compare the gold fields with the mint marks under the values sent and check the receiver result. Totals include a 32-byte baseline and one index byte per changed value in later deltas, excluding transport headers.
+
+`./capture --play 434` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/maze.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-435"></a>
 
@@ -94,15 +135,21 @@ Compare bytes written for eight 32-bit values with sending only changed fields a
 
 **In short** — Sends each player only the updates they need, like events near them in a large world.
 
-![Interest management GIF. Without on the left, with on the right.](../../comparisons/435.gif)
+[![Interest management. A, left — Each snapshot includes the positions and tilt of all 32 boats. B, right — Only boats inside the white arc contribute to the snapshot.](../../comparisons/previews/435.png)](../../comparisons/435.gif)
 
 <!-- capture 435 -->
-**Game capture** · [Replay 435](../../game/README.md#play-a-comparison) · [Scene code](../../game/swarm.gd)
+**Measured in this scene** · [Watch the GIF](../../comparisons/435.gif)
 
-Watch the live counter while the same turret fires. Counts describe this scene, not a measured speedup.
+| A · Include the whole fleet | B · Send only nearby boats |
+| --- | --- |
+| Each snapshot includes the positions and tilt of all 32 boats. | Only boats inside the white arc contribute to the snapshot. |
+
+Follow the moving arc and compare the byte counts as gold slashes mark excluded boats. The game serializes each snapshot locally and omits network protocol overhead.
+
+`./capture --play 435` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/swarm.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-436"></a>
 
@@ -110,13 +157,21 @@ Watch the live counter while the same turret fires. Counts describe this scene, 
 
 **In short** — Groups players using factors like skill, connection quality, party size and time spent waiting.
 
-![Matchmaking. Without — First available players. With — Group by skill and connection.](../../comparisons/436.png)
+[![Matchmaking. A, left — The first player waits 5 seconds for teams 88 points apart. B, right — Waiting 3 more seconds gives both teams 180 skill points.](../../comparisons/previews/436.png)](../../comparisons/436.gif)
 
 <!-- capture 436 -->
-*Illustration* · [Contribute footage for 436](../../game/README.md#import-matched-footage)
+**Teaching model** · [Watch the GIF](../../comparisons/436.gif)
+
+| A · First three vs. next three | B · Keep the duo and balance skill |
+| --- | --- |
+| The first player waits 5 seconds for teams 88 points apart. | Waiting 3 more seconds gives both teams 180 skill points. |
+
+Watch Zeph’s ping in the waiting queue and compare the teams for Bo and Kit. This fictional queue tries all three-player teams that keep the duo together once every ping meets the limit.
+
+`./capture --play 436` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/strategy.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 ## Further reading
 

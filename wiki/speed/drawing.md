@@ -6,6 +6,12 @@
 
 ## On this page
 
+**Try first** · [A ball shows through a post](#item-243) — Depth buffer / Z-buffer
+
+**If the problem persists** · [Understand which pixels a triangle covers](#item-237) — Rasterization
+
+**Go deeper** · [Mask a shape with a stencil](#item-245) — Stencil buffer
+
 [Mesh, vertices and indices](#item-238) · [Vertex shader](#item-239) · [Rasterization](#item-237) · [Fragment shader / pixel shader](#item-240) · [Depth buffer / Z-buffer](#item-243) · [Reversed Z](#item-244) · [Stencil buffer](#item-245) · [Render to texture / framebuffer object (FBO)](#item-249) · [Signed distance field (SDF)](#item-276) · [Sphere tracing / distance-field ray marching](#item-277)
 
 <a name="item-238"></a>
@@ -14,13 +20,21 @@
 
 **In short** — A mesh is a shape. Vertices are its corners, and indices tell the game which corners form each triangle.
 
-![Mesh, vertices and indices. Without — Unconnected corners. With — Connect the corners in order.](../../comparisons/238.png)
+[![Mesh, vertices and indices. A, left — Four numbered corners move without any faces. B, right — Two lists of three corner numbers form a four-sided surface.](../../comparisons/previews/238.png)](../../comparisons/238.gif)
 
 <!-- capture 238 -->
-*Illustration* · [Contribute footage for 238](../../game/README.md#import-matched-footage)
+**Gameplay** · [Watch the GIF](../../comparisons/238.gif)
+
+| A · Four separate vertices | B · Two indexed triangles |
+| --- | --- |
+| Four numbered corners move without any faces. | Two lists of three corner numbers form a four-sided surface. |
+
+Trace the gold diagonal from 0 to 2 and find those two numbers in both lists. Both triangles read the same corner positions so moving a shared vertex changes both faces.
+
+`./capture --play 238` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/pipeline.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-239"></a>
 
@@ -28,29 +42,43 @@
 
 **In short** — A tiny program that moves each corner of a model into place for the camera.
 
-![Vertex shader GIF. Without on the left, with on the right.](../../comparisons/239.gif)
+[![Vertex shader. A, left — The vertex shader leaves the grid flat. B, right — The same shader lifts and lowers the vertices in sequence.](../../comparisons/previews/239.png)](../../comparisons/239.gif)
 
 <!-- capture 239 -->
-**Game capture** · [Replay 239](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/239.gif)
 
-The vertex shader waves the surface of the slab.
+| A · Flat tile grid | B · Traveling wave |
+| --- | --- |
+| The vertex shader leaves the grid flat. | The same shader lifts and lowers the vertices in sequence. |
+
+Follow the three gold markers and the front edge of the grid. The markers follow selected grid vertices using the same sine wave.
+
+`./capture --play 239` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/optics.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-237"></a>
 
 ## Rasterization
 
-**In short** — Turns triangles into the little patches of screen they cover. This is how most games draw solid objects.
+**In short** — Finds which parts of the pixel grid a triangle covers so the game knows where to draw it.
 
-![Rasterization. Without — Triangle outline. With — Covered pixels filled in.](../../comparisons/237.png)
+[![Rasterization. A, left — The projected outline crosses a grid of pixel centers. B, right — Each center inside the triangle turns its cell mint.](../../comparisons/previews/237.png)](../../comparisons/237.gif)
 
 <!-- capture 237 -->
-*Illustration* · [Contribute footage for 237](../../game/README.md#import-matched-footage)
+**Gameplay** · [Watch the GIF](../../comparisons/237.gif)
+
+| A · Project triangle edges | B · Fill covered samples |
+| --- | --- |
+| The projected outline crosses a grid of pixel centers. | Each center inside the triangle turns its cell mint. |
+
+Check which side of the white edge contains the center of the gold square. This rasterizer tests one sample per pixel and colors a whole cell at once.
+
+`./capture --play 237` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/pipeline.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-240"></a>
 
@@ -58,45 +86,70 @@ The vertex shader waves the surface of the slab.
 
 **In short** — A tiny program that works out a surface’s color at a spot on the screen.
 
-![Fragment shader / pixel shader screenshot. Without on the left, with on the right.](../../comparisons/240.png)
+![Fragment shader / pixel shader. A, left — The triangles share one plain fill. B, right — The surface changes color within each triangle.](../../comparisons/240.png)
 
 <!-- capture 240 -->
-**Game capture** · [Replay 240](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+**Gameplay**
 
-The fragment shader colors the tiles from procedural noise.
+| A · Uniform triangle color | B · Procedural color |
+| --- | --- |
+| The triangles share one plain fill. | The surface changes color within each triangle. |
+
+Follow one diagonal edge and check that the outer shape stays fixed. The fragment shader varies the fill while keeping the wire lines in place.
+
+`./capture --play 240` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/optics.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-243"></a>
 
 ## Depth buffer / Z-buffer
 
-**In short** — Remembers the nearest solid surface at each pixel so the wall hides the chair behind it.
+**In short** — Stores the depth of the nearest solid surface at each pixel. The game uses it to hide the part of the ball behind the plank.
 
-![Depth buffer / Z-buffer screenshot. Without on the left, with on the right.](../../comparisons/243.png)
+![Depth buffer / Z-buffer. A, left — The orange sphere appears through the nearer plank. B, right — The plank hides the middle of the sphere.](../../comparisons/243.png)
 
 <!-- capture 243 -->
-**Game capture** · [Replay 243](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+**Gameplay**
 
-Inspect the visibility of the ball behind the plank or through the cutouts.
+| A · Depth test off | B · Depth test on |
+| --- | --- |
+| The orange sphere appears through the nearer plank. | The plank hides the middle of the sphere. |
+
+Which object belongs in front? Look at the edge of the teal plank. The sphere draws last on both sides so its depth test determines which pixels remain visible.
+
+`./capture --play 243` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/optics.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+**Related choices**
+
+- [Stencil buffer](../../wiki/speed/drawing.md#item-245) — Gives pixels little labels so the game can draw only inside a portal or around a selected object.
+- [Reversed Z](../../wiki/speed/drawing.md#item-244) — Assigns larger depth values to nearby surfaces and smaller ones to distant surfaces. This can help the game tell two faraway signs apart so they flicker less.
+
+[↑ All options](#on-this-page)
 
 <a name="item-244"></a>
 
 ## Reversed Z
 
-**In short** — Flips the depth scale. With the right floating-point setup, distant surfaces are less likely to flicker through each other.
+**In short** — Assigns larger depth values to nearby surfaces and smaller ones to distant surfaces. This can help the game tell two faraway signs apart so they flicker less.
 
-![Reversed Z. Without — Two far surfaces fight. With — Separate their depths.](../../comparisons/244.png)
+[![Reversed Z. A, left — Parts of the red rear sign win depth ties as the camera moves. B, right — The green front sign stays visible across all columns.](../../comparisons/previews/244.png)](../../comparisons/244.gif)
 
 <!-- capture 244 -->
-*Illustration* · [Contribute footage for 244](../../game/README.md#import-matched-footage)
+**Teaching model** · [Watch the GIF](../../comparisons/244.gif)
+
+| A · Standard floating-point depth | B · Reversed floating-point depth |
+| --- | --- |
+| Parts of the red rear sign win depth ties as the camera moves. | The green front sign stays visible across all columns. |
+
+Watch the enlarged arrow while the distance changes near 1,000 meters. This software test rounds both projections to 32-bit floats with a 0.1 m near plane and signs 0.3 m apart.
+
+`./capture --play 244` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/pipeline.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-245"></a>
 
@@ -104,13 +157,21 @@ Inspect the visibility of the ball behind the plank or through the cutouts.
 
 **In short** — Gives pixels little labels so the game can draw only inside a portal or around a selected object.
 
-![Stencil buffer. Without — Paint across the whole screen. With — Restrict paint to a shape.](../../comparisons/245.png)
+[![Stencil buffer. A, left — The seascape paints over the wall surrounding the arch. B, right — The seascape replaces only the white part of the stencil.](../../comparisons/previews/245.png)](../../comparisons/245.gif)
 
 <!-- capture 245 -->
-*Illustration* · [Contribute footage for 245](../../game/README.md#import-matched-footage)
+**Teaching model** · [Watch the GIF](../../comparisons/245.gif)
+
+| A · Stencil test off | B · Stencil test on |
+| --- | --- |
+| The seascape paints over the wall surrounding the arch. | The seascape replaces only the white part of the stencil. |
+
+Follow the sailboat as it reaches the right edge of the doorway. A shader tests a single-channel mask to model the stencil comparison.
+
+`./capture --play 245` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/pipeline.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-249"></a>
 
@@ -118,29 +179,43 @@ Inspect the visibility of the ball behind the plank or through the cutouts.
 
 **In short** — Draws into an image the game can use later, like the live picture on a security monitor.
 
-![Render to texture / framebuffer object (FBO). Without — Send view to the display. With — Show the view inside a scene.](../../comparisons/249.png)
+[![Render to texture / framebuffer object (FBO). A, left — The monitor holds the first image while the courier crosses door 07. B, right — The second camera redraws the monitor texture as the courier moves.](../../comparisons/previews/249.png)](../../comparisons/249.gif)
 
 <!-- capture 249 -->
-*Illustration* · [Contribute footage for 249](../../game/README.md#import-matched-footage)
+**Gameplay** · [Watch the GIF](../../comparisons/249.gif)
+
+| A · Frozen security image | B · Live camera texture |
+| --- | --- |
+| The monitor holds the first image while the courier crosses door 07. | The second camera redraws the monitor texture as the courier moves. |
+
+Compare the helmet against the mint and red doorposts in both views. The second camera draws a synchronized copy of the corridor into its own viewport.
+
+`./capture --play 249` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/pipeline.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-276"></a>
 
 ## Signed distance field (SDF)
 
-**In short** — Stores how far a point is from a surface and which side it’s on. Useful for smooth shapes and soft shadows.
+**In short** — Gives the distance to the nearest surface at each point. The sign tells you whether the point is inside or outside.
 
-![Signed distance field (SDF) screenshot. Without on the left, with on the right.](../../comparisons/276.png)
+[![Signed distance field (SDF). A, left — The probe reports which side of the outline it occupies. B, right — The probe measures the nearest edge and turns negative inside.](../../comparisons/previews/276.png)](../../comparisons/276.gif)
 
 <!-- capture 276 -->
-**Game capture** · [Replay 276](../../game/README.md#play-a-comparison) · [Scene code](../../game/trace.gd)
+**Teaching model** · [Watch the GIF](../../comparisons/276.gif)
 
-A sphere-tracing loop steps through a signed distance field to reveal a rounded block.
+| A · Inside or outside | B · Signed distance to the edge |
+| --- | --- |
+| The probe reports which side of the outline it occupies. | The probe measures the nearest edge and turns negative inside. |
+
+Follow the dot across the white zero line and compare each 20-pixel contour. This 2D example evaluates the distance to one rounded rectangle in pixels.
+
+`./capture --play 276` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/trace.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-277"></a>
 
@@ -148,15 +223,21 @@ A sphere-tracing loop steps through a signed distance field to reveal a rounded 
 
 **In short** — Moves along a ray in safe steps based on the distance to the nearest surface, slowing near a hit.
 
-![Sphere tracing / distance-field ray marching screenshot. Without on the left, with on the right.](../../comparisons/277.png)
+[![Sphere tracing / distance-field ray marching. A, left — Equal steps skip the thin gold gate and hit the large disk. B, right — Shorter steps near the gate find its front edge.](../../comparisons/previews/277.png)](../../comparisons/277.gif)
 
 <!-- capture 277 -->
-**Game capture** · [Replay 277](../../game/README.md#play-a-comparison) · [Scene code](../../game/trace.gd)
+**Teaching model** · [Watch the GIF](../../comparisons/277.gif)
 
-A sphere-tracing loop steps through a signed distance field to reveal a rounded block.
+| A · Fixed 59-pixel steps | B · Steps from nearest distance |
+| --- | --- |
+| Equal steps skip the thin gold gate and hit the large disk. | Shorter steps near the gate find its front edge. |
+
+Compare the last circle before the first hit in each panel. Each circle shows one step radius in a 2D slice, and the guided ray stops within half a pixel of a surface.
+
+`./capture --play 277` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/trace.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 ## Further reading
 

@@ -4,27 +4,35 @@
 
 The game stutters, controls lag or large areas take too long to load. Pick the closest match below.
 
-| I want to… | Examples | Options |
-| --- | --- | --- |
-| [Find the cause of stutter](measure.md) | Frame Budget, Frame pacing, Frame-time graph and 99th percentile | 7 |
-| [Smooth motion without adding control lag](display.md) | Frame rate cap / FPS limiter, Vertical synchronization (VSync), Variable refresh rate (VRR, FreeSync, G-SYNC) | 8 |
-| [Draw large crowds and forests cheaply](distance.md) | Level of Detail (LOD), HLOD (Hierarchical LOD), Virtual Geometry (Nanite-style) | 10 |
-| [Skip work the player cannot see](visibility.md) | Frustum Culling, Occlusion Culling, Hi-Z Occlusion | 9 |
-| [Enter a large world without a pause](loading.md) | Streaming, World Partition / Streaming, Open World Streaming | 9 |
-| [Fit art into memory](storage.md) | Virtual Texturing, Runtime Virtual Texturing, Texture Streaming | 9 |
-| [Update more objects each frame](organizing.md) | Object pooling, Job system / task graph, Data-oriented design | 5 |
-| [Understand how the picture gets drawn](drawing.md) | Mesh, vertices and indices, Vertex shader, Rasterization | 10 |
-| [Choose how to light and draw each frame](rendering.md) | Forward rendering, Deferred shading and G-buffer, Forward+ | 9 |
-| [Make better use of graphics hardware](hardware.md) | Compute shader, Async Compute, Shader Caching | 7 |
+| I want to… | Try first | Format | Options |
+| --- | --- | --- | --- |
+| [Find the cause of stutter](measure.md) | [The game misses its frame budget](measure.md#item-226) | Measured | 7 |
+| [Smooth motion without adding control lag](display.md) | [The picture tears during movement](display.md#item-318) | Model | 8 |
+| [Draw large crowds and forests cheaply](distance.md) | [Far objects have too much detail](distance.md#item-138) | Motion | 10 |
+| [Skip work the player cannot see](visibility.md) | [Skip objects outside the camera](visibility.md#item-156) | Measured | 9 |
+| [Enter a large world without a pause](loading.md) | [Loading pauses exploration](loading.md#item-160) | Model | 9 |
+| [Fit art into memory](storage.md) | [Textures fill memory](storage.md#item-164) | Model | 9 |
+| [Update more objects each frame](organizing.md) | [Spawning creates too many objects](organizing.md#item-335) | Measured | 5 |
+| [Understand how the picture gets drawn](drawing.md) | [A ball shows through a post](drawing.md#item-243) | Still | 10 |
+| [Choose how to light and draw each frame](rendering.md) | [Too many drawing requests](rendering.md#item-228) | Measured | 9 |
+| [Make better use of graphics hardware](hardware.md) | [A new effect stalls the first visit](hardware.md#item-230) | Measured | 7 |
 
-## One change to look for
+## Can the game draw the same fence with less work?
 
-[Frame Budget](../../wiki/speed/measure.md#item-226) — The time available for each picture. At 60 frames per second, you get about 16.7 milliseconds.
+[Draw Call Batching](../../wiki/speed/rendering.md#item-228) — Groups objects into fewer drawing requests so the main processor can spend less time sending instructions to the graphics chip.
 
-![Frame Budget. Without — Slow frames cross the target. With — Frames fit the time available.](../../comparisons/226.png)
+![Draw Call Batching. A, left — Each plank has a separate mesh to draw. B, right — The fence uses one combined mesh with the same triangle count.](../../comparisons/228.png)
 
-<!-- capture 226 -->
-*Illustration* · [Contribute footage for 226](../../game/README.md#import-matched-footage)
+<!-- capture 228 -->
+**Measured in this scene**
+
+| A · Separate fence planks | B · One combined fence |
+| --- | --- |
+| Each plank has a separate mesh to draw. | The fence uses one combined mesh with the same triangle count. |
+
+Check the top of the fence, then read the number of drawing requests below it. The counter covers the whole view. Combining the planks makes individual edits harder.
+
+`./capture --play 228` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/work.gd)
 <!-- /capture -->
 
 ## All options

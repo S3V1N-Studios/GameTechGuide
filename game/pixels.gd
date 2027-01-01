@@ -22,224 +22,722 @@ const GEM = ["..kkk..", ".kyyyk.", "kywwwyk", "ktgygtk", ".ktttk.", "..kkk.."]
 const PALETTE = {
 	"k": "172337", "g": "ee8923", "y": "ffdf62", "w": "fffdeb", "n": "2c546e", "t": "28dbbd", "r": "da3946"
 }
-var id
-var enabled
-var courier
-var layer
-var mountains = []
-var coins = []
-var keys_down = false
-var hud
-var prompt
-var caption
-var panel
-var icon
-var points = 0
-var pos = Vector2(56, 201)
-var vy = 0.
-var camera_x = 0.
-var aiming
-var action = false
-var spr_a
-var spr_b
-var ground = 251.
-
-
-func rect(parent, p, s, c):
-	var r = ColorRect.new()
-	r.position = p
-	r.size = s
-	r.color = Color(c)
-	parent.add_child(r)
-	return r
-
-
-func label(p, text, size, color = "fff7ce"):
-	var l = Label.new()
-	l.text = text
-	l.position = p
-	l.add_theme_font_size_override("font_size", size)
-	l.add_theme_color_override("font_color", Color(color))
-	l.add_theme_color_override("font_outline_color", Color("172337"))
-	l.add_theme_constant_override("outline_size", 5)
-	add_child(l)
-	return l
+const BLUE = {"y": "8df7ff", "g": "398cef", "r": "6d55cd"}
+const INK = Color("122539")
+const GOLD = Color("ffb83e")
+const MINT = Color("39dfc6")
+const WHITE = Color("fff8ea")
+const SKY = Color("8acddf")
+const PINE = Color("16575c")
+const RED = Color("f46957")
+const ROAD = Color("eec079")
+const FLOOR_Y = 255
+const TARGET_RADIUS = 104.0
+var id: int
+var enabled: bool
+var frame: int
+var spr_a: Texture2D
+var spr_b: Texture2D
+var gem: Texture2D
+var panel: Control
+var instruction: Label
+var x = 74.0
+var y = 0.0
+var vy = 0.0
+var moving = false
+var pressed = false
+var running = false
+var collected = false
+var mapped_key = "Space"
+var use_pad = false
+var strokes = {}
+var timeline = []
+var shift = 0.0
+var raw_x = 52.0
+var slow_x = 52.0
+var pull_y = 0.0
+var strength = 0.75
+var trails = [PackedVector2Array(), PackedVector2Array()]
+const RATE = 12000
+const BLOCK = RATE / 60
+var voice = PackedByteArray()
+var pcm = PackedByteArray()
+var output: AudioStreamGeneratorPlayback
+var view_angle = 0.0
+var aim_angle = 0.0
+var last_ring = -500
+var shot_angle = 0.0
+var shot_age = -1
+var hit_red = false
+var pressed_w = false
+var menu = false
 
 
 func decode(pattern, alt = false):
 	var pixels = Image.create_empty(pattern[0].length(), pattern.size(), false, Image.FORMAT_RGBA8)
-	for y in pattern.size():
-		for x in pattern[y].length():
-			var key = pattern[y][x]
+	for row in pattern.size():
+		for col in pattern[row].length():
+			var key = pattern[row][col]
 			if key in PALETTE:
-				var col = PALETTE[key]
-				if alt:
-					col = {"y": "8df7ff", "g": "398cef", "r": "9a53e6"}.get(key, col)
-				pixels.set_pixel(x, y, Color(col))
+				var tint = BLUE.get(key, PALETTE[key]) if alt else PALETTE[key]
+				pixels.set_pixel(col, row, Color(tint))
 	return ImageTexture.create_from_image(pixels)
-
-
-func sprite(parent, texture, p, s):
-	var node = Sprite2D.new()
-	node.centered = false
-	node.position = p
-	node.texture = texture
-	node.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	if (id in [256, 305] and not enabled) or (id == 257 and enabled):
-		node.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	node.scale = Vector2.ONE * s
-	parent.add_child(node)
-	return node
 
 
 func build(n, side, vp):
 	id = n
+	if id == 396:
+		x = 288
 	enabled = side
 	vp.disable_3d = true
-	rect(self, Vector2.ZERO, Vector2(576, 324), "7dbadd")
-	rect(self, Vector2(0, 82), Vector2(576, 190), "acdae1")
-	rect(self, Vector2(414, 22), Vector2(55, 55), "ffe994")
-	for j in 3:
-		var terrain = Node2D.new()
-		add_child(terrain)
-		mountains.append(terrain)
-		for i in range(-6, 56):
-			var height = 60 + abs(sin(i * .68 + j * 1.731)) * 75. - j * 16.
-			for w in 4:
-				rect(
-					terrain,
-					Vector2(i * 32 + w * 8, 233 - height + w * 6),
-					Vector2(8, 191),
-					["75a4bf", "528699", "29646d"][j]
-				)
-	layer = Node2D.new()
-	add_child(layer)
-	for i in 50:
-		var x = i * 32
-		var top = 251
-		if id == 303 and i % 8 in [4, 5, 6]:
-			top = 228
-		if id != 302 or enabled:
-			rect(layer, Vector2(x, top), Vector2(32, 110), "754551")
-			rect(layer, Vector2(x, top), Vector2(32, 11), "438958")
-			if id != 303 or enabled:
-				rect(layer, Vector2(x, top), Vector2(32, 5), "cbdf60")
-				if i % 8 == 4 and id == 303:
-					rect(layer, Vector2(x, top), Vector2(5, 23), "cbdf60")
-				if i % 8 == 6 and id == 303:
-					rect(layer, Vector2(x + 27, top), Vector2(5, 23), "cbdf60")
-			for j in 3:
-				rect(
-					layer, Vector2(x + ((j * 11 + i * 7) % 20), top + 14 + j * 20), Vector2(10, 7), "955655"
-				)
-		if i % 6 == 4:
-			rect(layer, Vector2(x, 164), Vector2(16, top - 164), "60374a")
-			for j in 4:
-				rect(
-					layer,
-					Vector2(x - 36 + j * 9, 149 - j * 14),
-					Vector2(88 - j * 18, 20),
-					["135663", "166963", "21835d", "8fba4b"][j]
-				)
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	spr_a = decode(HERO, enabled and id == 308)
-	var alt = HERO.duplicate()
-	alt[13] = "..knk....knk...."
-	alt[14] = ".kkkk....kkkk..."
-	spr_b = decode(alt, enabled and id == 308)
-	var gem = decode(GEM)
-	for i in 8:
-		var coin = sprite(layer, gem, Vector2(187 + 104 * i, 203), 4)
-		coins.append(coin)
-		if id == 405:
-			coin.modulate = Color("ff6759") if i % 2 else Color("82fb89")
-			if enabled and i % 2:
-				coin.rotation = .785
-	courier = sprite(layer, spr_a, pos, 3.4 if id in [256, 257, 305] else 3.)
-	if id == 301 and not enabled:
-		courier.visible = false
-		icon = rect(layer, pos, Vector2(43, 45), "d14e44")
-	hud = label(Vector2(13, 9), "", 17)
-	prompt = label(Vector2(198, 142), "", 18)
-	caption = label(Vector2(127, 278), "", 19)
-	if id in [404, 312, 396]:
-		panel = rect(self, Vector2(85, 55), Vector2(402, 150), "192539")
-		if id == 312:
-			var nine = NinePatchRect.new()
-			var tile = decode(["kyyyyyk", "ygggggy", "ygkkkgy", "ygkkkgy", "ygkkkgy", "ygggggy", "kyyyyyk"])
-			nine.texture = tile
-			nine.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-			nine.scale = Vector2.ONE * 4
-			nine.size = Vector2(101, 37)
-			if enabled:
-				for e in 4:
-					nine.set_patch_margin(e, 2)
-			panel.add_child(nine)
-		var msg = "Bring three gems back to the lighthouse before the tide comes in."
-		if id == 396:
-			msg = "Jump      " + ("W" if enabled else "Space")
-		var l = label(Vector2(111, 81), msg, 23 if enabled and id == 404 else 14)
-		l.size = Vector2(340, 112)
-		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	if id in [400, 536]:
-		aiming = label(Vector2.ZERO, "+", 30, "ffdd55")
+	var stride = HERO.duplicate()
+	stride[7] = "..tkttttttk....."
+	stride[8] = "tttkrrrrrrk....."
+	stride[13] = "..knk....knk...."
+	stride[14] = ".kkkk....kkkk..."
+	spr_b = decode(stride)
+	gem = decode(GEM)
+	if (id == 256 and not enabled) or (id == 257 and enabled):
+		texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	if id in [312, 404]:
+		build_panel()
+	if id in [406, 407]:
+		if id == 406:
+			voice = Marshalls.base64_to_raw(preload("res://sound_voice.gd").PCM)
+		if enabled and DisplayServer.get_name() != "headless" and OS.get_cmdline_user_args().size() < 2:
+			# Play one copy of the shared events. Both captures keep their own identical PCM.
+			var player = AudioStreamPlayer.new()
+			var channel = AudioStreamGenerator.new()
+			channel.mix_rate = RATE
+			channel.buffer_length = 0.18
+			player.stream = channel
+			add_child(player)
+			player.play()
+			output = player.get_stream_playback()
+
+
+func sound_step(f):
+	# The replay, WAV and live mix all share the same 60 Hz event clock.
+	var record = f <= 200
+	var offset = pcm.size()
+	if record:
+		pcm.resize(offset + BLOCK * 4)
+	for i in BLOCK:
+		var t = ((f - last_ring) * BLOCK + i) / float(RATE)
+		var level = 0.0
+		if t < 0.8:
+			var strike = sin(TAU * 660 * t) + 0.45 * sin(TAU * 1459 * t) + 0.2 * sin(TAU * 2358 * t)
+			level = strike * 0.25 * exp(-5.4 * t) * minf(1.0, (0.8 - t) * 10)
+		var address = ((f - 48) * BLOCK + i) * 2
+		if address >= 0 and address < voice.size():
+			level += voice.decode_s16(address) * 0.65 / 32768.0
+		if output:
+			output.push_frame(Vector2(level, level))
+		if record:
+			var sample = roundi(clampf(level, -1, 1) * 32767)
+			pcm.encode_s16(offset + 4 * i, sample)
+			pcm.encode_s16(offset + 4 * i + 2, sample)
+
+
+func save_audio(path: String) -> Error:
+	var wav = AudioStreamWAV.new()
+	wav.mix_rate = RATE
+	wav.format = AudioStreamWAV.FORMAT_16_BITS
+	wav.stereo = true
+	wav.data = pcm
+	return wav.save_to_wav(path)
+
+
+func build_panel():
+	# A zero-margin NinePatchRect stretches the entire source, including the corners.
+	if id == 312:
+		var tile = Image.create_empty(108, 108, false, Image.FORMAT_RGBA8)
+		for row in 108:
+			for col in 108:
+				var d = ((Vector2(col, row) - Vector2(53.5, 53.5)).abs() - Vector2(25, 25)).max(Vector2.ZERO).length()
+				if d < 29:
+					var tint = INK if d < 17 or d > 25 else GOLD
+					if Vector2(mini(col, 107 - col), mini(row, 107 - row)).distance_to(Vector2(22, 22)) < 6:
+						tint = MINT
+					tile.set_pixel(col, row, tint)
+		panel = NinePatchRect.new()
+		panel.texture = ImageTexture.create_from_image(tile)
+		if enabled:
+			for e in 4:
+				panel.set_patch_margin(e, 30)
+		panel.size = Vector2(144, 108)
+	else:
+		panel = ColorRect.new()
+		panel.color = INK
+		panel.size = Vector2(484, 124)
+	add_child(panel)
+	instruction = Label.new()
+	instruction.name = "Instruction"
+	panel.add_child(instruction)
+	instruction.add_theme_font_size_override("font_size", (30 if enabled else 18) if id == 404 else 24)
+	instruction.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	instruction.position = Vector2(16, 12)
+	instruction.size = panel.size - 2 * instruction.position
+	instruction.text = "Deliver" if id == 312 else "Bring three gems back before the tide comes in."
+	instruction.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	instruction.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	instruction.size.y = maxf(instruction.size.y, instruction.get_minimum_size().y)
+	panel.size.y = instruction.size.y + 24
+	assert(instruction.get_visible_line_count() == instruction.get_line_count())
+	panel.position = (Vector2(576, 240) - panel.size) * 0.5
 
 
 func tick(f, keys, manual):
-	var move = keys.x if manual else 1.
-	var down = keys.jump if manual else (f in [26, 86])
-	if id == 396:
-		down = (keys.z < 0 if manual else f == 30) if enabled else (keys.jump if manual else false)
-	if id == 401:
-		if enabled and down and not keys_down:
-			action = not action
-		if not enabled:
-			action = down
-		move = 1. if action else 0.
-		caption.text = "RUNNING" if action else "STOPPED"
-	if down and not keys_down and vy == 0. and id != 401:
-		vy = -7.7
-	keys_down = down
-	pos.x = clamp(pos.x + move * 3.35, 0., 1480.)
-	ground = 228 if id == 303 and int((pos.x + 24) / 32) % 8 in [4, 5, 6] else 251
-	vy += .38
-	pos.y += vy
-	var floor_pos = ground - 15 * courier.scale.y
-	if pos.y >= floor_pos:
-		pos.y = floor_pos
-		vy = 0.
-	var snap = id == 305 and enabled
-	if snap:
-		courier.scale = Vector2.ONE * 3.
-	courier.position = pos.round() if snap else pos
-	courier.flip_h = move < 0
-	courier.texture = spr_a if int(f / 8) % 2 == 0 else spr_b
-	if icon:
-		icon.position = pos
-	camera_x = max(0., pos.x - 169.)
-	layer.position.x = -round(camera_x) if snap else -camera_x
-	for j in mountains.size():
-		mountains[j].position.x = -camera_x * ((.12 + j * .23) if id != 304 or enabled else 1.)
-	for i in coins.size():
-		var coin = coins[i]
-		coin.position.y = 205 + sin(f * .07 + i) * 9.
-		if coin.visible and (coin.position - pos).length() < 41. and not (id == 405 and i % 2):
-			coin.visible = false
-			points += 1
-	hud.text = "GEMS    %02d / 08" % points
-	if id == 402 and enabled and abs(pos.x - 187) < 88:
-		prompt.text = "SPACE    Jump"
-	elif id == 403:
-		prompt.text = "A    Jump" if enabled and f > 39 else "SPACE    Jump"
-	elif id == 405:
-		caption.text = "Collect green. Avoid red."
+	frame = f
+	var move = keys.x if manual else 1.0
+	var key = keys.jump if manual else false
+	match id:
+		301, 304, 305:
+			shift += move * (2.0 if id == 304 else 1.35)
+			moving = move != 0
+		303:
+			if f % 15 == 0 and f / 15 < PATH.size():
+				paint(PATH[f / 15])
+		312:
+			panel.size.x = roundf(144 + 360 * smoothstep(10, 110, f))
+			panel.position.x = roundf((576 - panel.size.x) / 2)
+			instruction.size.x = panel.size.x - 32
+		396:
+			mapped_key = "W" if enabled and (manual or f >= 35) else "Space"
+			var w = (Input.is_key_pressed(KEY_W) or (keys.z < 0 and not Input.is_key_pressed(KEY_UP))) if manual else f >= 95 and f < 118
+			key = w if mapped_key == "W" else key
+			move = move if manual else 0
+			pressed_w = w
+			menu = not manual and f < 75
+		400:
+			if manual:
+				strength = clampf(strength - keys.z * 0.015, 0, 1)
+			aim_step(move * (3.4 if manual else (3.0 if f > 0 and f <= 154 else 0.0)))
+		401:
+			key = key if manual else (f >= 15 and f < 48) or (f >= 122 and f < 143)
+			if not enabled:
+				running = key
+			elif key and not pressed:
+				running = not running
+			if timeline.size() >= 165:
+				timeline.pop_front()
+			timeline.append(key)
+			move = move if running else 0
+			if manual and running and move == 0:
+				move = 1.0
+		402:
+			key = key if manual else f == 89
+			move = move if manual else (1 if f < 60 or f > 99 else 0)
+			if key and not pressed and absf(x - 310) <= 96:
+				collected = true
+		403:
+			use_pad = not manual and f >= 56
+			key = key if manual else f == 105
+			move = move if manual else 0
+		406, 407:
+			if id == 407:
+				view_angle = clampf(view_angle + move * 0.007, 0, 1.12)
+			if f == 10 or (id == 407 and f in [58, 106, 154]) or (manual and key and not pressed):
+				last_ring = f
+			sound_step(f)
+		536:
+			aim_angle = aim_angle + move * 0.02 if manual else sin(maxi(0, f - 60) * 0.026) * 0.28
+			var lock_on = enabled and f >= 60
+			view_angle = enemy_angle() if lock_on else aim_angle
+			if (not manual and f == 10) or (manual and key and not pressed):
+				shot_age = 0
+				hit_red = false
+				shot_angle = view_angle
+				# A soft target only steers the shot partway toward a nearby bearing.
+				var offset = angle_difference(view_angle, enemy_angle())
+				if enabled and not lock_on and absf(offset) < 0.38:
+					shot_angle += 0.72 * offset
+			elif shot_age >= 0:
+				shot_age += 1
+			if shot_age == 24:
+				hit_red = absf(angle_difference(shot_angle, enemy_angle())) * TARGET_RADIUS <= 24
+	if id in [301, 304, 396, 401, 402, 403]:
+		if id in [396, 401, 402, 403]:
+			x = clampf(x + move * (3.5 if id == 401 else 2.6), 42, 530)
+			moving = move != 0
+		if key and not pressed and y == 0 and id not in [401, 402]:
+			vy = -9.2
+		vy += 0.39
+		y = minf(0, y + vy)
+		if y == 0:
+			vy = 0
+	pressed = key
+	queue_redraw()
+
+
+func box(px, py, w, h, tint):
+	draw_rect(Rect2(px, py, w, h), tint)
+
+
+func text_at(px, py, message, size = 21, tint = WHITE):
+	var font = ThemeDB.fallback_font
+	var width = font.get_string_size(message, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+	draw_string(font, Vector2(roundf(px - width * 0.5), py + roundf(size * 0.36)), message, HORIZONTAL_ALIGNMENT_LEFT, -1, size, tint)
+
+
+func _draw():
+	box(0, 0, 576, 324, INK)
+	match id:
+		256, 257, 308:
+			portrait()
+		302:
+			tilemap()
+		303:
+			terrain()
+		305:
+			boots()
+		400:
+			range_view()
+		405:
+			gems()
+		406, 407:
+			harbor()
+		536:
+			arena()
+		_:
+			platformer()
+
+
+func portrait():
+	if id == 308:
+		box(26, 26, 282, 272, SKY)
+		draw_texture_rect(spr_a, Rect2(62, 42, 256, 256), false)
+		for i in 3:
+			var k = ["y", "g", "r"][i]
+			var tint = Color(BLUE[k] if enabled else PALETTE[k])
+			box(346, 61 + i * 76, 60, 50, tint)
+			text_at(481, 86 + i * 76, ["Helmet", "Trim", "Coat"][i], 23)
+		return
+	box(0, 0, 576, 324, SKY)
+	# The same 16x16 source in both lessons. The helmet fills the viewport.
+	draw_texture_rect(spr_a, Rect2(8, 8, 640, 640), false)
+	if id == 257:
+		# A corner between the helmet, outline and sky. Mark texel centers.
+		for j in 2:
+			for i in 2:
+				var p = Vector2(128 + 40 * i + 20, 28 + 40 * j)
+				draw_circle(p, 9, INK)
+				draw_circle(p, 6, WHITE)
+				draw_circle(p, 4, MINT if enabled or (i == 1 and j == 1) else INK)
+
+
+func ridge(cx, level, width, height):
+	var a = Vector2(cx, level)
+	var b = Vector2(cx - width, level + height)
+	var c = Vector2(cx + width, level + height)
+	draw_colored_polygon([a, b, c], Color("638da5"))
+	draw_colored_polygon([a, c, Vector2(cx + 29, level + height)], Color("47708f"))
+	draw_colored_polygon([a, a.lerp(b, 0.28), a + Vector2(-9, 31), a + Vector2(8, 43), a.lerp(c, 0.28)], WHITE)
+
+
+func landscape(scroll):
+	box(0, 0, 576, 324, SKY)
+	box(0, 126, 576, 150, Color("c2e5d7"))
+	draw_circle(Vector2(109, 71), 34, Color("ffe994"))
+	for i in 4:
+		var cloud = fposmod(175 + 179 * i - scroll * 0.06, 760) - 75
+		box(cloud, 55 + 27 * (i % 2), 85, 10, Color("dcf6ee"))
+		box(cloud + 12, 42 + 27 * (i % 2), 35, 13, Color("dcf6ee"))
+	var bg = scroll * (1.0 if id == 304 and not enabled else 0.22)
+	for i in range(-1, 3):
+		ridge(144 + 558 * i - fposmod(bg, 558), 117, 199, 145)
+		ridge(424 + 558 * i - fposmod(bg, 558), 54, 205, 208)
+	box(0, 210, 576, 47, PINE)
+	for i in range(-1, 3):
+		var tx = 512 + i * 628 - fposmod(scroll, 628)
+		box(tx - 10, 125, 20, 136, Color("613843"))
+		box(tx - 10, 125, 5, 136, Color("ad644a"))
+		for tier in 4:
+			var w = 59 - tier * 10
+			var apex = Vector2(tx, 120 - 30 * tier)
+			draw_colored_polygon([apex, apex + Vector2(-w, 64), apex + Vector2(w, 64)], [PINE, Color("166963"), Color("21835d"), Color("70ab52")][tier])
+	box(0, FLOOR_Y, 576, 69, Color("754551"))
+	box(0, FLOOR_Y, 576, 15, Color("409360"))
+	box(0, FLOOR_Y, 576, 6, Color("c2e36b"))
+	for i in 15:
+		var left = i * 44 - fposmod(scroll, 44)
+		box(left, 278, 15, 8, Color("a56258"))
+		box(left + 19, 299, 21, 8, Color("a56258"))
+		box(left + 2, 266, 11, 8, Color("409360"))
+
+
+func runner(cx, foot, zoom):
+	var art = spr_b if moving and int(frame / 10) % 2 else spr_a
+	draw_texture_rect(art, Rect2(roundf(cx) - 7 * zoom, roundf(foot) - 15 * zoom, zoom * 16, zoom * 16), false)
+
+
+func platformer():
+	landscape(shift)
+	match id:
+		301:
+			if enabled:
+				runner(267, FLOOR_Y + y, 12)
+			else:
+				box(195, FLOOR_Y + y - 180, 144, 180, INK)
+				box(200, FLOOR_Y + y - 175, 134, 170, RED)
+				text_at(267, FLOOR_Y + y - 90, "Placeholder", 20, INK)
+		304:
+			runner(162, FLOOR_Y + y, 5)
+		312, 404:
+			runner(144, FLOOR_Y, 4)
+			for i in 3:
+				draw_texture_rect(gem, Rect2(265 + 61 * i, 205, 42, 36), false)
+		396:
+			runner(x, FLOOR_Y + y, 6)
+			if menu:
+				box(70, 23, 436, 114, INK)
+				text_at(288, 49, "Controls", 20, MINT)
+				text_at(194, 95, "Jump", 32)
+				box(301, 70, 168, 53, GOLD if mapped_key == "W" else WHITE)
+				text_at(385, 96, mapped_key, 30, INK)
+			else:
+				box(24, 31, 162, 54, GOLD if pressed_w else INK)
+				text_at(105, 58, "W down" if pressed_w else "W up", 25, INK if pressed_w else WHITE)
+		401:
+			runner(x, FLOOR_Y, 5)
+			box(0, 0, 576, 119, INK)
+			text_at(64, 31, "Space", 22)
+			box(125, 19, 426, 23, Color("34536a"))
+			for i in timeline.size():
+				if timeline[i]:
+					box(125 + i * 2.56, 19, 3, 23, GOLD)
+			box(125 + (timeline.size() - 1) * 2.56, 13, 4, 35, WHITE)
+			text_at(128, 79, "Button down" if pressed else "Released", 22, GOLD)
+			text_at(413, 79, "RUNNING" if running else "STOPPED", 27, MINT if running else WHITE)
+		402:
+			if not collected:
+				draw_texture_rect(gem, Rect2(282, 195, 56, 48), false)
+			else:
+				box(190, 33, 196, 52, INK)
+				text_at(288, 59, "Gem collected", 22, MINT)
+			if enabled and not collected and absf(x - 310) <= 96:
+				box(148, 81, 294, 62, INK)
+				text_at(295, 112, "Space    Pick up gem", 24)
+				draw_colored_polygon([Vector2(298, 142), Vector2(322, 142), Vector2(310, 156)], INK)
+			runner(x, FLOOR_Y, 5)
+		403:
+			runner(x, FLOOR_Y + y, 5)
+			box(0, 0, 576, 56, INK)
+			text_at(288, 28, "Replay device     Controller" if use_pad else "Input device     Keyboard", 24, MINT)
+			box(188, 95, 304, 104, INK)
+			if enabled and use_pad and frame >= 70:
+				draw_circle(Vector2(272, 147), 38, MINT)
+				text_at(272, 147, "A", 39, INK)
+			else:
+				box(209, 121, 126, 54, WHITE)
+				text_at(272, 147, "Space", 26, INK)
+			text_at(408, 147, "Jump", 30)
+
+
+# Explicit stamps on one side, reusable tile indices on the other.
+const STAMPS = [
+	Vector3i(0,0,0), Vector3i(1,0,0), Vector3i(2,0,1), Vector3i(3,0,0), Vector3i(4,0,0), Vector3i(5,0,0),
+	Vector3i(0,1,0), Vector3i(1,1,0), Vector3i(2,1,1), Vector3i(3,1,0), Vector3i(4,1,0), Vector3i(5,1,0),
+	Vector3i(0,2,1), Vector3i(1,2,1), Vector3i(2,2,1), Vector3i(3,2,1), Vector3i(4,2,1), Vector3i(5,2,1),
+	Vector3i(0,3,0), Vector3i(1,3,2), Vector3i(2,3,2), Vector3i(3,3,0), Vector3i(4,3,0), Vector3i(5,3,0),
+	Vector3i(0,4,2), Vector3i(1,4,2), Vector3i(2,4,2), Vector3i(3,4,2), Vector3i(4,4,0), Vector3i(5,4,0)
+]
+const GRID = ["001000", "001000", "111111", "022000", "222200"]
+
+
+func tile(px, py, size, value):
+	var unit = size / 12.0
+	box(px, py, size, size, [Color("32866a"), ROAD, Color("247caa")][value])
+	for i in 2:
+		var a = px + unit * (2 + i * 5)
+		var b = py + unit * (3 + i * 5)
+		match value:
+			0:
+				box(a, b, unit, 2 * unit, Color("87c96a"))
+				box(a + unit, b + unit, unit * 2, unit, Color("87c96a"))
+			1:
+				box(a, b, unit * 2, unit, Color("c78a58"))
+				box(a + unit, b - unit, unit * 2, unit, Color("f9d68c"))
+			2:
+				box(a - unit, b, unit * 4, unit, SKY)
+				box(a + unit * 3, b - unit, unit * 2, unit, SKY)
+
+
+func tilemap():
+	text_at(122, 27, "Tile palette", 20)
+	for i in 3:
+		tile(27 + 74 * i, 49, 42, i)
+		text_at(82 + 74 * i, 69, str(i), 20)
+	text_at(122, 119, "Tile indices" if enabled else "Placed tiles", 20, MINT)
+	if enabled:
+		for row in GRID.size():
+			for col in GRID[row].length():
+				var value = int(GRID[row][col])
+				box(24 + col * 33, 144 + row * 33, 31, 31, [PINE, Color("865036"), Color("245382")][value])
+				text_at(39 + col * 33, 159 + row * 33, str(value), 20)
+				tile(255 + col * 50, 50 + row * 50, 50, value)
 	else:
-		prompt.text = ""
-	if id == 406 and enabled and f > 11 and f < 110:
-		caption.text = "[Bell rings]  The ferry is here!"
-	if id == 407 and enabled:
-		prompt.text = "Ferry bell    >>>"
-	if aiming:
-		aiming.position = Vector2(364 + sin(f * .065) * 122., 178)
-		var aim = coins[3].position + layer.position + Vector2(5, -8)
-		if enabled and (id == 536 or aiming.position.distance_to(aim) < 76):
-			aiming.position = aim
+		for cell in STAMPS:
+			tile(24 + cell.x * 33, 144 + cell.y * 33, 31, cell.z)
+			tile(255 + cell.x * 50, 50 + cell.y * 50, 50, cell.z)
+	text_at(405, 27, "Level", 20)
+	draw_texture_rect(spr_a, Rect2(355, 140, 48, 48), false)
+	draw_texture_rect(gem, Rect2(514, 160, 35, 30), false)
+
+
+const PATH = [
+	Vector2i(2, 1), Vector2i(2, 2), Vector2i(2, 3), Vector2i(2, 4), Vector2i(2, 5),
+	Vector2i(3, 5), Vector2i(4, 5), Vector2i(5, 5), Vector2i(6, 5), Vector2i(7, 5),
+	Vector2i(8, 5), Vector2i(9, 5)
+]
+const CARDINAL = [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]
+
+
+func paint(cell):
+	strokes[cell] = 0
+	# Only the new stamp and its immediate neighbors can change their joins.
+	for offset in [Vector2i.ZERO] + CARDINAL:
+		var near = cell + offset
+		if not strokes.has(near):
+			continue
+		var mask = 0
+		for i in 4:
+			if enabled and strokes.has(near + CARDINAL[i]):
+				mask |= 1 << i
+		strokes[near] = mask
+
+
+func terrain():
+	for row in 7:
+		for col in 12:
+			tile(col * 48, row * 48 - 6, 48, 0)
+	for cell in strokes:
+		var left = cell.x * 48
+		var top = cell.y * 48 - 6
+		var mask = strokes[cell]
+		box(left, top, 48, 48, ROAD)
+		for i in 4:
+			if mask & (1 << i):
+				continue
+			var direction = Vector2(CARDINAL[i])
+			var p = Vector2(left + 24, top + 24) + direction * 21
+			draw_line(p - direction.orthogonal() * 24, p + direction.orthogonal() * 24, Color("864532"), 6)
+	# Cursor stays on the freshly painted tile.
+	if strokes.size():
+		var cursor = Vector2(strokes.keys()[-1]) * 48 + Vector2(34, 23)
+		draw_colored_polygon([cursor, cursor + Vector2(9, 33), cursor + Vector2(17, 21), cursor + Vector2(34, 17)], INK)
+		draw_colored_polygon([cursor + Vector2(5, 6), cursor + Vector2(11, 24), cursor + Vector2(16, 17), cursor + Vector2(25, 16)], WHITE)
+	draw_texture_rect(spr_a, Rect2(18, 27, 64, 64), false)
+	draw_texture_rect(gem, Rect2(492, 238, 49, 42), false)
+
+
+# Magnify the result of sampling a small raster, so even a one-pixel difference is visible.
+const BOOTS = ["knk..knk.", "kyk..kyk.", "krrk.krrk", "kkkk.kkkk"]
+
+
+func boots():
+	for lane in 2:
+		var top = lane * 162
+		var zoom = 3.0 if enabled or lane else 2.5
+		text_at(288, top + 21, ("Zoom    %.1f×" % zoom) if not lane else ("Position    Snapped" if enabled else "Position    Free"), 21)
+		box(0, top + 43, 576, 111, SKY)
+		for i in 26:
+			box(i * 24, top + 43, 2, 111, Color("5ba4bf"))
+		var left = 36 - 4.5 * zoom if not lane else 8 + fposmod(shift * 0.16, 32)
+		if lane and enabled:
+			left = snappedf(left, 3.0)
+		var w = ceili(9 * zoom)
+		var h = ceili(4 * zoom)
+		for row in h:
+			for col in w:
+				var k = BOOTS[int((row + 0.5) / zoom)][mini(8, int((col + 0.5) / zoom))]
+				if k in PALETTE:
+					box(roundf(left * 8) + col * 8, top + 147 - h * 8 + row * 8, 8, 8, Color(PALETTE[k]))
+
+
+func aim_step(dx):
+	# Top lane integrates reduced sensitivity. Bottom lane applies only a vertical pull.
+	var nearby = 1 - smoothstep(30, 126, absf(slow_x - 288))
+	raw_x = clampf(raw_x + dx, 32, 544)
+	slow_x = clampf(slow_x + dx * (1.0 - nearby * strength if enabled else 1.0), 32, 544)
+	var influence = 1 - smoothstep(15, 122, absf(raw_x - 288))
+	pull_y = lerpf(pull_y, -42 * influence * strength if enabled else 0.0, 0.2)
+	trails[0].append(Vector2(slow_x, 91))
+	trails[1].append(Vector2(raw_x, 277 + pull_y))
+	for lane in trails:
+		if lane.size() > 220:
+			lane.remove_at(0)
+
+
+func crosshair(p, tint):
+	draw_circle(p, 17, tint, false, 4)
+	for d in CARDINAL:
+		draw_line(p + 8 * Vector2(d), p + 25 * Vector2(d), tint, 4)
+	draw_circle(p, 3, tint)
+
+
+func range_view():
+	for lane in 2:
+		var center = Vector2(288, 91 + lane * 144)
+		var pos = trails[lane][-1]
+		box(0, lane * 162 + 40, 576, 118, Color("203e55"))
+		text_at(288, lane * 162 + 20, "Slowdown" if not lane else "Attraction", 22)
+		for i in 4:
+			draw_circle(center, 38 - 10 * i, RED if not i % 2 else WHITE)
+		var height = 91 + lane * 186
+		draw_dashed_line(Vector2(12, height), Vector2(564, height), WHITE, 2, 6)
+		draw_circle(Vector2(raw_x, height), 10, WHITE, false, 3)
+		if trails[lane].size() >= 2:
+			draw_polyline(trails[lane], MINT, 4)
+		draw_circle(pos, 21, INK, false, 7)
+		crosshair(pos, MINT)
+
+
+func mark(p, hazard, tint, radius):
+	if hazard:
+		for sign_dir in [-1, 1]:
+			var v = Vector2(radius * 0.74, radius * 0.74 * sign_dir)
+			draw_line(p - v, p + v, tint, radius * 0.44)
+	else:
+		var points = PackedVector2Array()
+		for i in 10:
+			points.append(p + Vector2.UP.rotated(i * PI / 5) * radius * (0.5 if i % 2 else 1.0))
+		draw_colored_polygon(points, tint)
+
+
+func gems():
+	for i in 2:
+		var hazard = i == 1
+		var pos = Vector2(113 + i * 260, 34)
+		if enabled:
+			mark(pos, hazard, WHITE, 21)
+		else:
+			draw_circle(pos, 16, Color("f26859") if hazard else Color("23a067"))
+		text_at(pos.x + 85, pos.y, "Avoid" if hazard else "Collect", 23)
+	for row in 2:
+		var cy = 124 + row * 134
+		box(0, cy - 53, 576, 106, Color("29455a") if row == 0 else Color("444444"))
+		text_at(76, cy, "Grayscale" if row else "Color", 20)
+		for i in 4:
+			var p = Vector2(195 + i * 107, cy)
+			var hazard = i in [1, 3]
+			var tint = Color("f26859") if hazard else Color("23a067")
+			if row:
+				var value = tint.get_luminance()
+				tint = Color(value, value, value)
+			draw_colored_polygon([p + Vector2(-43, -9), p + Vector2(-22, -37), p + Vector2(22, -37), p + Vector2(43, -9), p + Vector2(0, 43)], tint)
+			draw_line(p + Vector2(-18, -31), p + Vector2(18, -31), WHITE, 5)
+			if enabled:
+				mark(p + Vector2(0, -4), hazard, INK, 26)
+
+
+func harbor():
+	box(0, 0, 576, 324, SKY)
+	var pan = (view_angle - 0.56) * 470 if id == 407 else 0
+	draw_circle(Vector2(110 - pan, 56), 34, Color("ffe994"))
+	for i in range(-2, 4):
+		ridge(270 * i - pan, 132 + 20 * abs(i % 3), 160, 109)
+	box(0, 208, 576, 116, Color("2879a1"))
+	for i in 31:
+		box(fposmod(i * 97 - pan + frame * 0.45, 692) - 58, 214 + i * 13 % 100, 54, 5, Color("65bdca"))
+	var origin = Vector2(375, 139) if id == 406 else Vector2(288 - tan(view_angle - 0.56) * 430, 139)
+	var age = frame - last_ring
+	# Draw the bell, cabin and hull relative to the same world-space source.
+	draw_set_transform(origin, 0)
+	box(-91, 8, 182, 61, WHITE)
+	box(-97, 1, 194, 12, RED)
+	for i in 5:
+		box(-79 + 33 * i, 22, 24, 25, INK)
+	draw_colored_polygon([Vector2(-115, 58), Vector2(129, 58), Vector2(93, 96), Vector2(-95, 96)], INK)
+	box(-92, 74, 188, 7, RED)
+	box(-8, -84, 16, 88, INK)
+	box(-44, -83, 88, 7, INK)
+	var swing = sin(age * 0.43) * exp(-age * 0.075) if age >= 0 else 0
+	draw_set_transform(origin + Vector2(0, -77), swing)
+	draw_circle(Vector2(0, 56), 10, INK)
+	draw_circle(Vector2(0, 28), 24, GOLD)
+	box(-24, 25, 48, 25, GOLD)
+	box(-33, 44, 66, 11, Color("c76d32"))
+	box(-17, 19, 8, 23, WHITE)
+	draw_set_transform(Vector2.ZERO, 0)
+	if id == 406:
+		box(0, 209, 207, 25, Color("824943"))
+		for i in 3:
+			box(i * 74 + 9, 147, 14, 62, Color("6a443d"))
+		box(0, 147, 171, 12, RED)
+		runner(89, 207, 6)
+		if frame >= 48 and frame <= 110:
+			for i in 2:
+				draw_arc(Vector2(131, 151), 12 + i * 10 + frame % 4, -0.7, 0.7, 14, INK, 4)
+		if enabled and frame >= 10:
+			box(0, 235, 576, 89, INK)
+			text_at(288, 258, "[Ferry bell rings]", 22, GOLD)
+			if frame >= 48:
+				text_at(288, 298, "Guard    “Watch the gate!”", 26)
+	else:
+		box(144, 310, 288, 14, Color("824943"))
+		box(144, 310, 288, 5, ROAD)
+		runner(288, 310, 5)
+		if enabled and age < 48:
+			var direction = (origin + Vector2(0, -41) - Vector2(288, 266)).normalized()
+			box(195, 8, 186, 42, INK)
+			text_at(288, 29, "Ferry bell", 22)
+			draw_set_transform(Vector2(288, 266) + direction * 110, direction.angle())
+			var arrow = PackedVector2Array([Vector2(-24,-7), Vector2(2,-7), Vector2(2,-19), Vector2(31,0), Vector2(2,19), Vector2(2,7), Vector2(-24,7)])
+			draw_colored_polygon(arrow, GOLD)
+			arrow.append(arrow[0])
+			draw_polyline(arrow, INK, 4)
+			draw_set_transform(Vector2.ZERO, 0)
+
+
+func enemy_angle():
+	return -0.34 + maxi(0, frame - 60) * 0.025
+
+
+func opponent(p, tint):
+	box(p.x - 22, p.y - 9, 44, 29, INK)
+	box(p.x - 18, p.y - 12, 36, 25, tint)
+	for d in [-1, 1]:
+		box(p.x + d * 15 - 4, p.y - 22, 8, 13, WHITE)
+		box(p.x + d * 7 - 3, p.y - 5, 6, 8, INK)
+		box(p.x + d * 14 - 5, p.y + 15, 10, 10, INK)
+
+
+func arena():
+	# Top-down camera orbits the courier. The red enemy remains the selected target.
+	var center = Vector2(288, 146)
+	draw_set_transform(center, -view_angle)
+	for i in range(-8, 8):
+		for j in range(-8, 8):
+			box(54 * i, 54 * j, 51, 51, Color("2b495b") if (i + j) % 2 else Color("315465"))
+	draw_circle(Vector2.ZERO, 161, Color("89b4ab"), false, 3)
+	for i in 8:
+		var crate = Vector2.UP.rotated(i * TAU / 8 + 0.36) * 216
+		box(crate.x - 22, crate.y - 22, 44, 44, Color("9d5f3e"))
+		draw_rect(Rect2(crate - Vector2(20, 20), Vector2(40, 40)), ROAD, false, 4)
+		draw_line(crate - Vector2(17, 17), crate + Vector2(17, 17), ROAD, 5)
+	draw_set_transform(Vector2.ZERO, 0)
+	var red = center + Vector2.UP.rotated(enemy_angle() - view_angle) * TARGET_RADIUS
+	var blue = center + Vector2.UP.rotated(enemy_angle() + 1.34 - view_angle) * (90 + 10 * cos(frame * 0.05))
+	opponent(red.round(), RED)
+	opponent(blue.round(), Color("77c4ff"))
+	var target = center + Vector2.UP * TARGET_RADIUS
+	draw_dashed_line(center, target, MINT, 3, 8)
+	runner(center.x, center.y + 22, 4)
+	crosshair(target, GOLD)
+	if enabled and frame >= 60:
+		draw_circle(red, 35, GOLD, false, 3)
+	if shot_age >= 0 and shot_age < 50:
+		var axis = Vector2.UP.rotated(shot_angle - view_angle)
+		var tip = center + axis * mini(shot_age, 24 if hit_red else 44) * (TARGET_RADIUS / 24)
+		draw_line(center + axis * 17, tip, GOLD, 4)
+		draw_circle(tip, 7, WHITE)
+		if hit_red:
+			draw_circle(red, 22 + (shot_age - 24) * 0.8, GOLD, false, 5)
+	box(0, 278, 576, 46, INK)
+	if frame < 60:
+		text_at(288, 301, "Soft targeting" if enabled else "Free shot", 22)
+	else:
+		text_at(288, 301, "Camera locked on red" if enabled else "Free camera", 22)

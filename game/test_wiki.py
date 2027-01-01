@@ -3,6 +3,7 @@
 import runpy
 import unittest
 from pathlib import Path
+from unittest.mock import Mock, patch
 
 api = runpy.run_path(str(Path(__file__).resolve().parents[1] / "capture"))
 
@@ -17,7 +18,11 @@ class WikiTest(unittest.TestCase):
         changes = {}
         for c in cases:
             suffix = ext or ("gif" if c.frames > 1 else "png")
-            meta = {"source": c.scene, "frames": 2 if suffix == "gif" else 1, "note": c.method}
+            meta = {
+                "source": c.scene,
+                "frames": 2 if suffix == "gif" else 1,
+                "note": c.method,
+            }
             changes[c.id] = c, Path(c.key + "." + suffix), meta
         return api["documents"](docs, changes)
 
@@ -27,28 +32,147 @@ class WikiTest(unittest.TestCase):
             copy.update(self.simulate(copy, self.rows.values(), ext))
             self.assertEqual({}, self.simulate(copy, self.rows.values(), ext))
             for doc, body in copy.items():
-                self.assertEqual(body.count("<!-- capture "), len(list(api["LINK"].finditer(body))))
-                self.assertEqual(body.count("<!-- capture "), body.count("<!-- /capture -->"))
+                self.assertEqual(
+                    body.count("<!-- capture "), len(list(api["LINK"].finditer(body)))
+                )
+                self.assertEqual(
+                    body.count("<!-- capture "), body.count("<!-- /capture -->")
+                )
                 for m in api["LINK"].finditer(body):
                     self.assertEqual(m[4], ext)
+                    case = self.rows[int(m[3])]
+                    panel = api["panels"]()[case.id]
+                    self.assertIn(f"A, left — {panel.a.rstrip('.')}", m[1])
+                    self.assertIn(f"B, right — {panel.b.rstrip('.')}", m[1])
+                    self.assertEqual(f"previews/{case.key}.png" in m[0], ext == "gif")
+                    self.assertIn(f"| A · {panel.left} | B · {panel.right} |", body)
+                    self.assertIn(f"./capture --play {case.id}`", body)
+                    for side in "ab":
+                        self.assertEqual(
+                            f"audio/{case.key}-{side}.wav" in body,
+                            panel.kind == "audio",
+                        )
                     self.assertEqual((doc.parent / m[2]).resolve(), api["MEDIA"])
                 self.assertEqual(
-                    body.count('<a name="item-'), self.original[doc].count('<a name="item-')
+                    body.count('<a name="item-'),
+                    self.original[doc].count('<a name="item-'),
                 )
 
     def test_partial_update(self):
-        updated = self.simulate(self.original, [self.rows[520], self.rows[521]])
-        for p, body in updated.items():
-            for number in ["520", "521"]:
-                if f"comparisons/{number}." in self.original[p]:
-                    self.assertIn(f"comparisons/{number}.gif", body)
-                    self.assertEqual(body.count(f"<!-- capture {number} -->"), 1)
-        for p in self.original:
-            if (
-                "comparisons/520." not in self.original[p]
-                and "comparisons/521." not in self.original[p]
+        # Start from stills so this exercises a real format change even if the
+        # files on disk have already been published.
+        selected = [self.rows[n] for n in (520, 521, 581)]
+        old = dict(self.original)
+        old.update(self.simulate(old, selected, "png"))
+        update = self.simulate(old, selected, "gif")
+        expected = {
+            doc
+            for doc, body in old.items()
+            if any(f"comparisons/{c.key}.png" in body for c in selected)
+        }
+        self.assertEqual(set(update), expected)
+        self.assertGreaterEqual(len(expected), 5)
+        for p in expected:
+            for c in selected:
+                if f"comparisons/{c.key}.png" in old[p]:
+                    self.assertIn(f"comparisons/{c.key}.gif", update[p])
+                    self.assertIn(f"comparisons/previews/{c.key}.png", update[p])
+                    self.assertEqual(update[p].count(f"<!-- capture {c.key} -->"), 1)
+
+    def test_preflight_rejects_missing_id_before_verifying_or_writing(self):
+        cases = [self.rows[243], self.rows[520]]
+        with (
+            patch.dict(
+                api["apply"].__globals__,
+                prepared=lambda c: None if c.id == 520 else (Path("243.png"), {}),
+            ),
+            self.assertRaisesRegex(ValueError, "520"),
+        ):
+            api["apply"](cases)
+
+    def test_preflight_rejects_duplicated_gameplay(self):
+        cases = [self.rows[243], self.rows[520]]
+        with (
+            patch.dict(
+                api["apply"].__globals__,
+                prepared=lambda c: (Path(c.key), {"frames": c.frames}),
+                verify=lambda p, count: {"content": "same frame"},
+            ),
+            self.assertRaisesRegex(ValueError, "Identical content"),
+        ):
+            api["apply"](cases)
+
+    def test_capture_cannot_inherit_the_desktop(self):
+        desktop = [
+            "DISPLAY",
+            "XAUTHORITY",
+            "WAYLAND_DISPLAY",
+            "WAYLAND_SOCKET",
+            "DBUS_SESSION_BUS_ADDRESS",
+            "AT_SPI_BUS_ADDRESS",
+        ]
+        root = Path("batch")
+        items = [(self.rows[520], root / "520")]
+        with patch.dict("os.environ", {key: "private-desktop" for key in desktop}):
+            with (
+                patch("shutil.which", return_value=None),
+                self.assertRaisesRegex(RuntimeError, "Xvfb"),
             ):
-                self.assertNotIn(p, updated)
+                api["private_command"]("godot", items, root)
+            with patch("shutil.which", return_value="available"):
+                args, env = api["private_command"]("godot", items, root)
+                self.assertTrue(set(desktop).isdisjoint(env))
+                self.assertEqual(env["TMPDIR"], str(root))
+                self.assertEqual(args[0], "xvfb-run")
+                self.assertEqual(args[args.index("--audio-driver") + 1], "Dummy")
+                self.assertEqual(args[args.index("--display-driver") + 1], "x11")
+                self.assertEqual(args[args.index("--rendering-driver") + 1], "vulkan")
+
+    def test_gpu_selection_and_fail_closed_retry(self):
+        cpu = "deviceType = PHYSICAL_DEVICE_TYPE_CPU"
+        gpu = "deviceType = PHYSICAL_DEVICE_TYPE_DISCRETE_GPU"
+        wrapper = Path("user-opt-in")
+        run = Mock()
+        with (
+            patch.dict(
+                api["probe"].__globals__, gpu_wrapper=lambda: [wrapper], run=run
+            ),
+            patch("shutil.which", return_value="available"),
+            patch("builtins.print"),
+        ):
+            run.side_effect = [gpu]
+            self.assertEqual(api["probe"](), [])
+            self.assertEqual(run.call_count, 1)
+            run.side_effect = [cpu, gpu]
+            self.assertEqual(api["probe"](), [wrapper])
+            self.assertEqual(
+                run.call_args.args[0], [wrapper, "vulkaninfo", "--summary"]
+            )
+            run.side_effect = [cpu, cpu]
+            with self.assertRaisesRegex(RuntimeError, "No physical"):
+                api["probe"]()
+
+    def test_batch_limits_and_order(self):
+        cases = list(self.rows.values())
+        for limit in [1, 24, 48]:
+            batches = list(api["partition"](cases, limit))
+            self.assertEqual([c for group in batches for c in group], cases)
+            for group in batches:
+                self.assertLessEqual(len(group), limit)
+                self.assertLessEqual(sum(c.frames for c in group), 420)
+
+    def test_index_and_short_answers(self):
+        index = (api["ROOT"] / "INDEX.md").read_text(encoding="utf-8")
+        for doc, body in self.original.items():
+            for block in body.split('<a name="item-')[1:]:
+                n = int(block.split('"', 1)[0])
+                answer = api["panels"]()[n].definition
+                self.assertIn(f"**In short** — {answer}", block)
+                ref = doc.relative_to(api["ROOT"]).as_posix()
+                self.assertIn(
+                    f"| #{n} | [{self.rows[n].name}]({ref}#item-{n}) | {answer} |",
+                    index,
+                )
 
 
 if __name__ == "__main__":

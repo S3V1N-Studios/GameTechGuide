@@ -6,9 +6,13 @@
 
 ## On this page
 
-[Bloom](#item-447) · [Lens Flare](#item-448) · [Anamorphic Flare](#item-449) · [Depth of Field (DoF)](#item-450) · [Bokeh](#item-451) · [Rack Focus / Focus Pull](#item-467) · [Lens Distortion](#item-457)
+**Try first** · [Lamps lack a halo](#item-447) — Bloom
 
-The examples show the goal each option shares. Engines and devices can produce different results. Compare one option at a time in the same scene.
+**If the problem persists** · [Separate the subject from the background](#item-450) — Depth of Field (DoF)
+
+**Go deeper** · [Shape the out-of-focus lights](#item-451) — Bokeh
+
+[Bloom](#item-447) · [Lens Flare](#item-448) · [Anamorphic Flare](#item-449) · [Depth of Field (DoF)](#item-450) · [Bokeh](#item-451) · [Rack Focus / Focus Pull](#item-467) · [Lens Distortion](#item-457)
 
 <a name="item-447"></a>
 
@@ -16,15 +20,26 @@ The examples show the goal each option shares. Engines and devices can produce d
 
 **In short** — Spreads a soft halo around bright spots. A sign can look luminous without lighting the wall beside it.
 
-![Bloom screenshot. Without on the left, with on the right.](../../comparisons/447.png)
+![Bloom. A, left — Each hanging lamp has a crisp boundary. B, right — A glow extends beyond the edges of the bulbs.](../../comparisons/447.png)
 
 <!-- capture 447 -->
-**Game capture** · [Replay 447](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+**Gameplay**
 
-Bright windows and bulbs spread a halo into the darker room.
+| A · Bloom off | B · Bloom on |
+| --- | --- |
+| Each hanging lamp has a crisp boundary. | A glow extends beyond the edges of the bulbs. |
+
+Check the dark background immediately below each lampshade. Bloom spreads bright pixels without changing the light cast on nearby objects.
+
+`./capture --play 447` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/optics.gd)
 <!-- /capture -->
 
-Compare [Emissive Lighting](../../wiki/lighting/direction.md#item-27) · [Lens Flare](../../wiki/picture/lens.md#item-448) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#bloom) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+**Related choices**
+
+- [Emissive Lighting](../../wiki/lighting/direction.md#item-27) — Lets a glowing surface cast light onto nearby objects. A red panel can light the floor and tint a white ball.
+- [Lens Flare](../../wiki/picture/lens.md#item-448) — Adds bright streaks or spots as if a lamp were reflecting inside a camera lens.
+
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#bloom) · [↑ All options](#on-this-page)
 
 <a name="item-448"></a>
 
@@ -32,15 +47,21 @@ Compare [Emissive Lighting](../../wiki/lighting/direction.md#item-27) · [Lens F
 
 **In short** — Adds bright streaks or spots as if a lamp were reflecting inside a camera lens.
 
-![Lens Flare GIF. Without on the left, with on the right.](../../comparisons/448.gif)
+[![Lens Flare. A, left — The moving bright disk stays compact. B, right — Colored reflections line up with the disk and the center of the view.](../../comparisons/previews/448.png)](../../comparisons/448.gif)
 
 <!-- capture 448 -->
-**Game capture** · [Replay 448](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/448.gif)
 
-Watch the screen effect during the replay.
+| A · Dusk sun | B · Lens ghosts |
+| --- | --- |
+| The moving bright disk stays compact. | Colored reflections line up with the disk and the center of the view. |
+
+Follow the smaller spots as the sun moves through the dusk sky. The shader positions synthetic ghosts using the projected light location.
+
+`./capture --play 448` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/lens.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#lens-flare) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#lens-flare) · [↑ All options](#on-this-page)
 
 <a name="item-449"></a>
 
@@ -48,63 +69,87 @@ Watch the screen effect during the replay.
 
 **In short** — Stretches a bright light into a sideways streak, like a headlight in a widescreen movie.
 
-![Anamorphic Flare GIF. Without on the left, with on the right.](../../comparisons/449.gif)
+[![Anamorphic Flare. A, left — A vehicle carries a bright lamp toward the camera. B, right — A horizontal streak follows the lamp across and down the frame.](../../comparisons/previews/449.png)](../../comparisons/449.gif)
 
 <!-- capture 449 -->
-**Game capture** · [Replay 449](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/449.gif)
 
-Watch the screen effect during the replay.
+| A · Compact headlamp | B · Anamorphic streak |
+| --- | --- |
+| A vehicle carries a bright lamp toward the camera. | A horizontal streak follows the lamp across and down the frame. |
+
+Watch where the streak meets the lamp as the vehicle approaches. The shader imitates a lens streak with a narrow horizontal glow.
+
+`./capture --play 449` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/lens.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#anamorphic-flare) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#anamorphic-flare) · [↑ All options](#on-this-page)
 
 <a name="item-450"></a>
 
 ## Depth of Field (DoF)
 
-**In short** — Keeps one distance in focus and blurs objects closer or farther away.
+**In short** — Describes the range of distances that look sharp. With a narrow range, a face can stay sharp while a sign behind it blurs.
 
-![Depth of Field (DoF) screenshot. Without on the left, with on the right.](../../comparisons/450.png)
+![Depth of Field (DoF). A, left — The eyes and the pier sign are both sharp. B, right — The courier stays sharp as the pier sign blurs.](../../comparisons/450.png)
 
 <!-- capture 450 -->
-**Game capture** · [Replay 450](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+**Gameplay**
 
-Compare the focus on the lamp and windows behind the stand.
+| A · Deep focus | B · Focus on the courier |
+| --- | --- |
+| The eyes and the pier sign are both sharp. | The courier stays sharp as the pier sign blurs. |
+
+Compare the sharp edges of the eyes with the lettering on the right. The focus range is centered on the camera depth of the courier’s eyes.
+
+`./capture --play 450` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/optics.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#depth-of-field-dof) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#depth-of-field-dof) · [↑ All options](#on-this-page)
 
 <a name="item-451"></a>
 
 ## Bokeh
 
-**In short** — Describes the look of out-of-focus light, like distant streetlights turning into soft circles.
+**In short** — Describes the appearance of out-of-focus areas. A blurred point of light can take the shape of the lens opening.
 
-![Bokeh screenshot. Without on the left, with on the right.](../../comparisons/451.png)
+![Bokeh. A, left — Distant bulbs spread into round spots. B, right — The same bulbs spread into diamonds.](../../comparisons/451.png)
 
 <!-- capture 451 -->
-**Game capture** · [Replay 451](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+**Teaching model**
 
-Compare the focus on the lamp and windows behind the stand.
+| A · Round aperture | B · Diamond aperture |
+| --- | --- |
+| Distant bulbs spread into round spots. | The same bulbs spread into diamonds. |
+
+Compare the outlines of the blurred colored lights to the right of the courier. A depth-aware shader samples the image through two simulated aperture shapes.
+
+`./capture --play 451` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/optics.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#bokeh) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#bokeh) · [↑ All options](#on-this-page)
 
 <a name="item-467"></a>
 
 ## Rack Focus / Focus Pull
 
-**In short** — Moves focus from one distance to another, like shifting attention from a key to a guard behind it.
+**In short** — Shifts focus during a shot to guide attention, for example from a courier’s eyes to a distant sign.
 
-![Rack Focus / Focus Pull GIF. Without on the left, with on the right.](../../comparisons/467.gif)
+[![Rack Focus / Focus Pull. A, left — The courier stays sharp throughout. B, right — The sign sharpens as the courier softens.](../../comparisons/previews/467.png)](../../comparisons/467.gif)
 
 <!-- capture 467 -->
-**Game capture** · [Replay 467](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/467.gif)
 
-Focus moves from the stand to the rear wall.
+| A · Focus held at the eyes | B · Focus shifts to the sign |
+| --- | --- |
+| The courier stays sharp throughout. | The sign sharpens as the courier softens. |
+
+Watch the eyes first and then read the pier number at the end. The camera holds at each target before and after the focus pull.
+
+`./capture --play 467` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/optics.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#rack-focus-focus-pull) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#rack-focus-focus-pull) · [↑ All options](#on-this-page)
 
 <a name="item-457"></a>
 
@@ -112,15 +157,21 @@ Focus moves from the stand to the rear wall.
 
 **In short** — Bows straight lines outward or inward, as a wide-angle or other imperfect lens can do.
 
-![Lens Distortion screenshot. Without on the left, with on the right.](../../comparisons/457.png)
+[![Lens Distortion. A, left — Straight beams follow the dashed guides. B, right — The beams bow away from the guides and then bend more subtly.](../../comparisons/previews/457.png)](../../comparisons/457.gif)
 
 <!-- capture 457 -->
-**Game capture** · [Replay 457](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/457.gif)
 
-Compare the post-processing pass on the same harbor frame.
+| A · Straight rails | B · Lens distortion |
+| --- | --- |
+| Straight beams follow the dashed guides. | The beams bow away from the guides and then bend more subtly. |
+
+Follow the gap between each guide and the beam at the corners. The shader first exaggerates radial distortion and then reduces its strength.
+
+`./capture --play 457` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/lens.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#lens-distortion) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#lens-distortion) · [↑ All options](#on-this-page)
 
 ## Further reading
 

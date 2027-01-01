@@ -4,23 +4,29 @@
 
 Sounds feel flat, footsteps repeat or dialogue gets buried. Pick the closest match below.
 
-| I want to… | Examples | Options |
-| --- | --- | --- |
-| [Tell where a sound comes from](position.md) | Spatial Audio, HRTF, Distance attenuation | 10 |
-| [Make the world sound alive](life.md) | Ambient Soundscapes, Room Tone & Walla, Foley Sound Effects | 8 |
-| [Keep dialogue clear and music responsive](mix.md) | Audio buses / submixes, Dynamic range compression / night mode, Limiter | 7 |
-| [Avoid missing sounds and late effects](playback.md) | Voice limiting and prioritization, Voice virtualization, Audio streaming | 5 |
+| I want to… | Try first | Format | Options |
+| --- | --- | --- | --- |
+| [Tell where a sound comes from](position.md) | [A sound has no direction](position.md#item-566) | Listen | 10 |
+| [Make the world sound alive](life.md) | [Footsteps ignore the ground](life.md#item-575) | Listen | 8 |
+| [Keep dialogue clear and music responsive](mix.md) | [Speech drowned out by background noise](mix.md#item-581) | Listen | 7 |
+| [Avoid missing sounds and late effects](playback.md) | [Too many sounds play at once](playback.md#item-419) | Listen | 5 |
 
-## One change to look for
+## Can you hear the warning over the surf?
 
-[Spatial Audio](../../wiki/sound/position.md#item-566) — Makes a sound seem to come from a place, like footsteps above and behind you.
+[Sidechain Ducking](../../wiki/sound/mix.md#item-581) — Uses one sound to turn another down automatically, like lowering the wind while someone speaks and bringing it back afterward.
 
-![Spatial Audio GIF. Without on the left, with on the right.](../../comparisons/566.gif)
+[![Sidechain Ducking. A, left — Wind and surf compete with the spoken warning. B, right — The background falls during the warning and recovers afterward.](../../comparisons/previews/581.png)](../../comparisons/581.gif)
 
-<!-- capture 566 -->
-**Game capture** · [Replay 566](../../game/README.md#play-a-comparison) · [Scene code](../../game/sound.gd)
+<!-- capture 581 -->
+**Listening test** · [Watch the GIF](../../comparisons/581.gif) · [Hear A · WAV](../../comparisons/audio/581-a.wav) · [Hear B · WAV](../../comparisons/audio/581-b.wav)
 
-Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
+| A · Steady background | B · Speech ducks the background |
+| --- | --- |
+| Wind and surf compete with the spoken warning. | The background falls during the warning and recovers afterward. |
+
+Follow the background trace through “Watch the gate!” and the pause after the last word. The level of the synthesized voice drives the reduction and a slow release brings the background back.
+
+`./capture --play 581` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/sound.gd)
 <!-- /capture -->
 
 ## All options

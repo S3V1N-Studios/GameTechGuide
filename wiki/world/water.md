@@ -6,21 +6,35 @@
 
 ## On this page
 
+**Try first** · [Give open water a rhythm](#item-186) — Gerstner Waves
+
+**If the problem persists** · [Add ripples around contact](#item-196) — Ripples
+
+**Go deeper** · [Let objects ride the waves](#item-367) — Buoyancy
+
 [FFT Ocean](#item-185) · [Gerstner Waves](#item-186) · [Foam](#item-190) · [Shoreline Waves](#item-191) · [Flow Maps](#item-192) · [Ripples](#item-196) · [Shallow-water simulation](#item-368) · [Buoyancy](#item-367) · [Fluid Simulation](#item-506)
 
 <a name="item-185"></a>
 
 ## FFT Ocean
 
-**In short** — Combines many wave sizes and directions with a fast Fourier transform to animate a broad, choppy sea.
+**In short** — A fast Fourier transform turns a mix of waves of different sizes and directions into a map of the ocean’s height.
 
-![FFT Ocean. Without — A flat sheet. With — Many wave sizes overlap.](../../comparisons/185.png)
+[![FFT Ocean. A, left — One pair of bright dots makes a repeating swell. B, right — More wave directions break up the long crests.](../../comparisons/previews/185.png)](../../comparisons/185.gif)
 
 <!-- capture 185 -->
-*Illustration* · [Contribute footage for 185](../../game/README.md#import-matched-footage)
+**Gameplay** · [Watch the GIF](../../comparisons/185.gif)
+
+| A · One regular swell | B · Many crossing waves |
+| --- | --- |
+| One pair of bright dots makes a repeating swell. | More wave directions break up the long crests. |
+
+Compare the dots in the spectrum with the ridges passing across the foreground. Both seas use a 32 by 32 inverse fast Fourier transform to turn different sets of waves into water heights.
+
+`./capture --play 185` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/land.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#fft-ocean) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#fft-ocean) · [↑ All options](#on-this-page)
 
 <a name="item-186"></a>
 
@@ -28,15 +42,21 @@
 
 **In short** — Move points on the water in loops to create rolling waves with sharper crests.
 
-![Gerstner Waves GIF. Without on the left, with on the right.](../../comparisons/186.gif)
+[![Gerstner Waves. A, left — The float stays at the same height beside the striped post. B, right — The float follows a looping path as a steep crest passes.](../../comparisons/previews/186.png)](../../comparisons/186.gif)
 
 <!-- capture 186 -->
-**Game capture** · [Replay 186](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/186.gif)
 
-Watch the water around the buoy and rocks. The caustic pattern and current are procedural.
+| A · Flat water | B · Rolling crests |
+| --- | --- |
+| The float stays at the same height beside the striped post. | The float follows a looping path as a steep crest passes. |
+
+Compare the white band on the float with the fixed marks on the post. The marker rides one moving surface point directly, without simulating its weight.
+
+`./capture --play 186` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/water.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#gerstner-waves) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#gerstner-waves) · [↑ All options](#on-this-page)
 
 <a name="item-190"></a>
 
@@ -44,47 +64,65 @@ Watch the water around the buoy and rocks. The caustic pattern and current are p
 
 **In short** — Adds pale bubbles where waves break or water churns around obstacles.
 
-![Foam GIF. Without on the left, with on the right.](../../comparisons/190.gif)
+[![Foam. A, left — Water meets the rock along a clean edge. B, right — Broken lines of bubbles brighten and fade beside the rock.](../../comparisons/previews/190.png)](../../comparisons/190.gif)
 
 <!-- capture 190 -->
-**Game capture** · [Replay 190](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/190.gif)
 
-Watch the water around the buoy and rocks. The caustic pattern and current are procedural.
+| A · Clean rock edge | B · Bubbles along the edge |
+| --- | --- |
+| Water meets the rock along a clean edge. | Broken lines of bubbles brighten and fade beside the rock. |
+
+Trace the narrow band around the base as the bright cells change shape. The shader uses a circular outline to place fading cells around the base of this rock.
+
+`./capture --play 190` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/water.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#foam) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#foam) · [↑ All options](#on-this-page)
 
 <a name="item-191"></a>
 
 ## Shoreline Waves
 
-**In short** — Roll in and break as the water gets shallow, helping the ocean meet the beach naturally.
+**In short** — Waves slow down in shallow water, so their crests crowd together. Near the beach they can steepen and break.
 
-![Shoreline Waves GIF. Without on the left, with on the right.](../../comparisons/191.gif)
+[![Shoreline Waves. A, left — Evenly spaced waves run straight into the sand. B, right — Crests crowd together, sharpen and break near shore.](../../comparisons/previews/191.png)](../../comparisons/191.gif)
 
 <!-- capture 191 -->
-**Game capture** · [Replay 191](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+**Teaching model** · [Watch the GIF](../../comparisons/191.gif)
 
-Watch the water around the buoy and rocks. The caustic pattern and current are procedural.
+| A · Uniform wave speed | B · Waves slow in the shallows |
+| --- | --- |
+| Evenly spaced waves run straight into the sand. | Crests crowd together, sharpen and break near shore. |
+
+Watch how the spacing changes as each crest reaches the sloping beach on the right. The wave speed and shape follow a simple rule based on the depth above this slope.
+
+`./capture --play 191` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/water.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#shoreline-waves) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#shoreline-waves) · [↑ All options](#on-this-page)
 
 <a name="item-192"></a>
 
 ## Flow Maps
 
-**In short** — Paint arrows into a texture to steer currents around bends and rocks.
+**In short** — A flow map stores a direction at each point on a surface. The game follows those directions to move water around obstacles.
 
-![Flow Maps GIF. Without on the left, with on the right.](../../comparisons/192.gif)
+[![Flow Maps. A, left — The arrows point straight across and streaks pass behind the rock. B, right — The arrows tilt and the streaks split around the rock.](../../comparisons/previews/192.png)](../../comparisons/192.gif)
 
 <!-- capture 192 -->
-**Game capture** · [Replay 192](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/192.gif)
 
-Watch the water around the buoy and rocks. The caustic pattern and current are procedural.
+| A · Straight current | B · Flow map around the rock |
+| --- | --- |
+| The arrows point straight across and streaks pass behind the rock. | The arrows tilt and the streaks split around the rock. |
+
+Follow streaks from the left past the two arrows just upstream of the rock. Both arrows and streaks read a two-channel direction texture generated for this obstacle.
+
+`./capture --play 192` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/water.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#flow-maps) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#flow-maps) · [↑ All options](#on-this-page)
 
 <a name="item-196"></a>
 
@@ -92,15 +130,21 @@ Watch the water around the buoy and rocks. The caustic pattern and current are p
 
 **In short** — Send little waves outward from a splash, a footstep or a raindrop.
 
-![Ripples GIF. Without on the left, with on the right.](../../comparisons/196.gif)
+[![Ripples. A, left — The drop lands and the water stays smooth. B, right — Rings spread out from the landing point and fade.](../../comparisons/previews/196.png)](../../comparisons/196.gif)
 
 <!-- capture 196 -->
-**Game capture** · [Replay 196](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/196.gif)
 
-Watch the water around the buoy and rocks. The caustic pattern and current are procedural.
+| A · Still after impact | B · Rings after impact |
+| --- | --- |
+| The drop lands and the water stays smooth. | Rings spread out from the landing point and fade. |
+
+Watch the drop hit the center, then follow the leading ring toward the buoy. The shader draws a fading wave pattern from one impact without moving the buoy.
+
+`./capture --play 196` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/water.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#ripples) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#ripples) · [↑ All options](#on-this-page)
 
 <a name="item-368"></a>
 
@@ -108,43 +152,65 @@ Watch the water around the buoy and rocks. The caustic pattern and current are p
 
 **In short** — Updates water height and flow across a grid so splashes can spread and waves can bend around obstacles.
 
-![Shallow-water simulation. Without — Still water near an obstacle. With — Waves spread across the surface.](../../comparisons/368.png)
+[![Shallow-water simulation. A, left — A bright patch fades where the splash landed. B, right — The wave splits around the post and meets on the far side.](../../comparisons/previews/368.png)](../../comparisons/368.gif)
 
 <!-- capture 368 -->
-*Illustration* · [Contribute footage for 368](../../game/README.md#import-matched-footage)
+**Gameplay** · [Watch the GIF](../../comparisons/368.gif)
+
+| A · Local splash | B · Water flows between cells |
+| --- | --- |
+| A bright patch fades where the splash landed. | The wave splits around the post and meets on the far side. |
+
+Follow the light and dark height cells around the gold post. The grid uses linear shallow water equations with a solid post and reflecting pool edges.
+
+`./capture --play 368` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/land.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-367"></a>
 
 ## Buoyancy
 
-**In short** — Pushes submerged objects upward so a boat floats and tips as waves pass.
+**In short** — Water pushes upward on the submerged part of an object. That lift can balance the object’s weight and let it bob with the waves.
 
-![Buoyancy GIF. Without on the left, with on the right.](../../comparisons/367.gif)
+[![Buoyancy. A, left — The striped float drops beneath the waves. B, right — The float dips, rises and bobs with the passing crests.](../../comparisons/previews/367.png)](../../comparisons/367.gif)
 
 <!-- capture 367 -->
-**Game capture** · [Replay 367](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+**Teaching model** · [Watch the GIF](../../comparisons/367.gif)
 
-A damped buoy follows the wave height instead of sinking.
+| A · Gravity alone | B · Buoyant lift |
+| --- | --- |
+| The striped float drops beneath the waves. | The float dips, rises and bobs with the passing crests. |
+
+Track the white stripe against the fixed post after the first dip. A damped spring pushes the submerged float toward the local wave height and allows only vertical motion.
+
+`./capture --play 367` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/water.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-506"></a>
 
 ## Fluid Simulation
 
-**In short** — Calculates how a liquid or gas flows around obstacles and pushes nearby material.
+**In short** — Calculates how a liquid or gas moves, such as how a stream splits around a post and joins again downstream.
 
-![Fluid Simulation. Without — One rigid splash. With — Liquid breaks into droplets.](../../comparisons/506.png)
+[![Fluid Simulation. A, left — Particles travel through the post on straight paths. B, right — The flow divides and rejoins as the post moves.](../../comparisons/previews/506.png)](../../comparisons/506.gif)
 
 <!-- capture 506 -->
-*Illustration* · [Contribute footage for 506](../../game/README.md#import-matched-footage)
+**Teaching model** · [Watch the GIF](../../comparisons/506.gif)
+
+| A · Scripted straight stream | B · Flow around the post |
+| --- | --- |
+| Particles travel through the post on straight paths. | The flow divides and rejoins as the post moves. |
+
+Watch the stream at the gold rim when the post moves down the trough. This model follows ideal fluid flow around a cylinder and omits viscosity and turbulence.
+
+`./capture --play 506` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/land.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#fluid-simulation) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#fluid-simulation) · [↑ All options](#on-this-page)
 
 ## Further reading
 

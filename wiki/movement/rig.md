@@ -6,6 +6,12 @@
 
 ## On this page
 
+**Try first** · [Pose a character over time](#item-359) — Keyframe animation
+
+**If the problem persists** · [Bend a mesh with bones](#item-477) — Skeletal Animation
+
+**Go deeper** · [Reuse a motion on another skeleton](#item-500) — Retargeting
+
 [Keyframe animation](#item-359) · [Motion capture (mocap)](#item-360) · [Skeletal Animation](#item-477) · [Control Rig](#item-478) · [Skinning and bone weights](#item-361) · [GPU skinning](#item-362) · [Vertex animation textures (VAT)](#item-363) · [Retargeting](#item-500) · [Animation budget allocator](#item-365)
 
 <a name="item-359"></a>
@@ -14,15 +20,21 @@
 
 **In short** — An artist sets the important poses and the computer fills in the movement between them.
 
-![Keyframe animation GIF. Without on the left, with on the right.](../../comparisons/359.gif)
+[![Keyframe animation. A, left — The arm stays in its starting pose. B, right — The arm moves smoothly through three saved poses.](../../comparisons/previews/359.png)](../../comparisons/359.gif)
 
 <!-- capture 359 -->
-**Game capture** · [Replay 359](../../game/README.md#play-a-comparison) · [Scene code](../../game/rig.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/359.gif)
 
-Watch the two-bone arm reach toward the moving ring.
+| A · First pose held | B · Three key poses |
+| --- | --- |
+| The arm stays in its starting pose. | The arm moves smoothly through three saved poses. |
+
+Follow the white cursor across the diamonds and compare the hand positions when it pauses between the last two keys. The animation interpolates shoulder and elbow angles and plays back toward the middle key at the end.
+
+`./capture --play 359` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/rig.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-360"></a>
 
@@ -30,29 +42,43 @@ Watch the two-bone arm reach toward the moving ring.
 
 **In short** — Records an actor’s movements so an animated character can perform them.
 
-![Motion capture (mocap). Without — Animate a performance by eye. With — Transfer recorded movement.](../../comparisons/360.png)
+[![Motion capture (mocap). A, left — The hand follows a straight path between two poses. B, right — The hand follows the virtual actor’s curved wrist path.](../../comparisons/previews/360.png)](../../comparisons/360.gif)
 
 <!-- capture 360 -->
-*Illustration* · [Contribute footage for 360](../../game/README.md#import-matched-footage)
+**Teaching model** · [Watch the GIF](../../comparisons/360.gif)
+
+| A · Two key poses | B · Replay a sampled wrist path |
+| --- | --- |
+| The hand follows a straight path between two poses. | The hand follows the virtual actor’s curved wrist path. |
+
+Compare the trail behind the wrist on the small figure with the path on the courier. This playback model samples a simulated performer and contains no human recording.
+
+`./capture --play 360` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/motion.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-477"></a>
 
 ## Skeletal Animation
 
-**In short** — Moves an invisible skeleton that bends the character’s outer shape.
+**In short** — Moves a character by rotating connected bones. Turning the upper arm carries the forearm and hand along with it.
 
-![Skeletal Animation GIF. Without on the left, with on the right.](../../comparisons/477.gif)
+[![Skeletal Animation. A, left — The two bones stay in their starting pose. B, right — Rotating the upper arm carries the bent forearm along.](../../comparisons/previews/477.png)](../../comparisons/477.gif)
 
 <!-- capture 477 -->
-**Game capture** · [Replay 477](../../game/README.md#play-a-comparison) · [Scene code](../../game/rig.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/477.gif)
 
-Watch the two-bone arm reach toward the moving ring.
+| A · Fixed shoulder | B · Shoulder carries forearm |
+| --- | --- |
+| The two bones stay in their starting pose. | Rotating the upper arm carries the bent forearm along. |
+
+Watch the mint bone swing with the gold one while the angle at the elbow stays fixed. Each piece attaches rigidly to one bone here, while #361 shows how several bones can share control of a surface.
+
+`./capture --play 477` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/rig.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#skeletal-animation) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#skeletal-animation) · [↑ All options](#on-this-page)
 
 <a name="item-478"></a>
 
@@ -60,29 +86,43 @@ Watch the two-bone arm reach toward the moving ring.
 
 **In short** — Gives an animator handles for moving a whole hand or spine without adjusting every bone separately.
 
-![Control Rig GIF. Without on the left, with on the right.](../../comparisons/478.gif)
+[![Control Rig. A, left — The shoulder rotates first and the elbow follows. B, right — Moving a single hand target turns both joints together.](../../comparisons/previews/478.png)](../../comparisons/478.gif)
 
 <!-- capture 478 -->
-**Game capture** · [Replay 478](../../game/README.md#play-a-comparison) · [Scene code](../../game/rig.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/478.gif)
 
-Watch the two-bone arm reach toward the moving ring.
+| A · Two joint controls | B · One hand control |
+| --- | --- |
+| The shoulder rotates first and the elbow follows. | Moving a single hand target turns both joints together. |
+
+Follow the gold rotation handles and the mint square halfway through the reach, then compare where the hands finish. The hand control uses the two-bone solver from #479 to reach the same final pose.
+
+`./capture --play 478` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/rig.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#control-rig) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#control-rig) · [↑ All options](#on-this-page)
 
 <a name="item-361"></a>
 
 ## Skinning and bone weights
 
-**In short** — Decide how strongly each bone pulls on nearby points of the model, so an elbow bends instead of splitting.
+**In short** — Skinning makes a model bend as its bones move. Weights set how much each bone pulls on a point, so both arm bones can shape the sleeve at the elbow.
 
-![Skinning and bone weights. Without — Arm pulls in one solid piece. With — Points bend near the joint.](../../comparisons/361.png)
+[![Skinning and bone weights. A, left — The sleeve splits where the two rigid halves meet. B, right — Vertices near the joint share the pull of both bones.](../../comparisons/previews/361.png)](../../comparisons/361.gif)
 
 <!-- capture 361 -->
-*Illustration* · [Contribute footage for 361](../../game/README.md#import-matched-footage)
+**Gameplay** · [Watch the GIF](../../comparisons/361.gif)
+
+| A · Rigid sleeve halves | B · Weighted elbow |
+| --- | --- |
+| The sleeve splits where the two rigid halves meet. | Vertices near the joint share the pull of both bones. |
+
+Look for the gap on the outside of the bend and the color change across the crease. Gold and mint show how much each bone influences a point on this enlarged sleeve.
+
+`./capture --play 361` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/motion.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-362"></a>
 
@@ -90,13 +130,21 @@ Watch the two-bone arm reach toward the moving ring.
 
 **In short** — Lets the graphics chip bend animated models so the main processor has more time for gameplay.
 
-![GPU skinning. Without — Main processor bends the mesh. With — Graphics chip bends the mesh.](../../comparisons/362.png)
+[![GPU skinning. A, left — The game updates all 264 sleeve vertices on the CPU. B, right — A vertex shader applies the same bends on the GPU.](../../comparisons/previews/362.png)](../../comparisons/362.gif)
 
 <!-- capture 362 -->
-*Illustration* · [Contribute footage for 362](../../game/README.md#import-matched-footage)
+**Gameplay** · [Watch the GIF](../../comparisons/362.gif)
+
+| A · CPU bends the sleeves | B · GPU bends the sleeves |
+| --- | --- |
+| The game updates all 264 sleeve vertices on the CPU. | A vertex shader applies the same bends on the GPU. |
+
+Compare the four cuffs and the row showing which processor bends the sleeves. The counts describe the mesh points assigned to each processor and say nothing about elapsed time.
+
+`./capture --play 362` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/motion.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-363"></a>
 
@@ -104,27 +152,43 @@ Watch the two-bone arm reach toward the moving ring.
 
 **In short** — Store the positions of a model’s points over time in pictures so the graphics chip can replay complex movement.
 
-![Vertex animation textures (VAT). Without — Calculate movement each time. With — Read precomputed movement.](../../comparisons/363.png)
+[![Vertex animation textures (VAT). A, left — The game recalculates the moving grid of flag points. B, right — A shader reads the same points from one saved row per tick.](../../comparisons/previews/363.png)](../../comparisons/363.gif)
 
 <!-- capture 363 -->
-*Illustration* · [Contribute footage for 363](../../game/README.md#import-matched-footage)
+**Gameplay** · [Watch the GIF](../../comparisons/363.gif)
+
+| A · Calculate each wave | B · Replay a position texture |
+| --- | --- |
+| The game recalculates the moving grid of flag points. | A shader reads the same points from one saved row per tick. |
+
+Follow the white line down the position map while checking that the flag tips match. Storing 120 poses uses extra texture memory and limits playback to the baked motion.
+
+`./capture --play 363` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/motion.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-500"></a>
 
 ## Retargeting
 
-**In short** — Adapts a movement recorded for one skeleton so a differently built character can use it.
+**In short** — Adapts an animation to a character with different proportions, so a shorter arm can still reach the same rung.
 
-![Retargeting. Without — One skeleton size. With — Same pose on a smaller body.](../../comparisons/500.png)
+[![Retargeting. A, left — The shorter arm misses the rung. B, right — The shorter courier changes pose to grab the same rung.](../../comparisons/previews/500.png)](../../comparisons/500.gif)
 
 <!-- capture 500 -->
-*Illustration* · [Contribute footage for 500](../../game/README.md#import-matched-footage)
+**Teaching model** · [Watch the GIF](../../comparisons/500.gif)
+
+| A · Copy the joint angles | B · Adapt the reach |
+| --- | --- |
+| The shorter arm misses the rung. | The shorter courier changes pose to grab the same rung. |
+
+Compare the source hand in the inset with the short courier’s glove. The adapted pose solves for a hand target within the shorter arm’s reach.
+
+`./capture --play 500` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/motion.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#retargeting) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#retargeting) · [↑ All options](#on-this-page)
 
 <a name="item-365"></a>
 
@@ -132,15 +196,21 @@ Watch the two-bone arm reach toward the moving ring.
 
 **In short** — Gives nearby or important characters more frequent animation updates when there are too many to update equally.
 
-![Animation budget allocator GIF. Without on the left, with on the right.](../../comparisons/365.gif)
+[![Animation budget allocator. A, left — Every crew updates its oars on every tick. B, right — The gold crew goes first and the others take turns until the time budget runs out.](../../comparisons/previews/365.png)](../../comparisons/365.gif)
 
 <!-- capture 365 -->
-**Game capture** · [Replay 365](../../game/README.md#play-a-comparison) · [Scene code](../../game/swarm.gd)
+**Measured in this scene** · [Watch the GIF](../../comparisons/365.gif)
 
-Watch the live counter while the same turret fires. Counts describe this scene, not a measured speedup.
+| A · Animate all 12 crews | B · Reserve time for the gold crew |
+| --- | --- |
+| Every crew updates its oars on every tick. | The gold crew goes first and the others take turns until the time budget runs out. |
+
+Watch the rings mark crews updated this tick, especially the gold boat at the upper left. The budget uses the measured time to pose three crews on this machine, so the number of updates can vary.
+
+`./capture --play 365` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/swarm.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 ## Further reading
 

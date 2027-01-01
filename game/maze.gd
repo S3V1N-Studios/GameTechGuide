@@ -1,365 +1,657 @@
-extends "res://base.gd"
-## A grid-based stealth level. Each tile has a travel cost. Guards obey walls.
+extends "res://maze_network.gd"
+## Unit grid, weighted terrain, directed jumps, perception and crowd motion.
 const DIRS = [Vector2i.RIGHT, Vector2i.LEFT, Vector2i.UP, Vector2i.DOWN]
-const START = Vector2i(1, 4)
-const END = Vector2i(13, 4)
+const TAKEOFF = Vector2i(5, 3)
+const LANDING = Vector2i(9, 3)
+const SEEDS = [17, 53]
+var dims = Vector2i(15, 7)
+var pitch = 34
+var start = Vector2i(0, 3)
+var goal = Vector2i(14, 3)
 var walls = {}
-var tiles = {}
-var cost = {}
+var doors = {}
 var route = []
+var settled = {}
+var effort = 0
+var field = {}
 var guards = []
-var open_cells = []
-var visited = {}
-var human = Vector2(START)
-var network = false
-var banner
-var delayed = []
-var received = []
-var packets = 0
-var sent = 0
-var ghost
-var last = Vector2.ZERO
-var predicted = Vector2.ZERO
-var server = Vector2.ZERO
-var last_snapshot = Vector2.ZERO
-var seen = false
-var history = []
-var input_history = []
-var landed = false
-var hit_marker
-var previous_state = PackedInt32Array()
+var velocity = []
+var trails = []
+var leader = Vector2(208, 174)
+var wake = PackedVector2Array()
+var nearest = 999.
+var person = Vector2.ZERO
+var face = Vector2.RIGHT
+var jump_height = 0.
+var spotted = false
+var board = {}
+var exposure = 0.
+var second = 0
+var forest = []
+var road = PackedVector2Array()
+var rng = RandomNumberGenerator.new()
 
 
-func loc(xy, y = 0.):
-	return Vector3(float(xy.x) - 7., y, float(xy.y) - 4.)
+func build(n, side, _vp):
+	id = n
+	enabled = side
+	add_child(actor)
+	add_child(ghost)
+	if id in range(424, 435):
+		return
+	if id in [537, 546]:
+		new_run()
+		return
+	if id == 373:
+		dims = Vector2i(11, 5)
+		pitch = 46
+		goal = Vector2i(10, 2)
+	for x in dims.x:
+		for y in dims.y:
+			var blocked = false
+			if id == 371:
+				blocked = (x == 5 and y <= 4) or (x == 9 and y >= 2)
+			elif id == 373:
+				blocked = x == 5 and y < 4
+			elif id == 376:
+				blocked = x >= 6 and x <= 8 and y >= 1 and y <= 5
+			elif id == 378:
+				blocked = x == 9 and y < 6
+			elif id in [381, 541]:
+				blocked = x == 7 and y <= 2
+			elif id == 565:
+				blocked = x == 7 and y != 3 and not (enabled and y in [0, 6])
+			if blocked:
+				walls[Vector2i(x, y)] = true
+	person = Vector2(start)
+	if id == 371 and not enabled:
+		route = [start]
+		while valid(route.back() + Vector2i.RIGHT):
+			route.append(route.back() + Vector2i.RIGHT)
+	elif id in [371, 372, 376, 565]:
+		solve()
+	elif id == 373:
+		build_field()
+		for p in [Vector2(3, 3), Vector2(3, 2), Vector2(2, 2), Vector2(2, 1), Vector2(1, 1), Vector2(0, 1)]:
+			guards.append(p)
+	elif id == 374:
+		guards = [Vector2(82, 160), Vector2(494, 160)]
+	elif id == 375:
+		for p in [Vector2(155, 168), Vector2(140, 117), Vector2(127, 213), Vector2(92, 154), Vector2(78, 90), Vector2(65, 235)]:
+			guards.append(p)
+	elif id in [378, 381, 541]:
+		guards = [Vector2(2, 3)]
+		if id == 378:
+			guards.append(Vector2(12, 4))
+			person = Vector2(7, 0)
+		elif id == 381:
+			person = Vector2(8, 3)
+		else:
+			person = Vector2(10, 0)
+	for p in guards:
+		velocity.append(Vector2.RIGHT)
+		trails.append(PackedVector2Array([p]))
 
 
-func valid(pos):
-	return pos.x >= 0 and pos.x < 15 and pos.y >= 0 and pos.y < 9 and not walls.has(pos)
+func cell(p):
+	return Vector2(288, 160) + (Vector2(p) - (Vector2(dims) - Vector2.ONE) * .5) * pitch
 
 
-func solve(a, b, heuristic, weighted):
-	var todo = [a]
-	var parent = {a: a}
-	var dist = {a: 0}
-	var priority = {a: 0}
-	visited.clear()
-	while todo.size():
-		var u = todo[0]
+func valid(p):
+	return p.x >= 0 and p.x < dims.x and p.y >= 0 and p.y < dims.y and not walls.has(p)
+
+
+func sand(p):
+	return id == 372 and p.x in range(3, 12) and p.y in range(2, 6)
+
+
+func cost(p):
+	if sand(p):
+		return 6
+	if id == 565 and p == Vector2i(7, 3):
+		return 32
+	return 1
+
+
+func solve():
+	# Record the actual expansion order for A* and the settled cost layers for Dijkstra.
+	var todo = [start]
+	var parent = {start: start}
+	var dist = {start: 0}
+	var priority = {start: 0}
+	settled.clear()
+	route.clear()
+	while todo:
+		var u = todo.front()
 		for v in todo:
 			if priority[v] < priority[u]:
 				u = v
 		todo.erase(u)
-		visited[u] = true
-		if u == b:
+		settled[u] = dist[u] if id == 372 else settled.size()
+		if u == goal:
 			break
+		var edges = []
 		for d in DIRS:
-			var v = u + d
-			if not valid(v):
-				continue
-			var next = dist[u] + (cost.get(v, 1) if weighted else 1)
+			if valid(u + d):
+				edges.append(u + d)
+		if id == 376 and enabled and u == TAKEOFF:
+			edges.append(LANDING)
+		for v in edges:
+			var travel = cost(v) if id != 372 or enabled else 1
+			if id == 376 and u == TAKEOFF and v == LANDING:
+				travel = 4
+			var next = dist[u] + travel
 			if next < dist.get(v, 9999):
 				parent[v] = u
 				dist[v] = next
-				var h = abs(b.x - v.x) + abs(b.y - v.y)
-				priority[v] = next + (h if heuristic else 0)
+				var h = abs(goal.x - v.x) + abs(goal.y - v.y)
+				priority[v] = next + (h if id != 372 else 0)
 				if v not in todo:
 					todo.append(v)
-	var result = []
-	if not parent.has(b):
-		return result
-	var point = b
-	while point != a:
-		result.push_front(point)
+	effort = dist[goal]
+	var point = goal
+	while point != start:
+		route.push_front(point)
 		point = parent[point]
-	result.push_front(a)
-	return result
+	route.push_front(start)
 
 
-func wall(p):
-	walls[p] = true
-	box(loc(p, .32), Vector3(.99, .93, .99), "24324a")
-	box(loc(p, .84), Vector3(.99, .13, .99), "456079")
+func build_field():
+	var queue = [goal]
+	field[goal] = goal
+	while queue:
+		var u = queue.pop_front()
+		for d in DIRS:
+			var v = u + d
+			if valid(v) and not field.has(v):
+				field[v] = u
+				queue.append(v)
 
 
-func build(n, side, vp):
-	super.build(n, side, vp)
-	cam.projection = Camera3D.PROJECTION_ORTHOGONAL
-	cam.size = 10.91
-	sun.rotation_degrees = Vector3(-53, 36, 0)
-	aim(Vector3(0, 18, 6.2), Vector3.ZERO)
-	env.background_mode = Environment.BG_COLOR
-	env.background_color = Color("123044")
-	network = id in range(424, 437)
-	for y in 9:
-		for x in 15:
-			var p = Vector2i(x, y)
-			var edge = x in [0, 14] or y in [0, 8]
-			var block = (x == 5 and y in [1, 2, 3, 4, 5]) or (x == 9 and y in [3, 4, 5, 6, 7])
-			if network or id in [372, 375, 374, 384, 537, 565, 546]:
-				block = false
-			if id in [384, 537, 546] and enabled and x > 1 and x < 13 and y != 4:
-				block = rng.randf() < .28
-			if id == 565:
-				block = x == 7 and y != 4 and not (enabled and y in [1, 7])
-			if edge or block:
-				wall(p)
-			else:
-				open_cells.append(p)
-				var sand = id == 372 and x in range(3, 12) and y in [4, 5]
-				cost[p] = 6 if sand else 1
-				tiles[p] = box(
-					loc(p, -.15),
-					Vector3(.978, .29, .978),
-					"cb8443" if sand else ("7fa187" if (x + y) % 2 else "78957e")
-				)
-	courier(loc(START))
-	actor.scale = Vector3.ONE * .66
-	ring(loc(END, .81))
-	rings[0].rotation.x = .31
-	banner = label("", Vector2(12, 282), 18, Color("fff5c7"))
-	if network:
-		if id == 431:
-			hit_marker = pipe(Vector3.ZERO, .52, .52, .085, "f34c4c")
-			hit_marker.visible = false
-		ghost = actor.duplicate()
-		add_child(ghost)
-		var marker = material("00ffff", .62, .0, .62)
-		for m in ghost.find_children("*", "MeshInstance3D", true, false):
-			m.material_override = marker
-		ghost.scale = Vector3.ONE * .55
-		hud.text = "GOLD    player      /      BLUE    remote state"
-		hud.visible = true
-		return
-	if id in [371, 372, 373, 374, 375, 376, 378, 381, 541]:
-		route = solve(START, END, id != 372, id == 372 and enabled)
-		if id == 371 and not enabled:
-			route = [START, Vector2i(2, 4), Vector2i(3, 4), Vector2i(4, 4)]
-		if id == 376 and enabled:
-			route = [START, Vector2i(2, 4), Vector2i(3, 4), Vector2i(4, 4), Vector2i(6, 4)]
-			route.append_array(solve(Vector2i(6, 4), END, true, false).slice(1))
-			box(loc(Vector2i(5, 4), 1.), Vector3(2., .06, .73), "e9b971")
-		if id in [371, 372, 376]:
-			for p in route:
-				pipe(loc(p, .065), .12, .12, .06, "fcea75")
-		if id in [373, 374, 375]:
-			for k in 6:
-				var start = Vector2i(1 + k % 2, 1 + k)
-				var enemy = pipe(loc(start, .31), .22, .31, .62, "3350a4")
-				ball(Vector3(.07, .36, 0), .21, "ffb84e", enemy)
-				guards.append([enemy, Vector2(start), Vector2.ZERO])
-			if active([373]):
-				# Reverse breadth-first integration over unit-cost cells.
-				var queue = [END]
-				var distances = {END: 0}
-				while queue.size():
-					var here = queue.pop_front()
-					for d in DIRS:
-						var pos = here + d
-						if valid(pos) and not distances.has(pos):
-							distances[pos] = distances[here] + 1
-							queue.append(pos)
-							var arrow = box(loc(pos, .03), Vector3(.29, .054, .081), "e4eb9d")
-							arrow.rotation.y = atan2(-d.y, d.x)
-							arrow.position -= Vector3(d.x, 0, d.y) * .21
-							tiles[pos].set_meta("next", here)
-		if id in [378, 381, 541]:
-			for i in 2:
-				var p = Vector2i(7 + 4 * i, 4)
-				var g = pipe(loc(p, .35), .22, .35, .7, "ce3649")
-				guards.append([g, Vector2(p), Vector2.ZERO])
-				ball(Vector3(-.09, .42, 0), .23, "ffb534", g)
-				if id == 541 and enabled:
-					for t in open_cells:
-						if can_see(Vector2(p), Vector2(t)):
-							tiles[t].material_override = mat("db7450")
+func tick(f, keys, manual):
+	frame = f
+	if id in range(424, 435):
+		simulate_net(keys, manual)
+	elif id in [373, 374, 375]:
+		crowd_step(keys, manual)
+	else:
+		if id in [537, 546] and f == 90 and not manual:
+			second = 1
+			new_run()
+		if id == 546:
+			forest_step(keys, manual)
+		else:
+			var old = person
+			if manual:
+				var next = person + Vector2(keys.x, keys.z).normalized() * .099
+				if valid(Vector2i(next.round())):
+					person = next
+				if id == 376 and enabled and keys.jump and Vector2i(person.round()) == TAKEOFF:
+					person = Vector2(LANDING)
+					jump_height = 0.
+			elif route:
+				follow_route()
+			elif id == 378:
+				person.y = minf(6., f * .055)
+			elif id == 381:
+				person.y = maxf(0., 3. - f * .045)
+			elif id == 541 and not spotted:
+				person.y = minf(5., f * .043)
+			face = person - old
+			actor.position = cell(person)
+			if id in [378, 381, 541]:
+				perceive()
+			elif person.distance_to(Vector2(goal)) < .1:
+				score = 1
+	queue_redraw()
 
 
-func can_see(a, b):
+func follow_route():
+	var dt = frame
+	var speed = .164
+	if id in [371, 372] and not (id == 371 and not enabled):
+		dt = maxi(0, frame - 60)
+		speed = .21
+	if id == 537:
+		dt = frame - 90 * second
+		speed = (route.size() - 1) / 75.
+	if id == 565 and Vector2i(7, 3) in route:
+		dt = mini(dt, 36)
+	var left = dt * speed
+	for i in range(1, route.size()):
+		var a = Vector2(route[i - 1])
+		var b = Vector2(route[i])
+		var d = a.distance_to(b)
+		if left < d:
+			person = a.lerp(b, left / d)
+			jump_height = 54. * sin(PI * left / d) if d > 1.5 else 0.
+			return
+		left -= d
+	person = Vector2(route.back())
+	jump_height = 0.
+
+
+func perceive():
+	var scout = guards[0]
+	spotted = visible_from(scout, person.round() if id == 541 else person)
+	exposure = maxf(0., 1. - scout.distance_to(person) / 13.) if spotted else 0.
+	if spotted:
+		board = {"at": person, "tick": frame, "by": "Pip"}
+	if id == 378:
+		var read = enabled and not board.is_empty()
+		var target = Vector2(12, 1)
+		if read:
+			target = Vector2(10, 6) if guards[1].y < 5.99 else Vector2(board.at.x, 6)
+		guards[1] = guards[1].move_toward(target, .057)
+	elif id == 381:
+		if not board.is_empty() and (frame - board.tick >= 100 or (not enabled and not spotted)):
+			board.clear()
+		if not board.is_empty():
+			var target = board.at
+			if scout.x < 7.55:
+				target = Vector2(7.6, 3)
+			guards[0] = scout.move_toward(target, .075)
+
+
+func visible_from(a, b):
 	var v = b - a
-	if v.length() > 5. or v.x > -.25 or abs(v.y) > -v.x * .71:
+	if v.x <= 0 or abs(v.y) > v.x * .46 or v.length() > 11.:
 		return false
-	for i in range(1, 21):
-		if not valid(Vector2i(a.lerp(b, i * .05).round())):
+	for i in range(1, 61):
+		if not valid(Vector2i(a.lerp(b, i / 60.).round())):
 			return false
 	return true
 
 
-func drive(f, keys, manual):
+func crowd_step(keys, manual):
+	var next = []
+	if id == 375:
+		if manual:
+			leader += Vector2(keys.x, keys.z) * 2.6
+			leader = leader.clamp(Vector2(30, 60), Vector2(538, 254))
+		else:
+			leader = Vector2(208 + frame * 1.87, 160 + 79 * sin(frame * .046 - .5))
+		wake.append(leader)
+		if wake.size() > 90:
+			wake.remove_at(0)
+	for i in guards.size():
+		var p = guards[i]
+		var v = Vector2.ZERO
+		if id == 373:
+			var tile = Vector2i(p.round())
+			var next_tile = Vector2(field[tile]) if enabled else Vector2(goal)
+			if enabled and tile != goal:
+				# Reach each cell center before turning, avoiding clipped corners.
+				var prev = Vector2(tile) - p
+				if prev.length() > .01 and prev.dot(velocity[i]) > 0:
+					next_tile = Vector2(tile)
+			v = p.direction_to(next_tile) * minf(.069, p.distance_to(next_tile))
+			if not valid(Vector2i((p + v).round())):
+				v = Vector2.ZERO
+		elif id == 374:
+			var target = Vector2(494 - 412 * i, 160)
+			var dir = p.direction_to(target)
+			var other = guards[1 - i] - p
+			# Each approaching robot sidesteps on its own right while in the other's lane.
+			if enabled and other.dot(dir) > 0 and other.length() < 150 and absf(other.y) < 49:
+				dir = (dir + dir.orthogonal() * .84).normalized()
+			v = dir * minf(3.2, p.distance_to(target))
+		elif id == 375:
+			var dir = p.direction_to(leader)
+			if enabled:
+				var align = Vector2.ZERO
+				var center = Vector2.ZERO
+				var space = Vector2.ZERO
+				var count = 0
+				for j in guards.size():
+					var d = guards[j] - p
+					if j != i and d.length() < 105:
+						count += 1
+						center += d
+						align += velocity[j]
+						space -= d.normalized() * maxf(0., 1. - d.length() / 49.)
+				if count:
+					dir += align.normalized() * .7 + center / (count * 160.) + space * 3.2
+				dir -= p.direction_to(leader) * maxf(0., 1. - p.distance_to(leader) / 47.) * 2.
+			v = velocity[i].lerp(dir.limit_length() * 3., .21)
+		next.append(v)
+	velocity = next
+	for i in guards.size():
+		guards[i] += velocity[i]
+		if id == 374 and frame % 2 == 0:
+			trails[i].append(guards[i])
+			if trails[i].size() > 90:
+				trails[i].remove_at(0)
+	if id == 374:
+		nearest = minf(nearest, guards[0].distance_to(guards[1]))
+
+
+func new_run():
+	rng.seed = SEEDS[second]
+	score = 0
+	if id == 537:
+		make_rooms()
+		person = Vector2(start)
+	else:
+		make_forest()
+		actor.position = road[0]
+
+
+func make_rooms():
+	dims = Vector2i(21, 9)
+	pitch = 26
+	doors.clear()
+	walls.clear()
+	for x in dims.x:
+		for y in dims.y:
+			walls[Vector2i(x, y)] = true
+	# Six non-overlapping room slots. Join each row, then bridge the two rows once.
+	var centers = []
+	var rooms = {}
+	for i in 6:
+		var w = rng.randi_range(3, 5) if enabled else 5
+		var h = rng.randi_range(3, 4) if enabled else 3
+		var x = (i % 3) * 7 + (rng.randi_range(0, 7 - w) if enabled else 1)
+		var y = (i / 3) * 5 + (rng.randi_range(0, 4 - h) if enabled else 0)
+		centers.append(Vector2i(x + w / 2, y + h / 2))
+		for dx in w:
+			for dy in h:
+				var p = Vector2i(x + dx, y + dy)
+				walls.erase(p)
+				rooms[p] = i
+	var bridge = rng.randi_range(0, 2) if enabled else 1
+	for edge in [[0, 1], [1, 2], [3, 4], [4, 5], [bridge, bridge + 3]]:
+		var a = centers[edge[0]]
+		var b = centers[edge[1]]
+		while a != b:
+			var d = b - a
+			var p = a + (Vector2i(signi(d.x), 0) if d.x else Vector2i(0, signi(d.y)))
+			walls.erase(p)
+			if rooms.has(a) != rooms.has(p):
+				doors[a if rooms.has(a) else p] = true
+			a = p
+	start = centers[0]
+	goal = centers[5]
+	solve()
+
+
+func make_forest():
+	forest.clear()
+	road.clear()
+	for x in range(16, 565, 4):
+		road.append(Vector2(x, 158 + sin(x * .016) * 34))
+	if not enabled:
+		for x in [54, 142, 230, 318, 406, 494]:
+			for y in [82, 241]:
+				forest.append([Vector2(x, y), 0])
+	else:
+		for i in 240:
+			var p = Vector2(rng.randf_range(32, 544), rng.randf_range(66, 253))
+			var ok = true
+			for q in road:
+				if p.distance_to(q) < 53.:
+					ok = false
+					break
+			for obj in forest:
+				if p.distance_to(obj[0]) < 47.:
+					ok = false
+					break
+			if ok:
+				forest.append([p, rng.randi_range(0, 3)])
+			if forest.size() >= 22:
+				break
+
+
+func forest_step(keys, manual):
 	if manual:
-		var next = human + Vector2(keys.x, keys.z).normalized() * .082
-		if valid(Vector2i(next.round())):
-			human = next
-		return human
-	if not route.size():
-		return Vector2(1. + min(12., f * .079), 4.)
-	var t = min(float(route.size() - 1), f * .123)
-	var k = int(t)
-	var a = Vector2(route[k])
-	var b = Vector2(route[min(k + 1, route.size() - 1)])
-	if a.distance_to(b) > 1.5:
-		actor.position.y = 1.55 * sin(PI * (t - k))
-	return a.lerp(b, t - k)
+		var next = actor.position + Vector2(keys.x, keys.z).normalized() * 2.5
+		for obj in forest:
+			if next.distance_to(obj[0]) < 26.:
+				return
+		actor.position = next.clamp(Vector2(16, 50), Vector2(560, 264))
+	else:
+		var i = mini(road.size() - 1, int((frame - second * 90) * 1.77))
+		actor.position = road[i]
 
 
-func net_step(f, keys, manual):
-	var input = Vector2(keys.x, keys.z) if manual else Vector2(1., sin(f * .079))
-	var rate = 3 if active([425]) else 15
-	if id in [427, 428]:
-		rate = 4
-	var delay = 14
-	var motion = input * .066
-	var want = server + motion
-	if id == 424 and f == 44:
-		want.x += 4.2
-	if id == 424 and enabled and (want - server).length() > .14:
-		want = server
-	if id == 428 and want.x > 4.8 and f < 100:
-		want.x = 4.8
-	server = want.clamp(Vector2.ZERO, Vector2(12, 3))
-	if id == 424 or f % rate == 0:
-		delayed.append([f + delay, server])
-		sent += 1
-	if delayed.size() and delayed[0][0] <= f:
-		var packet = delayed.pop_front()
-		last_snapshot = last
-		last = packet[1]
-		received.append([f, last])
-		packets += 1
-		if active([428]):
-			predicted = last + motion * delay
-	predicted += motion
-	var out = last
-	if active([427]) or id == 428:
-		out = predicted
-	if id == 426 and not enabled:
-		out = Vector2.ZERO
-	if received.size() > 1:
-		var t = (f - received.back()[0]) / float(rate)
-		if active([429]):
-			out = last_snapshot.lerp(last, t)
-		if active([430]):
-			out = last + (last - last_snapshot) * t
-	actor.position = loc(START) + Vector3(out.x, 0, out.y)
-	ghost.position = loc(START) + Vector3(last.x, 0, last.y - .7)
-	banner.text = "LOCAL SIMULATION     %d snapshots received" % packets
-	stride(f * .2)
-
-
-func tick(f, keys, manual):
-	clock = f / 60.
-	if id in [431, 432, 433, 434] and not manual:
-		packet_lab(f)
-		return
-	if network:
-		net_step(f, keys, manual)
-		return
-	var point = drive(f, keys, manual)
-	var dest = loc(point, actor.position.y)
-	var d = dest - actor.position
-	if d.length() > .001:
-		actor.rotation.y = atan2(-d.z, d.x)
-	actor.position = dest
-	stride(f * .21, min(d.length() * 9., 1.))
-	collect()
-	if id in [371, 372, 376]:
-		var effort = 0
-		for c in route:
-			effort += cost[c]
-		banner.text = "ROUTE COST    %d" % effort if route.back() == END else "BLOCKED"
-	if id in [373, 374, 375]:
-		for unit in guards:
-			var xy = unit[1]
-			var tile = Vector2i(xy.round())
-			var goal = Vector2(END)
-			if active([373]) and tiles.has(tile):
-				goal = Vector2(tiles[tile].get_meta("next", END))
-			var move = (goal - xy).normalized()
-			if active([374, 375]):
-				for other in guards:
-					var offset = xy - other[1]
-					if offset.length() > .01 and offset.length() < 1.42:
-						move += offset.normalized() * (1.42 - offset.length()) * 2.
-					if id == 375:
-						move += other[2] * .16 + (other[1] - xy) * .11
-			var next = xy + move.limit_length() * .086
-			if valid(Vector2i(next.round())):
-				unit[1] = next
-			unit[2] = move.limit_length()
-			unit[0].position = loc(unit[1], .31)
-	elif guards.size() > 0:
-		var shared = false
-		for unit in guards:
-			var spotted = can_see(unit[1], point)
-			shared = spotted or shared
-			if spotted:
-				seen = true
-				last = point
-			var pursue = spotted or (active([378]) and shared) or (active([381]) and seen)
-			var target = last if pursue else Vector2(unit[1].x, 4. + sin(clock * 4.) * 2.)
-			var next = unit[1].move_toward(target, .061)
-			if valid(Vector2i(next.round())):
-				unit[1] = next
-			unit[0].position = loc(unit[1], .35)
-		banner.text = "SPOTTED" if shared else ("SEARCHING" if seen and active([381]) else "HIDDEN")
-
-
-func packet_lab(f):
-	# Independent local processes share a fixed transport delay of 14 ticks.
-	# Blue is the remote timeline. Gold is the client's currently applied state.
-	var remote = Vector2(0., sin(f * .092) * 1.88)
-	var pace = .071
-	if id == 431:
-		var target = Vector2(f * pace, 0.)
-		history.append(target)
-		var fire_at = 4.26
-		var fire_tick = 60
-		var arrives = fire_tick + 14
-		actor.position = loc(START) + Vector3(fire_at, 0, 1.35)
-		ghost.position = loc(START) + Vector3(target.x, 0., 0.)
-		var event = history[fire_tick] if enabled and f >= arrives else target
-		if f == arrives:
-			landed = abs(fire_at - event.x) < .32
-		if f >= arrives:
-			banner.text = "HIT" if landed else "MISSED"
-			hit_marker.visible = true
-			hit_marker.position = loc(START) + Vector3(history[fire_tick if enabled else arrives].x, .05, 0)
-		elif f >= fire_tick:
-			banner.text = "SHOT IN FLIGHT"
+func _draw():
+	ink_rect(0, 0, 576, 324, BASE)
+	if id in range(424, 435):
+		draw_net()
+	elif id == 546:
+		draw_forest()
+	elif id in [374, 375]:
+		draw_crowd()
+	else:
+		draw_level()
+		if id == 373:
+			draw_field()
+		elif id in [378, 381, 541]:
+			draw_stealth()
 		else:
-			banner.text = "TRACKING"
-		return
-	var change = Vector2(pace, .063 if int(f / 27) % 2 == 0 else -.063)
-	input_history.append(change)
-	var at = max(0, f - 14)
-	if id == 433:
-		var current = at if enabled else f
-		var other = at
-		actor.position = loc(START) + Vector3(pace * current, 0, 0)
-		ghost.position = loc(START) + Vector3(pace * other, 0, -.76)
-		banner.text = "LOCAL TICK  %d      PEER TICK  %d" % [current, other]
-	elif id == 432:
-		server += change
-		history.append(server)
+			draw_path()
+
+
+func draw_level():
+	var depth = 0
+	if id in [371, 372] and not settled.is_empty():
+		depth = int(minf(1., frame / 60.) * settled[goal])
+	for x in dims.x:
+		for y in dims.y:
+			var tile = Vector2i(x, y)
+			var p = cell(tile)
+			var corner = p - Vector2.ONE * pitch / 2.
+			if walls.has(tile):
+				block(p, pitch, Color("253d55") if id == 537 else Color("647e99"))
+				continue
+			var base = Color("29516a") if (x + y) % 2 else Color("254860")
+			if id == 537:
+				base = Color("497179")
+			if sand(tile):
+				base = Color("a16c3d")
+			draw_rect(Rect2(corner + Vector2.ONE, Vector2.ONE * (pitch - 2)), base)
+			if sand(tile):
+				for dy in [-5, 5]:
+					draw_line(p + Vector2(-8, dy), p + Vector2(6, dy - 2), Color("e7b666"), 3)
+			if id in [371, 372] and settled.get(tile, 99999) <= depth:
+				var ahead = settled[tile] >= depth - (0 if id == 372 else 4) and frame <= 60
+				draw_rect(Rect2(corner + Vector2.ONE, Vector2.ONE * (pitch - 2)), Color(MINT, .38 if ahead else .18))
+				if ahead:
+					draw_rect(Rect2(corner + Vector2(2, 2), Vector2.ONE * (pitch - 4)), MINT, false, 3)
+				else:
+					draw_circle(p, 4, MINT)
+			if doors.has(tile):
+				ink_rect(p.x - 10, p.y - 11, 20, 21, INK)
+				ink_rect(p.x - 7, p.y - 8, 14, 18, Color("bc7e44"))
+				ink_rect(p.x - 7, p.y - 6, 14, 4, GOLD)
+				ink_rect(p.x + 2, p.y, 4, 4, PAPER)
+			if id in [378, 381, 541] and (id != 541 or enabled):
+				if visible_from(guards[0], Vector2(tile)):
+					draw_rect(Rect2(corner + Vector2.ONE, Vector2.ONE * (pitch - 2)), Color("db6c52"))
+					draw_line(p - Vector2(8, 6), p + Vector2(7, 6), Color("ee9471"), 3)
+			if id == 565 and tile.x == 7 and tile.y in [0, 6]:
+				draw_rect(Rect2(corner + Vector2.ONE, Vector2.ONE * (pitch - 2)), MINT, false, 3)
+				arrow(p - Vector2(10, 0), p + Vector2(10, 0), MINT)
+
+
+func draw_path():
+	var show = id not in [371, 372] or frame >= 60 or (id == 371 and not enabled)
+	if show:
+		for i in range(1, route.size()):
+			var a = cell(route[i - 1])
+			var b = cell(route[i])
+			if a.distance_to(b) > pitch * 1.5:
+				var prev = a
+				for j in range(1, 25):
+					var t = j / 24.
+					var at = a.lerp(b, t) + Vector2.UP * 54 * sin(t * PI)
+					if j % 2:
+						draw_line(prev, at, GOLD, 4, true)
+					prev = at
+				hoop(a, 12, BLUE, 5)
+				hoop(b, 12, MINT, 5)
+			else:
+				draw_line(a, b, INK, 7)
+				draw_line(a, b, GOLD, 4)
+	if id == 565:
+		var mid = cell(Vector2i(7, 3))
+		hoop(mid, 35, RED)
+		bot(mid, RED, Vector2.LEFT, 1.23)
+	if id == 376 and enabled:
+		words("Jump", 288, 79, GOLD)
+	prize(cell(goal), score)
+	if jump_height > 0:
+		draw_circle(actor.position, 10, INK)
+	bot(actor.position + Vector2.UP * jump_height, GOLD, face, .85 if id == 537 else 1.1)
+	if id == 371:
+		strip("Gold ring    ·    goal", "Mint    ·    explored" if enabled else "Walk straight")
 		if enabled:
-			predicted = history[at]
-			for k in range(at + 1, f + 1):
-				predicted += Vector2(input_history[k].x, input_history[at].y)
+			note("Searching" if not show else ("Ring reached" if score else "Following the route"), MINT)
 		else:
-			predicted += Vector2(pace, input_history[at].y)
-		actor.position = loc(START) + Vector3(predicted.x, 0, predicted.y)
-		ghost.position = loc(START) + Vector3(server.x, 0, server.y - .86)
-		banner.text = "REPLAYED TICKS    %d" % ((f - at) if enabled else 0)
-	elif id == 434:
-		var packet = PackedByteArray()
-		var state = PackedInt32Array([f, int(remote.y * 1000.), 4, 0, 12, 1, 100, 0])
-		for k in state.size():
-			if not enabled or f == 0 or previous_state[k] != state[k]:
-				if enabled:
-					packet.append(k)
-				packet.append_array(PackedInt32Array([state[k]]).to_byte_array())
-		previous_state = state
-		sent += packet.size()
-		actor.position = loc(START) + Vector3(f * pace, 0, remote.y)
-		ghost.position = actor.position + Vector3(0, 0, -.91)
-		banner.text = "PAYLOAD    %d bytes" % sent
+			note("Blocked at the first wall" if frame >= 25 else "Moving right", RED if frame >= 25 else GOLD)
+	elif id == 372:
+		strip("Dijkstra’s algorithm", "Sand counts as 6" if enabled else "Each tile counts as 1", GOLD)
+		var actual_cost = 0
+		for p in route.slice(1):
+			actual_cost += cost(p)
+		if not show:
+			note("Exploring by cost    ·    %d" % int(frame / 60. * effort), MINT)
+		else:
+			note("%d steps    ·    actual cost %d" % [route.size() - 1, actual_cost], GOLD)
+	elif id == 376:
+		strip("Route cost    %d" % effort, "In the air" if jump_height > 0 else ("Jump link" if enabled else "Walk only"))
+		note("Ring reached" if score else ("Blue takeoff    ·    mint landing" if enabled else "Going around the wall"))
+	elif id == 537:
+		seed_strip()
+		note("Doors in gold    ·    %d steps to exit" % (route.size() - 1))
+	elif id == 565:
+		strip("Red    ·    defender", "Two side openings" if enabled else "Center opening only")
+		if enabled:
+			note("Reached the ring" if score else "Taking the long way around", MINT)
+		else:
+			note("Stopped by the defender" if frame >= 36 else "Approaching the center", RED)
+
+
+func draw_field():
+	if enabled:
+		for tile in field:
+			if tile == goal:
+				continue
+			var p = cell(tile)
+			var d = Vector2(field[tile] - tile)
+			arrow(p - d * 12, p + d * 12, MINT, 4, 11)
+	prize(cell(goal))
+	var around = 0
+	for i in guards.size():
+		bot(cell(guards[i]), BLUE, velocity[i], 1.07)
+		if guards[i].x >= 6.:
+			around += 1
+	strip("Six couriers", "One shared field" if enabled else "Straight to the ring")
+	note("%d of 6 past the wall" % around)
+
+
+func draw_crowd():
+	if id == 374:
+		for y in [84, 236]:
+			draw_dashed_line(Vector2(0, y), Vector2(576, y), LINE, 4, 16)
+		for x in [82, 494]:
+			hoop(Vector2(x, 160), 23, BLUE if x == 494 else GOLD, 4)
+		for i in 2:
+			var tint = BLUE if i == 0 else GOLD
+			if trails[i].size() > 1:
+				draw_polyline(trails[i], Color(tint, .75), 5, true)
+			bot(guards[i], tint, velocity[i], 1.5)
+		if guards[0].distance_to(guards[1]) < 39.:
+			hoop(guards[0].lerp(guards[1], .5), 37, RED, 5)
+		strip("Crossing paths", "Local sidestep" if enabled else "Straight lines")
+		note("Overlap detected" if nearest < 39. else "Clear of each other", RED if nearest < 39. else MINT)
+	else:
+		for x in range(16, 576, 75):
+			for y in range(60, 285, 61):
+				draw_line(Vector2(x, y), Vector2(x + 19, y), SLATE, 3)
+		if wake.size() > 1:
+			draw_polyline(wake, Color(GOLD, .62), 4, true)
+		for i in guards.size():
+			var d = velocity[i].normalized()
+			var pos = guards[i]
+			var n = d.orthogonal()
+			draw_colored_polygon(PackedVector2Array([pos + 15 * d, pos - 12 * d + 10 * n, pos - 12 * d - 10 * n]), BLUE)
+			draw_circle(pos, 5, INK)
+			if i < 3:
+				arrow(pos + d * 18, pos + d * 42, MINT, 3, 9)
+		diamond(leader, 19, INK)
+		diamond(leader, 15, GOLD)
+		diamond(leader, 6, PAPER)
+		strip("Gold    ·    leader", "Mint    ·    three headings")
+		note("Match direction and keep space" if enabled else "Chase the leader directly")
+
+
+func draw_stealth():
+	bot(cell(person), GOLD, face, 1.11)
+	bot(cell(guards[0]), RED, Vector2.RIGHT, 1.1)
+	if id == 378:
+		bot(cell(guards[1]), BLUE, Vector2.LEFT, 1.1)
+		words("Pip", cell(guards[0]).x, cell(guards[0]).y - 26)
+		words("Kit", cell(guards[1]).x, cell(guards[1]).y - 26)
+		strip("Pip    ·    writer", "Kit    ·    reader" if enabled else "Kit    ·    on patrol")
+		if board.is_empty():
+			note("No sighting yet")
+		elif enabled:
+			note("Pip records the spot    ·    Kit turns", MINT)
+		else:
+			note("Pip keeps the sighting    ·    Kit patrols", GOLD)
+	elif id == 381:
+		strip("Guard memory", "In sight" if spotted else "Out of sight", RED if spotted else MINT)
+		if spotted:
+			note("Tracking the courier", GOLD)
+		elif not board.is_empty():
+			note("Last sighting    ·    %d ticks left" % (100 - frame + board.tick), MINT)
+		else:
+			note("Memory expired" if enabled else "Tracking stopped")
+	elif id == 541:
+		strip("Guard on watch", "Detected" if spotted else "Hidden", RED if spotted else MINT)
+		if enabled:
+			words("Exposure", 132, 303, PAPER, 19)
+			ink_rect(200, 294, 211, 20, LINE)
+			ink_rect(200, 294, 211 * exposure, 20, GOLD)
+			diamond(Vector2(444, 303), 15, GOLD if spotted else LINE)
+			diamond(Vector2(444, 303), 7, PAPER if spotted else SLATE)
+		else:
+			note("Spotted by the guard" if spotted else "Passing behind cover")
+	if id != 541 and not board.is_empty():
+		hoop(cell(board.at), 18, MINT)
+		diamond(cell(board.at) + Vector2(0, -23), 7, MINT)
+
+
+func seed_strip():
+	strip("Run %d of 2" % (second + 1), "Seed %d" % SEEDS[second] if enabled else "Fixed layout")
+
+
+func draw_forest():
+	ink_rect(0, 36, 576, 248, Color("205547"))
+	for x in range(10, 566, 30):
+		for y in range(54, 283, 29):
+			var p = Vector2(x, y + int(sin(x + y) * 5))
+			draw_line(p, p + Vector2(3, -5), Color("347b59"), 2)
+	draw_polyline(road, Color("153e39"), 66, true)
+	draw_polyline(road, Color("a26b3c"), 50, true)
+	draw_polyline(road, Color("dcab64"), 40, true)
+	for obj in forest:
+		var p = obj[0]
+		var kind = obj[1]
+		draw_circle(p + Vector2(3, 7), 19, Color("143f36"))
+		if kind == 3:
+			for offset in [Vector2(8, -5), Vector2(-7, 1), Vector2(11, 7)]:
+				draw_circle(p + offset, 10, LINE)
+				draw_circle(p + offset - Vector2(1, 3), 8, MUTED)
+		else:
+			ink_rect(p.x - 5, p.y + 8, 10, 15, Color("855133"))
+			var c = [Color("76c55e"), MINT, GOLD][kind]
+			for offset in [Vector2(-8, 3), Vector2(8, 3), Vector2(0, -9)]:
+				draw_circle(p + offset, 13, c.darkened(.4))
+				draw_circle(p + offset - Vector2(2, 2), 11, c)
+			draw_circle(p + Vector2(-5, -15), 4, c.lightened(.43))
+	prize(road[road.size() - 5])
+	bot(actor.position, GOLD, Vector2.RIGHT, 1.18)
+	seed_strip()
+	note("47 px apart or more    ·    road kept clear" if enabled else "The same two rows of trees")

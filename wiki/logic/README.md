@@ -4,23 +4,29 @@
 
 Enemies get stuck, crowds bunch up or online players jump around. Pick the closest match below.
 
-| I want to… | Examples | Options |
-| --- | --- | --- |
-| [Help characters find a route](routes.md) | Navigation mesh (navmesh), A* pathfinding, Dijkstra’s algorithm | 7 |
-| [Give enemies believable decisions](decisions.md) | Behavior trees, Blackboard, Utility AI | 6 |
-| [Keep players in agreement](network.md) | Server authority, Tick rate, State replication | 7 |
-| [Hide network delay and correct mistakes](lag.md) | Client-side prediction, Server reconciliation, Snapshot interpolation | 6 |
+| I want to… | Try first | Format | Options |
+| --- | --- | --- | --- |
+| [Help characters find a route](routes.md) | [Enemies cannot find a route](routes.md#item-371) | Motion | 7 |
+| [Give enemies believable decisions](decisions.md) | [A guard forgets the player](decisions.md#item-381) | Motion | 6 |
+| [Keep players in agreement](network.md) | [Players disagree about the result](network.md#item-424) | Model | 7 |
+| [Hide network delay and correct mistakes](lag.md) | [Remote movement jumps around](lag.md#item-429) | Model | 6 |
 
-## One change to look for
+## How much of the map must the courier search?
 
-[A* pathfinding](../../wiki/logic/routes.md#item-371) — Searches for a low-cost route by combining the distance already traveled with a guess at what’s left.
+[A* pathfinding](../../wiki/logic/routes.md#item-371) — A* compares routes by adding the cost so far to an estimate of the cost left to reach the goal. It explores the lowest total first.
 
-![A* pathfinding GIF. Without on the left, with on the right.](../../comparisons/371.gif)
+[![A* pathfinding. A, left — The courier walks straight into the first wall. B, right — A* finds a route around both walls.](../../comparisons/previews/371.png)](../../comparisons/371.gif)
 
 <!-- capture 371 -->
-**Game capture** · [Replay 371](../../game/README.md#play-a-comparison) · [Scene code](../../game/maze.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/371.gif)
 
-Compare the route to the gold ring through the same level.
+| A · Direct walk | B · A* route search |
+| --- | --- |
+| The courier walks straight into the first wall. | A* finds a route around both walls. |
+
+Watch the mint cells spread before the gold route appears. The estimate counts horizontal and vertical steps to the ring while ignoring walls.
+
+`./capture --play 371` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/maze.gd)
 <!-- /capture -->
 
 ## All options

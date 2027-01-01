@@ -6,6 +6,12 @@
 
 ## On this page
 
+**Try first** · [White surfaces look tinted](#item-463) — White Balance
+
+**If the problem persists** · [Give a scene a mood](#item-442) — Color Grading
+
+**Go deeper** · [Smooth bands in a gradient](#item-269) — Dithering for color banding
+
 [White Balance](#item-463) · [Color Grading](#item-442) · [LUTs](#item-443) · [Dithering for color banding](#item-269) · [Vignette](#item-455) · [Film Grain](#item-456) · [Chromatic Aberration](#item-454) · [Sharpening](#item-458)
 
 <a name="item-463"></a>
@@ -14,47 +20,65 @@
 
 **In short** — Adjusts colors so a white object can still look white under a yellow lamp.
 
-![White Balance screenshot. Without on the left, with on the right.](../../comparisons/463.png)
+![White Balance. A, left — A simulated warm lamp makes the white card look orange. B, right — Channel gains from the card return its color to neutral.](../../comparisons/463.png)
 
 <!-- capture 463 -->
-**Game capture** · [Replay 463](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+**Teaching model**
 
-Compare the post-processing pass on the same harbor frame.
+| A · White card under amber light | B · White balance from the card |
+| --- | --- |
+| A simulated warm lamp makes the white card look orange. | Channel gains from the card return its color to neutral. |
+
+Check the card in the lower left and the same correction on the tower. The shader applies a uniform warm cast and measures the reference patch to correct all three channels.
+
+`./capture --play 463` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/lens.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#white-balance) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#white-balance) · [↑ All options](#on-this-page)
 
 <a name="item-442"></a>
 
 ## Color Grading
 
-**In short** — Tunes the whole picture’s colors and contrast, like giving a winter level cooler shadows.
+**In short** — Adjusts the colors and contrast of a finished image, for example to give a daylight scene a warm evening look.
 
-![Color Grading screenshot. Without on the left, with on the right.](../../comparisons/442.png)
+![Color Grading. A, left — The gray swatch stays neutral. B, right — The grade warms the harbor and the same gray swatch.](../../comparisons/442.png)
 
 <!-- capture 442 -->
-**Game capture** · [Replay 442](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+**Gameplay**
 
-Compare the post-processing pass on the same harbor frame.
+| A · Clear daylight | B · Warm evening |
+| --- | --- |
+| The gray swatch stays neutral. | The grade warms the harbor and the same gray swatch. |
+
+Compare the reference patch and the tower’s pale bands. The color pass changes the image while lighting and geometry stay fixed.
+
+`./capture --play 442` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/lens.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#color-grading) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#color-grading) · [↑ All options](#on-this-page)
 
 <a name="item-443"></a>
 
 ## LUTs
 
-**In short** — Look-up tables store a color makeover so the game can apply it quickly to each pixel.
+**In short** — A lookup table stores the output color or brightness for each sampled input. The game looks up nearby entries to recolor each pixel.
 
-![LUTs screenshot. Without on the left, with on the right.](../../comparisons/443.png)
+![LUTs. A, left — The input and output swatches match. B, right — The stored ramp remaps the workshop colors.](../../comparisons/443.png)
 
 <!-- capture 443 -->
-**Game capture** · [Replay 443](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+**Gameplay**
 
-A one-dimensional lookup table remaps the colors.
+| A · Original workshop colors | B · One-dimensional lookup table |
+| --- | --- |
+| The input and output swatches match. | The stored ramp remaps the workshop colors. |
+
+Compare the three gray samples with the output swatches directly below them. The ramp maps each color channel independently and the swatches show neutral inputs.
+
+`./capture --play 443` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/optics.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#luts) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#luts) · [↑ All options](#on-this-page)
 
 <a name="item-269"></a>
 
@@ -62,13 +86,21 @@ A one-dimensional lookup table remaps the colors.
 
 **In short** — Adds a tiny pattern or noise to hide visible stripes in smooth skies and dark gradients.
 
-![Dithering for color banding. Without — Visible stripes in the sky. With — A gentler color change.](../../comparisons/269.png)
+![Dithering for color banding. A, left — The dusk sky changes color in broad steps. B, right — A fine pattern mixes neighboring colors near each step.](../../comparisons/269.png)
 
 <!-- capture 269 -->
-*Illustration* · [Contribute footage for 269](../../game/README.md#import-matched-footage)
+**Gameplay**
+
+| A · Eight plain sky tones | B · Eight dithered sky tones |
+| --- | --- |
+| The dusk sky changes color in broad steps. | A fine pattern mixes neighboring colors near each step. |
+
+Compare the sky above the trees, then look for the tiny dots in the enlarged strip. The still uses a repeating four-by-four pattern and only eight sky colors to make banding easy to see.
+
+`./capture --play 269` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/screen.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-455"></a>
 
@@ -76,15 +108,21 @@ A one-dimensional lookup table remaps the colors.
 
 **In short** — Darkens the picture near the corners to draw attention inward.
 
-![Vignette screenshot. Without on the left, with on the right.](../../comparisons/455.png)
+![Vignette. A, left — The corners keep their original brightness. B, right — The edges darken around the centered courier.](../../comparisons/455.png)
 
 <!-- capture 455 -->
-**Game capture** · [Replay 455](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+**Gameplay**
 
-Compare the post-processing pass on the same harbor frame.
+| A · Even exposure | B · Vignette |
+| --- | --- |
+| The corners keep their original brightness. | The edges darken around the centered courier. |
+
+Compare the corners and the unchanged white delivery label. The vignette runs before the HUD so it only darkens the world.
+
+`./capture --play 455` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/lens.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#vignette) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#vignette) · [↑ All options](#on-this-page)
 
 <a name="item-456"></a>
 
@@ -92,15 +130,21 @@ Compare the post-processing pass on the same harbor frame.
 
 **In short** — Adds fine moving speckles for a film texture. It can make small details harder to read.
 
-![Film Grain GIF. Without on the left, with on the right.](../../comparisons/456.gif)
+[![Film Grain. A, left — The dark panel stays uniform. B, right — Speckles change across the panel until the final hold.](../../comparisons/previews/456.png)](../../comparisons/456.gif)
 
 <!-- capture 456 -->
-**Game capture** · [Replay 456](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/456.gif)
 
-Watch the screen effect during the replay.
+| A · Clean shadow | B · Animated film grain |
+| --- | --- |
+| The dark panel stays uniform. | Speckles change across the panel until the final hold. |
+
+Check the boxed shadow at original size and in the enlarged frozen patch. GIF compression can hide or exaggerate grain, especially in dark regions.
+
+`./capture --play 456` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/lens.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#film-grain) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#film-grain) · [↑ All options](#on-this-page)
 
 <a name="item-454"></a>
 
@@ -108,15 +152,21 @@ Watch the screen effect during the replay.
 
 **In short** — Separates colors slightly near edges to mimic the colored fringes of a real lens.
 
-![Chromatic Aberration screenshot. Without on the left, with on the right.](../../comparisons/454.png)
+![Chromatic Aberration. A, left — Outer and central posts have clean edges. B, right — Color fringes appear along the outer post.](../../comparisons/454.png)
 
 <!-- capture 454 -->
-**Game capture** · [Replay 454](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+**Gameplay**
 
-Compare the post-processing pass on the same harbor frame.
+| A · Neutral edges | B · Chromatic aberration |
+| --- | --- |
+| Outer and central posts have clean edges. | Color fringes appear along the outer post. |
+
+Compare the enlarged outer edge with the post at the center. This optional lens effect offsets red and blue more strongly away from the center.
+
+`./capture --play 454` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/lens.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#chromatic-aberration) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#chromatic-aberration) · [↑ All options](#on-this-page)
 
 <a name="item-458"></a>
 
@@ -124,15 +174,21 @@ Compare the post-processing pass on the same harbor frame.
 
 **In short** — Increases contrast around edges to make a soft image look crisper. Too much adds halos.
 
-![Sharpening screenshot. Without on the left, with on the right.](../../comparisons/458.png)
+[![Sharpening. A, left — The roof edge stays slightly blurred. B, right — Sharpening increases local contrast and then produces a stronger halo.](../../comparisons/previews/458.png)](../../comparisons/458.gif)
 
 <!-- capture 458 -->
-**Game capture** · [Replay 458](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/458.gif)
 
-Compare the post-processing pass on the same harbor frame.
+| A · Soft source | B · Moderate then high sharpening |
+| --- | --- |
+| The roof edge stays slightly blurred. | Sharpening increases local contrast and then produces a stronger halo. |
+
+Check the narrow roof edge in the enlarged view as the strength rises. An unsharp mask can create bright or dark rims around edges.
+
+`./capture --play 458` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/lens.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#sharpening) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#sharpening) · [↑ All options](#on-this-page)
 
 ## Further reading
 

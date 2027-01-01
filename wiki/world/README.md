@@ -4,29 +4,35 @@
 
 The level feels empty, hard to explore or frozen in place. Pick the closest match below.
 
-| I want to… | Examples | Options |
-| --- | --- | --- |
-| [Build a level people can read](layout.md) | Grayboxing / Whiteboxing, Scale Reference, Composition | 10 |
-| [Build places quickly and tell a story](building.md) | Kitbashing, Modular Assets, Level Instances | 10 |
-| [Make hills, cliffs and caves](terrain.md) | Landscape Sculpting, Heightfield terrain, Marching cubes | 8 |
-| [Create varied maps with rules](generation.md) | Procedural Content Generation (PCG), Seeded generation, Perlin and simplex noise | 8 |
-| [Create skies and a sense of distance](sky.md) | Physical Sky Atmosphere, Rayleigh Scattering, Mie Scattering | 8 |
-| [Make mist, haze and light beams](fog.md) | Height Fog, Exponential Height Fog, Volumetric Fog | 8 |
-| [Bring wind and weather into the level](weather.md) | Weather System, Rain / Snow Particles, Wind System | 8 |
-| [Fill the landscape with life](plants.md) | Procedural Scattering, Biome Rules, Ground Cover | 11 |
-| [Make rivers and oceans move](water.md) | FFT Ocean, Gerstner Waves, Foam | 9 |
-| [Show depth, reflections and light in water](underwater.md) | Water Reflections, Refraction, Depth-Based Water Color | 5 |
+| I want to… | Try first | Format | Options |
+| --- | --- | --- | --- |
+| [Build a level people can read](layout.md) | [Test the route before decorating](layout.md#item-564) | Motion | 10 |
+| [Build places quickly and tell a story](building.md) | [Reuse walls and corners](building.md#item-155) | Still | 10 |
+| [Make hills, cliffs and caves](terrain.md) | [Build hills from a height map](terrain.md#item-391) | Model | 8 |
+| [Create varied maps with rules](generation.md) | [Reproduce the same random level](generation.md#item-384) | Motion | 8 |
+| [Create skies and a sense of distance](sky.md) | [The sky looks flat](sky.md#item-165) | Model | 8 |
+| [Make mist, haze and light beams](fog.md) | [Put mist near the ground](fog.md#item-169) | Model | 8 |
+| [Bring wind and weather into the level](weather.md) | [Make rain visible](weather.md#item-181) | Motion | 8 |
+| [Fill the landscape with life](plants.md) | [Cover a large bare area](plants.md#item-207) | Motion | 11 |
+| [Make rivers and oceans move](water.md) | [Give open water a rhythm](water.md#item-186) | Motion | 9 |
+| [Show depth, reflections and light in water](underwater.md) | [Bend the view through water](underwater.md#item-189) | Motion | 5 |
 
-## One change to look for
+## Can you see the path after dark?
 
-[Water Reflections](../../wiki/world/underwater.md#item-194) — Show the sky and surroundings on water, with waves breaking the reflected picture into moving pieces.
+[Moonlight](../../wiki/world/sky.md#item-179) — Lights the scene faintly from the moon’s direction so roof edges and shadows remain visible at night.
 
-![Water Reflections GIF. Without on the left, with on the right.](../../comparisons/194.gif)
+![Moonlight. A, left — The windows stand out against dim houses. B, right — Cool light picks out the roof edges and casts long post shadows.](../../comparisons/179.png)
 
-<!-- capture 194 -->
-**Game capture** · [Replay 194](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+<!-- capture 179 -->
+**Gameplay**
 
-Compare Godot screen-space reflections on the water.
+| A · Window glow alone | B · Cool moonlight |
+| --- | --- |
+| The windows stand out against dim houses. | Cool light picks out the roof edges and casts long post shadows. |
+
+Compare the roof slopes and the ground behind each post while the windows stay equally bright. One dim directional light represents the moon.
+
+`./capture --play 179` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
 <!-- /capture -->
 
 ## All options

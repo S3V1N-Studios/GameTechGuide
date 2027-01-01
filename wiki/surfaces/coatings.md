@@ -6,6 +6,12 @@
 
 ## On this page
 
+**Try first** · [Car paint needs a top coat](#item-110) — Clear Coat
+
+**If the problem persists** · [Brushed metal needs a long glint](#item-111) — Anisotropy
+
+**Go deeper** · [Light should travel through skin](#item-114) — Subsurface Scattering (SSS)
+
 [Clear Coat](#item-110) · [Anisotropy](#item-111) · [Sheen](#item-112) · [Thin-Film Iridescence](#item-113) · [Subsurface Scattering (SSS)](#item-114) · [Screen-Space Subsurface Scattering](#item-115) · [Translucency](#item-116) · [Transmission](#item-118)
 
 <a name="item-110"></a>
@@ -14,15 +20,26 @@
 
 **In short** — Adds a smooth transparent layer over a material, like lacquer over car paint.
 
-![Clear Coat GIF. Without on the left, with on the right.](../../comparisons/110.gif)
+[![Clear Coat. A, left — A broad reflection travels over the dark red fender. B, right — A narrow white streak moves inside the broader reflection.](../../comparisons/previews/110.png)](../../comparisons/110.gif)
 
 <!-- capture 110 -->
-**Game capture** · [Replay 110](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+**Teaching model** · [Watch the GIF](../../comparisons/110.gif)
 
-Look for changes to the reflection as the camera moves.
+| A · Enamel alone | B · Enamel and clear coat |
+| --- | --- |
+| A broad reflection travels over the dark red fender. | A narrow white streak moves inside the broader reflection. |
+
+Look above the wheel as the light strip crosses the middle of the paint. The shader models a long light strip with separate reflection widths for paint and lacquer.
+
+`./capture --play 110` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/surfaces.gd)
 <!-- /capture -->
 
-Compare [Roughness Maps](../../wiki/surfaces/finish.md#item-99) · [Metallic / Roughness Workflow](../../wiki/surfaces/finish.md#item-95) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#clear-coat) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+**Related choices**
+
+- [Roughness Maps](../../wiki/surfaces/finish.md#item-99) — Mark which patches give a sharp reflection and which spread it out, like greasy fingerprints on glass.
+- [Metallic / Roughness Workflow](../../wiki/surfaces/finish.md#item-95) — Describes a surface by how metallic and how rough it is. Metal can tint a reflection, and roughness spreads it out.
+
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#clear-coat) · [↑ All options](#on-this-page)
 
 <a name="item-111"></a>
 
@@ -30,31 +47,43 @@ Compare [Roughness Maps](../../wiki/surfaces/finish.md#item-99) · [Metallic / R
 
 **In short** — Stretches highlights along a preferred direction, like the shine on brushed metal or hair.
 
-![Anisotropy GIF. Without on the left, with on the right.](../../comparisons/111.gif)
+[![Anisotropy. A, left — The highlight stays round as the brush axis turns. B, right — The streak turns with the gold arrow.](../../comparisons/previews/111.png)](../../comparisons/111.gif)
 
 <!-- capture 111 -->
-**Game capture** · [Replay 111](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+**Teaching model** · [Watch the GIF](../../comparisons/111.gif)
 
-Look for changes to the reflection as the camera moves.
+| A · Round highlight | B · Directional highlight |
+| --- | --- |
+| The highlight stays round as the brush axis turns. | The streak turns with the gold arrow. |
+
+Compare the width and direction of the highlight halfway through the turn. The shader stretches the GGX distribution along one surface direction while the lamp stays fixed.
+
+`./capture --play 111` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/surfaces.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#anisotropy) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#anisotropy) · [↑ All options](#on-this-page)
 
 <a name="item-112"></a>
 
 ## Sheen
 
-**In short** — Adds a soft, fuzzy glow near the edges of fabrics like velvet.
+**In short** — Recreates the soft highlights you see when you look across the fine fibers of a fabric like velvet.
 
-![Sheen screenshot. Without on the left, with on the right.](../../comparisons/112.png)
+[![Sheen. A, left — The moving lamp lights the folds of dark red cloth. B, right — Soft pink highlights appear along the folds viewed at shallow angles.](../../comparisons/previews/112.png)](../../comparisons/112.gif)
 
 <!-- capture 112 -->
-**Game capture** · [Replay 112](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+**Teaching model** · [Watch the GIF](../../comparisons/112.gif)
 
-Godot’s rim response models a fabric-like sheen at glancing angles.
+| A · Diffuse velvet | B · Velvet with sheen |
+| --- | --- |
+| The moving lamp lights the folds of dark red cloth. | Soft pink highlights appear along the folds viewed at shallow angles. |
+
+Follow a fold near the middle as the lamp crosses the cloth. The shader uses a Charlie cloth reflection model to approximate the response of fine fibers.
+
+`./capture --play 112` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/surfaces.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#sheen) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#sheen) · [↑ All options](#on-this-page)
 
 <a name="item-113"></a>
 
@@ -62,15 +91,21 @@ Godot’s rim response models a fabric-like sheen at glancing angles.
 
 **In short** — Makes a thin coating change color with the viewing angle, like a soap bubble.
 
-![Thin-Film Iridescence GIF. Without on the left, with on the right.](../../comparisons/113.gif)
+[![Thin-Film Iridescence. A, left — The sphere keeps its neutral finish as the view turns. B, right — Soft colored bands shift over the sphere.](../../comparisons/previews/113.png)](../../comparisons/113.gif)
 
 <!-- capture 113 -->
-**Game capture** · [Replay 113](../../game/README.md#play-a-comparison) · [Scene code](../../game/trace.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/113.gif)
 
-A view-dependent interference approximation shifts the color on the central sphere.
+| A · Neutral coating | B · Thin-film color bands |
+| --- | --- |
+| The sphere keeps its neutral finish as the view turns. | Soft colored bands shift over the sphere. |
+
+Look just inside the curved rim as the camera swings past. The shader uses a stylized interference pattern based on viewing angle and coating thickness.
+
+`./capture --play 113` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/trace.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#thin-film-iridescence) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#thin-film-iridescence) · [↑ All options](#on-this-page)
 
 <a name="item-114"></a>
 
@@ -78,15 +113,26 @@ A view-dependent interference approximation shifts the color on the central sphe
 
 **In short** — Lets light enter a material and come out nearby, giving skin or wax a soft glow.
 
-![Subsurface Scattering (SSS) GIF. Without on the left, with on the right.](../../comparisons/114.gif)
+[![Subsurface Scattering (SSS). A, left — A moving light leaves a hard boundary on the red wax ear. B, right — Light spreads past that boundary and the thin tip glows more than the thick base.](../../comparisons/previews/114.png)](../../comparisons/114.gif)
 
 <!-- capture 114 -->
-**Game capture** · [Replay 114](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+**Teaching model** · [Watch the GIF](../../comparisons/114.gif)
 
-Compare the backlit sphere with and without the material’s scattering or transmission.
+| A · Direct light on red wax | B · Light spreads through wax |
+| --- | --- |
+| A moving light leaves a hard boundary on the red wax ear. | Light spreads past that boundary and the thin tip glows more than the thick base. |
+
+Watch the boundary travel across the top fold of the ear. This model spreads light through a local thickness map with different absorption for each color.
+
+`./capture --play 114` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/surfaces.gd)
 <!-- /capture -->
 
-Compare [Skin Shading](../../wiki/movement/personality.md#item-498) · [Screen-Space Subsurface Scattering](../../wiki/surfaces/coatings.md#item-115) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#subsurface-scattering-sss) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+**Related choices**
+
+- [Skin Shading](../../wiki/movement/personality.md#item-498) — Models how light reflects off skin and spreads beneath it. Thin areas like the edge of an ear can glow when lit from behind.
+- [Screen-Space Subsurface Scattering](../../wiki/surfaces/coatings.md#item-115) — Blends light across nearby visible pixels to mimic the soft look of skin.
+
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#subsurface-scattering-sss) · [↑ All options](#on-this-page)
 
 <a name="item-115"></a>
 
@@ -94,15 +140,21 @@ Compare [Skin Shading](../../wiki/movement/personality.md#item-498) · [Screen-S
 
 **In short** — Blends light across nearby visible pixels to mimic the soft look of skin.
 
-![Screen-Space Subsurface Scattering GIF. Without on the left, with on the right.](../../comparisons/115.gif)
+[![Screen-Space Subsurface Scattering. A, left — The shadow crosses the fingers with a hard edge. B, right — A blur softens the shadow inside the hand and preserves its outline.](../../comparisons/previews/115.png)](../../comparisons/115.gif)
 
 <!-- capture 115 -->
-**Game capture** · [Replay 115](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+**Teaching model** · [Watch the GIF](../../comparisons/115.gif)
 
-Compare the backlit sphere with and without the material’s scattering or transmission.
+| A · Sharp shadow on skin | B · Masked screen blur |
+| --- | --- |
+| The shadow crosses the fingers with a hard edge. | A blur softens the shadow inside the hand and preserves its outline. |
+
+Compare the moving shadow on the palm with the gaps between the fingers in the mask. This horizontal screen filter spreads red farther than blue and excludes pixels outside the skin mask.
+
+`./capture --play 115` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/surfaces.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#screen-space-subsurface-scattering) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#screen-space-subsurface-scattering) · [↑ All options](#on-this-page)
 
 <a name="item-116"></a>
 
@@ -110,31 +162,43 @@ Compare the backlit sphere with and without the material’s scattering or trans
 
 **In short** — Lets some light pass through while scattering it, like frosted glass.
 
-![Translucency GIF. Without on the left, with on the right.](../../comparisons/116.gif)
+[![Translucency. A, left — The lamp disappears behind the panel. B, right — A broad glow follows the hidden lamp without revealing its outline.](../../comparisons/previews/116.png)](../../comparisons/116.gif)
 
 <!-- capture 116 -->
-**Game capture** · [Replay 116](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+**Teaching model** · [Watch the GIF](../../comparisons/116.gif)
 
-Compare the backlit sphere with and without the material’s scattering or transmission.
+| A · Opaque panel | B · Frosted panel |
+| --- | --- |
+| The lamp disappears behind the panel. | A broad glow follows the hidden lamp without revealing its outline. |
+
+Watch the bulb pass behind the left edge and follow the light toward the middle. This model spreads light from the bulb over a frosted surface with a bell shaped falloff.
+
+`./capture --play 116` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/surfaces.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#translucency) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#translucency) · [↑ All options](#on-this-page)
 
 <a name="item-118"></a>
 
 ## Transmission
 
-**In short** — Describes light passing through a surface, whether the result looks clear or cloudy.
+**In short** — Describes how much light passes through a material and which colors get through. A thicker piece of tinted glass can cast a dimmer patch of light.
 
-![Transmission GIF. Without on the left, with on the right.](../../comparisons/118.gif)
+[![Transmission. A, left — The samples block the moving beams and leave both white cards dim. B, right — Tinted spots reach the cards and the thicker sample transmits less light.](../../comparisons/previews/118.png)](../../comparisons/118.gif)
 
 <!-- capture 118 -->
-**Game capture** · [Replay 118](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+**Teaching model** · [Watch the GIF](../../comparisons/118.gif)
 
-Compare the backlit sphere with and without the material’s scattering or transmission.
+| A · Light blocked | B · Light transmitted |
+| --- | --- |
+| The samples block the moving beams and leave both white cards dim. | Tinted spots reach the cards and the thicker sample transmits less light. |
+
+Compare the two moving spots on the white cards to the right of the samples. This side view models absorption along each beam using the Beer–Lambert law and omits refraction.
+
+`./capture --play 118` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/surfaces.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#transmission) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#transmission) · [↑ All options](#on-this-page)
 
 ## Further reading
 

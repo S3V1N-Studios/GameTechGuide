@@ -1,15 +1,69 @@
-[Home](README.md) · [Find an entry](INDEX.md)
+[Home](README.md) · [Find an entry](INDEX.md) · [Play a comparison](game/README.md#play-a-comparison)
 
 # Help improve the guide
 
-A useful correction can be as small as “I couldn’t tell what changed in the left picture.” [Open an issue](https://github.com/S3V1N-Studios/GameTechGuide/issues/new) with the page link, what you saw and what you expected. If the result depends on your engine or device, include its name and version.
+“I watched the jump twice and still couldn’t tell when the button was pressed” is a useful bug report. [Open an issue](https://github.com/S3V1N-Studios/GameTechGuide/issues/new) with the entry number or link, what you expected and what you saw or heard. If you can, name the object, word or instant that was hard to follow. For a device-specific problem, include the game or engine version, hardware and settings.
 
-## Edit a page
+## Start with the player’s question
 
-1. Find the comparison in [the index](INDEX.md). The editable pages live under [wiki](wiki). The repository files are the shared wiki.
-2. Explain one change in one or two everyday sentences. Describe what a player would notice. Include an example that a beginner can try.
-3. Keep existing anchors such as `item-520` intact. For a new comparison, choose a new unused number. Add the link to the guide menu, section overview and A–Z index. Keep the short definition consistent in the guide and index.
-4. Use [the capture workflow](game/README.md) to replace an illustration with an actual gameplay pair. Include reproducible source code and inputs. Use a looping GIF for changes that only become clear in motion. Keep the camera and scene consistent, mark both sides and describe the difference in the image’s alternative text. Label any measured data with the test setup. Provide the source for technical claims.
-5. Preview the Markdown, open the local links and check that the picture makes sense on a small screen. Submit a pull request explaining which problem the change helps people solve.
+Pick one result a reader can check. For [coyote time](wiki/play/input.md#item-520), the question is “Will my jump still count just after I leave the ledge?” Point to the gold press mark. Say where each courier lands. Then explain how much extra time this example gives the player.
 
-Please keep submissions suitable for a public repository. Use links for outside examples unless you have permission to redistribute them.
+- Write the outcome in everyday language before introducing the technical name. Give the reader something to try and a reason to follow a related link.
+- Preserve the entry number and its anchor, such as `item-520`. For a new entry, choose an unused number that fits the three-digit media names. Add the topic heading, image reference, page menu link, section link and [index](INDEX.md) entry. Keep the name and definition consistent everywhere.
+- Edit the topic under [wiki](wiki) for surrounding explanations, links and sources. For captions, labels or alternative text, edit the tables below. The launcher replaces the image and the text between its capture comments wherever that comparison appears.
+
+## Keep the two tables together
+
+Use UTF-8, one row per ID in each file, with the existing headers and literal tabs. Keep fields on one line. Avoid Markdown table pipes in the prose. Write the full number as a decimal integer in the tables. Media filenames use three digits, so ID 14 becomes `014.png`.
+
+| File | Fields in order | What they control |
+| --- | --- | --- |
+| [game/cases.tsv](game/cases.tsv) | `id`, `scene`, `frames`, `start`, `name`, `method` | The script, recording window, exact topic heading and one sentence telling the reader where or when to look or listen. |
+| [game/panels.tsv](game/panels.tsv) | `id`, `left`, `right`, `result_a`, `result_b`, `context`, `kind`, `definition` | The title strip, two outcomes, a limitation or tradeoff, the type of evidence and the short definition. |
+
+For `scene`, use the script filename without its extension, such as `run` for [game/run.gd](game/run.gd). Set `frames` to 1 for a PNG or 2–120 for a GIF. The first saved simulation tick is `start`, which can be zero. At 60 ticks per second, frame `k` uses tick `start + 5 × k`, counting from zero. A 21-frame loop starting at zero therefore covers ticks 0 through 100.
+
+Keep `left` and `right` short enough to fit the title strip. Aim for 33 characters or fewer per side. Give each outcome its own concrete sentence. These two sentences supply both the visible A/B table and the image’s alternative text. Put the setup or caveat in `context`. Keep the plain-language `definition` in sync with the topic and index when you edit it.
+
+Choose the `kind` that matches the evidence.
+
+| Value | What to show |
+| --- | --- |
+| `game` | A visible effect or rule that actually runs in the scene. |
+| `model` | A working simplification. State which inputs, steps or hardware features it represents and what it leaves out. |
+| `meter` | A measurement or count from the scene. Identify the workload, units and how the value was obtained. |
+| `audio` | Matching A and B WAVs, a listening cue and a text explanation for readers who cannot hear the change. |
+
+## Build a fair comparison
+
+[game/main.gd](game/main.gd) loads the named script and creates one instance per side. Implement `build(id, side, viewport)` and `tick(frame, keys, manual)`. Side A receives `false` and B receives `true`. Expect the first call to be `tick(0, {}, false)`. During manual play, `keys` contains `x`, `z` and `jump`. See [the platformer](game/run.gd) for an example and [the shared 3D scene](game/base.gd) for reusable props.
+
+1. Match the scene, seed, camera, crop, time and input. Change one thing. If the subject is a preset, list the settings that change together. Check that the named technique really runs on the indicated side.
+2. Show the cause before the effect. Leave time to see the shared input and the result. Label slow motion. For a magnified detail, enlarge the same region at the same instant on each side. Keep unrelated counters out of the way.
+3. For measured work, repeat the same workload and record the test setup. A count of objects and a measurement of frame time answer different questions. For audio, implement `save_audio(path)` on both sides and return the save result. Export mono or stereo 16-bit PCM WAVs with matching sample rate, channel count and length. Drive sound, captions and meters from the same events.
+4. Add a behavioral check in [game/tests.gd](game/tests.gd). Test the result you promised, such as one accepted jump, identical object counts or a label that fits its box. If the publication format changes, extend [game/test_wiki.py](game/test_wiki.py) to cover first publication, a repeat run and a partial update.
+
+## Review what readers receive
+
+Follow the [setup and recording instructions](game/README.md#what-you-need). Start with the IDs you changed. A small pilot can cover color, object counts, text, two jump timings and speech.
+
+```sh
+./capture --check
+./capture --only 14,144,404,520,521,581
+```
+
+Inspect the actual files in `.captures/ready`. Automated checks can pass when a moving counter supplies the only difference.
+
+- View the full image and a 360-pixel-wide preview of the pair. Cover the titles. Check the intended edge, object, action or number. Read the Markdown table too.
+- Open the GIF and watch a complete loop. Check the input frame, the held result and the loop boundary. Make sure the still preview is useful and readers can choose when to start motion.
+- Listen to both WAVs at the same comfortable volume. Confirm the cue and any intentional silence or identical audio. Check the explanation still works without sound.
+
+### Try a blind read
+
+As a proposed editorial exercise, hide the technical title and show the saved example to five people unfamiliar with the term. Ask each person what changed, where or when they noticed it, and why a player might care. For an optimization, ask what stayed the same and which number changed. If fewer than four can explain the result, revise the example and try again. Report the number of readers and their actual observations only if you ran the exercise.
+
+## Credit sources and submit
+
+Link technical claims to relevant documentation, research or reproducible code. Preserve existing attribution. For outside footage, include the creator, source, permission to redistribute, version and test settings. Use the [matched footage importer](game/README.md#import-matched-footage) only for material you can share publicly. Keep private messages, account details and unlicensed assets out of recordings. A link to the original is welcome when redistribution is unavailable.
+
+When all selected IDs are ready, run `./capture --apply --only 14,144,404,520,521,581` with your reviewed selection. Check the diff, including copies on the home and reading pages. Confirm the links, captions, alternative text and source credits survive a second application. Run `./capture --check` again. Submit a pull request with the IDs, the reader’s problem, reproduction commands, results and anything you could not verify. Leave `.captures` and `.game-cache` out of the commit.

@@ -6,6 +6,12 @@
 
 ## On this page
 
+**Try first** · [Ghost trails follow a moving object](#item-221) — Temporal Reprojection
+
+**If the problem persists** · [A hidden surface reappears](#item-294) — Disocclusion detection
+
+**Go deeper** · [Reset history for changing pixels](#item-296) — Reactive masks
+
 [Temporal Reprojection](#item-221) · [Jitter](#item-222) · [Motion Vectors](#item-223) · [Disocclusion detection](#item-294) · [History rejection and clamping](#item-295) · [Reactive masks](#item-296)
 
 <a name="item-221"></a>
@@ -14,31 +20,43 @@
 
 **In short** — Works out where a visible point was in the last picture so its old color or lighting can help now.
 
-![Temporal Reprojection GIF. Without on the left, with on the right.](../../comparisons/221.gif)
+[![Temporal Reprojection. A, left — The gold pixel leaves a second mark in the blend. B, right — The arrow follows its previous position and the colors line up.](../../comparisons/previews/221.png)](../../comparisons/221.gif)
 
 <!-- capture 221 -->
-**Game capture** · [Replay 221](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+**Teaching model** · [Watch the GIF](../../comparisons/221.gif)
 
-Compare Godot temporal AA during the camera pan.
+| A · Reuse the same pixel | B · Follow the moving pixel |
+| --- | --- |
+| The gold pixel leaves a second mark in the blend. | The arrow follows its previous position and the colors line up. |
+
+Trace the arrow from the outlined history sample to the current gold pixel. This one-row model uses known motion and blends 58% history with 42% current color.
+
+`./capture --play 221` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/lens.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#temporal-reprojection) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#temporal-reprojection) · [↑ All options](#on-this-page)
 
 <a name="item-222"></a>
 
 ## Jitter
 
-**In short** — Shifts the camera’s sampling position by a fraction of a pixel each frame to gather different clues.
+**In short** — Shifts the sample points by a fraction of a pixel each frame. Combining those samples helps reveal thin edges that a fixed pattern can miss.
 
-![Jitter GIF. Without on the left, with on the right.](../../comparisons/222.gif)
+[![Jitter. A, left — Every frame samples each pixel at its center. B, right — The projection shifts the sample by a quarter pixel along each axis.](../../comparisons/previews/222.png)](../../comparisons/222.gif)
 
 <!-- capture 222 -->
-**Game capture** · [Replay 222](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/222.gif)
 
-The camera alternates between two subpixel sample positions.
+| A · Fixed pixel centers | B · Four projection offsets |
+| --- | --- |
+| Every frame samples each pixel at its center. | The projection shifts the sample by a quarter pixel along each axis. |
+
+Watch the gold dots move inside the grid as the rail edge changes coverage. The replay holds each position for inspection and shows individual samples before averaging.
+
+`./capture --play 222` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/lens.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#jitter) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#jitter) · [↑ All options](#on-this-page)
 
 <a name="item-223"></a>
 
@@ -46,29 +64,43 @@ The camera alternates between two subpixel sample positions.
 
 **In short** — Give pixels little arrows showing how far and which way things moved between frames.
 
-![Motion Vectors GIF. Without on the left, with on the right.](../../comparisons/223.gif)
+[![Motion Vectors. A, left — The courier runs past a fixed crate. B, right — Arrows track projected movement at the head, torso and boot.](../../comparisons/previews/223.png)](../../comparisons/223.gif)
 
 <!-- capture 223 -->
-**Game capture** · [Replay 223](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+**Teaching model** · [Watch the GIF](../../comparisons/223.gif)
 
-The right view shows Godot’s motion vectors.
+| A · Courier crossing the workshop | B · Motion arrows |
+| --- | --- |
+| The courier runs past a fixed crate. | Arrows track projected movement at the head, torso and boot. |
+
+Watch the boot arrow change length and direction while the head arrow stays steady. These sample arrows magnify one tick of movement twenty times and use the static camera as a reference.
+
+`./capture --play 223` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/optics.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#motion-vectors) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#motion-vectors) · [↑ All options](#on-this-page)
 
 <a name="item-294"></a>
 
 ## Disocclusion detection
 
-**In short** — Spots newly revealed areas, like the wall behind a moving car, so old car pixels don’t stick to the wall.
+**In short** — Detects areas that have just come into view so colors from a moving character don’t linger on the wall behind it.
 
-![Disocclusion detection. Without — Old pose covers the wall. With — Reveal the wall after movement.](../../comparisons/294.png)
+[![Disocclusion detection. A, left — As the courier moves right, old helmet and scarf colors linger on the wall. B, right — Only the newly exposed bricks drop the old color.](../../comparisons/previews/294.png)](../../comparisons/294.gif)
 
 <!-- capture 294 -->
-*Illustration* · [Contribute footage for 294](../../game/README.md#import-matched-footage)
+**Gameplay** · [Watch the GIF](../../comparisons/294.gif)
+
+| A · Old color kept | B · New wall pixels cleared |
+| --- | --- |
+| As the courier moves right, old helmet and scarf colors linger on the wall. | Only the newly exposed bricks drop the old color. |
+
+On the final frame, match the gold mask above to the patch just behind the courier. The mask compares two courier silhouettes nine ticks apart and the left side retains 70 percent of the old color there.
+
+`./capture --play 294` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/screen.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-295"></a>
 
@@ -76,13 +108,21 @@ The right view shows Godot’s motion vectors.
 
 **In short** — Throws out or limits old pixel colors when they disagree with the new picture, reducing trails.
 
-![History rejection and clamping. Without — Stale colors leave a trail. With — Limit old colors.](../../comparisons/295.png)
+[![History rejection and clamping. A, left — The lower panel keeps a faded copy of the previous gold stripe. B, right — Old colors stay within the range of three neighboring pixels in the current strip.](../../comparisons/previews/295.png)](../../comparisons/295.gif)
 
 <!-- capture 295 -->
-*Illustration* · [Contribute footage for 295](../../game/README.md#import-matched-footage)
+**Gameplay** · [Watch the GIF](../../comparisons/295.gif)
+
+| A · Old light lingers | B · Old colors limited |
+| --- | --- |
+| The lower panel keeps a faded copy of the previous gold stripe. | Old colors stay within the range of three neighboring pixels in the current strip. |
+
+Compare the trailing edge on the lower panel with the current light directly above it. Only the emitted color moves across this fixed panel, so the test isolates color changes on one surface.
+
+`./capture --play 295` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/screen.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-296"></a>
 
@@ -90,13 +130,21 @@ The right view shows Godot’s motion vectors.
 
 **In short** — Flag pixels like sparks or glass where an upscaler should trust the current picture more than older ones.
 
-![Reactive masks. Without — Moving detail sticks around. With — Favor new pixels in marked areas.](../../comparisons/296.png)
+[![Reactive masks. A, left — Reusing older light leaves trails behind the sparks. B, right — Pixels marked white take the current spark color immediately.](../../comparisons/previews/296.png)](../../comparisons/296.gif)
 
 <!-- capture 296 -->
-*Illustration* · [Contribute footage for 296](../../game/README.md#import-matched-footage)
+**Gameplay** · [Watch the GIF](../../comparisons/296.gif)
+
+| A · Sparks reuse earlier light | B · Sparks favor the new frame |
+| --- | --- |
+| Reusing older light leaves trails behind the sparks. | Pixels marked white take the current spark color immediately. |
+
+Track a spark across the dark wall and check that the stationary ring stays sharp on both sides. The mask covers each spark and its last position so vacated pixels can clear immediately.
+
+`./capture --play 296` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/screen.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 ## Further reading
 

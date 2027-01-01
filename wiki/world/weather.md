@@ -6,23 +6,35 @@
 
 ## On this page
 
+**Try first** · [Make rain visible](#item-181) — Rain / Snow Particles
+
+**If the problem persists** · [Trees stand still in the wind](#item-182) — Wind System
+
+**Go deeper** · [Bend branches around their joints](#item-199) — Pivot Painter
+
 [Weather System](#item-180) · [Rain / Snow Particles](#item-181) · [Wind System](#item-182) · [Foliage Wind Animation](#item-197) · [Vertex Wind](#item-198) · [Pivot Painter](#item-199) · [Grass Interaction](#item-201) · [Wet Surfaces](#item-195)
 
 <a name="item-180"></a>
 
 ## Weather System
 
-**In short** — Coordinates clouds, rain, wind, sound and lighting so a storm arrives as one event.
+**In short** — Links weather effects so the sky dims and distant objects fade as rain moves in.
 
-![Weather System GIF. Without on the left, with on the right.](../../comparisons/180.gif)
+[![Weather System. A, left — The harbor stays bright and clear. B, right — Sunlight dims, rain starts and the far shore fades into mist.](../../comparisons/previews/180.png)](../../comparisons/180.gif)
 
 <!-- capture 180 -->
-**Game capture** · [Replay 180](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/180.gif)
 
-Watch the rain cross the harbor.
+| A · Clear harbor | B · Storm moving in |
+| --- | --- |
+| The harbor stays bright and clear. | Sunlight dims, rain starts and the far shore fades into mist. |
+
+Follow the distant lighthouse as more drops cross the foreground. One storm setting controls sunlight, rain and visibility.
+
+`./capture --play 180` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#weather-system) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#weather-system) · [↑ All options](#on-this-page)
 
 <a name="item-181"></a>
 
@@ -30,15 +42,21 @@ Watch the rain cross the harbor.
 
 **In short** — Animate lots of little streaks or flakes around the camera to show precipitation.
 
-![Rain / Snow Particles GIF. Without on the left, with on the right.](../../comparisons/181.gif)
+[![Rain / Snow Particles. A, left — The dark doorway stays dry in both parts. B, right — Rain streaks give way to slower drifting snowflakes.](../../comparisons/previews/181.png)](../../comparisons/181.gif)
 
 <!-- capture 181 -->
-**Game capture** · [Replay 181](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/181.gif)
 
-Watch the rain cross the harbor.
+| A · Dry doorway | B · Rain followed by snow |
+| --- | --- |
+| The dark doorway stays dry in both parts. | Rain streaks give way to slower drifting snowflakes. |
+
+Watch the shapes crossing the doorway when the label changes from rain to snow. The same moving particles change shape, speed and drift for the snow example.
+
+`./capture --play 181` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#rain-snow-particles) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#rain-snow-particles) · [↑ All options](#on-this-page)
 
 <a name="item-182"></a>
 
@@ -46,15 +64,21 @@ Watch the rain cross the harbor.
 
 **In short** — Shares wind direction and strength across grass, smoke and other moving things.
 
-![Wind System GIF. Without on the left, with on the right.](../../comparisons/182.gif)
+[![Wind System. A, left — The grass, flag and smoke change direction separately. B, right — The grass, flag and smoke lean with the same gust.](../../comparisons/previews/182.png)](../../comparisons/182.gif)
 
 <!-- capture 182 -->
-**Game capture** · [Replay 182](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+**Teaching model** · [Watch the GIF](../../comparisons/182.gif)
 
-Watch the blade tips as the courier runs through grass.
+| A · Independent motion | B · One shared gust |
+| --- | --- |
+| The grass, flag and smoke change direction separately. | The grass, flag and smoke lean with the same gust. |
+
+When the arrow reverses, compare the blade tips with the flag and smoke. One changing wind value drives three simplified motions.
+
+`./capture --play 182` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#wind-system) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#wind-system) · [↑ All options](#on-this-page)
 
 <a name="item-197"></a>
 
@@ -62,15 +86,21 @@ Watch the blade tips as the courier runs through grass.
 
 **In short** — Makes plants sway with the breeze so a forest moves in waves.
 
-![Foliage Wind Animation GIF. Without on the left, with on the right.](../../comparisons/197.gif)
+[![Foliage Wind Animation. A, left — The courier crosses clumps that stay upright. B, right — A gust bends successive clumps from left to right.](../../comparisons/previews/197.png)](../../comparisons/197.gif)
 
 <!-- capture 197 -->
-**Game capture** · [Replay 197](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/197.gif)
 
-Watch the blade tips as the courier runs through grass.
+| A · Still clumps | B · Traveling gust |
+| --- | --- |
+| The courier crosses clumps that stay upright. | A gust bends successive clumps from left to right. |
+
+Follow the bending tips from left to right as the gust passes the courier. The gust is a moving band of vertex offsets and follows the same path on every replay.
+
+`./capture --play 197` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/water.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#foliage-wind-animation) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#foliage-wind-animation) · [↑ All options](#on-this-page)
 
 <a name="item-198"></a>
 
@@ -78,29 +108,43 @@ Watch the blade tips as the courier runs through grass.
 
 **In short** — Moves points on a plant model as it’s drawn, bending the tips while keeping roots still.
 
-![Vertex Wind GIF. Without on the left, with on the right.](../../comparisons/198.gif)
+[![Vertex Wind. A, left — All three gold dots hold their positions. B, right — The tip swings farthest while the root stays pinned.](../../comparisons/previews/198.png)](../../comparisons/198.gif)
 
 <!-- capture 198 -->
-**Game capture** · [Replay 198](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/198.gif)
 
-Watch the blade tips as the courier runs through grass.
+| A · Rigid blade | B · Wind bends the tip |
+| --- | --- |
+| All three gold dots hold their positions. | The tip swings farthest while the root stays pinned. |
+
+Compare the travel of the middle dot with the dots at the tip and root. The dots mark three vertices on one blade and use the same height-based bend as the mesh.
+
+`./capture --play 198` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/water.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#vertex-wind) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#vertex-wind) · [↑ All options](#on-this-page)
 
 <a name="item-199"></a>
 
 ## Pivot Painter
 
-**In short** — Saves hinge positions in pictures so the graphics chip knows where each branch should bend.
+**In short** — Stores the hinges of a plant’s branches and their connections in a texture. A twig can follow its branch and bend on its own.
 
-![Pivot Painter. Without — One stiff trunk. With — Branches turn at marked hinges.](../../comparisons/199.png)
+[![Pivot Painter. A, left — The whole crown swings around the trunk base. B, right — The smaller branch inherits its parent’s bend and adds its own.](../../comparisons/previews/199.png)](../../comparisons/199.gif)
 
 <!-- capture 199 -->
-*Illustration* · [Contribute footage for 199](../../game/README.md#import-matched-footage)
+**Teaching model** · [Watch the GIF](../../comparisons/199.gif)
+
+| A · One rigid tree | B · Nested branch hinges |
+| --- | --- |
+| The whole crown swings around the trunk base. | The smaller branch inherits its parent’s bend and adds its own. |
+
+Follow the branch from hinge 1 to hinge 2 as the wind reverses. This model reads hinge offsets and parent links from an image on the CPU to illustrate Pivot Painter.
+
+`./capture --play 199` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/land.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#pivot-painter) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#pivot-painter) · [↑ All options](#on-this-page)
 
 <a name="item-201"></a>
 
@@ -108,15 +152,21 @@ Watch the blade tips as the courier runs through grass.
 
 **In short** — Lets blades bend around a passing character or tire and spring back later.
 
-![Grass Interaction GIF. Without on the left, with on the right.](../../comparisons/201.gif)
+[![Grass Interaction. A, left — The boots pass through upright blades. B, right — Clumps fold away and rise again in the courier’s wake.](../../comparisons/previews/201.png)](../../comparisons/201.gif)
 
 <!-- capture 201 -->
-**Game capture** · [Replay 201](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/201.gif)
 
-Watch the blade tips as the courier runs through grass.
+| A · Grass clips through boots | B · Grass bends and recovers |
+| --- | --- |
+| The boots pass through upright blades. | Clumps fold away and rise again in the courier’s wake. |
+
+Watch the gap behind the boots close after the courier leaves the frame. The shader uses a short trail of positions to imitate bending and springing back.
+
+`./capture --play 201` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/water.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#grass-interaction) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#grass-interaction) · [↑ All options](#on-this-page)
 
 <a name="item-195"></a>
 
@@ -124,15 +174,21 @@ Watch the blade tips as the courier runs through grass.
 
 **In short** — Make soaked objects look darker or shinier, like rocks just above the waterline.
 
-![Wet Surfaces screenshot. Without on the left, with on the right.](../../comparisons/195.png)
+![Wet Surfaces. A, left — The rock has a dull surface down to the water. B, right — The lower band darkens and reflects more light.](../../comparisons/195.png)
 
 <!-- capture 195 -->
-**Game capture** · [Replay 195](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
+**Gameplay**
 
-Look at the tile boundaries and coverage on the sloping slab.
+| A · Dry rock | B · Wet band above the water |
+| --- | --- |
+| The rock has a dull surface down to the water. | The lower band darkens and reflects more light. |
+
+Compare the face just above the blue water with the top of the rock. A height mask changes the color and roughness of the same rock.
+
+`./capture --play 195` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/optics.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#wet-surfaces) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#wet-surfaces) · [↑ All options](#on-this-page)
 
 ---
 

@@ -6,6 +6,12 @@
 
 ## On this page
 
+**Try first** · [Reproduce the same random level](#item-384) — Seeded generation
+
+**If the problem persists** · [Scattered props overlap](#item-388) — Poisson disk sampling
+
+**Go deeper** · [Make neighboring tiles agree](#item-389) — Wave Function Collapse (WFC)
+
 [Procedural Content Generation (PCG)](#item-546) · [Seeded generation](#item-384) · [Perlin and simplex noise](#item-385) · [Fractal Brownian motion (fBm)](#item-386) · [Voronoi / cellular noise](#item-387) · [Poisson disk sampling](#item-388) · [Wave Function Collapse (WFC)](#item-389) · [Procedural Dungeon Generation](#item-537)
 
 <a name="item-546"></a>
@@ -14,15 +20,21 @@
 
 **In short** — Uses rules to create content like hills, towns or loot instead of placing each piece by hand.
 
-![Procedural Content Generation (PCG) screenshot. Without on the left, with on the right.](../../comparisons/546.png)
+[![Procedural Content Generation (PCG). A, left — The same trees appear on both runs. B, right — Trees and rocks move while the road stays fixed.](../../comparisons/previews/546.png)](../../comparisons/546.gif)
 
 <!-- capture 546 -->
-**Game capture** · [Replay 546](../../game/README.md#play-a-comparison) · [Scene code](../../game/maze.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/546.gif)
 
-Compare the available routes around the walls.
+| A · Fixed rows of trees | B · Seeded forest placement |
+| --- | --- |
+| The same trees appear on both runs. | Trees and rocks move while the road stays fixed. |
+
+Compare the scenery beside the first bend on runs one and two. The generator rejects centers less than 47 pixels apart or within 53 pixels of a road sample.
+
+`./capture --play 546` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/maze.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#procedural-content-generation-pcg) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#procedural-content-generation-pcg) · [↑ All options](#on-this-page)
 
 <a name="item-384"></a>
 
@@ -30,15 +42,21 @@ Compare the available routes around the walls.
 
 **In short** — Starts a repeatable sequence of choices from a number, letting players share a world made with the same rules.
 
-![Seeded generation screenshot. Without on the left, with on the right.](../../comparisons/384.png)
+[![Seeded generation. A, left — Switching from seed 43 to 42 changes four of the six props. B, right — Reusing seed 43 repeats all six choices.](../../comparisons/previews/384.png)](../../comparisons/384.gif)
 
 <!-- capture 384 -->
-**Game capture** · [Replay 384](../../game/README.md#play-a-comparison) · [Scene code](../../game/garden.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/384.gif)
 
-Both rows use the same random seed on the right. Compare the order of the props.
+| A · New seed for the second build | B · Same seed for both builds |
+| --- | --- |
+| Switching from seed 43 to 42 changes four of the six props. | Reusing seed 43 repeats all six choices. |
+
+Watch the first crate when the row clears and the second build begins. Each build starts a fresh generator and makes the same six draws in order.
+
+`./capture --play 384` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/garden.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-385"></a>
 
@@ -46,15 +64,21 @@ Both rows use the same random seed on the right. Compare the order of the props.
 
 **In short** — Produce smoothly changing random-looking values for hills, clouds or patches of vegetation.
 
-![Perlin and simplex noise screenshot. Without on the left, with on the right.](../../comparisons/385.png)
+![Perlin and simplex noise. A, left — Each new height can jump sharply away from its neighbors. B, right — Nearby samples form smoother slopes in both profiles.](../../comparisons/385.png)
 
 <!-- capture 385 -->
-**Game capture** · [Replay 385](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+**Teaching model**
 
-Look at the height of the terrain tiles along the shore.
+| A · Independent samples | B · Perlin and OpenSimplex2 |
+| --- | --- |
+| Each new height can jump sharply away from its neighbors. | Nearby samples form smoother slopes in both profiles. |
+
+Compare each skyline with the light and dark patches in its height map below. The gold dot matches one point on the middle row of each map to its height above.
+
+`./capture --play 385` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/layout.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-386"></a>
 
@@ -62,31 +86,43 @@ Look at the height of the terrain tiles along the shore.
 
 **In short** — Layers broad and fine noise patterns so a mountain can have ridges and little bumps at the same time.
 
-![Fractal Brownian motion (fBm) screenshot. Without on the left, with on the right.](../../comparisons/386.png)
+[![Fractal Brownian motion (fBm). A, left — One noise layer shapes a broad hill. B, right — Each extra layer adds smaller ridges across the same hill.](../../comparisons/previews/386.png)](../../comparisons/386.gif)
 
 <!-- capture 386 -->
-**Game capture** · [Replay 386](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+**Teaching model** · [Watch the GIF](../../comparisons/386.gif)
 
-Look at the height of the terrain tiles along the shore.
+| A · One broad layer | B · Five layers in sequence |
+| --- | --- |
+| One noise layer shapes a broad hill. | Each extra layer adds smaller ridges across the same hill. |
+
+Watch the crest develop finer bumps as the layer count rises. The hill uses a fixed outline near the edges and each new Perlin layer doubles the frequency at 56 percent of the previous strength.
+
+`./capture --play 386` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/layout.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-387"></a>
 
 ## Voronoi / cellular noise
 
-**In short** — Splits space into regions around scattered points, useful for cracked mud, stones and territories.
+**In short** — Divides a surface into regions by assigning each spot to the nearest scattered point. A border forms where two points are equally close.
 
-![Voronoi / cellular noise screenshot. Without on the left, with on the right.](../../comparisons/387.png)
+![Voronoi / cellular noise. A, left — Nearby dots contribute to a smooth blend. B, right — Each floor tile takes the color of its closest seed.](../../comparisons/387.png)
 
 <!-- capture 387 -->
-**Game capture** · [Replay 387](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+**Teaching model**
 
-Look at the height of the terrain tiles along the shore.
+| A · Blended colors | B · Nearest seed wins |
+| --- | --- |
+| Nearby dots contribute to a smooth blend. | Each floor tile takes the color of its closest seed. |
+
+Trace a dark border and compare its distance from the two white dots on either side. Use the arrow keys to move a central dot and see the neighboring regions change.
+
+`./capture --play 387` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/layout.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-388"></a>
 
@@ -94,29 +130,43 @@ Look at the height of the terrain tiles along the shore.
 
 **In short** — Scatters points with a minimum gap, keeping trees from piling up or lining up in a grid.
 
-![Poisson disk sampling screenshot. Without on the left, with on the right.](../../comparisons/388.png)
+![Poisson disk sampling. A, left — Other centers fall inside the two gold circles. B, right — Each gold circle contains only its marked center.](../../comparisons/388.png)
 
 <!-- capture 388 -->
-**Game capture** · [Replay 388](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+**Gameplay**
 
-Compare the distribution of plants or stones beside the path.
+| A · 48 independent centers | B · 48 centers with a minimum gap |
+| --- | --- |
+| Other centers fall inside the two gold circles. | Each gold circle contains only its marked center. |
+
+Count the neighboring centers inside each ring, ignoring the outer edges of the plants. Both plots accept 48 points and the second rejects candidates within 0.78 m of any accepted point.
+
+`./capture --play 388` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/water.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-389"></a>
 
 ## Wave Function Collapse (WFC)
 
-**In short** — Builds a pattern by picking tiles that fit neighboring tiles, like connecting road pieces in a puzzle.
+**In short** — Builds a map by choosing one tile at a time. Each choice rules out incompatible neighbors, so roads can line up across tile edges.
 
-![Wave Function Collapse (WFC). Without — Path pieces fail to meet. With — Only neighboring tiles that fit.](../../comparisons/389.png)
+[![Wave Function Collapse (WFC). A, left — The first choice leaves neighboring tiles unrestricted. B, right — Each exit limits the next tile to matching roads.](../../comparisons/previews/389.png)](../../comparisons/389.gif)
 
 <!-- capture 389 -->
-*Illustration* · [Contribute footage for 389](../../game/README.md#import-matched-footage)
+**Gameplay** · [Watch the GIF](../../comparisons/389.gif)
+
+| A · Independent road tiles | B · Roads follow neighbor rules |
+| --- | --- |
+| The first choice leaves neighboring tiles unrestricted. | Each exit limits the next tile to matching roads. |
+
+Watch the four counts around the center tile fall from 16 to 8, then look for broken roads on the finished map. This small tile set permits dead ends inside a tile and checks connections at tile edges.
+
+`./capture --play 389` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/land.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-537"></a>
 
@@ -124,15 +174,21 @@ Compare the distribution of plants or stones beside the path.
 
 **In short** — Arranges rooms, passages and encounters by rules so each run can give you a different map.
 
-![Procedural Dungeon Generation screenshot. Without on the left, with on the right.](../../comparisons/537.png)
+[![Procedural Dungeon Generation. A, left — The same six rooms and doors appear twice. B, right — The passage shifts from the left side to the right.](../../comparisons/previews/537.png)](../../comparisons/537.gif)
 
 <!-- capture 537 -->
-**Game capture** · [Replay 537](../../game/README.md#play-a-comparison) · [Scene code](../../game/maze.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/537.gif)
 
-Compare the available routes around the walls.
+| A · Repeat a fixed dungeon | B · Generate connected rooms |
+| --- | --- |
+| The same six rooms and doors appear twice. | The passage shifts from the left side to the right. |
+
+Follow the gold route to the exit before and after the run changes. Each generated map joins two rows of three rooms with a single connecting passage.
+
+`./capture --play 537` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/maze.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#procedural-dungeon-generation) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#procedural-dungeon-generation) · [↑ All options](#on-this-page)
 
 ## Further reading
 

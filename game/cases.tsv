@@ -1,584 +1,584 @@
 id	scene	frames	start	name	method
-1	room	1	70	Global Illumination (GI)	Watch the white sphere beside the red wall as Godot SDFGI adds reflected light.
-2	room	32	0	Real-time GI	The light switches on. Watch the shaded side of the sphere with dynamic SDFGI.
-3	external	0	0	Baked GI	Requires a separate implementation or matched gameplay captures.
-4	external	0	0	Lightmaps	Requires a separate implementation or matched gameplay captures.
-5	external	0	0	Light Probes	Requires a separate implementation or matched gameplay captures.
-6	external	0	0	Irradiance Volumes	Requires a separate implementation or matched gameplay captures.
-7	external	0	0	DDGI (Dynamic Diffuse Global Illumination)	Requires a separate implementation or matched gameplay captures.
-8	external	0	0	Radiance Cache	Requires a separate implementation or matched gameplay captures.
-9	external	0	0	Surfel GI	Requires a separate implementation or matched gameplay captures.
-10	external	0	0	Voxel GI (VXGI)	Requires a separate implementation or matched gameplay captures.
-11	room	1	70	Screen-Space GI (SSGI)	Godot SSIL adds a screen-space bounce in the workshop.
-12	external	0	0	Lumen-style Hybrid GI	Requires a separate implementation or matched gameplay captures.
-13	room	1	70	Multi-Bounce Indirect Light	Compare SDFGI bounce feedback of zero and one in the same room.
-14	room	1	70	Color Bleeding	Watch the white sphere beside the red wall as Godot SDFGI adds reflected light.
-15	room	1	70	Sky Light	Sky ambient light reaches the unlit surfaces.
-16	room	1	70	Skylight Occlusion	Compare SDFGI occlusion on either side of the wall.
-17	room	1	70	Bent Normals	A bent normal texture steers ambient lighting on the sphere.
-18	external	0	0	Spherical Harmonics (SH) Lighting	Requires a separate implementation or matched gameplay captures.
-19	room	1	70	Image-Based Lighting (IBL)	Compare sky reflections on the metal.
-20	room	1	70	HDRI Environment Lighting	The same floating-point panorama has clipped or bright window radiance.
-21	harbor	1	70	Physical Sun & Sky	Compare the sky over the lighthouse and the horizon.
-22	harbor	1	70	Directional Light	The directional light illuminates the entire pier.
-23	room	1	70	Point / Spot / Rect / Area Lights	Switch the shadow-casting point light on.
-24	room	1	70	LTC Area Lights	Switch on a rectangular Godot area light.
-25	external	0	0	IES Light Profiles	Requires a separate implementation or matched gameplay captures.
-26	room	1	70	Light Functions / Gobos / Cookies	Project a window pattern from a spotlight.
-27	room	1	70	Emissive Lighting	SDFGI lets the glowing wall light its surroundings.
-28	room	1	70	Practical Lights	Add visible fixtures at the two light sources.
-29	room	1	70	Motivated Lighting	Move the key light to line up with the lamp.
-30	room	1	70	Three-Point Lighting	Look at the coat as the extra light reaches it.
-31	room	1	70	Rim Light	Look at the coat as the extra light reaches it.
-32	room	1	70	Bounce Card / Fill Light	Look at the coat as the extra light reaches it.
-33	external	0	0	Light Portals	Requires a separate implementation or matched gameplay captures.
-34	room	1	70	Clustered Forward / Deferred Lighting	The right side shows the engine’s clustered light debug view.
-35	external	0	0	Tiled Lighting	Requires a separate implementation or matched gameplay captures.
-36	external	0	0	Many-Light Sampling	Requires a separate implementation or matched gameplay captures.
-37	external	0	0	ReSTIR	Requires a separate implementation or matched gameplay captures.
-38	external	0	0	MegaLights-style Stochastic Lighting	Requires a separate implementation or matched gameplay captures.
-39	room	1	70	Light Leaking Prevention	Compare SDFGI occlusion on either side of the wall.
-40	external	0	0	Physically Based Light Units (Lux, Lumens, Candela)	Requires a separate implementation or matched gameplay captures.
-41	room	1	70	Kelvin Color Temperature	Compare warm and cool light colors on the same materials.
-42	harbor	31	0	Time-of-Day Lighting	Watch the sun color and shadows change toward sunset.
-43	room	1	70	Shadow Maps	Compare the point light’s shadow under the display stand.
-44	harbor	31	0	Cascaded Shadow Maps (CSM)	Check shadow edges along the pier as the camera moves.
-45	harbor	31	0	Cascade Blending	Check shadow edges along the pier as the camera moves.
-46	external	0	0	Virtual Shadow Maps	Requires a separate implementation or matched gameplay captures.
-47	room	1	70	PCF Soft Shadows	Compare the point light’s shadow under the display stand.
-48	room	1	70	PCSS (Percentage-Closer Soft Shadows)	Compare the point light’s shadow under the display stand.
-49	external	0	0	Contact Shadows	Requires a separate implementation or matched gameplay captures.
-50	external	0	0	Screen-Space Shadows	Requires a separate implementation or matched gameplay captures.
-51	external	0	0	Distance Field Shadows	Requires a separate implementation or matched gameplay captures.
-52	external	0	0	Capsule Shadows	Requires a separate implementation or matched gameplay captures.
-53	trace	26	0	Ray-Traced Shadows	Watch light move across the spheres. A custom GPU shader intersects rays with geometry.
-54	harbor	31	0	Cloud Shadows	Moving cloud geometry casts real shadows across the pier.
-55	room	1	70	Shadow Bias / Slope Bias	Compare the point light’s shadow under the display stand.
-56	room	1	70	Ambient Occlusion (AO)	Godot SSAO darkens recesses around the stand and crates.
-57	room	1	70	SSAO	Godot SSAO darkens recesses around the stand and crates.
-58	external	0	0	HBAO+	Requires a separate implementation or matched gameplay captures.
-59	external	0	0	GTAO	Requires a separate implementation or matched gameplay captures.
-60	trace	1	70	Ray-Traced AO (RTAO)	Inspect the spheres and floor. The analytic shader uses one indirect bounce for path sampling.
-61	external	0	0	Distance Field AO	Requires a separate implementation or matched gameplay captures.
-62	external	0	0	Baked AO	Requires a separate implementation or matched gameplay captures.
-63	room	1	70	Specular Occlusion	Compare specular occlusion on the metal.
-64	external	0	0	Micro-Shadowing	Requires a separate implementation or matched gameplay captures.
-65	external	0	0	Horizon-Based Occlusion	Requires a separate implementation or matched gameplay captures.
-66	room	28	0	Screen-Space Reflections (SSR)	Follow the reflection in the polished floor as the camera moves.
-67	external	0	0	Hi-Z SSR	Requires a separate implementation or matched gameplay captures.
-68	room	28	0	Reflection Probes	Watch the metal as the camera passes the room’s reflection probe.
-69	room	28	0	Reflection Captures	Watch the metal as the camera passes the room’s reflection probe.
-70	room	28	0	Box-Projected / Parallax-Corrected Cubemaps	Watch the metal as the camera passes the room’s reflection probe.
-71	trace	1	70	Planar Reflections	Inspect the spheres and floor. The analytic shader uses one indirect bounce for path sampling.
-72	trace	26	0	Ray-Traced Reflections	Watch light move across the spheres. A custom GPU shader intersects rays with geometry.
-73	external	0	0	Hybrid Reflections (SSR + RT Fallback)	Requires a separate implementation or matched gameplay captures.
-74	external	0	0	Stochastic SSR	Requires a separate implementation or matched gameplay captures.
-75	room	26	0	Glossy Reflections	Watch reflected highlights travel across the copper.
-76	trace	26	0	Fresnel	Watch light move across the spheres. A custom GPU shader intersects rays with geometry.
-77	room	26	0	Specular Highlights	Watch reflected highlights travel across the copper.
-78	external	0	0	Specular Anti-Aliasing	Requires a separate implementation or matched gameplay captures.
-79	external	0	0	Hardware Ray Tracing	Use a compatible device and native implementation. Capture a measurable difference.
-80	external	0	0	Ray Queries / Inline Ray Tracing	Use a compatible device and native implementation. Capture a measurable difference.
-81	external	0	0	BVH (Bounding Volume Hierarchy)	Use a compatible device and native implementation. Capture a measurable difference.
-82	external	0	0	TLAS / BLAS	Use a compatible device and native implementation. Capture a measurable difference.
-83	trace	1	70	RT Global Illumination (RTGI)	Inspect the spheres and floor. The analytic shader uses one indirect bounce for path sampling.
-84	trace	26	0	RT Reflections	Watch light move across the spheres. A custom GPU shader intersects rays with geometry.
-85	trace	26	0	RT Shadows	Watch light move across the spheres. A custom GPU shader intersects rays with geometry.
-86	trace	26	0	RT Translucency	Watch light move across the spheres. A custom GPU shader intersects rays with geometry.
-87	external	0	0	RT Caustics	Requires a separate implementation or matched gameplay captures.
-88	trace	1	70	Path Tracing	Inspect the spheres and floor. The analytic shader uses one indirect bounce for path sampling.
-89	trace	1	70	Denoising	Compare noisy single-ray occlusion with a Gaussian filter over neighboring random samples.
-90	external	0	0	SVGF / Temporal Denoiser	Requires a separate implementation or matched gameplay captures.
-91	external	0	0	NRD-style Denoising	Requires a separate implementation or matched gameplay captures.
-92	trace	1	70	Importance Sampling	Inspect the spheres and floor. The analytic shader uses one indirect bounce for path sampling.
-93	external	0	0	Blue Noise Sampling	Requires a separate implementation or matched gameplay captures.
-94	room	1	70	PBR (Physically Based Rendering)	Compare unlit albedo with the shaded sphere under the workshop lights.
-95	room	1	70	Metallic / Roughness Workflow	Look at the surface of the central sphere.
-96	room	1	70	Albedo / Base Color	Look at the surface of the central sphere.
-97	room	1	70	Normal Maps	Look at the surface of the central sphere.
-98	room	1	70	Detail Normal Maps	Look at the surface of the central sphere.
-99	room	1	70	Roughness Maps	Look at the surface of the central sphere.
-100	room	1	70	Height Maps	Look at the surface of the central sphere.
-101	room	26	0	Parallax Occlusion Mapping (POM)	Follow the raised pattern as the view changes.
-102	room	1	70	Displacement	Check the slab’s silhouette. The tessellation case changes the grid density before applying the same displacement.
-103	room	1	70	Tessellation	Check the slab’s silhouette. The tessellation case changes the grid density before applying the same displacement.
-104	room	1	70	Micro-Displacement	Check the slab’s silhouette. The tessellation case changes the grid density before applying the same displacement.
-105	room	1	70	Triplanar Mapping	Look at the surface of the central sphere.
-106	room	1	70	Layered Materials	Look at the surface of the central sphere.
-107	room	1	70	Material Blending	Look at the tile boundaries and coverage on the sloping slab.
-108	room	1	70	Vertex Color Blending	Look at the tile boundaries and coverage on the sloping slab.
-109	room	1	70	Height-Based Blending	Look at the tile boundaries and coverage on the sloping slab.
-110	room	26	0	Clear Coat	Look for changes to the reflection as the camera moves.
-111	room	26	0	Anisotropy	Look for changes to the reflection as the camera moves.
-112	room	1	70	Sheen	Godot’s rim response models a fabric-like sheen at glancing angles.
-113	trace	28	0	Thin-Film Iridescence	A view-dependent interference approximation shifts the color on the central sphere.
-114	room	26	0	Subsurface Scattering (SSS)	Compare the backlit sphere with and without the material’s scattering or transmission.
-115	room	26	0	Screen-Space Subsurface Scattering	Compare the backlit sphere with and without the material’s scattering or transmission.
-116	room	26	0	Translucency	Compare the backlit sphere with and without the material’s scattering or transmission.
-117	harbor	1	70	Two-Sided Foliage Shading	Look through the grass toward the sun.
-118	room	26	0	Transmission	Compare the backlit sphere with and without the material’s scattering or transmission.
-119	external	0	0	Multi-Scatter Energy Compensation	Requires a separate implementation or matched gameplay captures.
-120	room	1	70	GGX / Microfacet BRDF	Compare direct specular response with the GGX lobe enabled.
-121	room	1	70	Detail Textures	Look at the surface of the central sphere.
-122	external	0	0	Texture Atlases	Requires a separate implementation or matched gameplay captures.
-123	external	0	0	Trim Sheets	Requires a separate implementation or matched gameplay captures.
-124	room	1	70	Tileable Textures	Look at the surface of the central sphere.
-125	room	1	70	Texture Bombing / Anti-Tiling	Look at the tile boundaries and coverage on the sloping slab.
-126	room	1	70	Stochastic Texturing	Look at the tile boundaries and coverage on the sloping slab.
-127	room	1	70	Decals	Look for the red mark on the curved display.
-128	room	1	70	Deferred Decals	Look for the red mark on the curved display.
-129	room	1	70	Mesh Decals	Look for the red mark on the curved display.
-130	room	1	70	Wear & Tear / Edge Wear	Look at the tile boundaries and coverage on the sloping slab.
-131	room	1	70	Weathering	Look at the tile boundaries and coverage on the sloping slab.
-132	room	1	70	Grime / Dirt Masks	Look at the tile boundaries and coverage on the sloping slab.
-133	external	0	0	Curvature Maps	Requires a separate implementation or matched gameplay captures.
-134	room	1	70	Wetness / Rain Puddles	Look at the tile boundaries and coverage on the sloping slab.
-135	room	1	70	Snow Accumulation	Look at the tile boundaries and coverage on the sloping slab.
-136	room	1	70	Moss / Age Layers	Look at the tile boundaries and coverage on the sloping slab.
-137	room	1	70	Procedural Materials	Look at the tile boundaries and coverage on the sloping slab.
-138	harbor	28	0	Level of Detail (LOD)	Simplify the firs and compare visible primitive counts.
-139	swarm	27	0	HLOD (Hierarchical LOD)	Watch the live counter while the same turret fires. Counts describe this scene, not a measured speedup.
-140	external	0	0	Virtual Geometry (Nanite-style)	Requires a separate implementation or matched gameplay captures.
-141	external	0	0	Meshlets / Cluster Culling	Requires a separate implementation or matched gameplay captures.
-142	external	0	0	GPU-Driven Rendering	Requires a separate implementation or matched gameplay captures.
-143	external	0	0	Indirect Draw	Requires a separate implementation or matched gameplay captures.
-144	harbor	1	70	Instancing	Compare identical grass blades submitted separately or in a MultiMesh. Counts come from the viewport.
-145	external	0	0	Hierarchical Instanced Meshes	Requires a separate implementation or matched gameplay captures.
-146	external	0	0	Impostors	Requires a separate implementation or matched gameplay captures.
-147	external	0	0	Octahedral Impostors	Requires a separate implementation or matched gameplay captures.
-148	harbor	26	0	Billboards	The flat banner turns toward the moving camera.
-149	room	1	70	Mesh Simplification	Compare the sphere with 64 radial segments and with eight.
-150	external	0	0	Bevel / Chamfer Edges	Requires a separate implementation or matched gameplay captures.
-151	external	0	0	Weighted Normals	Requires a separate implementation or matched gameplay captures.
-152	external	0	0	Smoothing Groups	Requires a separate implementation or matched gameplay captures.
-153	harbor	1	70	Silhouette Detail	Check the tower, pier and courier as you look toward the shore.
-154	garden	1	70	Kitbashing	Look at how house parts or entire buildings repeat along the path.
-155	garden	1	70	Modular Assets	Look at how house parts or entire buildings repeat along the path.
-156	swarm	27	0	Frustum Culling	Watch the live counter while the same turret fires. Counts describe this scene, not a measured speedup.
-157	external	0	0	Occlusion Culling	Requires a separate implementation or matched gameplay captures.
-158	external	0	0	Hi-Z Occlusion	Requires a separate implementation or matched gameplay captures.
-159	swarm	27	0	Distance Culling	Watch the live counter while the same turret fires. Counts describe this scene, not a measured speedup.
-160	external	0	0	Streaming	Requires a separate implementation or matched gameplay captures.
-161	external	0	0	Virtual Texturing	Requires a separate implementation or matched gameplay captures.
-162	external	0	0	Runtime Virtual Texturing	Requires a separate implementation or matched gameplay captures.
-163	harbor	1	70	Mipmapping	Look along the tiled road toward the distance.
-164	external	0	0	Texture Streaming	Requires a separate implementation or matched gameplay captures.
-165	harbor	1	70	Physical Sky Atmosphere	Compare the sky over the lighthouse and the horizon.
-166	harbor	1	70	Rayleigh Scattering	Compare the sky over the lighthouse and the horizon.
-167	harbor	1	70	Mie Scattering	Compare the sky over the lighthouse and the horizon.
-168	harbor	1	70	Aerial Perspective	Inspect the far shore and low ground in the fog.
-169	harbor	1	70	Height Fog	Inspect the far shore and low ground in the fog.
-170	harbor	1	70	Exponential Height Fog	Inspect the far shore and low ground in the fog.
-171	room	1	70	Volumetric Fog	The spotlight illuminates the workshop air through Godot volumetric fog.
-172	room	1	70	Froxel Fog	The spotlight illuminates the workshop air through Godot volumetric fog.
-173	room	1	70	God Rays / Light Shafts	The spotlight illuminates the workshop air through Godot volumetric fog.
-174	harbor	1	70	Crepuscular Rays	Check the tower, pier and courier as you look toward the shore.
-175	external	0	0	Volumetric Clouds	Requires a separate implementation or matched gameplay captures.
-176	harbor	31	0	Cloud Shadow Projection	Moving cloud geometry casts real shadows across the pier.
-177	harbor	1	70	Sky Dome	Compare the sky over the lighthouse and the horizon.
-178	harbor	1	70	Star Field / Night Sky	Compare the sky and pier at night.
-179	harbor	1	70	Moonlight	Compare the sky and pier at night.
-180	harbor	30	0	Weather System	Watch the rain cross the harbor.
-181	harbor	30	0	Rain / Snow Particles	Watch the rain cross the harbor.
-182	harbor	30	0	Wind System	Watch the blade tips as the courier runs through grass.
-183	room	1	70	Dust / Haze	The spotlight illuminates the workshop air through Godot volumetric fog.
-184	harbor	28	0	Heat Shimmer	Watch the screen effect during the replay.
-185	external	0	0	FFT Ocean	Requires a separate implementation or matched gameplay captures.
-186	harbor	30	0	Gerstner Waves	Watch the water around the buoy and rocks. The caustic pattern and current are procedural.
-187	harbor	30	0	Water Caustics	Watch the water around the buoy and rocks. The caustic pattern and current are procedural.
-188	harbor	1	70	Underwater Fog	The camera is beneath the water surface.
-189	harbor	30	0	Refraction	Watch the water around the buoy and rocks. The caustic pattern and current are procedural.
-190	harbor	30	0	Foam	Watch the water around the buoy and rocks. The caustic pattern and current are procedural.
-191	harbor	30	0	Shoreline Waves	Watch the water around the buoy and rocks. The caustic pattern and current are procedural.
-192	harbor	30	0	Flow Maps	Watch the water around the buoy and rocks. The caustic pattern and current are procedural.
-193	harbor	1	70	Depth-Based Water Color	The water shader reconstructs depth to the rocks below.
-194	harbor	25	0	Water Reflections	Compare Godot screen-space reflections on the water.
-195	room	1	70	Wet Surfaces	Look at the tile boundaries and coverage on the sloping slab.
-196	harbor	30	0	Ripples	Watch the water around the buoy and rocks. The caustic pattern and current are procedural.
-197	harbor	30	0	Foliage Wind Animation	Watch the blade tips as the courier runs through grass.
-198	harbor	30	0	Vertex Wind	Watch the blade tips as the courier runs through grass.
-199	external	0	0	Pivot Painter	Requires a separate implementation or matched gameplay captures.
-200	harbor	1	70	Grass Instancing	Compare identical grass blades submitted separately or in a MultiMesh. Counts come from the viewport.
-201	harbor	30	0	Grass Interaction	Watch the blade tips as the courier runs through grass.
-202	external	0	0	Tree Impostors	Requires a separate implementation or matched gameplay captures.
-203	harbor	1	70	Foliage Translucency	Look through the grass toward the sun.
-204	harbor	1	70	Leaf Backlighting	Look through the grass toward the sun.
-205	room	1	70	Alpha-to-Coverage	Compare cutout edges under 4× MSAA.
-206	external	0	0	Dithered LOD Transition	Requires a separate implementation or matched gameplay captures.
-207	harbor	1	70	Procedural Scattering	Compare the distribution of plants or stones beside the path.
-208	harbor	1	70	Biome Rules	Compare the distribution of plants or stones beside the path.
-209	harbor	1	70	Ground Cover	Compare the distribution of plants or stones beside the path.
-210	harbor	1	70	Rocks & Debris Scattering	Compare the distribution of plants or stones beside the path.
-211	room	1	70	Terrain Blending	Look at the tile boundaries and coverage on the sloping slab.
-212	room	1	70	Landscape Layers	Look at the tile boundaries and coverage on the sloping slab.
-213	harbor	28	0	TAA (Temporal Anti-Aliasing)	Compare Godot temporal AA during the camera pan.
-214	harbor	28	0	TSR (Temporal Super Resolution)	Godot FSR 2 demonstrates temporal upscaling from 48% resolution.
-215	external	0	0	DLSS	Use a compatible device and native implementation. Capture a measurable difference.
-216	harbor	28	0	FSR	Godot FSR 1 reconstructs the moving view from 48% resolution.
-217	external	0	0	XeSS	Use a compatible device and native implementation. Capture a measurable difference.
-218	harbor	1	70	MSAA	Inspect the thin railings and far window edges.
-219	harbor	1	70	FXAA	Inspect the thin railings and far window edges.
-220	harbor	1	70	SMAA	Inspect the thin railings and far window edges.
-221	harbor	28	0	Temporal Reprojection	Compare Godot temporal AA during the camera pan.
-222	harbor	24	0	Jitter	The camera alternates between two subpixel sample positions.
-223	room	24	0	Motion Vectors	The right view shows Godot’s motion vectors.
-224	harbor	30	0	Dynamic Resolution	A scripted load window lowers render scale, then restores it. This isolates the resolution change.
-225	external	0	0	Frame Generation	Use a compatible device and native implementation. Capture a measurable difference.
-226	external	0	0	Frame Budget	Record the in-game profiler or debug view with the feature off and on.
-227	external	0	0	GPU Profiling	Record the in-game profiler or debug view with the feature off and on.
-228	harbor	1	70	Draw Call Batching	Compare identical grass blades submitted separately or in a MultiMesh. Counts come from the viewport.
-229	external	0	0	Async Compute	Record the in-game profiler or debug view with the feature off and on.
-230	external	0	0	Shader Caching	Record the in-game profiler or debug view with the feature off and on.
-231	external	0	0	PSO Precaching	Record the in-game profiler or debug view with the feature off and on.
-232	external	0	0	Variable Rate Shading	Requires a separate implementation or matched gameplay captures.
-233	external	0	0	Overdraw Reduction	Record the in-game profiler or debug view with the feature off and on.
-234	external	0	0	Memory Streaming	Record the in-game profiler or debug view with the feature off and on.
-235	external	0	0	Bindless Rendering	Record the in-game profiler or debug view with the feature off and on.
-236	external	0	0	Render Graph	Record the in-game profiler or debug view with the feature off and on.
-237	external	0	0	Rasterization	Requires a separate implementation or matched gameplay captures.
-238	external	0	0	Mesh, vertices and indices	Requires a separate implementation or matched gameplay captures.
-239	room	26	0	Vertex shader	The vertex shader waves the surface of the slab.
-240	room	1	70	Fragment shader / pixel shader	The fragment shader colors the tiles from procedural noise.
-241	external	0	0	Compute shader	Requires a separate implementation or matched gameplay captures.
-242	harbor	1	70	Perspective projection and field of view (FOV)	Compare the apparent size and angle of the pier and tower.
-243	room	1	70	Depth buffer / Z-buffer	Inspect the visibility of the ball behind the plank or through the cutouts.
-244	external	0	0	Reversed Z	Requires a separate implementation or matched gameplay captures.
-245	external	0	0	Stencil buffer	Requires a separate implementation or matched gameplay captures.
-246	room	1	70	Back-face culling	Inspect the visibility of the ball behind the plank or through the cutouts.
-247	external	0	0	Depth prepass / Z-prepass	Requires a separate implementation or matched gameplay captures.
-248	external	0	0	Early Z	Requires a separate implementation or matched gameplay captures.
-249	external	0	0	Render to texture / framebuffer object (FBO)	Requires a separate implementation or matched gameplay captures.
-250	external	0	0	Forward rendering	Requires a separate implementation or matched gameplay captures.
-251	external	0	0	Deferred shading and G-buffer	Requires a separate implementation or matched gameplay captures.
-252	room	1	70	Forward+	The right side shows the engine’s clustered light debug view.
-253	external	0	0	Visibility buffer	Requires a separate implementation or matched gameplay captures.
-254	room	1	70	UV mapping	Look at the surface of the central sphere.
-255	room	1	70	Texel density	Look at the surface of the central sphere.
-256	pixels	1	70	Nearest-neighbor filtering	Look at the courier, tiles and interface.
-257	pixels	1	70	Bilinear filtering	Look at the courier, tiles and interface.
-258	harbor	1	70	Trilinear filtering	Look along the tiled road toward the distance.
-259	harbor	1	70	Anisotropic filtering (AF)	Look along the tiled road toward the distance.
-260	harbor	1	70	Mipmap bias	Look along the tiled road toward the distance.
-261	external	0	0	Texture arrays	Requires a separate implementation or matched gameplay captures.
-262	external	0	0	Channel packing	Requires a separate implementation or matched gameplay captures.
-263	external	0	0	Texture compression (BCn, ASTC, ETC2)	Requires a separate implementation or matched gameplay captures.
-264	room	1	70	Alpha testing / cutout	Look at the surface of the central sphere.
-265	room	1	70	Alpha blending	Look at the surface of the central sphere.
-266	external	0	0	Premultiplied alpha	Requires a separate implementation or matched gameplay captures.
-267	external	0	0	Weighted blended order-independent transparency (OIT)	Requires a separate implementation or matched gameplay captures.
-268	external	0	0	Depth peeling	Requires a separate implementation or matched gameplay captures.
-269	external	0	0	Dithering for color banding	Requires a separate implementation or matched gameplay captures.
-270	room	1	70	Direct lighting	Switch the shadow-casting point light on.
-271	room	1	70	Diffuse reflection	Compare unlit albedo with the shaded sphere under the workshop lights.
-272	room	1	70	Lambert shading	Compare unlit albedo with the shaded sphere under the workshop lights.
-273	trace	1	70	Blinn–Phong shading	Inspect the spheres and floor. The analytic shader uses one indirect bounce for path sampling.
-274	room	1	70	Inverse-square falloff	Compare shallow point-light falloff with inverse-square attenuation.
-275	external	0	0	Linear lighting and sRGB	Requires a separate implementation or matched gameplay captures.
-276	trace	1	70	Signed distance field (SDF)	A sphere-tracing loop steps through a signed distance field to reveal a rounded block.
-277	trace	1	70	Sphere tracing / distance-field ray marching	A sphere-tracing loop steps through a signed distance field to reveal a rounded block.
-278	external	0	0	Light propagation volumes (LPV)	Requires a separate implementation or matched gameplay captures.
-279	room	1	70	Signed distance field GI (SDFGI)	Watch the white sphere beside the red wall as Godot SDFGI adds reflected light.
-280	external	0	0	Shadow map caching	Record the in-game profiler or debug view with the feature off and on.
-281	external	0	0	Variance shadow maps	Requires a separate implementation or matched gameplay captures.
-282	room	24	0	Blob shadows	A dark flattened mesh tracks the courier’s feet.
-283	room	1	70	Light linking / lighting channels	The key light excludes the courier’s render layer on the right.
-284	external	0	0	Screen-space directional occlusion (SSDO)	Requires a separate implementation or matched gameplay captures.
-285	harbor	1	70	Supersampling (SSAA)	Inspect the thin railings and far window edges.
-286	harbor	28	0	Spatial upscaling	Godot FSR 1 reconstructs the moving view from 48% resolution.
-287	harbor	28	0	Temporal upscaling	Godot FSR 2 demonstrates temporal upscaling from 48% resolution.
-288	external	0	0	Checkerboard rendering	Requires a separate implementation or matched gameplay captures.
-289	external	0	0	NVIDIA Image Scaling (NIS)	Use a compatible device and native implementation. Capture a measurable difference.
-290	external	0	0	MetalFX upscaling	Use a compatible device and native implementation. Capture a measurable difference.
-291	external	0	0	DLAA (Deep Learning Anti-Aliasing)	Use a compatible device and native implementation. Capture a measurable difference.
-292	external	0	0	Ray Reconstruction (DLSS RR)	Use a compatible device and native implementation. Capture a measurable difference.
-293	external	0	0	Multi Frame Generation (MFG)	Use a compatible device and native implementation. Capture a measurable difference.
-294	external	0	0	Disocclusion detection	Requires a separate implementation or matched gameplay captures.
-295	external	0	0	History rejection and clamping	Requires a separate implementation or matched gameplay captures.
-296	external	0	0	Reactive masks	Requires a separate implementation or matched gameplay captures.
-297	external	0	0	Contrast Adaptive Sharpening (CAS)	Requires a separate implementation or matched gameplay captures.
-298	external	0	0	HDR display output (HDR10, scRGB)	Use a compatible device and native implementation. Capture a measurable difference.
-299	external	0	0	Foveated rendering	Requires a separate implementation or matched gameplay captures.
-300	external	0	0	Stereo rendering and multiview	Requires a separate implementation or matched gameplay captures.
-301	pixels	1	70	Sprites	Look at the courier, tiles and interface.
-302	pixels	1	70	Tilemaps	Look at the courier, tiles and interface.
-303	pixels	1	70	Autotiling / terrain sets	Look at the courier, tiles and interface.
-304	pixels	28	0	Parallax scrolling	Follow the tiny boots and distant mountain edges during the run.
-305	pixels	28	0	Integer scaling and pixel snapping	Follow the tiny boots and distant mountain edges during the run.
-306	external	0	0	2D normal mapping	Requires a separate implementation or matched gameplay captures.
-307	external	0	0	2D shadow casting	Requires a separate implementation or matched gameplay captures.
-308	pixels	1	70	Palette swapping	Look at the courier, tiles and interface.
-309	room	1	70	Outline shaders / inverted hull	An expanded, inward-facing shell outlines the courier.
-310	harbor	1	70	Edge detection / Sobel filter	Compare the post-processing pass on the same harbor frame.
-311	external	0	0	Signed distance field text (SDF / MSDF)	Requires a separate implementation or matched gameplay captures.
-312	pixels	1	70	Nine-slice scaling	Look at the courier, tiles and interface.
-313	run	25	0	Sprite trails / afterimages	Watch what lingers behind the courier.
-314	run	25	0	Ribbon and trail renderers	Watch what lingers behind the courier.
-315	external	0	0	Frame pacing	Record the in-game profiler or debug view with the feature off and on.
-316	external	0	0	Frame-time graph and 99th percentile	Record the in-game profiler or debug view with the feature off and on.
-317	external	0	0	Frame rate cap / FPS limiter	Record the in-game profiler or debug view with the feature off and on.
-318	external	0	0	Vertical synchronization (VSync)	Use a compatible device and native implementation. Capture a measurable difference.
-319	external	0	0	Variable refresh rate (VRR, FreeSync, G-SYNC)	Use a compatible device and native implementation. Capture a measurable difference.
-320	external	0	0	Double and triple buffering	Record the in-game profiler or debug view with the feature off and on.
-321	run	25	0	Input latency / input-to-photon latency	The same stick changes direction with a twelve-tick input queue or immediate response.
-322	external	0	0	Low-latency scheduling (Reflex, Anti-Lag 2, XeLL)	Use a compatible device and native implementation. Capture a measurable difference.
-323	external	0	0	CPU profiling	Record the in-game profiler or debug view with the feature off and on.
-324	external	0	0	Frame debugger (RenderDoc)	Record the in-game profiler or debug view with the feature off and on.
-325	harbor	1	70	Resolution scaling	Inspect the railing and distant trees. The HUD stays at full resolution.
-326	harbor	1	70	Graphics quality presets and scalability	Inspect the railing and distant trees. The HUD stays at full resolution.
-327	external	0	0	Asynchronous loading	Record the in-game profiler or debug view with the feature off and on.
-328	external	0	0	Prefetching	Record the in-game profiler or debug view with the feature off and on.
-329	external	0	0	DirectStorage and GPU decompression	Use a compatible device and native implementation. Capture a measurable difference.
-330	external	0	0	Asset cooking	Record the in-game profiler or debug view with the feature off and on.
-331	external	0	0	glTF / GLB	Record the in-game profiler or debug view with the feature off and on.
-332	external	0	0	KTX2 and Basis Universal	Record the in-game profiler or debug view with the feature off and on.
-333	external	0	0	Mesh compression and quantization	Record the in-game profiler or debug view with the feature off and on.
-334	external	0	0	Vertex cache optimization	Record the in-game profiler or debug view with the feature off and on.
-335	swarm	27	0	Object pooling	Watch the live counter while the same turret fires. Counts describe this scene, not a measured speedup.
-336	external	0	0	Job system / task graph	Record the in-game profiler or debug view with the feature off and on.
-337	external	0	0	Data-oriented design	Record the in-game profiler or debug view with the feature off and on.
-338	external	0	0	Entity component system (ECS)	Record the in-game profiler or debug view with the feature off and on.
-339	swarm	27	0	Spatial partitioning (grid, quadtree, octree)	Watch the live counter while the same turret fires. Counts describe this scene, not a measured speedup.
-340	external	0	0	Floating origin / origin rebasing	Record the in-game profiler or debug view with the feature off and on.
-341	external	0	0	Portal and room culling	Record the in-game profiler or debug view with the feature off and on.
-342	swarm	27	0	Simulation LOD / update throttling	Watch the live counter while the same turret fires. Counts describe this scene, not a measured speedup.
-343	run	25	0	Fixed timestep	Watch the bouncing ball between simulation steps.
-344	run	25	0	Physics interpolation	Watch the bouncing ball between simulation steps.
-345	run	22	0	Substepping	A fast ball crosses a thin barrier between two discrete positions.
-346	run	32	0	Collider / collision proxy	Watch the ball after release.
-347	swarm	27	0	Broad phase and narrow phase	Watch the live counter while the same turret fires. Counts describe this scene, not a measured speedup.
-348	run	22	0	Continuous collision detection (CCD)	A fast ball crosses a thin barrier between two discrete positions.
-349	swarm	28	0	Raycast	A forward ray finds the closest enemy hull in the firing lane.
-350	run	22	0	Shape cast / sweep	A fast ball crosses a thin barrier between two discrete positions.
-351	run	25	0	Triggers / sensors	Watch the red gate and remaining health.
-352	run	25	0	Collision layers and masks	Watch the red gate and remaining health.
-353	run	25	0	Kinematic character controller	The motion controller handles the platform, gravity and jump input.
-354	run	32	0	Friction and restitution	Watch the ball after release.
-355	run	32	0	Joints and constraints	Watch the ball after release.
-356	external	0	0	Sleeping bodies	Record the in-game profiler or debug view with the feature off and on.
-357	external	0	0	Camera collision / spring arm	Requires a separate implementation or matched gameplay captures.
-358	run	30	0	Acceleration and braking curves	Watch the courier brake and reverse.
-359	rig	27	0	Keyframe animation	Watch the two-bone arm reach toward the moving ring.
-360	external	0	0	Motion capture (mocap)	Requires a separate implementation or matched gameplay captures.
-361	external	0	0	Skinning and bone weights	Requires a separate implementation or matched gameplay captures.
-362	external	0	0	GPU skinning	Requires a separate implementation or matched gameplay captures.
-363	external	0	0	Vertex animation textures (VAT)	Requires a separate implementation or matched gameplay captures.
-364	external	0	0	Animation events / notifies	Requires a separate implementation or matched gameplay captures.
-365	swarm	27	0	Animation budget allocator	Watch the live counter while the same turret fires. Counts describe this scene, not a measured speedup.
-366	external	0	0	Inertialization	Requires a separate implementation or matched gameplay captures.
-367	harbor	30	0	Buoyancy	A damped buoy follows the wave height instead of sinking.
-368	external	0	0	Shallow-water simulation	Requires a separate implementation or matched gameplay captures.
-369	run	25	0	Particle collision	Watch the crate fragments after contact.
-370	external	0	0	Navigation mesh (navmesh)	Requires a separate implementation or matched gameplay captures.
-371	maze	34	0	A* pathfinding	Compare the route to the gold ring through the same level.
-372	maze	34	0	Dijkstra’s algorithm	Compare the route to the gold ring through the same level.
-373	maze	34	0	Flow fields	Watch the blue guards steer toward the ring.
-374	maze	34	0	Local avoidance / RVO	Watch the blue guards steer toward the ring.
-375	maze	34	0	Steering and flocking	Watch the blue guards steer toward the ring.
-376	maze	34	0	Off-mesh links	Compare the route to the gold ring through the same level.
-377	external	0	0	Behavior trees	Requires a separate implementation or matched gameplay captures.
-378	maze	34	0	Blackboard	Watch what the guards can see, remember and share.
-379	external	0	0	Utility AI	Requires a separate implementation or matched gameplay captures.
-380	external	0	0	Goal-oriented action planning (GOAP)	Requires a separate implementation or matched gameplay captures.
-381	maze	34	0	AI perception and memory	Watch what the guards can see, remember and share.
-382	external	0	0	Environment query system (EQS)	Requires a separate implementation or matched gameplay captures.
-383	external	0	0	AI director	Requires a separate implementation or matched gameplay captures.
-384	garden	1	70	Seeded generation	Both rows use the same random seed on the right. Compare the order of the props.
-385	harbor	1	70	Perlin and simplex noise	Look at the height of the terrain tiles along the shore.
-386	harbor	1	70	Fractal Brownian motion (fBm)	Look at the height of the terrain tiles along the shore.
-387	harbor	1	70	Voronoi / cellular noise	Look at the height of the terrain tiles along the shore.
-388	harbor	1	70	Poisson disk sampling	Compare the distribution of plants or stones beside the path.
-389	external	0	0	Wave Function Collapse (WFC)	Requires a separate implementation or matched gameplay captures.
-390	external	0	0	Hydraulic erosion	Requires a separate implementation or matched gameplay captures.
-391	harbor	1	70	Heightfield terrain	Look at the height of the terrain tiles along the shore.
-392	external	0	0	Marching cubes	Requires a separate implementation or matched gameplay captures.
-393	external	0	0	Greedy voxel meshing	Requires a separate implementation or matched gameplay captures.
-394	external	0	0	3D Gaussian splatting	Requires a separate implementation or matched gameplay captures.
-395	external	0	0	Geometry clipmaps	Requires a separate implementation or matched gameplay captures.
-396	pixels	26	0	Input mapping and rebinding	Watch the controls, cues or targeting during the run.
-397	run	25	0	Stick dead zones	Replay the same stick deflection with a different response.
-398	run	25	0	Sensitivity and response curves	Replay the same stick deflection with a different response.
-399	external	0	0	Gyro aiming	Use a compatible device and native implementation. Capture a measurable difference.
-400	pixels	26	0	Aim slowdown and magnetism	Watch the controls, cues or targeting during the run.
-401	pixels	26	0	Hold / toggle options	Watch the controls, cues or targeting during the run.
-402	pixels	26	0	Context-sensitive prompts	Watch the controls, cues or targeting during the run.
-403	pixels	26	0	Input glyph switching	Watch the controls, cues or targeting during the run.
-404	pixels	1	70	UI scaling and text reflow	Look at the courier, tiles and interface.
-405	pixels	1	70	Color-independent cues	Look at the courier, tiles and interface.
-406	pixels	26	0	Subtitles and closed captions	Watch the controls, cues or targeting during the run.
-407	pixels	1	70	Visual sound indicators	Look at the courier, tiles and interface.
-408	run	25	0	Reduced motion and flash controls	Compare flash and camera movement during the hit.
-409	external	0	0	Menu narration / text-to-speech	Requires sound or sensory evidence. A silent GIF alone cannot demonstrate this.
-410	run	23	0	Assist mode	The jump button is pressed four ticks after walking off the edge. The right view grants seven ticks of grace.
-411	run	25	0	Checkpointing and autosave	Compare the fall with a respawn at the last checkpoint.
-412	sound	36	0	Distance attenuation	Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
-413	sound	36	0	Directional sound cones	Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
-414	sound	36	0	Low-pass filtering	Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
-415	sound	36	0	Audio buses / submixes	Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
-416	sound	36	0	Dynamic range compression / night mode	Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
-417	sound	36	0	Limiter	Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
-418	sound	36	0	Sound variations / round robin	Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
-419	sound	36	0	Voice limiting and prioritization	Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
-420	external	0	0	Voice virtualization	Requires sound or sensory evidence. A silent GIF alone cannot demonstrate this.
-421	external	0	0	Audio streaming	Requires sound or sensory evidence. A silent GIF alone cannot demonstrate this.
-422	external	0	0	Audio event middleware (FMOD Studio, Wwise)	Requires sound or sensory evidence. A silent GIF alone cannot demonstrate this.
-423	external	0	0	Audio buffer size	Requires sound or sensory evidence. A silent GIF alone cannot demonstrate this.
-424	maze	34	0	Server authority	Local simulation. Gold shows the client. Blue tracks the latest delivered server position one lane over.
-425	maze	34	0	Tick rate	Local simulation. Gold shows the client. Blue tracks the latest delivered server position one lane over.
-426	maze	34	0	State replication	Local simulation. Gold shows the client. Blue tracks the latest delivered server position one lane over.
-427	maze	34	0	Client-side prediction	Local simulation. Gold shows the client. Blue tracks the latest delivered server position one lane over.
-428	maze	34	0	Server reconciliation	Local simulation. Gold shows the client. Blue tracks the latest delivered server position one lane over.
-429	maze	34	0	Snapshot interpolation	Local simulation. Gold shows the client. Blue tracks the latest delivered server position one lane over.
-430	maze	34	0	Extrapolation	Local simulation. Gold shows the client. Blue tracks the latest delivered server position one lane over.
-431	maze	25	0	Lag compensation / server rewind	A local server checks the courier’s position on arrival or rewinds to the tick when the shot was fired.
-432	maze	31	0	Rollback netcode (GGPO)	Local rollback example. Late directional inputs correct the stored state, then recent ticks are simulated again.
-433	maze	31	0	Deterministic lockstep	Two local peers advance independently or wait for the same input tick.
-434	maze	27	0	Delta compression	Compare bytes written for eight 32-bit values with sending only changed fields and their indices.
-435	swarm	27	0	Interest management	Watch the live counter while the same turret fires. Counts describe this scene, not a measured speedup.
-436	external	0	0	Matchmaking	Requires a separate implementation or matched gameplay captures.
-437	trace	1	70	HDR Rendering	Compare clipping radiance before tone mapping with retaining highlights.
-438	room	1	70	Tone Mapping	Compare linear output with the selected tone curve under bright light.
-439	room	1	70	ACES	Compare linear output with the selected tone curve under bright light.
-440	room	1	70	Filmic Tone Curve	Compare linear output with the selected tone curve under bright light.
-441	room	1	70	AgX	Compare linear output with the selected tone curve under bright light.
-442	harbor	1	70	Color Grading	Compare the post-processing pass on the same harbor frame.
-443	room	1	70	LUTs	A one-dimensional lookup table remaps the colors.
-444	room	34	0	Auto-Exposure / Eye Adaptation	A lamp brightens suddenly. Watch how the exposure settles.
-445	room	1	70	EV100 Exposure	Change exposure by 1.5 stops.
-446	external	0	0	Local Exposure	Requires a separate implementation or matched gameplay captures.
-447	room	1	70	Bloom	Bright windows and bulbs spread a halo into the darker room.
-448	harbor	28	0	Lens Flare	Watch the screen effect during the replay.
-449	harbor	28	0	Anamorphic Flare	Watch the screen effect during the replay.
-450	room	1	70	Depth of Field (DoF)	Compare the focus on the lamp and windows behind the stand.
-451	room	1	70	Bokeh	Compare the focus on the lamp and windows behind the stand.
-452	harbor	28	0	Motion Blur	Watch the screen effect during the replay.
-453	external	0	0	Per-Object Motion Blur	Requires a separate implementation or matched gameplay captures.
-454	harbor	1	70	Chromatic Aberration	Compare the post-processing pass on the same harbor frame.
-455	harbor	1	70	Vignette	Compare the post-processing pass on the same harbor frame.
-456	harbor	28	0	Film Grain	Watch the screen effect during the replay.
-457	harbor	1	70	Lens Distortion	Compare the post-processing pass on the same harbor frame.
-458	harbor	1	70	Sharpening	Compare the post-processing pass on the same harbor frame.
-459	room	1	70	Physical Camera (Aperture, Shutter, ISO)	Compare the focus on the lamp and windows behind the stand.
-460	harbor	1	70	Cine Camera	Check the tower, pier and courier as you look toward the shore.
-461	harbor	1	70	Focal Length / Sensor Size	Compare the apparent size and angle of the pier and tower.
-462	run	25	0	Camera Shake	Follow the courier and camera at the moment of impact.
-463	harbor	1	70	White Balance	Compare the post-processing pass on the same harbor frame.
-464	harbor	1	70	Forced Perspective	Check the tower, pier and courier as you look toward the shore.
-465	harbor	1	70	Isometric Perspective	Compare the apparent size and angle of the pier and tower.
-466	harbor	1	70	Orthographic Projection	Compare the apparent size and angle of the pier and tower.
-467	room	33	0	Rack Focus / Focus Pull	Focus moves from the stand to the rear wall.
-468	external	0	0	Stylized PBR (Painterly Realism)	Requires a separate implementation or matched gameplay captures.
-469	room	1	70	Cel Shading / Toon Shading	Switch the sphere to Godot’s toon diffuse and specular response.
-470	run	26	0	Stepped Animation (On 2s & Halftone)	The pose updates at 12 Hz while movement continues.
-471	run	25	0	Anime Sakuga & Impact Frames	Watch for the brief flash or particles as the crate breaks.
-472	room	1	70	Low-Poly / Retro PS1 Aesthetic	Compare the sphere with 64 radial segments and with eight.
-473	external	0	0	Pixel Art & HD-2D	Requires a separate implementation or matched gameplay captures.
-474	garden	1	70	Voxel Art	Compare a smooth tower with one built from a cubic grid.
-475	harbor	1	70	Comic Ink & Crosshatching	Compare the post-processing pass on the same harbor frame.
-476	external	0	0	Photogrammetry Realism	Requires a separate implementation or matched gameplay captures.
-477	rig	27	0	Skeletal Animation	Watch the two-bone arm reach toward the moving ring.
-478	rig	27	0	Control Rig	Watch the two-bone arm reach toward the moving ring.
-479	rig	27	0	IK (Inverse Kinematics)	Watch the two-bone arm reach toward the moving ring.
-480	external	0	0	Full-Body IK	Requires a separate implementation or matched gameplay captures.
-481	rig	1	70	Foot IK / Foot Placement	The rear leg extends to the lower surface.
-482	external	0	0	Motion Matching	Requires a separate implementation or matched gameplay captures.
-483	run	25	0	Animation Blending	Watch the limbs and scarf during the run and jump.
-484	external	0	0	Blend Spaces	Requires a separate implementation or matched gameplay captures.
-485	external	0	0	State Machines	Requires a separate implementation or matched gameplay captures.
-486	external	0	0	Root Motion	Requires a separate implementation or matched gameplay captures.
-487	external	0	0	Motion Warping	Requires a separate implementation or matched gameplay captures.
-488	run	25	0	Procedural Animation	Watch the limbs and scarf during the run and jump.
-489	run	25	0	Additive Animation	Watch the limbs and scarf during the run and jump.
-490	external	0	0	Ragdoll	Requires a separate implementation or matched gameplay captures.
-491	external	0	0	Physical Animation	Requires a separate implementation or matched gameplay captures.
-492	rig	28	0	Cloth Simulation	The scarf or hair uses constrained chains of moving points.
-493	rig	28	0	Hair / Groom	The scarf or hair uses constrained chains of moving points.
-494	rig	28	0	Strand Hair	The scarf or hair uses constrained chains of moving points.
-495	rig	26	0	Facial Animation	Watch the eyes under the brim as the courier turns.
-496	external	0	0	Blend Shapes / Morph Targets	Requires a separate implementation or matched gameplay captures.
-497	rig	26	0	Eye Shading	Watch the eyes under the brim as the courier turns.
-498	external	0	0	Skin Shading	Requires a separate implementation or matched gameplay captures.
-499	run	25	0	Secondary Motion	Watch the limbs and scarf during the run and jump.
-500	external	0	0	Retargeting	Requires a separate implementation or matched gameplay captures.
-501	run	25	0	Particle Systems	Watch the crate fragments after contact.
-502	run	25	0	GPU Particles	Watch for the brief flash or particles as the crate breaks.
-503	external	0	0	Niagara-style VFX	Requires a separate implementation or matched gameplay captures.
-504	external	0	0	Flipbook Textures	Requires a separate implementation or matched gameplay captures.
-505	external	0	0	Soft Particles	Requires a separate implementation or matched gameplay captures.
-506	external	0	0	Fluid Simulation	Requires a separate implementation or matched gameplay captures.
-507	external	0	0	Smoke / Fire Simulation	Requires a separate implementation or matched gameplay captures.
-508	run	25	0	Destruction	Watch the crate fragments after contact.
-509	external	0	0	Fracture	Requires a separate implementation or matched gameplay captures.
-510	run	32	0	Rigid Body Physics	Watch the ball after release.
-511	external	0	0	Vehicle Physics	Requires a separate implementation or matched gameplay captures.
-512	external	0	0	Soft Body	Requires a separate implementation or matched gameplay captures.
-513	run	25	0	Debris	Watch the crate fragments after contact.
-514	run	25	0	Impact Effects	Watch the crate fragments after contact.
-515	harbor	28	0	Screen-Space Effects	Watch the screen effect during the replay.
-516	run	25	0	Hit Stop	Follow the courier and camera at the moment of impact.
-517	run	25	0	Screen Shake	Follow the courier and camera at the moment of impact.
-518	run	29	0	Camera Lag / Smoothing	Watch the camera when the courier reverses direction.
-519	run	29	0	Camera Look-Ahead	Watch the camera when the courier reverses direction.
-520	run	23	0	Coyote Time	The jump button is pressed four ticks after walking off the edge. The right view grants seven ticks of grace.
-521	run	23	0	Input Buffering	The button is pressed just before landing. The right view remembers it for nine ticks.
-522	run	25	0	Animation Canceling	Cancel the attack’s recovery with a movement input.
-523	run	25	0	Juice	Follow the courier and camera at the moment of impact.
-524	external	0	0	Haptics / Rumble	Requires sound or sensory evidence. A silent GIF alone cannot demonstrate this.
-525	run	25	0	Responsive Controls	The same stick changes direction with a twelve-tick input queue or immediate response.
-526	run	30	0	Easing Curves	Watch the courier brake and reverse.
-527	run	25	0	Squash & Stretch	Watch the coat just before takeoff and on landing.
-528	run	25	0	Anticipation	Watch the coat just before takeoff and on landing.
-529	run	25	0	Follow-Through	Watch the limbs and scarf during the run and jump.
-530	run	25	0	Diegetic UI (In-World HUD)	Watch the character, pickup or hazard for the in-world cue.
-531	run	25	0	Spatial UI / World-Space Markers	Watch the character, pickup or hazard for the in-world cue.
-532	run	25	0	Telegraphing & Anticipation Cues	Watch the character, pickup or hazard for the in-world cue.
-533	run	25	0	Hitboxes & Hurtboxes	Watch the character, pickup or hazard for the in-world cue.
-534	run	25	0	I-Frames (Invincibility Frames)	Watch the red gate and remaining health.
-535	run	25	0	Parry & Stagger Window	A button press inside the timing window deflects the impact.
-536	pixels	26	0	Camera Lock-On & Soft Targeting	Watch the controls, cues or targeting during the run.
-537	maze	1	70	Procedural Dungeon Generation	Compare the available routes around the walls.
-538	external	0	0	Emergent Gameplay / Systemic Physics	Requires a separate implementation or matched gameplay captures.
-539	external	0	0	Dynamic Difficulty Adjustment (DDA)	Requires a separate implementation or matched gameplay captures.
-540	external	0	0	Environmental Hazards & Interactive Props	Requires a separate implementation or matched gameplay captures.
-541	maze	34	0	Stealth Vision Cones & Light Gems	Watch what the guards can see, remember and share.
-542	external	0	0	Traversal & Parkour Flow	Requires a separate implementation or matched gameplay captures.
-543	harbor	30	0	Photo Mode & Free Cam	A camera orbit moves independently of the courier.
-544	external	0	0	World Partition / Streaming	Requires a separate implementation or matched gameplay captures.
-545	external	0	0	Open World Streaming	Requires a separate implementation or matched gameplay captures.
-546	maze	1	70	Procedural Content Generation (PCG)	Compare the available routes around the walls.
-547	garden	1	70	Data Layers	The tree layer switches on without changing the road.
-548	garden	1	70	Level Instances	Look at how house parts or entire buildings repeat along the path.
-549	harbor	1	70	Landscape Sculpting	Look at the height of the terrain tiles along the shore.
-550	garden	33	0	Spline Tools	Follow the courier along the route to the house.
-551	garden	33	0	Road Generation	Follow the courier along the route to the house.
-552	harbor	1	70	Set Dressing	Look at the pier’s layout and the objects that guide your eye.
-553	harbor	1	70	Environmental Storytelling	Check the tower, pier and courier as you look toward the shore.
-554	harbor	1	70	Composition	Look at the pier’s layout and the objects that guide your eye.
-555	harbor	1	70	Leading Lines	Look at the pier’s layout and the objects that guide your eye.
-556	harbor	1	70	Value Hierarchy	Check the tower, pier and courier as you look toward the shore.
-557	harbor	1	70	Color Scripting	Compare the post-processing pass on the same harbor frame.
-558	harbor	1	70	Silhouette Readability	Check the tower, pier and courier as you look toward the shore.
-559	harbor	1	70	Scale Reference	Look at the pier’s layout and the objects that guide your eye.
-560	harbor	1	70	Clutter / Props	Look at the pier’s layout and the objects that guide your eye.
-561	harbor	1	70	Sightlines & Framing Corridors	Check the tower, pier and courier as you look toward the shore.
-562	harbor	1	70	Landmarks & Wayfinding	Look at the pier’s layout and the objects that guide your eye.
-563	garden	33	0	Verticality & Multi-Level Design	Follow the courier along the route to the house.
-564	harbor	1	70	Grayboxing / Whiteboxing	Look at the pier’s layout and the objects that guide your eye.
-565	maze	1	70	Chokepoints & Flanking Routes	Compare the available routes around the walls.
-566	sound	36	0	Spatial Audio	Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
-567	external	0	0	HRTF	Requires sound or sensory evidence. A silent GIF alone cannot demonstrate this.
-568	sound	36	0	Occlusion / Obstruction	Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
-569	sound	36	0	Reverb Zones	Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
-570	external	0	0	Convolution Reverb	Requires sound or sensory evidence. A silent GIF alone cannot demonstrate this.
-571	external	0	0	Ambisonics	Requires sound or sensory evidence. A silent GIF alone cannot demonstrate this.
-572	sound	36	0	Procedural Audio	Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
-573	external	0	0	Adaptive Music	Requires sound or sensory evidence. A silent GIF alone cannot demonstrate this.
-574	sound	36	0	Dynamic Mixing	Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
-575	sound	36	0	Footstep Surface Detection	Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
-576	sound	36	0	Doppler Effect	Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
-577	sound	36	0	Ambient Soundscapes	Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
-578	sound	36	0	Foley Sound Effects	Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
-579	external	0	0	Diegetic vs Non-Diegetic Sound	Requires sound or sensory evidence. A silent GIF alone cannot demonstrate this.
-580	external	0	0	Sound Bridge (Audio Pre-Lap)	Requires sound or sensory evidence. A silent GIF alone cannot demonstrate this.
-581	sound	36	0	Sidechain Ducking	Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
-582	sound	36	0	Sub-Bass / LFE Impact	Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
-583	external	0	0	Room Tone & Walla	Requires sound or sensory evidence. A silent GIF alone cannot demonstrate this.
+1	room	1	70	Global Illumination (GI)	Compare the underside of the white ball against the neutral floor.
+2	room	32	0	Real-time GI	When the lamp comes on at 0.75 seconds, look for light spreading onto the shaded ball.
+3	illumination	1	0	Baked GI	Match the bright spot in the ceiling preview to the glow above the window.
+4	illumination	1	0	Lightmaps	Find the four dark marks in the inset and follow them to the bench feet.
+5	illumination	25	0	Light Probes	Follow the white ring across the probe dots and compare the coat beneath it.
+6	illumination	25	0	Irradiance Volumes	Watch the coat as the camera tracks past the middle and compare the highlighted dots.
+7	illumination	25	0	DDGI (Dynamic Diffuse Global Illumination)	Compare the round probe and the wall behind the crate after the last strip of daylight disappears.
+8	illumination	33	0	Radiance Cache	Watch the stop markers on the return trip as gold means a fresh calculation and mint means reuse.
+9	illumination	1	0	Surfel GI	Follow a row of dots along the desktop away from the red wall.
+10	illumination	1	0	Voxel GI (VXGI)	Find the lit cells beyond the divider in the inset and compare the smooth ball below.
+11	room	28	0	Screen-Space GI (SSGI)	Follow the left edge of the ball as the camera turns away from the orange wall.
+12	illumination	25	0	Lumen-style Hybrid GI	Watch the left edge as the gold dot exits the small frame and the mirror moves toward the center.
+13	room	1	100	Multi-Bounce Indirect Light	Compare the floor beyond the second divider at the bottom right.
+14	room	1	70	Color Bleeding	Compare the side of the ball facing the wall.
+15	room	1	70	Sky Light	Look at the right half of the ball beneath the skylight.
+16	room	1	70	Skylight Occlusion	Compare the ground on the left with the open ground on the right.
+17	room	1	70	Bent Normals	Look inside the long slot to the right of the blue opening.
+18	illumination	25	0	Spherical Harmonics (SH) Lighting	Follow the visor as it turns and compare the shell with the source directions in the inset.
+19	surfaces	1	70	Image-Based Lighting (IBL)	Compare the windows reflected in the copper with the broad change on the chalk.
+20	surfaces	1	70	HDRI Environment Lighting	Find the marked patches at the top, then compare the copper highlight and the chalk beside it.
+21	harbor	31	0	Physical Sun & Sky	Follow the same shadows in both views and compare the color above the roofs at the end.
+22	harbor	1	70	Directional Light	Trace each shadow from the base of its post toward the far edge of the dock.
+23	room	1	70	Point / Spot / Rect / Area Lights	Use the left patch as a reference for the two to its right.
+24	room	1	70	LTC Area Lights	Compare the height of the golden highlight on the curved metal.
+25	illumination	1	0	IES Light Profiles	Compare the two lobes of the side profile with the bright patches on the wall.
+26	room	28	0	Light Functions / Gobos / Cookies	Watch the dark slats slide across the middle of the wall.
+27	room	1	70	Emissive Lighting	Compare the floor between the panel and the ball.
+28	room	1	70	Practical Lights	Compare the pages beneath the bulb and check that the pool stays in place.
+29	room	28	0	Motivated Lighting	Follow the warm edge of the helmet through the turn.
+30	room	32	0	Three-Point Lighting	Watch for the second eye first and the bright edge above the shoulder next.
+31	room	1	70	Rim Light	Follow the courier’s right outline against the wall.
+32	room	1	70	Bounce Card / Fill Light	Compare the eye on the right and the curve of the mask below it.
+33	illumination	1	0	Light Portals	Compare the dark right corner at the same exposure and ray count.
+34	room	1	70	Clustered Forward / Deferred Lighting	Count the rings around candidate lights while checking that the lit room stays the same.
+35	illumination	1	0	Tiled Lighting	Count the ringed lamps for the outlined tile and compare its color on both sides.
+36	illumination	1	0	Many-Light Sampling	Compare the rings around the lamps sampled at the boxed pixel and the speckles around it.
+37	illumination	19	0	ReSTIR	Watch the outlined pair as the fourth bulb lights up and the shared gold color disappears when it switches off.
+38	illumination	25	0	MegaLights-style Stochastic Lighting	Compare the dark trails below the disk while the shadow test counts stay equal.
+39	room	1	70	Light Leaking Prevention	Look along the seam where the wall meets the floor.
+40	illumination	25	0	Physically Based Light Units (Lux, Lumens, Candela)	Compare the readings as the meter doubles its distance inside the same 60° cone.
+41	room	1	70	Kelvin Color Temperature	Compare the center of the card above the five gray steps.
+42	harbor	31	0	Time-of-Day Lighting	Compare the shadows along the pier as both clocks reach six in the evening.
+43	room	1	70	Shadow Maps	Compare the floor to the right of the crate with the light’s depth view above.
+44	harbor	31	0	Cascaded Shadow Maps (CSM)	Check the same slat in the magnified inset and compare the far rail past the distance marks.
+45	harbor	31	0	Cascade Blending	When the camera stops, follow the diagonal shadows across the 2.4 metre mark.
+46	illumination	1	0	Virtual Shadow Maps	Compare the stepped shadow under the toe and the filled portion of the map inset.
+47	room	26	0	PCF Soft Shadows	Watch the tilted edge move across the pale card.
+48	room	1	70	PCSS (Percentage-Closer Soft Shadows)	Trace the shadow from the contact end on the left toward the raised tips.
+49	occlusion	25	0	Contact Shadows	Follow the tread as the heel lands and the toe rolls down.
+50	occlusion	25	0	Screen-Space Shadows	Watch the left edge just as the last post slides out of frame.
+51	occlusion	25	0	Distance Field Shadows	Compare the crowns and narrow trunks with their shadows and the field slice.
+52	occlusion	25	0	Capsule Shadows	Watch the rounded limb shapes flash on and follow the right elbow down.
+53	trace	26	0	Ray-Traced Shadows	Follow the dark patch as it moves opposite the glint on the ball.
+54	harbor	31	0	Cloud Shadows	Track the cloud above the shoreline and the dark patch sweeping across the planks.
+55	room	27	0	Shadow Bias / Slope Bias	Watch the sole when the bias changes halfway through.
+56	room	1	70	Ambient Occlusion (AO)	Compare the seam where the two crates meet the floor.
+57	room	28	0	SSAO	Match the dark areas in the inset to the moving view of the crates.
+58	occlusion	1	60	HBAO+	Compare the bottoms of the channels around the center.
+59	occlusion	1	60	GTAO	Compare the middle of the first recess with the middle of the last.
+60	trace	1	70	Ray-Traced AO (RTAO)	Look under the red ball cut off by the left edge.
+61	occlusion	25	0	Distance Field AO	Follow the patch of wall immediately behind the approaching crate.
+62	occlusion	25	0	Baked AO	Watch the newly uncovered grooves and compare them with the exposed ones.
+63	room	1	70	Specular Occlusion	Check the upper half of the hub in the isolated reflection view.
+64	occlusion	25	0	Micro-Shadowing	Follow the bright spot overhead and compare the enlarged grooves below.
+65	occlusion	25	0	Horizon-Based Occlusion	Compare the arc above the white point with the strip directly below it.
+66	room	31	0	Screen-Space Reflections (SSR)	Follow the reflected boots as the courier leaves the top of the screen.
+67	occlusion	25	0	Hi-Z SSR	Follow the green spans to the white circle and compare the depth read counts above.
+68	room	28	0	Reflection Probes	Match the yellow rectangles in the metal to the window on the left.
+69	room	32	0	Reflection Captures	Wait for the crate to arrive and compare the inset with the ball after the refresh.
+70	room	28	0	Box-Projected / Parallax-Corrected Cubemaps	Track the reflected crossbar against the real window frame as the camera slides.
+71	trace	1	70	Planar Reflections	Match each colored ball with its upside-down image beneath it.
+72	trace	26	0	Ray-Traced Reflections	Find the white stripe in the rear-view inset and follow it across the mirror after the inset closes.
+73	occlusion	25	0	Hybrid Reflections (SSR + RT Fallback)	Watch the handoff as the lower strip marks recovered pixels in mint.
+74	occlusion	25	0	Stochastic SSR	Compare the single sample on the left of each panel with the average on its right.
+75	room	28	0	Glossy Reflections	Compare the reflected panes with the sharp original on the left.
+76	trace	26	0	Fresnel	Watch the center reflection percentage rise as the distant tiles fade.
+77	room	28	0	Specular Highlights	Follow the small bright dot above the middle of the ball.
+78	occlusion	25	0	Specular Anti-Aliasing	Look inside the gold rims while the metal moves a few pixels.
+79	occlusion	25	0	Hardware Ray Tracing	Follow the gold dot through the middle stage and compare the identical tree hits.
+80	occlusion	25	0	Ray Queries / Inline Ray Tracing	Match the white marker in the buffer with the reported hit on the gold ray.
+81	occlusion	25	0	BVH (Bounding Volume Hierarchy)	Compare the gray branches and triangle counts while the white hit ring moves.
+82	occlusion	25	0	TLAS / BLAS	Watch the gold box around the third tree and the fixed tree at lower right.
+83	trace	1	70	RT Global Illumination (RTGI)	Inspect the left side of the ball next to the red wall.
+84	trace	26	0	RT Reflections	Track the compressed red reflection across the curved band of glass.
+85	trace	26	0	RT Shadows	Follow the stripes across the gold ball and the tiles as the light moves.
+86	trace	26	0	RT Translucency	Follow a tile edge across the glass rim as the camera moves.
+87	occlusion	25	0	RT Caustics	Watch the light cross the dark lane marking on the pool floor.
+88	trace	26	0	Path Tracing	Watch the floor below the green ball as the count doubles.
+89	trace	1	70	Denoising	Compare the speckled floor close to the point of contact.
+90	occlusion	25	0	SVGF / Temporal Denoiser	Watch the left edge of the sphere and check the stripes when it stops.
+91	occlusion	17	0	NRD-style Denoising	Compare the reflected PIER 7 lettering below the sign.
+92	trace	24	0	Importance Sampling	Compare the hit totals below the two windows when all 24 rays appear.
+93	occlusion	1	60	Blue Noise Sampling	Compare the 124 dots and then the middle of each shaded ramp.
+94	surfaces	25	0	PBR (Physically Based Rendering)	Follow the lamp across the three samples and compare the color of the shine on copper.
+95	surfaces	1	70	Metallic / Roughness Workflow	Compare across a row for metalness, then down a column for roughness.
+96	surfaces	1	70	Albedo / Base Color	Compare the flat swatch with the bright highlight and shaded edge of each sphere.
+97	surfaces	1	70	Normal Maps	Follow the gold arc along the right edge and check whether the bumps cross it.
+98	stone	1	70	Detail Normal Maps	Compare the bright spots on the teal surface at this close range.
+99	surfaces	1	70	Roughness Maps	Trace the bright strip through the middle of the print and compare it with the roughness map.
+100	stone	1	70	Height Maps	On side B, match the bright shapes in the small map to the raised brick faces beside it.
+101	stone	26	0	Parallax Occlusion Mapping (POM)	Track the vertical groove in the middle as the camera swings to the right.
+102	stone	1	70	Displacement	Trace the front edge in the gold side view and compare it with the outline above.
+103	stone	1	70	Tessellation	Compare the dark grid at the crests and the triangle count for each top surface.
+104	stone	1	70	Micro-Displacement	Compare the far rim against the dark backdrop and use the one millimeter bar for scale.
+105	stone	1	70	Triplanar Mapping	Follow a mortar joint over the lip of the terrace.
+106	stone	1	70	Layered Materials	Compare the highlight through the middle of the bolted panel.
+107	stone	1	70	Material Blending	Compare the middle of the path with the unchanged material on each end.
+108	stone	25	0	Vertex Color Blending	Follow the bright red points on the left and the green patch growing on the right.
+109	stone	1	70	Height-Based Blending	Compare the centers of the stones with the narrow gaps around them.
+110	surfaces	25	0	Clear Coat	Look above the wheel as the light strip crosses the middle of the paint.
+111	surfaces	25	0	Anisotropy	Compare the width and direction of the highlight halfway through the turn.
+112	surfaces	25	0	Sheen	Follow a fold near the middle as the lamp crosses the cloth.
+113	trace	26	0	Thin-Film Iridescence	Look just inside the curved rim as the camera swings past.
+114	surfaces	25	0	Subsurface Scattering (SSS)	Watch the boundary travel across the top fold of the ear.
+115	surfaces	25	0	Screen-Space Subsurface Scattering	Compare the moving shadow on the palm with the gaps between the fingers in the mask.
+116	surfaces	25	0	Translucency	Watch the bulb pass behind the left edge and follow the light toward the middle.
+117	water	30	0	Two-Sided Foliage Shading	Follow the tip past the instant the leaf turns edge-on.
+118	surfaces	25	0	Transmission	Compare the two moving spots on the white cards to the right of the samples.
+119	texture	1	70	Multi-Scatter Energy Compensation	Follow the balls from smooth to rough and compare the white-room readings below them.
+120	surfaces	1	70	GGX / Microfacet BRDF	Compare the dim light around the highlight and the right end of each mirror tilt curve.
+121	stone	26	0	Detail Textures	Wait for the camera to stop and compare the small pits inside the broad gray patches.
+122	texture	1	70	Texture Atlases	Compare the outlines around the source pictures below the same four prizes.
+123	texture	1	70	Trim Sheets	Find the inset gems above both doors and compare the source artwork below.
+124	stone	1	70	Tileable Textures	Look for straight breaks through the curved stone pattern.
+125	stone	1	70	Texture Bombing / Anti-Tiling	Check for empty tiles and marks that cross horizontal or vertical joints.
+126	stone	1	70	Stochastic Texturing	Compare the position of the dark inclusions while the grout stays straight.
+127	surfaces	1	70	Decals	Follow the white ring and lightning bolt across the central seam.
+128	surfaces	25	0	Deferred Decals	Follow the reflection across the emblem and compare the roughness maps beside the panels.
+129	surfaces	25	0	Mesh Decals	Watch the left end of the stripe as the camera swings around the cylinder.
+130	stone	1	70	Wear & Tear / Edge Wear	Check the center of the grip and the two upper front corners.
+131	stone	1	70	Weathering	Follow the longest streak from the lower edge of the washer.
+132	stone	25	0	Grime / Dirt Masks	Compare the small mask with the joints as the grime slider rises.
+133	texture	1	70	Curvature Maps	Trace the wheel on the map at left and find its chipped edges and dark grooves on the hatch.
+134	stone	26	0	Wetness / Rain Puddles	Follow the window bars as their reflection moves across the puddle.
+135	stone	1	70	Snow Accumulation	Compare the roof slope with the vertical face of the chimney.
+136	stone	1	70	Moss / Age Layers	Compare the sheltered lower left with the dry stones on the right.
+137	stone	26	0	Procedural Materials	Watch the vein variation slider rise and check that the tile borders stay fixed.
+138	harbor	31	0	Level of Detail (LOD)	Watch the triangle count change when the marked tree comes within 13 metres.
+139	swarm	28	0	HLOD (Hierarchical LOD)	Watch the brackets as the boats approach and retreat, then compare the mesh and triangle counts.
+140	streaming	31	0	Virtual Geometry (Nanite-style)	Follow the colored outlines during the zoom and compare the resident grids.
+141	streaming	31	0	Meshlets / Cluster Culling	Match the colored faces as the gem turns and check the number of submitted groups.
+142	pipeline	25	0	GPU-Driven Rendering	Watch the list change at the frame edges and find Build list on the CPU or GPU row.
+143	pipeline	25	0	Indirect Draw	Watch the Birds field as the flock enters and leaves the frame.
+144	work	1	70	Instancing	Compare the boxes first, then the number of objects the scene manages.
+145	streaming	31	0	Hierarchical Instanced Meshes	Check that the tree line matches while dark neighborhoods move on the overhead map.
+146	streaming	1	70	Impostors	Compare the gold branch and then look down on the tree in the inset.
+147	streaming	31	0	Octahedral Impostors	Follow the lit tiles and compare their leaves with the large tree.
+148	harbor	31	0	Billboards	Compare the diamond halfway through the turn and use the pole as a fixed reference.
+149	optics	1	70	Mesh Simplification	Follow the arrow to the upper right rim and compare the triangle counts.
+150	artlab	25	0	Bevel / Chamfer Edges	Look for a thin glint on the near corner as the box turns and compare the top views.
+151	artlab	25	0	Weighted Normals	Follow the two white lines across the front and compare the arrows at the corner.
+152	artlab	25	0	Smoothing Groups	Follow the light around the cylinder and check the sharp edge at the top.
+153	harbor	1	70	Silhouette Detail	Compare the shape of the roof against the open sky.
+154	garden	30	0	Kitbashing	Follow the yellow boiler down to the deck, then watch the striped chimney settle on top.
+155	garden	1	70	Modular Assets	Count the gold corners and follow the white wall caps around each floor.
+156	swarm	27	0	Frustum Culling	Follow the filled dots in the overhead wedge and compare the submission totals while the main views stay alike.
+157	streaming	31	0	Occlusion Culling	Follow the left edge of the moving wall and count the bright seats on the map.
+158	streaming	1	70	Hi-Z Occlusion	Find the bright square and compare which depth map has a highlighted border.
+159	swarm	28	0	Distance Culling	Follow the gold pointer as the distance to the boat crosses 8 metres twice.
+160	streaming	31	0	Streaming	Check the occupied slots and byte total when the courier reaches Copper.
+161	streaming	31	0	Virtual Texturing	Follow the white rectangle and check the page count while the cliff scrolls.
+162	streaming	31	0	Runtime Virtual Texturing	Compare the road shoulders and watch pages fill inside the white rectangle.
+163	lens	27	0	Mipmapping	Watch the enlarged road during the walk and when the camera stops.
+164	streaming	31	0	Texture Streaming	Follow the yellow player marker and compare the pixel sizes under each sign.
+165	harbor	31	0	Physical Sky Atmosphere	Follow the altitude readout and compare the blue above the horizon at 18 kilometres.
+166	harbor	31	0	Rayleigh Scattering	Compare the sky at the same sun angles at the start and end of the descent.
+167	harbor	1	70	Mie Scattering	Look just outside the sun and compare that patch with the corners of the sky.
+168	harbor	1	70	Aerial Perspective	Compare the dark foreground rail with the farthest ridge above it.
+169	harbor	1	70	Height Fog	Look from the valley floor up to the treetops on either side.
+170	harbor	1	70	Exponential Height Fog	Compare the tower stripes at two, four and six metres above the base.
+171	optics	1	70	Volumetric Fog	Trace the light back from the floor toward the lamp beside the courier.
+172	optics	1	70	Froxel Fog	Follow the widening rows away from the eye to find the brightest cells.
+173	optics	1	70	God Rays / Light Shafts	Look for dark gaps between the bright streaks below the lamp.
+174	harbor	1	70	Crepuscular Rays	Trace the bright shafts across the dark trees beside the tower.
+175	land	31	0	Volumetric Clouds	Watch the cloud edges at different distances pass the wings halfway through the climb.
+176	harbor	31	0	Cloud Shadow Projection	Follow the edge of the shade as it crosses from land onto the water.
+177	harbor	31	0	Sky Dome	Follow the cloud shapes as the view turns away from the pier and tilts upward.
+178	harbor	1	70	Star Field / Night Sky	Look straight above the beacon for the W formed by the five brightest stars.
+179	harbor	1	70	Moonlight	Compare the roof slopes and the ground behind each post while the windows stay equally bright.
+180	harbor	30	0	Weather System	Follow the distant lighthouse as more drops cross the foreground.
+181	harbor	40	0	Rain / Snow Particles	Watch the shapes crossing the doorway when the label changes from rain to snow.
+182	harbor	31	0	Wind System	When the arrow reverses, compare the blade tips with the flag and smoke.
+183	optics	1	70	Dust / Haze	Compare the closest yellow bands with the bands near the horizon.
+184	harbor	28	0	Heat Shimmer	Compare the rail directly above the glowing bars with its steady ends.
+185	land	27	0	FFT Ocean	Compare the dots in the spectrum with the ridges passing across the foreground.
+186	water	30	0	Gerstner Waves	Compare the white band on the float with the fixed marks on the post.
+187	water	30	0	Water Caustics	Follow a bright line as it crosses a tile seam and reaches the rock.
+188	water	1	70	Underwater Fog	Compare the large rock on the left with the smaller rocks near the center.
+189	water	30	0	Refraction	Compare the two halves of the post as a ripple passes.
+190	water	28	0	Foam	Trace the narrow band around the base as the bright cells change shape.
+191	water	32	0	Shoreline Waves	Watch how the spacing changes as each crest reaches the sloping beach on the right.
+192	water	34	0	Flow Maps	Follow streaks from the left past the two arrows just upstream of the rock.
+193	water	1	70	Depth-Based Water Color	Compare the top of the 0.25 m step with the top of the 2.4 m step.
+194	water	31	0	Water Reflections	Find the red roof at the bottom of the reflection before the waves start.
+195	optics	1	70	Wet Surfaces	Compare the face just above the blue water with the top of the rock.
+196	water	33	0	Ripples	Watch the drop hit the center, then follow the leading ring toward the buoy.
+197	water	30	0	Foliage Wind Animation	Follow the bending tips from left to right as the gust passes the courier.
+198	water	29	0	Vertex Wind	Compare the travel of the middle dot with the dots at the tip and root.
+199	land	29	0	Pivot Painter	Follow the branch from hinge 1 to hinge 2 as the wind reverses.
+200	work	1	70	Grass Instancing	Look for the same gaps between blades. The node count changes underneath.
+201	water	36	0	Grass Interaction	Watch the gap behind the boots close after the courier leaves the frame.
+202	land	31	0	Tree Impostors	Compare the two counts as you travel down the path and a tree draws near.
+203	water	1	70	Foliage Translucency	Compare the light beside the middle vein with the light through the vein itself.
+204	water	30	0	Leaf Backlighting	Follow the light direction at the bottom and compare the edges when the bright disk moves behind the leaf.
+205	surfaces	25	0	Alpha-to-Coverage	Compare the steps along a diagonal wire in the enlarged square as the fence moves.
+206	streaming	31	0	Dithered LOD Transition	Watch the enlarged leaves during the pause halfway along the bar.
+207	water	36	0	Procedural Scattering	Watch the dots on the treetops when the seed changes from 23 to 24.
+208	water	1	70	Biome Rules	Compare the brown bank in the middle with the ground above and below it.
+209	water	1	70	Ground Cover	Use the courier’s boots to judge the size of the small weeds and fallen leaves.
+210	water	1	70	Rocks & Debris Scattering	Compare the sizes and spacing of the stones at the foot of the rock face.
+211	optics	1	70	Terrain Blending	Check the lower edge where the stone enters the soil.
+212	optics	1	70	Landscape Layers	Match the orange trail and gray bank in the inset to the slope.
+213	lens	28	0	TAA (Temporal Anti-Aliasing)	Compare the enlarged rail as the bright orange marker crosses it.
+214	lens	28	0	Temporal upscaling with FSR 2	Follow the thin line above the main beam in the enlarged patch.
+215	screen	23	10	DLSS	Follow the gold arrowhead in the enlarged strip below the sign.
+216	lens	28	0	FSR	Compare the upper rail crop to the native reference directly below it.
+217	screen	23	10	XeSS	Watch the leg of the R and the stem of the 7 in the enlarged strip as the sign moves right.
+218	lens	1	70	MSAA	Compare the enlarged black rail and then the painted stripes on the sign.
+219	lens	1	70	FXAA	Look at the tilted white letters and the diagonal beam above them.
+220	lens	1	70	SMAA	Compare the top edge of the black roof trim in the sixfold enlargement.
+221	lens	31	0	Temporal Reprojection	Trace the arrow from the outlined history sample to the current gold pixel.
+222	lens	24	0	Jitter	Watch the gold dots move inside the grid as the rail edge changes coverage.
+223	optics	25	0	Motion Vectors	Watch the boot arrow change length and direction while the head arrow stays steady.
+224	lens	31	0	Dynamic Resolution	Compare the pier and the boxed H when the marker enters the gold interval.
+225	budget	25	0	Frame Generation	Follow the white playhead past a mint dot and check the input row above it.
+226	budget	1	70	Frame Budget	Compare frame 12 with the dashed line and read its margin below the graph.
+227	budget	1	70	GPU Profiling	Find the longest bar and read its time beside the same fixed view.
+228	work	1	70	Draw Call Batching	Check the top of the fence, then read the number of drawing requests below it.
+229	budget	31	0	Async Compute	Watch when the green combine step can start on the shared time scale.
+230	budget	1	70	Shader Caching	Read the lookup time under each copy of the sunset.
+231	budget	1	70	PSO Precaching	Track the gold section between the two bars and compare first-use times.
+232	budget	1	70	Variable Rate Shading	Compare the plank grain in the enlarged crop with the colored mask below the pier.
+233	streaming	1	70	Overdraw Reduction	Match the wall first and then check the outlined pixel on the shared heat scale.
+234	streaming	31	0	Memory Streaming	Watch the colored bands and the list of zones at the last crossing.
+235	pipeline	25	0	Bindless Rendering	Follow the white outline across eight couriers and count the marks below the swatches.
+236	pipeline	1	70	Render Graph	Compare the Hills start point and the image number next to Clouds.
+237	pipeline	25	0	Rasterization	Check which side of the white edge contains the center of the gold square.
+238	pipeline	25	0	Mesh, vertices and indices	Trace the gold diagonal from 0 to 2 and find those two numbers in both lists.
+239	optics	25	0	Vertex shader	Follow the three gold markers and the front edge of the grid.
+240	optics	1	70	Fragment shader / pixel shader	Follow one diagonal edge and check that the outer shape stays fixed.
+241	budget	25	0	Compute shader	Compare the matching dust trails and the total time for all 512 paths.
+242	lens	1	70	Perspective projection and field of view (FOV)	Compare the outer houses while the camera stays in one place.
+243	optics	1	70	Depth buffer / Z-buffer	Which object belongs in front? Look at the edge of the teal plank.
+244	pipeline	25	0	Reversed Z	Watch the enlarged arrow while the distance changes near 1,000 meters.
+245	pipeline	25	0	Stencil buffer	Follow the sailboat as it reaches the right edge of the doorway.
+246	optics	30	0	Back-face culling	Watch inside the teal rim as the shell turns.
+247	streaming	1	70	Depth prepass / Z-prepass	Match the final wall and compare extra depth checks with saved shading work.
+248	streaming	25	0	Early Z	Follow the steps below the enlarged pixel where depth 3 hides depth 7.
+249	pipeline	25	0	Render to texture / framebuffer object (FBO)	Compare the helmet against the mint and red doorposts in both views.
+250	pipeline	25	0	Forward rendering	Watch the middle orb during the second draw and compare the final frames.
+251	pipeline	1	70	Deferred shading and G-buffer	Compare the three small images under the matching final views.
+252	optics	1	70	Forward+	Count the lamps marked with gold squares, then compare the brightness of the center tile.
+253	pipeline	1	70	Visibility buffer	Trace the white dot to its stored data and compare the bytes per pixel.
+254	stone	1	70	UV mapping	Compare the flat label with the bottle and follow the gold marker where the texture wraps.
+255	stone	1	70	Texel density	Compare the mortar and tiny clay pits on the two equal walls, then read the counts below them.
+256	pixels	1	70	Nearest-neighbor filtering	Look at the sloped left side of the helmet and the white eyes.
+257	pixels	1	70	Bilinear filtering	Compare the transition between the four marked pixel centers near the top of the helmet.
+258	lens	1	70	Trilinear filtering	Follow the tinted bands from the near edge of the road into the distance.
+259	lens	1	70	Anisotropic filtering (AF)	Compare the enlarged 17 at the same distance and camera height.
+260	lens	33	0	Mipmap bias	Watch the enlarged patch as the bias switches from +2.0 to −1.5.
+261	texture	1	70	Texture arrays	Look between the arrows for a green seam in the bricks and a rusty seam in the grass.
+262	texture	1	70	Channel packing	Compare the three gray outputs along the bottom with the texture or textures above.
+263	streaming	1	70	Texture compression (BCn, ASTC, ETC2)	Compare the enlarged sky near the sun and the bytes below the full image.
+264	surfaces	1	70	Alpha testing / cutout	Look through the diamond shaped openings for the yellow helmet.
+265	surfaces	1	70	Alpha blending	Follow the stripe across the middle of the sphere and compare the alpha labels.
+266	texture	1	70	Premultiplied alpha	Compare the soft tips of the star against the pale ground and then the dark ground.
+267	texture	33	0	Weighted blended order-independent transparency (OIT)	Watch the center crop as the panes turn and compare it with the per-pixel ordering below.
+268	texture	1	70	Depth peeling	Compare the numbered pieces at right and follow the color change across the central overlap.
+269	screen	1	60	Dithering for color banding	Compare the sky above the trees, then look for the tiny dots in the enlarged strip.
+270	room	1	70	Direct lighting	Compare the two cards on opposite sides of the divider.
+271	surfaces	25	0	Diffuse reflection	Compare the broad teal patch with the small white highlight as the camera moves.
+272	surfaces	25	0	Lambert shading	Follow the mint arrow and compare the light fraction at 0°, 25°, 50° and 75°.
+273	trace	26	0	Blinn–Phong shading	Watch the glint narrow as shininess climbs from 12 to 112.
+274	room	1	70	Inverse-square falloff	Read the linear values under the two equal gray cards.
+275	texture	1	70	Linear lighting and sRGB	Look for a seam between the two solid patches below each ramp.
+276	trace	26	0	Signed distance field (SDF)	Follow the dot across the white zero line and compare each 20-pixel contour.
+277	trace	24	0	Sphere tracing / distance-field ray marching	Compare the last circle before the first hit in each panel.
+278	illumination	27	0	Light propagation volumes (LPV)	Compare the advancing front of warm cells at the start and after six and twelve steps.
+279	room	1	70	Signed distance field GI (SDFGI)	Compare the ball beside the divider and inspect the probe view above it.
+280	illumination	25	0	Shadow map caching	Follow the history strip under the count as gold marks a redraw and mint marks reuse.
+281	illumination	1	0	Variance shadow maps	Compare the outer edge and the marked interior seam with the two depth previews.
+282	room	25	0	Blob shadows	Follow the mark beneath both feet at the top of the jump.
+283	room	1	70	Light linking / lighting channels	Compare the helmets marked layer 1 and layer 2.
+284	occlusion	25	0	Screen-space directional occlusion (SSDO)	Compare opposite edges of the moving crate on the same pale tiles.
+285	lens	1	70	Supersampling (SSAA)	Inspect the upper cable and the stair steps in the sixfold crop.
+286	lens	1	70	Spatial upscaling	Compare the outlines of PIER7 in the enlarged sign.
+287	lens	28	0	Temporal upscaling	Follow the patch newly revealed behind the moving orange marker.
+288	screen	24	0	Checkerboard rendering	Follow one diagonal edge as dots and circles trade places every few frames.
+289	screen	1	60	NVIDIA Image Scaling (NIS)	Compare the enlarged P and I and look for bright or dark outlines along their edges.
+290	screen	1	60	MetalFX upscaling	Look at the gold hatching to the left of the P and compare the enlarged edges below.
+291	screen	23	10	DLAA (Deep Learning Anti-Aliasing)	Watch for gaps in the dark cables above the tram and in the enlarged wire below.
+292	occlusion	17	0	Ray Reconstruction (DLSS RR)	Compare the gaps in the reflected P and R at the same sample count.
+293	budget	25	0	Multi Frame Generation (MFG)	Watch the drone shrink during the turn while the input markers stay aligned.
+294	screen	22	0	Disocclusion detection	On the final frame, match the gold mask above to the patch just behind the courier.
+295	screen	24	0	History rejection and clamping	Compare the trailing edge on the lower panel with the current light directly above it.
+296	screen	25	0	Reactive masks	Track a spark across the dark wall and check that the stationary ring stays sharp on both sides.
+297	screen	1	60	Contrast Adaptive Sharpening (CAS)	Compare the cloth texture beside the hard black seam in the enlarged strip.
+298	screen	1	60	HDR display output (HDR10, scRGB)	Compare the cloud just below the sun and the reflections in the water.
+299	budget	25	0	Foveated rendering	Watch the water and boards regain texture as the circle passes over them.
+300	budget	1	70	Stereo rendering and multiview	Check the drone against the crates in each eye and compare the object visit counts.
+301	pixels	29	0	Sprites	Watch the boots spread apart and the scarf flick up between strides.
+302	pixels	1	70	Tilemaps	Follow the row of sand tiles across both finished levels.
+303	pixels	37	0	Autotiling / terrain sets	Watch the seams disappear as the brush turns right.
+304	pixels	41	0	Parallax scrolling	Follow the tall trunk as it crosses the mountain peak.
+305	pixels	29	0	Integer scaling and pixel snapping	Compare the toe widths above and follow the moving heel below.
+306	artlab	25	0	2D normal mapping	Look for highlights changing sides on the gold studs as the torch passes.
+307	artlab	25	0	2D shadow casting	Follow the edge of the shadow from the lower corner of the wall to the rings.
+308	pixels	1	70	Palette swapping	Match each swatch to the portrait and check the unchanged eyes and outline.
+309	optics	1	70	Outline shaders / inverted hull	Look along the brim at the arrow and follow the outline over the top of the helmet.
+310	lens	1	70	Edge detection / Sobel filter	Look around the tower and inside its painted bands and windows.
+311	artlab	1	0	Signed distance field text (SDF / MSDF)	Compare the curve of the O and the corner of the G at all three sizes.
+312	pixels	25	0	Nine-slice scaling	Follow the mint dot in the upper left as the panel opens.
+313	physics	21	0	Sprite trails / afterimages	Follow the helmet and boots left behind each time the courier covers another stretch of floor.
+314	physics	26	0	Ribbon and trail renderers	Follow the ribbon as the blade stops and its older trail fades away.
+315	budget	25	0	Frame pacing	Read the eight measured intervals as the white playhead crosses the markers.
+316	budget	1	70	Frame-time graph and 99th percentile	Compare the mean with the two values under the spikes.
+317	budget	25	0	Frame rate cap / FPS limiter	Read the measured intervals and compare their spacing with the unchanged 60 Hz row.
+318	budget	25	0	Vertical synchronization (VSync)	Trace the white stripe across the marked swap height.
+319	budget	25	0	Variable refresh rate (VRR, FreeSync, G-SYNC)	Watch the playhead cross gold repeats and compare the gaps in the upper row.
+320	budget	24	0	Double and triple buffering	After the second refresh compare slot states, queue depth and input age.
+321	run	25	0	Input latency / input-to-photon latency	Watch the gold arrow, then compare the press and movement marks on the lower clock.
+322	budget	25	0	Low-latency scheduling (Reflex, Anti-Lag 2, XeLL)	Follow the first mint input marker to its display marker and watch when the beam lights.
+323	budget	1	70	CPU profiling	Compare the gold bar with script and audio mixing times.
+324	budget	25	0	Frame debugger (RenderDoc)	Watch the lower middle slot before and after draw five and check its bound texture.
+325	lens	1	70	Resolution scaling	Compare the thin rail with the boxed H in the top right.
+326	harbor	1	70	Graphics quality presets and scalability	Compare the rail edges and the shade around the crates against the settings card.
+327	streaming	35	0	Asynchronous loading	Compare the scarf and spinner between the request and ready ticks.
+328	streaming	35	0	Prefetching	Compare the request and ready markers against the arrival marker.
+329	streaming	31	0	DirectStorage and GPU decompression	Follow the highlighted path from the read queue and compare the packed and unpacked byte counts.
+330	streaming	1	70	Asset cooking	Compare when the OBJ records are parsed and check that the six faces match.
+331	streaming	31	0	glTF / GLB	Compare the moving sign and inspect the Post and Sign hierarchy.
+332	streaming	1	70	KTX2 and Basis Universal	Compare the total input bytes with the BC1 and ETC2 output sizes.
+333	streaming	1	70	Mesh compression and quantization	Compare the magnified gap and the largest vertex displacement.
+334	streaming	31	0	Vertex cache optimization	Follow the numbered faces and check the lettered cache after each step.
+335	swarm	27	0	Object pooling	At 22 shots fired, compare the two counts of projectile nodes created.
+336	pipeline	25	0	Job system / task graph	Compare the colored worker spans and the white line where the route is chosen.
+337	pipeline	25	0	Data-oriented design	Follow the white outline from each courier to its x and y fields.
+338	pipeline	25	0	Entity component system (ECS)	Look for the missing velocity beside Crate and watch it stay put.
+339	swarm	27	0	Spatial partitioning (grid, quadtree, octree)	Follow the white diamond around a projectile and compare the distance tests needed for the same 16 hits.
+340	streaming	31	0	Floating origin / origin rebasing	Compare the moving flag and local readings under the same world position.
+341	streaming	31	0	Portal and room culling	Watch the room outlines below the hall as the first door opens.
+342	swarm	27	0	Simulation LOD / update throttling	Compare the pulses above the two ringed boats with the near and far update counts.
+343	physics	25	0	Fixed timestep	Compare the ball heights after the bounce when both clocks show 120 ticks.
+344	physics	33	20	Physics interpolation	Watch the mint ring jump ahead while the gold ball is still catching up.
+345	physics	20	0	Substepping	Count the test rings leading to the pause at first contact.
+346	physics	18	0	Collider / collision proxy	Compare the courier below the platform with the mint capsule resting on its top edge.
+347	swarm	27	0	Broad phase and narrow phase	Compare pairs, exact tests and hits as the same shots travel through the fleet.
+348	physics	25	0	Continuous collision detection (CCD)	Watch the ball between the previous and next rings during the slow crossing.
+349	swarm	28	0	Raycast	Watch the white contact dot on the nearer hull while the second boat stays unmarked behind it.
+350	physics	23	0	Shape cast / sweep	Follow the dotted centerline and look for the red contact point above it.
+351	physics	25	0	Triggers / sensors	Watch the outlined zone change from entry to exit while the courier keeps moving.
+352	physics	25	0	Collision layers and masks	Compare the stone in the upper lane with the courier below.
+353	physics	25	0	Kinematic character controller	Watch the boots at the first step and the descent beside the wall.
+354	physics	30	0	Friction and restitution	Compare slide distance on the left of each scene and the peak line on the right.
+355	physics	23	0	Joints and constraints	Follow the ball against the faint arc below the anchor.
+356	motion	33	0	Sleeping bodies	Watch the awake count when the pile settles and when the hammer hits the top crate.
+357	screen	32	0	Camera collision / spring arm	Watch the camera line shorten in the overhead view just as the brick wall crosses the route.
+358	physics	26	0	Acceleration and braking curves	Watch the speed bar after the stick flips and compare the gold turn mark to the shared mint input mark.
+359	rig	26	0	Keyframe animation	Follow the white cursor across the diamonds and compare the hand positions when it pauses between the last two keys.
+360	motion	25	0	Motion capture (mocap)	Compare the trail behind the wrist on the small figure with the path on the courier.
+361	motion	21	0	Skinning and bone weights	Look for the gap on the outside of the bend and the color change across the crease.
+362	motion	25	0	GPU skinning	Compare the four cuffs and the row showing which processor bends the sleeves.
+363	motion	25	0	Vertex animation textures (VAT)	Follow the white line down the position map while checking that the flag tips match.
+364	motion	31	0	Animation events / notifies	When the second step slows down, compare the flash and thud with the white contact marks.
+365	swarm	27	0	Animation budget allocator	Watch the rings mark crews updated this tick, especially the gold boat at the upper left.
+366	motion	25	0	Inertialization	Watch the gaps between the wrist dots when the pose switches.
+367	water	34	0	Buoyancy	Track the white stripe against the fixed post after the first dip.
+368	land	31	0	Shallow-water simulation	Follow the light and dark height cells around the gold post.
+369	physics	22	0	Particle collision	Find the mint ring marking the first contact and follow the sparks above it.
+370	strategy	32	0	Navigation mesh (navmesh)	Trace the route through each shared edge above the wall and spot the gap below.
+371	maze	34	0	A* pathfinding	Watch the mint cells spread before the gold route appears.
+372	maze	31	0	Dijkstra’s algorithm	Watch the mint search front skirt the sand when each sandy step counts as six.
+373	maze	29	0	Flow fields	Follow the arrows down to the opening and then back up the far side.
+374	maze	28	0	Local avoidance / RVO	Compare the trails where the couriers meet in the middle.
+375	maze	32	0	Steering and flocking	Watch the three mint heading arrows as the gold leader changes direction.
+376	maze	27	0	Off-mesh links	Watch the courier leave the blue circle and land on mint along the dashed arc.
+377	strategy	33	0	Behavior trees	Watch which branch lights up when the red enemy arrives and again when it leaves.
+378	maze	12	0	Blackboard	Watch blue Kit turn while the wall still blocks the view of the courier.
+379	strategy	27	0	Utility AI	Watch the mint food score cross the gold patrol line and compare the next move.
+380	strategy	32	0	Goal-oriented action planning (GOAP)	Watch the plan change as key 1 disappears before the courier can reach it.
+381	maze	27	0	AI perception and memory	Follow the mint marker until the countdown reaches zero.
+382	strategy	25	0	Environment query system (EQS)	Trace the enemy’s red sight lines and compare the travel and risk columns.
+383	strategy	35	0	AI director	Watch the gold mark at 30 health and compare when the second group enters.
+384	garden	31	0	Seeded generation	Watch the first crate when the row clears and the second build begins.
+385	layout	1	70	Perlin and simplex noise	Compare each skyline with the light and dark patches in its height map below.
+386	layout	27	0	Fractal Brownian motion (fBm)	Watch the crest develop finer bumps as the layer count rises.
+387	layout	1	70	Voronoi / cellular noise	Trace a dark border and compare its distance from the two white dots on either side.
+388	water	1	70	Poisson disk sampling	Count the neighboring centers inside each ring, ignoring the outer edges of the plants.
+389	land	29	0	Wave Function Collapse (WFC)	Watch the four counts around the center tile fall from 16 to 8, then look for broken roads on the finished map.
+390	land	31	0	Hydraulic erosion	Watch for pale sediment downhill from the marked channel as the rain stops.
+391	layout	1	70	Heightfield terrain	Read the three gold heights along the front edge of the grid.
+392	land	1	70	Marching cubes	Look inside the gold circle, then compare the eight corners with the two triangles in the enlarged cube.
+393	land	1	70	Greedy voxel meshing	Follow the gold strip across the wall and compare the wireframe around the doorway.
+394	land	31	0	3D Gaussian splatting	Watch the pale veins move between 0 and 45 degrees and inspect the soft outer edge.
+395	land	31	0	Geometry clipmaps	Watch the small wireframe around the gold camera marker as the white landmarks slide past.
+396	pixels	31	0	Input mapping and rebinding	Watch the binding change before the menu closes and the W key lights up.
+397	run	22	0	Stick dead zones	Compare the boots at a stick reading of 0.18 and again when it reaches 0.68.
+398	run	21	0	Sensitivity and response curves	Track the crosshair and the dot on the curve as the stick goes from partial to full tilt.
+399	strategy	25	0	Gyro aiming	Compare the controller angle with the distance to the target after the stick stops.
+400	pixels	32	0	Aim slowdown and magnetism	Follow each mint sight against the white circle showing the original aim.
+401	pixels	33	0	Hold / toggle options	When the first gold bar stops growing, watch which courier keeps running.
+402	pixels	31	0	Context-sensitive prompts	Watch the space above the gem during the pause.
+403	pixels	31	0	Input glyph switching	Watch the device label change first and then compare the jump symbols.
+404	pixels	1	70	UI scaling and text reflow	Check that both versions end with the words “comes in.”
+405	pixels	1	70	Color-independent cues	Use the key at the top to identify the hazards in the grayscale row.
+406	pixels	41	0	Subtitles and closed captions	Watch the swinging bell and then the guard as the warning appears.
+407	pixels	41	0	Visual sound indicators	Watch where the arrow points as the ferry passes behind the courier.
+408	run	1	40	Reduced motion and flash controls	Compare the fixed crosshair against the striped post and look at the wood beside the glove.
+409	strategy	91	0	Menu narration / text-to-speech	Play the audio and follow the transcript as focus moves from Captions to Hints to Rumble.
+410	run	21	0	Assist mode	Watch the switch before the courier reaches the edge and the jump four ticks after leaving it.
+411	run	22	0	Checkpointing and autosave	Compare the two flags after the same fall.
+412	sound	37	0	Distance attenuation	Compare the far and near readings as the courier passes the horn.
+413	sound	37	0	Directional sound cones	Compare the rear and front readings at the same distance on either side of the horn.
+414	sound	37	0	Low-pass filtering	Compare the high band at each click and listen for the softer edge.
+415	sound	37	0	Audio buses / submixes	Follow the two faders as the voice says “Watch the gate!”
+416	sound	37	0	Dynamic range compression / night mode	Compare alternating peaks on the same two-second scale.
+417	sound	37	0	Limiter	Compare each spike with the gold ceiling line on the peak graph.
+418	sound	37	0	Sound variations / round robin	Watch the highlighted waveform change at each landing.
+419	sound	37	0	Voice limiting and prioritization	Watch which two sounds keep their slots when the alert appears.
+420	ears	49	0	Voice virtualization	Watch the block counts separate beyond the gold line, then listen for the same engine phase on return.
+421	ears	49	0	Audio streaming	Watch the right bar refill near the white line as both playheads keep moving.
+422	ears	49	0	Audio event middleware (FMOD Studio, Wwise)	Listen for the tail after the latch and check which material the second door sends.
+423	ears	43	0	Audio buffer size	Compare the button and click marks, then check the missing samples near two seconds.
+424	maze	18	0	Server authority	Compare the blue courier with the gold request circle on tick 45.
+425	maze	31	0	Tick rate	Watch how often the blue position changes during the same run.
+426	maze	23	0	State replication	Watch the lower gate after the gold courier steps on the switch.
+427	maze	28	0	Client-side prediction	Watch the gold flash and compare the player with the mint line marking the latest server reply.
+428	maze	32	0	Server reconciliation	Watch the first wall correction and the brief reversal that follows.
+429	maze	31	0	Snapshot interpolation	Follow the white pointer beneath the blue courier between mint sample dots.
+430	maze	29	0	Extrapolation	Compare the blue courier with the red stop line during the pause.
+431	maze	20	0	Lag compensation / server rewind	Compare the gold shot circle with the red arrival square and see where the mint arrow points.
+432	maze	30	0	Rollback netcode (GGPO)	Watch the gold courier rejoin the blue ring when the late turn arrives.
+433	maze	30	0	Deterministic lockstep	Compare the tick counts and state check when command 40 arrives late.
+434	maze	27	0	Delta compression	Compare the gold fields with the mint marks under the values sent and check the receiver result.
+435	swarm	27	0	Interest management	Follow the moving arc and compare the byte counts as gold slashes mark excluded boats.
+436	strategy	28	0	Matchmaking	Watch Zeph’s ping in the waiting queue and compare the teams for Bo and Kit.
+437	trace	26	0	HDR Rendering	Watch the lamp value while the gray card holds at 0.18.
+438	optics	1	70	Tone Mapping	Start at the stripe marked 1.0 and count distinct shades toward the right.
+439	optics	1	70	ACES	Compare the saturated bulbs under the last four stripes.
+440	optics	1	70	Filmic Tone Curve	Check where separate stripes disappear on the right side of the window.
+441	optics	1	70	AgX	Follow each row of colored bulbs from left to right.
+442	lens	1	70	Color Grading	Compare the reference patch and the tower’s pale bands.
+443	optics	1	70	LUTs	Compare the three gray samples with the output swatches directly below them.
+444	optics	34	0	Auto-Exposure / Eye Adaptation	Watch the chart jump at the light switch and follow its return toward the baseline.
+445	optics	1	70	EV100 Exposure	Compare the card as the shutter time changes from 1/64 to 1/32 second.
+446	screen	1	60	Local Exposure	Look for the eyes under the helmet, then compare the sun and water on both sides.
+447	optics	1	70	Bloom	Check the dark background immediately below each lampshade.
+448	lens	28	0	Lens Flare	Follow the smaller spots as the sun moves through the dusk sky.
+449	lens	28	0	Anamorphic Flare	Watch where the streak meets the lamp as the vehicle approaches.
+450	optics	1	70	Depth of Field (DoF)	Compare the sharp edges of the eyes with the lettering on the right.
+451	optics	1	70	Bokeh	Compare the outlines of the blurred colored lights to the right of the courier.
+452	lens	28	0	Motion Blur	Compare tower edges during the turn and after the camera stops.
+453	screen	24	35	Per-Object Motion Blur	Compare the frozen rear wheel above the hood, then check the front wheel and brickwork.
+454	lens	1	70	Chromatic Aberration	Compare the enlarged outer edge with the post at the center.
+455	lens	1	70	Vignette	Compare the corners and the unchanged white delivery label.
+456	lens	25	0	Film Grain	Check the boxed shadow at original size and in the enlarged frozen patch.
+457	lens	27	0	Lens Distortion	Follow the gap between each guide and the beam at the corners.
+458	lens	27	0	Sharpening	Check the narrow roof edge in the enlarged view as the strength rises.
+459	optics	1	70	Physical Camera (Aperture, Shutter, ISO)	Compare the sign while the focus target, shutter time and ISO stay fixed.
+460	lens	1	70	Cine Camera	Compare the focus brackets around the door and the courier’s eyes.
+461	lens	1	70	Focal Length / Sensor Size	Compare the vertical angles and how much shoreline fits in the frame.
+462	run	19	0	Camera Shake	Watch the fixed crosshair and the height of the camera displacement trace after tick 40.
+463	lens	1	70	White Balance	Check the card in the lower left and the same correction on the tower.
+464	lens	28	0	Forced Perspective	Watch the left tower separate from the shore when the camera moves sideways.
+465	lens	1	70	Isometric Perspective	Compare the pixel lengths beside X, Y and Z and the floor squares.
+466	lens	1	70	Orthographic Projection	Compare the gold rulers next to the first and last posts.
+467	optics	33	0	Rack Focus / Focus Pull	Watch the eyes first and then read the pier number at the end.
+468	artlab	25	0	Stylized PBR (Painterly Realism)	Watch the moving highlight cross the gold suns on the belly of the pot.
+469	optics	25	0	Cel Shading / Toon Shading	Follow the light across the sphere and compare the edges of the shaded regions.
+470	run	26	0	Stepped Animation (On Twos)	Watch the nearest boot as the frame number advances and the fence slides past.
+471	run	19	0	Impact Frames	Compare the same paused tick before the crate spins away.
+472	optics	1	70	Low-Poly / Retro PS1 Aesthetic	Compare the roof silhouette and the jagged edges of the red paint.
+473	artlab	25	0	Pixel Art & HD-2D	Watch the courier pass behind the sign and check the ground under the boots.
+474	garden	1	70	Voxel Art	Trace the roof from the wide eaves up to the gold tip, then compare the arch over the door.
+475	lens	1	70	Comic Ink & Crosshatching	Check the wall crop for individual strokes and the tower for simplified colors.
+476	land	31	0	Photogrammetry Realism	Compare the turning outline and pale veins against the source angles along the bottom.
+477	rig	19	0	Skeletal Animation	Watch the mint bone swing with the gold one while the angle at the elbow stays fixed.
+478	rig	21	0	Control Rig	Follow the gold rotation handles and the mint square halfway through the reach, then compare where the hands finish.
+479	rig	26	0	IK (Inverse Kinematics)	Watch the glove as the ring changes direction and check the contact message at the top.
+480	motion	23	0	Full-Body IK	Watch the hip marker travel between the foot marks while the hand closes the gap.
+481	rig	31	30	Foot IK / Foot Placement	Compare the gap between the gold sole and the mint edge on the left as the platform moves.
+482	motion	37	0	Motion Matching	At each pause compare the bright selected pose against the pale outgoing legs.
+483	physics	25	0	Animation Blending	Watch the near elbow and the walk and run percentages halfway through.
+484	motion	29	0	Blend Spaces	Compare the boots at the end of the diagonal input and the active clip names.
+485	motion	29	0	State Machines	Check the lit state when the boots land and the contact tick appears.
+486	motion	25	0	Root Motion	Follow the front boot and compare the hip with the dotted root path.
+487	motion	37	0	Motion Warping	Compare the original landing cross with the boot at the end of the second vault.
+488	physics	25	0	Procedural Animation	Compare the distance between the boots as the speed bar fills.
+489	physics	29	0	Additive Animation	Compare the near glove halfway through while watching both pairs of boots stay in step.
+490	motion	31	0	Ragdoll	Follow the knee and shoulder dots through the first two impacts.
+491	motion	31	0	Physical Animation	Watch the shoulder separate from its pale target and settle back onto it.
+492	rig	33	0	Cloth Simulation	Watch the loose tip lift, twist and settle below the collar after the gust.
+493	rig	1	70	Hair / Groom	Trace the mint lines from the gold root markers and compare how the hair parts down the middle.
+494	rig	1	70	Strand Hair	Look for dark gaps between the bright strands at the curved tip on the right.
+495	rig	25	0	Facial Animation	Watch the bright eyes narrow to lines under the brim and open again.
+496	motion	25	0	Blend Shapes / Morph Targets	Compare the corners at zero, half and full weight while the chin stays still.
+497	rig	26	0	Eye Shading	Watch the white glint cross the upper half of the enlarged eye as the light swings from side to side.
+498	motion	23	0	Skin Shading	Look just beyond the sharp glint for the soft band of light along the rim.
+499	physics	25	0	Secondary Motion	Watch the gold stripe near the scarf tip as the courier’s shoulders rise and fall.
+500	motion	25	0	Retargeting	Compare the source hand in the inset with the short courier’s glove.
+501	physics	24	0	Particle Systems	Track the bright tips from the instant the crate breaks until they disappear.
+502	physics	25	0	GPU Particles	Compare the matching fountains and the CPU time per tick above them.
+503	artlab	18	0	Niagara-style VFX	When the speed check lights up, find the first wisps above the anvil.
+504	artlab	16	0	Flipbook Textures	Follow the outlined tile along the sheet and compare it with the large square above.
+505	artlab	25	0	Soft Particles	As the puff stops halfway into the step, compare the lower edge and then the top.
+506	land	33	0	Fluid Simulation	Watch the stream at the gold rim when the post moves down the trough.
+507	artlab	30	0	Smoke / Fire Simulation	When the green arrows appear, watch the smoke above the flame and at the beam ends.
+508	physics	28	0	Destruction	Follow the courier past the spot where the crate stood.
+509	motion	25	0	Fracture	Check the inset against the gaps in the pane during the pause just after impact.
+510	physics	27	0	Rigid Body Physics	Compare the marked spokes and the two paths after contact.
+511	motion	33	0	Vehicle Physics	Watch the travel marker above the front hub as it crosses the hump.
+512	motion	37	0	Soft Body	Check the underside at the pause and watch the outline after the first rebound.
+513	physics	32	0	Debris	Look along the floor after the last chip stops bouncing.
+514	physics	26	0	Impact Effects	Compare the two hits above the wood and metal labels.
+515	lens	28	0	Screen-Space Effects	Follow a tower stripe through the gold brackets as the camera turns.
+516	run	43	0	Hit Stop	Follow the lower clock across the bracket, then compare the same contact at one-third speed.
+517	run	18	0	Screen Shake	Watch the striped post under the fixed mark at the upper right as the punch lands.
+518	run	34	0	Camera Lag / Smoothing	Watch the gap between the helmet and the center mark close after the stop.
+519	run	29	0	Camera Look-Ahead	Compare the first visible tick for the red spikes before and after the turn.
+520	run	21	0	Coyote Time	Watch for the gold jump mark just beyond the lip and compare the landings.
+521	run	15	0	Input Buffering	Watch for the gold tap just before touchdown and compare the final height.
+522	run	23	0	Animation Canceling	Follow the blade into recovery and compare when the courier lunges.
+523	run	20	0	Juice	Watch the courier at collection and check that each counter ends on one.
+524	artlab	25	0	Haptics / Rumble	Follow the motor request after impact, then try Up to enable rumble, Space to drop and Down to stop in play mode.
+525	run	25	0	Responsive Controls	Watch the big arrow at tick 60 and compare the first leftward step on the clock.
+526	physics	30	0	Easing Curves	Compare the gaps between the dots near the finish ring.
+527	run	27	0	Squash & Stretch	Use the line under the boots to compare the held landing poses.
+528	run	20	0	Anticipation	Compare the helmet height before tick 40 and at the top of the jump.
+529	run	33	0	Follow-Through	Watch the scarf tip after the boots stop and through the final second of stillness.
+530	run	24	0	Diegetic UI (In-World HUD)	Follow the fourth indicator through the hit and the turn.
+531	run	19	0	Spatial UI / World-Space Markers	Watch the pointer follow the ring from the right edge to the left.
+532	run	21	0	Telegraphing & Anticipation Cues	Compare the space around the courier while the countdown reaches zero.
+533	run	20	0	Hitboxes & Hurtboxes	Compare the gap on the first extension with the red overlap on the second.
+534	run	19	0	I-Frames (Invincibility Frames)	Watch the hearts and shrinking ring as the courier crosses the red gate.
+535	run	23	0	Parry & Stagger Window	Compare the block ticks against the gold window and watch the mint stagger interval after contact.
+536	pixels	41	0	Camera Lock-On & Soft Targeting	Watch the gold shot first and then follow the crates as the camera rotates.
+537	maze	35	0	Procedural Dungeon Generation	Follow the gold route to the exit before and after the run changes.
+538	strategy	39	0	Emergent Gameplay / Systemic Physics	Watch heat rise before support strength falls, then compare the second roll that stops farther away.
+539	strategy	39	0	Dynamic Difficulty Adjustment (DDA)	At the third start, watch the courier collect the shield and count how many hits it survives.
+540	strategy	36	0	Environmental Hazards & Interactive Props	Wait for the runner to pull the lever and compare the red pursuer’s route after the crate lands.
+541	maze	16	0	Stealth Vision Cones & Light Gems	Watch the first orange tile the courier enters beyond the end of the wall.
+542	strategy	27	0	Traversal & Parkour Flow	Look for the mint ring around the planted hand and compare the speed before and after contact.
+543	lens	30	0	Photo Mode & Free Cam	Compare the unchanged stride and rings while the camera moves.
+544	streaming	31	0	World Partition / Streaming	Match the player inset while gold cells enter and red outlines show departures.
+545	streaming	35	0	Open World Streaming	Compare the shared tick marks and longest stop beneath the route.
+546	maze	35	0	Procedural Content Generation (PCG)	Compare the scenery beside the first bend on runs one and two.
+547	garden	29	0	Data Layers	Watch the count above the roofs as the pines switch on and back off.
+548	garden	29	0	Level Instances	Check the shrubs, steps and chimney on Copy 1, then watch all three roofs turn gold.
+549	layout	25	0	Landscape Sculpting	Watch the contour lines bend around the brush while the white marker on the left stays put.
+550	garden	29	0	Spline Tools	Watch the two mint handles at each bend as the courier passes between them.
+551	garden	29	0	Road Generation	Track the white edges as the middle point moves from the top of the field to the bottom.
+552	layout	1	70	Set Dressing	Look beside the post and ask what job happens here.
+553	layout	1	70	Environmental Storytelling	Follow the fruit from the open crate to the far right and infer what happened.
+554	layout	31	0	Composition	Find the courier before the framing guides appear.
+555	layout	1	70	Leading Lines	Follow the two upper rails from the foreground to the gold door.
+556	layout	1	70	Value Hierarchy	Compare the helmet and coat against the crates in the grayscale close-ups.
+557	layout	39	0	Color Scripting	Compare the three swatches when lightning appears and when the courier reaches shelter.
+558	layout	1	70	Silhouette Readability	Look for sky between the handle and torso on the right side of the outline.
+559	layout	1	70	Scale Reference	Compare the figure with the door in the close-up, then find both at the foot of the full tower.
+560	layout	1	70	Clutter / Props	Find the ring on the deck and then try to spot it in the overfilled inset.
+561	layout	23	0	Sightlines & Framing Corridors	Watch the space between the stacks as the camera takes its first steps forward.
+562	layout	29	0	Landmarks & Wayfinding	Remember the pier in the opening shot and pick a branch when the view cuts to the fork.
+563	garden	39	0	Verticality & Multi-Level Design	Watch the mint helmet pass under the wooden deck while the gold helmet moves across it.
+564	layout	27	0	Grayboxing / Whiteboxing	Compare the takeoff point and where the boots first land on the right platform.
+565	maze	27	0	Chokepoints & Flanking Routes	Look for the two mint openings at the ends of the wall.
+566	sound	37	0	Spatial Audio	Use headphones and compare the left and right meters as the bell travels overhead.
+567	ears	49	0	HRTF	Use headphones and guess which knock came from behind before the positions appear.
+568	sound	37	0	Occlusion / Obstruction	Watch the high meter recover as the courier clears the post.
+569	sound	37	0	Reverb Zones	Follow the decay after the second tap, just beyond the tunnel entrance.
+570	ears	55	0	Convolution Reverb	Listen to the first clap through its decay, then hear the impulse response alone in both clips at 2.5 seconds.
+571	ears	49	0	Ambisonics	Follow the blue water and gold motor dots while the camera turns a quarter turn.
+572	sound	37	0	Procedural Audio	Compare the throttle trace with the pitch trace over the same drive.
+573	ears	49	0	Adaptive Music	Compare the edges of the red danger bar with the green track below it.
+574	sound	37	0	Dynamic Mixing	Follow the wind trace as the courier approaches and leaves the bell.
+575	sound	37	0	Footstep Surface Detection	Watch the contact mark below the boot as the courier crosses from wood to stone.
+576	sound	37	0	Doppler Effect	Follow the pitch line across the marked instant of closest approach.
+577	sound	37	0	Ambient Soundscapes	Compare the background meter between the last step and the restart.
+578	sound	37	0	Foley Sound Effects	Listen for a short rattle just after each footfall and watch the buckle inset.
+579	ears	49	0	Diegetic vs Non-Diegetic Sound	Listen to the repeated alert before and after the courier crosses the door.
+580	ears	49	0	Sound Bridge (Audio Pre-Lap)	Watch the playhead cross the surf bar relative to the white cut line at two seconds.
+581	sound	37	0	Sidechain Ducking	Follow the background trace through “Watch the gate!” and the pause after the last word.
+582	sound	37	0	Sub-Bass / LFE Impact	Compare the low band after each hit, especially on speakers that reproduce bass.
+583	ears	61	0	Room Tone & Walla	Listen between the call and reply in the empty lobby, then compare the gap at rush hour.

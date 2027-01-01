@@ -6,6 +6,12 @@
 
 ## On this page
 
+**Try first** · [Missed jump just after the edge](#item-520) — Coyote Time
+
+**If the problem persists** · [Jump pressed before landing](#item-521) — Input Buffering
+
+**Go deeper** · [A stick drifts at rest](#item-397) — Stick dead zones
+
 [Responsive Controls](#item-525) · [Coyote Time](#item-520) · [Input Buffering](#item-521) · [Animation Canceling](#item-522) · [Input mapping and rebinding](#item-396) · [Stick dead zones](#item-397) · [Sensitivity and response curves](#item-398) · [Gyro aiming](#item-399) · [Aim slowdown and magnetism](#item-400) · [Hold / toggle options](#item-401)
 
 <a name="item-525"></a>
@@ -14,15 +20,21 @@
 
 **In short** — Make the character react promptly and predictably to what the player does.
 
-![Responsive Controls GIF. Without on the left, with on the right.](../../comparisons/525.gif)
+[![Responsive Controls. A, left — The courier keeps going right for 12 ticks after the stick turns left. B, right — The courier reverses at the same tick as the stick.](../../comparisons/previews/525.png)](../../comparisons/525.gif)
 
 <!-- capture 525 -->
-**Game capture** · [Replay 525](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/525.gif)
 
-The same stick changes direction with a twelve-tick input queue or immediate response.
+| A · Delayed reversal | B · Turn with the stick |
+| --- | --- |
+| The courier keeps going right for 12 ticks after the stick turns left. | The courier reverses at the same tick as the stick. |
+
+Watch the big arrow at tick 60 and compare the first leftward step on the clock. The queued turn adds 200 ms at 60 game ticks per second.
+
+`./capture --play 525` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#responsive-controls) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#responsive-controls) · [↑ All options](#on-this-page)
 
 <a name="item-520"></a>
 
@@ -30,15 +42,26 @@ The same stick changes direction with a twelve-tick input queue or immediate res
 
 **In short** — Lets a jump still count just after you’ve run off a ledge.
 
-![Coyote Time GIF. Without on the left, with on the right.](../../comparisons/520.gif)
+[![Coyote Time. A, left — The courier walks off the edge and misses a jump pressed four ticks later. B, right — The same jump clears the gap and lands on the far side.](../../comparisons/previews/520.png)](../../comparisons/520.gif)
 
 <!-- capture 520 -->
-**Game capture** · [Replay 520](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/520.gif)
 
-The jump button is pressed four ticks after walking off the edge. The right view grants seven ticks of grace.
+| A · Too late to jump | B · Seven ticks of grace |
+| --- | --- |
+| The courier walks off the edge and misses a jump pressed four ticks later. | The same jump clears the gap and lands on the far side. |
+
+Watch for the gold jump mark just beyond the lip and compare the landings. The game accepts jumps for seven ticks after leaving the ground, about 117 ms at 60 ticks per second.
+
+`./capture --play 520` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
 <!-- /capture -->
 
-Compare [Input Buffering](../../wiki/play/input.md#item-521) · [Responsive Controls](../../wiki/play/input.md#item-525) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#coyote-time) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+**Related choices**
+
+- [Input Buffering](../../wiki/play/input.md#item-521) — Remembers a button pressed a little early, like a jump tapped just before landing.
+- [Responsive Controls](../../wiki/play/input.md#item-525) — Make the character react promptly and predictably to what the player does.
+
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#coyote-time) · [↑ All options](#on-this-page)
 
 <a name="item-521"></a>
 
@@ -46,15 +69,26 @@ Compare [Input Buffering](../../wiki/play/input.md#item-521) · [Responsive Cont
 
 **In short** — Remembers a button pressed a little early, like a jump tapped just before landing.
 
-![Input Buffering GIF. Without on the left, with on the right.](../../comparisons/521.gif)
+[![Input Buffering. A, left — The courier lands and stays on the lower deck. B, right — The stored press launches a jump as soon as the courier can jump again.](../../comparisons/previews/521.png)](../../comparisons/521.gif)
 
 <!-- capture 521 -->
-**Game capture** · [Replay 521](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/521.gif)
 
-The button is pressed just before landing. The right view remembers it for nine ticks.
+| A · Early tap discarded | B · Remember the tap |
+| --- | --- |
+| The courier lands and stays on the lower deck. | The stored press launches a jump as soon as the courier can jump again. |
+
+Watch for the gold tap just before touchdown and compare the final height. The buffer keeps a press for up to nine ticks and this one waits four ticks before use.
+
+`./capture --play 521` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
 <!-- /capture -->
 
-Compare [Coyote Time](../../wiki/play/input.md#item-520) · [Animation Canceling](../../wiki/play/input.md#item-522) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#input-buffering) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+**Related choices**
+
+- [Coyote Time](../../wiki/play/input.md#item-520) — Lets a jump still count just after you’ve run off a ledge.
+- [Animation Canceling](../../wiki/play/input.md#item-522) — Lets players interrupt one move with another at chosen moments, like dodging out of a swing.
+
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#input-buffering) · [↑ All options](#on-this-page)
 
 <a name="item-522"></a>
 
@@ -62,15 +96,21 @@ Compare [Coyote Time](../../wiki/play/input.md#item-520) · [Animation Canceling
 
 **In short** — Lets players interrupt one move with another at chosen moments, like dodging out of a swing.
 
-![Animation Canceling GIF. Without on the left, with on the right.](../../comparisons/522.gif)
+[![Animation Canceling. A, left — The dodge waits until tick 80 while the blade returns. B, right — The same dodge starts halfway through recovery at tick 60.](../../comparisons/previews/522.png)](../../comparisons/522.gif)
 
 <!-- capture 522 -->
-**Game capture** · [Replay 522](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/522.gif)
 
-Cancel the attack’s recovery with a movement input.
+| A · Finish recovery before dodging | B · Dodge cancels recovery |
+| --- | --- |
+| The dodge waits until tick 80 while the blade returns. | The same dodge starts halfway through recovery at tick 60. |
+
+Follow the blade into recovery and compare when the courier lunges. Only the recovery portion of this swing can be interrupted.
+
+`./capture --play 522` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
 <!-- /capture -->
 
-[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#animation-canceling) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#animation-canceling) · [↑ All options](#on-this-page)
 
 <a name="item-396"></a>
 
@@ -78,15 +118,21 @@ Cancel the attack’s recovery with a movement input.
 
 **In short** — Connect actions like jump to buttons so players can choose the keyboard, controller or layout that works for them.
 
-![Input mapping and rebinding GIF. Without on the left, with on the right.](../../comparisons/396.gif)
+[![Input mapping and rebinding. A, left — Pressing W leaves the courier on the ground. B, right — Pressing W sends the courier into the air.](../../comparisons/previews/396.png)](../../comparisons/396.gif)
 
 <!-- capture 396 -->
-**Game capture** · [Replay 396](../../game/README.md#play-a-comparison) · [Scene code](../../game/pixels.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/396.gif)
 
-Watch the controls, cues or targeting during the run.
+| A · Jump assigned to Space | B · Jump reassigned to W |
+| --- | --- |
+| Pressing W leaves the courier on the ground. | Pressing W sends the courier into the air. |
+
+Watch the binding change before the menu closes and the W key lights up. The replay changes the jump binding and then sends both views the same key press.
+
+`./capture --play 396` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/pixels.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-397"></a>
 
@@ -94,31 +140,48 @@ Watch the controls, cues or targeting during the run.
 
 **In short** — Ignore tiny stick movements near the center to prevent drift. Too large a zone makes aiming feel unresponsive.
 
-![Stick dead zones GIF. Without on the left, with on the right.](../../comparisons/397.gif)
+[![Stick dead zones. A, left — A small stick offset makes the courier drift away from the line. B, right — The courier stays on the line until the stick moves farther.](../../comparisons/previews/397.png)](../../comparisons/397.gif)
 
 <!-- capture 397 -->
-**Game capture** · [Replay 397](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/397.gif)
 
-Replay the same stick deflection with a different response.
+| A · No dead zone | B · Dead zone of 0.23 |
+| --- | --- |
+| A small stick offset makes the courier drift away from the line. | The courier stays on the line until the stick moves farther. |
+
+Compare the boots at a stick reading of 0.18 and again when it reaches 0.68. A wider dead zone also filters out some small intentional movements.
+
+`./capture --play 397` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-398"></a>
 
 ## Sensitivity and response curves
 
-**In short** — Decide how much the camera moves for a given input, allowing both careful aiming and fast turns.
+**In short** — Sensitivity sets how fast you aim. A response curve can make small stick movements precise while keeping full turns fast.
 
-![Sensitivity and response curves GIF. Without on the left, with on the right.](../../comparisons/398.gif)
+[![Sensitivity and response curves. A, left — The reticle moves at 46% of full speed with the stick at 0.46. B, right — The same input produces about 21% of full speed.](../../comparisons/previews/398.png)](../../comparisons/398.gif)
 
 <!-- capture 398 -->
-**Game capture** · [Replay 398](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/398.gif)
 
-Replay the same stick deflection with a different response.
+| A · Linear aim speed | B · Squared aim speed |
+| --- | --- |
+| The reticle moves at 46% of full speed with the stick at 0.46. | The same input produces about 21% of full speed. |
+
+Track the crosshair and the dot on the curve as the stick goes from partial to full tilt. The graph maps stick tilt to aiming speed, with the same top speed at full tilt.
+
+`./capture --play 398` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/run.gd)
 <!-- /capture -->
 
-Compare [Stick dead zones](../../wiki/play/input.md#item-397) · [Aim slowdown and magnetism](../../wiki/play/input.md#item-400) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+**Related choices**
+
+- [Stick dead zones](../../wiki/play/input.md#item-397) — Ignore tiny stick movements near the center to prevent drift. Too large a zone makes aiming feel unresponsive.
+- [Aim slowdown and magnetism](../../wiki/play/input.md#item-400) — Slowdown reduces aiming speed near a target. Magnetism nudges the aim or shot toward the target.
+
+[↑ All options](#on-this-page)
 
 <a name="item-399"></a>
 
@@ -126,45 +189,65 @@ Compare [Stick dead zones](../../wiki/play/input.md#item-397) · [Aim slowdown a
 
 **In short** — Lets players fine-tune their aim by tilting the controller or device.
 
-![Gyro aiming. Without — Only the stick changes aim. With — Tilt for small corrections.](../../comparisons/399.png)
+[![Gyro aiming. A, left — The stick leaves the sight 48 pixels short. B, right — Eight degrees of tilt close the remaining gap.](../../comparisons/previews/399.png)](../../comparisons/399.gif)
 
 <!-- capture 399 -->
-*Illustration* · [Contribute footage for 399](../../game/README.md#import-matched-footage)
+**Teaching model** · [Watch the GIF](../../comparisons/399.gif)
+
+| A · Stick input only | B · Stick plus simulated tilt |
+| --- | --- |
+| The stick leaves the sight 48 pixels short. | Eight degrees of tilt close the remaining gap. |
+
+Compare the controller angle with the distance to the target after the stick stops. Both runs use a simulated angular rate with aim assist off, and the second applies six pixels per degree.
+
+`./capture --play 399` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/strategy.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-400"></a>
 
 ## Aim slowdown and magnetism
 
-**In short** — Gently slow the aim near a target or bend a near miss toward it. Make the strength adjustable.
+**In short** — Slowdown reduces aiming speed near a target. Magnetism nudges the aim or shot toward the target.
 
-![Aim slowdown and magnetism GIF. Without on the left, with on the right.](../../comparisons/400.gif)
+[![Aim slowdown and magnetism. A, left — Both sights follow the straight input path. B, right — The upper sight slows near the target and the lower sight curves toward it.](../../comparisons/previews/400.png)](../../comparisons/400.gif)
 
 <!-- capture 400 -->
-**Game capture** · [Replay 400](../../game/README.md#play-a-comparison) · [Scene code](../../game/pixels.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/400.gif)
 
-Watch the controls, cues or targeting during the run.
+| A · Unassisted aim | B · Slowdown and attraction |
+| --- | --- |
+| Both sights follow the straight input path. | The upper sight slows near the target and the lower sight curves toward it. |
+
+Follow each mint sight against the white circle showing the original aim. The two lanes isolate the effects and the up and down keys adjust their strength in play.
+
+`./capture --play 400` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/pixels.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-401"></a>
 
 ## Hold / toggle options
 
-**In short** — Let players choose between holding a button to crouch and tapping once to stay crouched.
+**In short** — Choose whether to hold a button to run or tap once to start and again to stop.
 
-![Hold / toggle options GIF. Without on the left, with on the right.](../../comparisons/401.gif)
+[![Hold / toggle options. A, left — The courier stops on each release. B, right — The courier runs after the first release and stops on the next press.](../../comparisons/previews/401.png)](../../comparisons/401.gif)
 
 <!-- capture 401 -->
-**Game capture** · [Replay 401](../../game/README.md#play-a-comparison) · [Scene code](../../game/pixels.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/401.gif)
 
-Watch the controls, cues or targeting during the run.
+| A · Hold Space to run | B · Tap Space to toggle running |
+| --- | --- |
+| The courier stops on each release. | The courier runs after the first release and stops on the next press. |
+
+When the first gold bar stops growing, watch which courier keeps running. Only the first frame of each press changes the toggle.
+
+`./capture --play 401` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/pixels.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 ## Further reading
 

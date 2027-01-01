@@ -6,9 +6,13 @@
 
 ## On this page
 
-[Resolution scaling](#item-325) · [Dynamic Resolution](#item-224) · [Spatial upscaling](#item-286) · [Temporal upscaling](#item-287) · [TSR (Temporal Super Resolution)](#item-214) · [DLSS](#item-215) · [FSR](#item-216) · [XeSS](#item-217) · [NVIDIA Image Scaling (NIS)](#item-289) · [MetalFX upscaling](#item-290) · [Checkerboard rendering](#item-288) · [Contrast Adaptive Sharpening (CAS)](#item-297)
+**Try first** · [Lower the drawing resolution](#item-325) — Resolution scaling
 
-The examples show the goal each option shares. Engines and devices can produce different results. Compare one option at a time in the same scene.
+**If the problem persists** · [Restore detail from one frame](#item-286) — Spatial upscaling
+
+**Go deeper** · [Reuse previous views with FSR 2](#item-214) — Temporal upscaling with FSR 2
+
+[Resolution scaling](#item-325) · [Dynamic Resolution](#item-224) · [Spatial upscaling](#item-286) · [Temporal upscaling](#item-287) · [Temporal upscaling with FSR 2](#item-214) · [DLSS](#item-215) · [FSR](#item-216) · [XeSS](#item-217) · [NVIDIA Image Scaling (NIS)](#item-289) · [MetalFX upscaling](#item-290) · [Checkerboard rendering](#item-288) · [Contrast Adaptive Sharpening (CAS)](#item-297)
 
 <a name="item-325"></a>
 
@@ -16,31 +20,48 @@ The examples show the goal each option shares. Engines and devices can produce d
 
 **In short** — Changes how many pixels the world is drawn with. Drawing fewer saves graphics work, while menus can stay sharp.
 
-![Resolution scaling screenshot. Without on the left, with on the right.](../../comparisons/325.png)
+![Resolution scaling. A, left — Scene and HUD use the full output size. B, right — The world softens under an unchanged full-size HUD.](../../comparisons/325.png)
 
 <!-- capture 325 -->
-**Game capture** · [Replay 325](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+**Gameplay**
 
-Inspect the railing and distant trees. The HUD stays at full resolution.
+| A · 576 × 324 world | B · 288 × 162 world |
+| --- | --- |
+| Scene and HUD use the full output size. | The world softens under an unchanged full-size HUD. |
+
+Compare the thin rail with the boxed H in the top right. Halving both world dimensions leaves one quarter of the pixels to draw before enlargement.
+
+`./capture --play 325` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/lens.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-224"></a>
 
 ## Dynamic Resolution
 
-**In short** — Shrinks the picture the game draws when the graphics chip gets busy, then enlarges it for display.
+**In short** — Lowers the resolution of the scene when drawing takes too long and raises it again when time allows. Menus and counters can stay sharp.
 
-![Dynamic Resolution GIF. Without on the left, with on the right.](../../comparisons/224.gif)
+[![Dynamic Resolution. A, left — The world stays at 576 × 324 throughout the load interval. B, right — The world drops to 288 × 162 and returns while the HUD stays sharp.](../../comparisons/previews/224.png)](../../comparisons/224.gif)
 
 <!-- capture 224 -->
-**Game capture** · [Replay 224](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/224.gif)
 
-A scripted load window lowers render scale, then restores it. This isolates the resolution change.
+| A · Fixed world resolution | B · Dynamic world resolution |
+| --- | --- |
+| The world stays at 576 × 324 throughout the load interval. | The world drops to 288 × 162 and returns while the HUD stays sharp. |
+
+Compare the pier and the boxed H when the marker enters the gold interval. A scripted interval triggers the change independently of actual GPU load.
+
+`./capture --play 224` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/lens.gd)
 <!-- /capture -->
 
-Compare [Resolution scaling](../../wiki/picture/upscaling.md#item-325) · [Frame Generation](../../wiki/speed/display.md#item-225) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#dynamic-resolution) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+**Related choices**
+
+- [Resolution scaling](../../wiki/picture/upscaling.md#item-325) — Changes how many pixels the world is drawn with. Drawing fewer saves graphics work, while menus can stay sharp.
+- [Frame Generation](../../wiki/speed/display.md#item-225) — Makes extra pictures between rendered frames. Motion can look smoother without the game reading your controls any faster.
+
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#dynamic-resolution) · [↑ All options](#on-this-page)
 
 <a name="item-286"></a>
 
@@ -48,77 +69,132 @@ Compare [Resolution scaling](../../wiki/picture/upscaling.md#item-325) · [Frame
 
 **In short** — Enlarges just the current frame. It can’t leave trails from older frames but has fewer clues for tiny details.
 
-![Spatial upscaling GIF. Without on the left, with on the right.](../../comparisons/286.gif)
+![Spatial upscaling. A, left — Nearest enlargement leaves blocky letters. B, right — FSR 1 smooths and sharpens the current frame.](../../comparisons/286.png)
 
 <!-- capture 286 -->
-**Game capture** · [Replay 286](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+**Gameplay**
 
-Godot FSR 1 reconstructs the moving view from 48% resolution.
+| A · Nearest from 48% | B · FSR 1 from 48% |
+| --- | --- |
+| Nearest enlargement leaves blocky letters. | FSR 1 smooths and sharpens the current frame. |
+
+Compare the outlines of PIER7 in the enlarged sign. Both methods receive the same small image without earlier frames.
+
+`./capture --play 286` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/lens.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-287"></a>
 
 ## Temporal upscaling
 
-**In short** — Combines smaller pictures taken over time to reconstruct detail. Wrong motion information can leave trails.
+**In short** — The game enlarges a small frame using details from earlier frames. If the details don’t line up as objects move, they can leave trails.
 
-![Temporal upscaling GIF. Without on the left, with on the right.](../../comparisons/287.gif)
+[![Temporal upscaling. A, left — Single-frame reconstruction can lose pieces of the cable. B, right — Temporal reconstruction uses earlier samples to steady the cable.](../../comparisons/previews/287.png)](../../comparisons/287.gif)
 
 <!-- capture 287 -->
-**Game capture** · [Replay 287](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/287.gif)
 
-Godot FSR 2 demonstrates temporal upscaling from 48% resolution.
+| A · FSR 1 from 48% | B · FSR 2 from 48% |
+| --- | --- |
+| Single-frame reconstruction can lose pieces of the cable. | Temporal reconstruction uses earlier samples to steady the cable. |
+
+Follow the patch newly revealed behind the moving orange marker. FSR 2 uses motion history that can leave traces when a surface becomes visible.
+
+`./capture --play 287` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/lens.gd)
 <!-- /capture -->
 
-Compare [TSR (Temporal Super Resolution)](../../wiki/picture/upscaling.md#item-214) · [Motion Vectors](../../wiki/picture/ghosting.md#item-223) · [Disocclusion detection](../../wiki/picture/ghosting.md#item-294) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+**Related choices**
+
+- [Temporal upscaling with FSR 2](../../wiki/picture/upscaling.md#item-214) — FSR 2 combines smaller frames over time to reconstruct a larger view.
+- [Motion Vectors](../../wiki/picture/ghosting.md#item-223) — Give pixels little arrows showing how far and which way things moved between frames.
+- [Disocclusion detection](../../wiki/picture/ghosting.md#item-294) — Detects areas that have just come into view so colors from a moving character don’t linger on the wall behind it.
+
+[↑ All options](#on-this-page)
 
 <a name="item-214"></a>
 
-## TSR (Temporal Super Resolution)
+## Temporal upscaling with FSR 2
 
-**In short** — Builds a larger, sharper picture from several smaller frames. Unreal Engine’s version is called TSR.
+**In short** — FSR 2 combines smaller frames over time to reconstruct a larger view.
 
-![TSR (Temporal Super Resolution) GIF. Without on the left, with on the right.](../../comparisons/214.gif)
+[![Temporal upscaling with FSR 2. A, left — A single small frame gives the thin rail a soft edge. B, right — FSR 2 uses earlier views to reconstruct the rail during the pan.](../../comparisons/previews/214.png)](../../comparisons/214.gif)
 
 <!-- capture 214 -->
-**Game capture** · [Replay 214](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/214.gif)
 
-Godot FSR 2 demonstrates temporal upscaling from 48% resolution.
+| A · Bilinear from 48% | B · FSR 2 from 48% |
+| --- | --- |
+| A single small frame gives the thin rail a soft edge. | FSR 2 uses earlier views to reconstruct the rail during the pan. |
+
+Follow the thin line above the main beam in the enlarged patch. Godot demonstrates FSR 2 here while Unreal Engine calls its own temporal upscaler TSR.
+
+`./capture --play 214` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/lens.gd)
 <!-- /capture -->
 
-Compare [Temporal upscaling](../../wiki/picture/upscaling.md#item-287) · [TAA (Temporal Anti-Aliasing)](../../wiki/picture/jaggies.md#item-213) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#tsr-temporal-super-resolution) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+**Related choices**
+
+- [Temporal upscaling](../../wiki/picture/upscaling.md#item-287) — The game enlarges a small frame using details from earlier frames. If the details don’t line up as objects move, they can leave trails.
+- [FSR](../../wiki/picture/upscaling.md#item-216) — AMD’s FidelityFX Super Resolution can enlarge a picture drawn at a lower resolution. FSR 1 uses just the current frame, while FSR 2 also uses earlier frames.
+
+[Unreal Engine’s Temporal Super Resolution (TSR)](https://dev.epicgames.com/documentation/en-us/unreal-engine/temporal-super-resolution-in-unreal-engine) · [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#tsr-temporal-super-resolution) · [↑ All options](#on-this-page)
 
 <a name="item-215"></a>
 
 ## DLSS
 
-**In short** — NVIDIA’s Deep Learning Super Sampling family uses AI to rebuild detail. Super Resolution is the upscaling part.
+**In short** — NVIDIA’s DLSS Super Resolution uses AI and earlier frames to rebuild a larger, more detailed picture from a smaller one.
 
-![DLSS. Without — Low resolution staircase. With — DLSS reconstructs a finer edge.](../../comparisons/215.png)
+[![DLSS. A, left — Enlarging one small frame softens the arrow on the moving sign. B, right — Four frames supply different samples of the same arrow.](../../comparisons/previews/215.png)](../../comparisons/215.gif)
 
 <!-- capture 215 -->
-*Illustration* · [Contribute footage for 215](../../game/README.md#import-matched-footage)
+**Teaching model** · [Watch the GIF](../../comparisons/215.gif)
+
+| A · Plain enlargement | B · Four-frame model |
+| --- | --- |
+| Enlarging one small frame softens the arrow on the moving sign. | Four frames supply different samples of the same arrow. |
+
+Follow the gold arrowhead in the enlarged strip below the sign. This teaching model combines four aligned 128 × 40 samples into 256 × 80 with sharpening and frame generation off, without running DLSS or measuring speed.
+
+`./capture --play 215` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/screen.gd)
 <!-- /capture -->
 
-Compare [FSR](../../wiki/picture/upscaling.md#item-216) · [XeSS](../../wiki/picture/upscaling.md#item-217) · [Frame Generation](../../wiki/speed/display.md#item-225) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#dlss) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+**Related choices**
+
+- [FSR](../../wiki/picture/upscaling.md#item-216) — AMD’s FidelityFX Super Resolution can enlarge a picture drawn at a lower resolution. FSR 1 uses just the current frame, while FSR 2 also uses earlier frames.
+- [XeSS](../../wiki/picture/upscaling.md#item-217) — Intel’s Xe Super Sampling uses AI and earlier frames to reconstruct a higher-resolution image.
+- [Frame Generation](../../wiki/speed/display.md#item-225) — Makes extra pictures between rendered frames. Motion can look smoother without the game reading your controls any faster.
+
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#dlss) · [↑ All options](#on-this-page)
 
 <a name="item-216"></a>
 
 ## FSR
 
-**In short** — AMD’s FidelityFX Super Resolution family includes tools to enlarge a smaller picture. How they do it varies by version.
+**In short** — AMD’s FidelityFX Super Resolution can enlarge a picture drawn at a lower resolution. FSR 1 uses just the current frame, while FSR 2 also uses earlier frames.
 
-![FSR GIF. Without on the left, with on the right.](../../comparisons/216.gif)
+[![FSR. A, left — Bilinear enlargement blends neighboring pixels. B, right — FSR 1 reconstructs and sharpens edges in the same small frame.](../../comparisons/previews/216.png)](../../comparisons/216.gif)
 
 <!-- capture 216 -->
-**Game capture** · [Replay 216](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
+**Gameplay** · [Watch the GIF](../../comparisons/216.gif)
 
-Godot FSR 1 reconstructs the moving view from 48% resolution.
+| A · Bilinear from 48% | B · FSR 1 from 48% |
+| --- | --- |
+| Bilinear enlargement blends neighboring pixels. | FSR 1 reconstructs and sharpens edges in the same small frame. |
+
+Compare the upper rail crop to the native reference directly below it. FSR 1 works on one frame at a time and cannot recover every missing line.
+
+`./capture --play 216` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/lens.gd)
 <!-- /capture -->
 
-Compare [DLSS](../../wiki/picture/upscaling.md#item-215) · [XeSS](../../wiki/picture/upscaling.md#item-217) · [Spatial upscaling](../../wiki/picture/upscaling.md#item-286) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#fsr) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+**Related choices**
+
+- [DLSS](../../wiki/picture/upscaling.md#item-215) — NVIDIA’s DLSS Super Resolution uses AI and earlier frames to rebuild a larger, more detailed picture from a smaller one.
+- [XeSS](../../wiki/picture/upscaling.md#item-217) — Intel’s Xe Super Sampling uses AI and earlier frames to reconstruct a higher-resolution image.
+- [Spatial upscaling](../../wiki/picture/upscaling.md#item-286) — Enlarges just the current frame. It can’t leave trails from older frames but has fewer clues for tiny details.
+
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#fsr) · [↑ All options](#on-this-page)
 
 <a name="item-217"></a>
 
@@ -126,13 +202,27 @@ Compare [DLSS](../../wiki/picture/upscaling.md#item-215) · [XeSS](../../wiki/pi
 
 **In short** — Intel’s Xe Super Sampling uses AI and earlier frames to reconstruct a higher-resolution image.
 
-![XeSS. Without — Coarse diagonal. With — XeSS fills out the edge.](../../comparisons/217.png)
+[![XeSS. A, left — One enlarged frame makes the slanted leg of the R wobble as the sign moves. B, right — Placing earlier samples at matching positions steadies the lettering.](../../comparisons/previews/217.png)](../../comparisons/217.gif)
 
 <!-- capture 217 -->
-*Illustration* · [Contribute footage for 217](../../game/README.md#import-matched-footage)
+**Teaching model** · [Watch the GIF](../../comparisons/217.gif)
+
+| A · One small frame | B · Aligned samples model |
+| --- | --- |
+| One enlarged frame makes the slanted leg of the R wobble as the sign moves. | Placing earlier samples at matching positions steadies the lettering. |
+
+Watch the leg of the R and the stem of the 7 in the enlarged strip as the sign moves right. This teaching model uses the same sign and 128 × 40 to 256 × 80 route as the DLSS example, without running XeSS or testing any device.
+
+`./capture --play 217` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/screen.gd)
 <!-- /capture -->
 
-Compare [DLSS](../../wiki/picture/upscaling.md#item-215) · [FSR](../../wiki/picture/upscaling.md#item-216) · [Temporal upscaling](../../wiki/picture/upscaling.md#item-287) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#xess) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+**Related choices**
+
+- [DLSS](../../wiki/picture/upscaling.md#item-215) — NVIDIA’s DLSS Super Resolution uses AI and earlier frames to rebuild a larger, more detailed picture from a smaller one.
+- [FSR](../../wiki/picture/upscaling.md#item-216) — AMD’s FidelityFX Super Resolution can enlarge a picture drawn at a lower resolution. FSR 1 uses just the current frame, while FSR 2 also uses earlier frames.
+- [Temporal upscaling](../../wiki/picture/upscaling.md#item-287) — The game enlarges a small frame using details from earlier frames. If the details don’t line up as objects move, they can leave trails.
+
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#xess) · [↑ All options](#on-this-page)
 
 <a name="item-289"></a>
 
@@ -140,13 +230,21 @@ Compare [DLSS](../../wiki/picture/upscaling.md#item-215) · [FSR](../../wiki/pic
 
 **In short** — Enlarges and sharpens a single frame without needing a record of how objects moved.
 
-![NVIDIA Image Scaling (NIS). Without — Plain enlargement. With — Single-frame scaling and sharpening.](../../comparisons/289.png)
+![NVIDIA Image Scaling (NIS). A, left — Enlarging one frame leaves soft edges around the letters. B, right — A sharpening filter increases the contrast around each stroke.](../../comparisons/289.png)
 
 <!-- capture 289 -->
-*Illustration* · [Contribute footage for 289](../../game/README.md#import-matched-footage)
+**Teaching model**
+
+| A · Plain enlargement | B · Sharpening model |
+| --- | --- |
+| Enlarging one frame leaves soft edges around the letters. | A sharpening filter increases the contrast around each stroke. |
+
+Compare the enlarged P and I and look for bright or dark outlines along their edges. This teaching model enlarges 96 × 30 to 256 × 80 and adds twice the difference from four nearby pixels, without running NVIDIA Image Scaling or testing speed.
+
+`./capture --play 289` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/screen.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-290"></a>
 
@@ -154,13 +252,21 @@ Compare [DLSS](../../wiki/picture/upscaling.md#item-215) · [FSR](../../wiki/pic
 
 **In short** — Apple’s tools for making a smaller rendered picture fill a larger display, with options that can reuse earlier frames.
 
-![MetalFX upscaling. Without — Small input picture. With — Reconstructed output on Apple devices.](../../comparisons/290.png)
+![MetalFX upscaling. A, left — Blending nearby pixels softens the diagonal stripes on the sign. B, right — A wider filter uses more of the same frame to define the stripes.](../../comparisons/290.png)
 
 <!-- capture 290 -->
-*Illustration* · [Contribute footage for 290](../../game/README.md#import-matched-footage)
+**Teaching model**
+
+| A · Simple enlargement | B · Spatial scaling model |
+| --- | --- |
+| Blending nearby pixels softens the diagonal stripes on the sign. | A wider filter uses more of the same frame to define the stripes. |
+
+Look at the gold hatching to the left of the P and compare the enlarged edges below. This spatial teaching model uses a Lanczos filter to enlarge 128 × 40 to 256 × 80, without running MetalFX or testing Apple hardware.
+
+`./capture --play 290` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/screen.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-288"></a>
 
@@ -168,13 +274,21 @@ Compare [DLSS](../../wiki/picture/upscaling.md#item-215) · [FSR](../../wiki/pic
 
 **In short** — Draws alternating groups of pixels and reconstructs the missing ones from nearby samples or earlier frames.
 
-![Checkerboard rendering. Without — Draw every pixel. With — Alternate drawn and filled pixels.](../../comparisons/288.png)
+[![Checkerboard rendering. A, left — Every dot marks a pixel drawn directly on the arrows. B, right — Hollow circles mark colors averaged from four neighboring dots.](../../comparisons/previews/288.png)](../../comparisons/288.gif)
 
 <!-- capture 288 -->
-*Illustration* · [Contribute footage for 288](../../game/README.md#import-matched-footage)
+**Gameplay** · [Watch the GIF](../../comparisons/288.gif)
+
+| A · Every pixel drawn | B · Alternate pixels filled |
+| --- | --- |
+| Every dot marks a pixel drawn directly on the arrows. | Hollow circles mark colors averaged from four neighboring dots. |
+
+Follow one diagonal edge as dots and circles trade places every few frames. The enlarged grid switches patterns slowly so you can follow which pixels supply the missing colors.
+
+`./capture --play 288` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/screen.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 <a name="item-297"></a>
 
@@ -182,13 +296,21 @@ Compare [DLSS](../../wiki/picture/upscaling.md#item-215) · [FSR](../../wiki/pic
 
 **In short** — Adjusts sharpening to the nearby detail so soft parts gain definition without pushing every edge equally hard.
 
-![Contrast Adaptive Sharpening (CAS). Without — A fuzzy edge. With — Boost nearby contrast.](../../comparisons/297.png)
+![Contrast Adaptive Sharpening (CAS). A, left — The lettering and weave look soft next to the black seam. B, right — Sharpening strengthens the weave and eases off where the seam already has high contrast.](../../comparisons/297.png)
 
 <!-- capture 297 -->
-*Illustration* · [Contribute footage for 297](../../game/README.md#import-matched-footage)
+**Teaching model**
+
+| A · Soft woven sign | B · Adaptive sharpening model |
+| --- | --- |
+| The lettering and weave look soft next to the black seam. | Sharpening strengthens the weave and eases off where the seam already has high contrast. |
+
+Compare the cloth texture beside the hard black seam in the enlarged strip. This teaching model uses four neighbors and local contrast to vary sharpening, without running a vendor CAS implementation.
+
+`./capture --play 297` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/screen.gd)
 <!-- /capture -->
 
-[↑ Top](#on-this-page)
+[↑ All options](#on-this-page)
 
 ## Further reading
 

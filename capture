@@ -3,20 +3,27 @@
 
 import argparse
 import csv
+import fcntl
 import hashlib
 import json
 import os
 import platform
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
 import time
 import urllib.request
+import wave
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import suppress
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
+from typing import NamedTuple
 
 ROOT = Path(__file__).resolve().parent
 GAME = ROOT / "game"
@@ -29,7 +36,10 @@ ZIP_HASH = "df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893"
 BIN_HASH = "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a"
 FPS = 12
 DOCS = [ROOT / "README.md", ROOT / "READING.md", *sorted((ROOT / "wiki").rglob("*.md"))]
-LINK = re.compile(r"!\[([^\n]*)\]\(((?:\.\./)*comparisons/)(\d{3})\.(png|gif)\)")
+LINK = re.compile(
+    r"\[?!\[([^\n\]]*)\](?:\((?:\.\./)*comparisons/previews/\d{3}\.png\)\])?"
+    r"\(((?:\.\./)*comparisons/)(\d{3})\.(png|gif)\)"
+)
 ERROR = re.compile(r"(?mi)^[ \t]*(?:(?:SCRIPT|SHADER) )?ERROR\b|^BEACON ERROR")
 
 
@@ -51,6 +61,37 @@ class Case:
         return self.scene != "external"
 
 
+class Panel(NamedTuple):
+    left: str
+    right: str
+    a: str
+    b: str
+    context: str
+    kind: str
+    definition: str
+
+
+@lru_cache(maxsize=1)
+def panels():
+    data = {}
+    with (GAME / "panels.tsv").open(encoding="utf-8") as rows:
+        next(rows)
+        for line in rows:
+            key, *fields = line.rstrip("\n").split("\t")
+            value = Panel(*fields)
+            if (
+                int(key) in data
+                or not all(fields)
+                or value.left == value.right
+                or value.a == value.b
+                or value.kind not in {"game", "model", "audio", "meter"}
+                or any("|" in field for field in fields)
+            ):
+                raise ValueError("Invalid or duplicate teaching pair " + key)
+            data[int(key)] = value
+    return data
+
+
 def load_cases():
     rows = {}
     with (GAME / "cases.tsv").open(encoding="utf-8") as f:
@@ -60,9 +101,13 @@ def load_cases():
             c = Case(int(n), scene, int(frames), int(start), name, method)
             if c.id in rows or not c.name or not c.method or c.start < 0:
                 raise ValueError(f"Invalid row {n}")
-            if c.built_in != (c.frames > 0) or (c.built_in and not (GAME / f"{scene}.gd").is_file()):
+            if c.built_in != (c.frames > 0) or (
+                c.built_in and not (GAME / f"{scene}.gd").is_file()
+            ):
                 raise ValueError(f"Missing scene or invalid frame count for {n}")
             rows[c.id] = c
+    if rows.keys() != panels().keys():
+        raise ValueError("The ID lists in cases.tsv and panels.tsv differ.")
     return rows
 
 
@@ -100,10 +145,16 @@ def engine():
         CACHE.mkdir(exist_ok=True)
         binary = CACHE / "godot-4.8"
         if not binary.exists():
-            print("Fetching the official Godot 4.8 Linux build into .game-cache", flush=True)
+            print(
+                "Fetching the official Godot 4.8 Linux build into .game-cache",
+                flush=True,
+            )
             with tempfile.TemporaryDirectory(dir=CACHE) as temp:
                 path = Path(temp) / "engine.zip"
-                with urllib.request.urlopen(URL, timeout=120) as src, path.open("wb") as dst:
+                with (
+                    urllib.request.urlopen(URL, timeout=120) as src,
+                    path.open("wb") as dst,
+                ):
                     shutil.copyfileobj(src, dst)
                 if digest(path) != ZIP_HASH:
                     raise RuntimeError(
@@ -115,24 +166,61 @@ def engine():
                 exe.chmod(0o755)
                 exe.replace(binary)
         if digest(binary) != BIN_HASH:
-            raise RuntimeError("Cached Godot checksum mismatch. Check .game-cache or set GODOT.")
+            raise RuntimeError(
+                "Cached Godot checksum mismatch. Check .game-cache or set GODOT."
+            )
     if not run([binary, "--version"]).startswith("4.8.stable.official.6b1d9928d"):
         raise RuntimeError("Use the official Godot 4.8 stable build, commit 6b1d9928d.")
     return binary
 
 
+def gpu_wrapper():
+    # Optional per-user executable, outside the checkout. It selects a compatible
+    # driver for this process only. Never use it over an explicit Vulkan override.
+    wrapper = Path.home() / ".config" / "gametechguide" / "gpu-wrapper"
+    if (
+        wrapper.is_file()
+        and os.access(wrapper, os.X_OK)
+        and not any(
+            os.environ.get(key) for key in ("VK_DRIVER_FILES", "VK_ICD_FILENAMES")
+        )
+    ):
+        return [wrapper]
+    return []
+
+
 def probe():
     if not shutil.which("vulkaninfo"):
-        raise RuntimeError("Install vulkan-tools for the Vulkan device check. No game started.")
-    summary = run(["vulkaninfo", "--summary"], timeout=25)
-    names = re.findall(r"deviceName\s*=\s*(.*)", summary)
-    print("Vulkan sees " + (", ".join(names) or "no devices"), flush=True)
-    if not re.search(
-        r"deviceType\s*=\s*(?:PHYSICAL_DEVICE_TYPE_)?(?:DISCRETE|INTEGRATED)_GPU", summary
-    ):
         raise RuntimeError(
-            "No physical Vulkan GPU detected. No game started. Check your driver and restart after driver updates."
+            "Install vulkan-tools for the Vulkan device check. No game started."
         )
+    candidates = [[]]
+    wrapper = gpu_wrapper()
+    if wrapper:
+        candidates.append(wrapper)
+    for prefix in candidates:
+        if prefix:
+            print("Retrying with the per-user GPU wrapper.", flush=True)
+        try:
+            summary = run(
+                [*prefix, "vulkaninfo", "--summary"],
+                timeout=25,
+                env=isolated_environment(),
+            )
+        except (RuntimeError, subprocess.TimeoutExpired):
+            if prefix or not wrapper:
+                raise
+            continue
+        names = re.findall(r"deviceName\s*=\s*(.*)", summary)
+        print("Vulkan sees " + (", ".join(names) or "no devices"), flush=True)
+        if re.search(
+            r"deviceType\s*=\s*(?:PHYSICAL_DEVICE_TYPE_)?(?:DISCRETE|INTEGRATED)_GPU",
+            summary,
+        ):
+            return prefix
+    raise RuntimeError(
+        "No physical Vulkan GPU detected. No game started. Check your driver and restart after driver updates."
+    )
 
 
 def check(rows):
@@ -141,32 +229,61 @@ def check(rows):
         text = doc.read_text(encoding="utf-8")
         for match in LINK.finditer(text):
             file = doc.parent / (match[2] + match[3] + "." + match[4])
-            if not file.is_file() or int(match[3]) not in rows:
+            n = int(match[3])
+            if match[4] == "gif":
+                preview = f"{match[2]}previews/{match[3]}.png"
+                if preview not in match[0] or not (doc.parent / preview).is_file():
+                    raise ValueError(f"Missing preview for {n} in {doc}")
+            if not file.is_file() or n not in rows:
                 raise ValueError(f"Broken image in {doc} at {match[3]}")
         for n, block in re.findall(
             r'<a name="item-(\d+)"></a>(.*?)(?=<a name="item-|\Z)', text, re.DOTALL
         ):
             c = rows[int(n)]
-            if c.id in seen or f"## {c.name}\n" not in block or f"comparisons/{c.key}." not in block:
+            if (
+                c.id in seen
+                or f"## {c.name}\n" not in block
+                or f"comparisons/{c.key}." not in block
+            ):
                 raise ValueError(f"Entry mapping mismatch for {n} in {doc}")
+            panel = panels()[c.id]
+            if (
+                panel.definition not in block
+                or panel.a not in block
+                or panel.b not in block
+            ):
+                raise ValueError(f"Stale description for {n} in {doc}")
+            if panel.kind == "audio":
+                for side in "ab":
+                    name = f"audio/{c.key}-{side}.wav"
+                    if name not in block:
+                        raise ValueError(f"Missing audio link for {c.id}")
+                    check_wav(MEDIA / name)
             seen.add(c.id)
     if seen != set(rows):
         raise ValueError(f"Missing wiki entries {set(rows) - seen}")
     print(f"Verified {len(seen)} item anchors, names and media paths.", flush=True)
     print(run([sys.executable, GAME / "test_wiki.py"]).strip())
     args = [engine(), "--headless", "--disable-render-loop", "--path", GAME]
-    for cmd in [["--check-only", "--script", "res://main.gd"], ["--script", "res://tests.gd"]]:
+    for cmd in [
+        ["--check-only", "--script", "res://main.gd"],
+        ["--script", "res://tests.gd"],
+    ]:
         result = run(args + cmd, timeout=420)
         if ERROR.search(result):
             raise RuntimeError(result[:2500])
         if "--check-only" not in cmd:
             expected = 2 * sum(c.built_in for c in rows.values())
-            if f"BEACON tests {expected} disabled-view replays, 0 failures" not in result:
+            if (
+                f"BEACON tests {expected} disabled-view replays, 0 failures"
+                not in result
+            ):
                 raise RuntimeError(result[-2500:])
-        print(result.strip())
+        if result.strip():
+            print(result.strip().splitlines()[-1])
 
 
-def game_cmd(binary, c, folder=None):
+def game_cmd(binary, c):
     cmd = [
         binary,
         "--path",
@@ -176,32 +293,280 @@ def game_cmd(binary, c, folder=None):
         "--rendering-driver",
         "vulkan",
     ]
-    if folder:
-        cmd += ["--fixed-fps", "60", "--audio-driver", "Dummy", "--disable-vsync"]
-    return cmd + ["--", str(c.id)] + ([folder] if folder else [])
+    return cmd + ["--", str(c.id)]
 
 
-def capture(binary, c, dest):
-    log = WORK / f"{c.key}.log"
-    with log.open("wb") as stream:
-        p = subprocess.run(
-            game_cmd(binary, c, dest),
-            cwd=ROOT,
+def isolated_environment():
+    env = os.environ.copy()
+    for name in (
+        "DISPLAY",
+        "WAYLAND_DISPLAY",
+        "WAYLAND_SOCKET",
+        "XAUTHORITY",
+        "DBUS_SESSION_BUS_ADDRESS",
+        "AT_SPI_BUS_ADDRESS",
+    ):
+        env.pop(name, None)
+    return env
+
+
+def run_private(cmd, env, timeout):
+    # A timeout or Ctrl+C must also stop the display server and game.
+    with subprocess.Popen(
+        cmd,
+        env=env,
+        cwd=ROOT,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        errors="replace",
+        start_new_session=True,
+    ) as proc:
+        try:
+            output, _ = proc.communicate(timeout=timeout)
+            return subprocess.CompletedProcess(cmd, proc.returncode, output)
+        except BaseException:
+            with suppress(ProcessLookupError):
+                os.killpg(proc.pid, signal.SIGTERM)
+            try:
+                proc.communicate(timeout=3)
+            except subprocess.TimeoutExpired:
+                with suppress(ProcessLookupError):
+                    os.killpg(proc.pid, signal.SIGKILL)
+                proc.communicate()
+            raise
+
+
+def private_command(binary, items, root, prefix=()):
+    """An isolated X server is mandatory. Never fall back to the interactive desktop."""
+    for program in ("Xvfb", "xvfb-run", "xauth"):
+        if not shutil.which(program):
+            raise RuntimeError(
+                "Silent recording needs Xvfb, xvfb-run and xauth. Install them before recording."
+            )
+    env = isolated_environment()
+    env.update(
+        TMPDIR=str(root),
+        XDG_SESSION_TYPE="x11",
+        XMODIFIERS="@im=none",
+        NO_AT_BRIDGE="1",
+    )
+    cmd = [
+        "xvfb-run",
+        "-a",
+        "-s",
+        "-screen 0 1280x720x24 -nolisten tcp -noreset",
+        *prefix,
+        binary,
+        "--display-driver",
+        "x11",
+        "--accessibility-driver",
+        "dummy",
+        "--log-file",
+        root / "engine.log",
+        "--path",
+        GAME,
+        "--rendering-method",
+        "forward_plus",
+        "--rendering-driver",
+        "vulkan",
+        "--fixed-fps",
+        "60",
+        "--audio-driver",
+        "Dummy",
+        "--disable-vsync",
+        "--",
+    ]
+    for c, folder in items:
+        cmd.extend([str(c.id), folder])
+    return cmd, env
+
+
+def partition(cases, batch):
+    chunk, frames = [], 0
+    for c in cases:
+        if chunk and (len(chunk) >= batch or frames + c.frames > 420):
+            yield chunk
+            chunk, frames = [], 0
+        chunk.append(c)
+        frames += c.frames
+    if chunk:
+        yield chunk
+
+
+def rejection(c, folder, exc):
+    meta = READY / f"{c.key}.json"
+    if meta.exists():
+        meta.replace(meta.with_suffix(".previous"))
+    failed = WORK / "failed"
+    failed.mkdir(exist_ok=True)
+    preview = failed / f"{c.key}.png"
+    if (folder / "0000.png").exists():
+        shutil.copyfile(folder / "0000.png", preview)
+    elif (folder / "frames.rgb").exists():
+        subprocess.run(
+            [
+                "ffmpeg",
+                "-nostdin",
+                "-y",
+                "-loglevel",
+                "error",
+                "-f",
+                "rawvideo",
+                "-video_size",
+                "1152x372",
+                "-pix_fmt",
+                "rgb24",
+                "-i",
+                folder / "frames.rgb",
+                "-frames:v",
+                "1",
+                preview,
+            ],
             check=False,
-            timeout=300,
-            stdout=stream,
-            stderr=subprocess.STDOUT,
+            timeout=15,
         )
-    text = log.read_text(errors="replace")
-    if p.returncode or ERROR.search(text) or f"BEACON complete {c.id} {c.frames}" not in text:
-        raise RuntimeError(f"Godot rejected the capture. See {log.relative_to(ROOT)}\n{text[-450:]}")
-    return encode(dest, c.frames)
+    with (WORK / f"{c.key}.log").open("a") as log:
+        print(f"Launcher rejected {c.key} — {exc}", file=log)
+    (failed / f"{c.key}.json").write_text(
+        json.dumps(
+            {
+                "id": c.id,
+                "scene": c.scene,
+                "reason": str(exc),
+                "ticks": [c.start + 5 * i for i in range(c.frames)],
+                "preview": preview.name if preview.exists() else None,
+            },
+            indent=2,
+        )
+        + "\n"
+    )
+    print(f"Skipped {c.key} — {exc}", file=sys.stderr, flush=True)
+
+
+def finish_recording(c, folder, log, signature):
+    try:
+        if (
+            ERROR.search(log)
+            or f"BEACON complete {c.id} {c.frames}" not in log.splitlines()
+        ):
+            raise RuntimeError(f"Godot rejected {c.key} — {log[-430:]}")
+        result = encode(folder, c.frames)
+        stage(c, None, captured=result, signature=signature)
+        for ext in (".png", ".json"):
+            (WORK / "failed" / (c.key + ext)).unlink(missing_ok=True)
+    except (
+        OSError,
+        ValueError,
+        RuntimeError,
+        wave.Error,
+        subprocess.SubprocessError,
+    ) as exc:
+        rejection(c, folder, exc)
+        return False
+    return True
+
+
+def record(binary, queue, batch, workers, prefix=()):
+    READY.mkdir(parents=True, exist_ok=True)
+    start = time.monotonic()
+    seen, failures = 0, []
+    # One Vulkan context per bounded batch. Keep the temporary raw streams off /tmp.
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for chunk in partition(queue, batch):
+            with tempfile.TemporaryDirectory(dir=WORK) as tmp:
+                root = Path(tmp)
+                items = [(c, root / c.key) for c in chunk]
+                for c, folder in items:
+                    folder.mkdir()
+                fingerprints = {c.id: replay_signature(c) for c, _ in items}
+                cmd, env = private_command(binary, items, root, prefix)
+                print(
+                    f"[{seen + 1}–{seen + len(items)}/{len(queue)}] Private GPU batch "
+                    + ", ".join(c.key for c, _ in items),
+                    flush=True,
+                )
+                for c, _ in items:
+                    old = READY / f"{c.key}.json"
+                    if old.exists():
+                        old.replace(old.with_suffix(".previous"))
+                try:
+                    p = run_private(cmd, env, 60 + 6 * len(items))
+                except subprocess.TimeoutExpired as exc:
+                    for c, folder in items:
+                        rejection(c, folder, exc)
+                        failures.append(c.key)
+                    seen += len(items)
+                    continue
+                sections = re.split(r"(?m)(?=^BEACON setup )", p.stdout)
+                ended = f"BEACON batch complete {len(items)}" in p.stdout
+                if (
+                    not ended
+                    or p.returncode != 0
+                    or len(sections) != len(items) + 1
+                    or ERROR.search(sections[0])
+                ):
+                    (WORK / "startup.log").write_text(p.stdout)
+                    raise RuntimeError(
+                        f"Batch stopped before successful shutdown (exit {p.returncode}). No output from this batch is eligible. {p.stdout[-1200:]}"
+                    )
+                futures = []
+                for k, (c, folder) in enumerate(items):
+                    body = (
+                        sections[k + 1]
+                        if k + 1 < len(sections)
+                        else "No recording. Engine stopped early."
+                    )
+                    log = sections[0] + body
+                    if not re.search(rf"^BEACON setup .+ {c.id} ", body):
+                        log += "\nBEACON ERROR: Inconsistent recording order\n"
+                    (WORK / f"{c.key}.log").write_text(log)
+                    futures.append(
+                        (
+                            c,
+                            pool.submit(
+                                finish_recording, c, folder, log, fingerprints[c.id]
+                            ),
+                        )
+                    )
+                for c, job in futures:
+                    if not job.result():
+                        failures.append(c.key)
+                if p.returncode and not any(c.key in failures for c, _ in items):
+                    raise RuntimeError(
+                        f"GPU exited with {p.returncode}. Check the last batch before applying."
+                    )
+                seen += len(items)
+                print(
+                    f"{seen - len(failures)} pairs verified in {time.monotonic() - start:.1f} s",
+                    flush=True,
+                )
+    return failures
 
 
 def encode(folder, frames):
     if frames == 1:
         return folder / "0000.png"
     gif = folder / "capture.gif"
+    rgb = folder / "frames.rgb"
+    if rgb.exists() and rgb.stat().st_size != 1152 * 372 * 3 * frames:
+        raise ValueError("Invalid raw frame stream length")
+    source = (
+        [
+            "-f",
+            "rawvideo",
+            "-video_size",
+            "1152x372",
+            "-pix_fmt",
+            "rgb24",
+            "-framerate",
+            str(FPS),
+            "-i",
+            rgb,
+        ]
+        if rgb.exists()
+        else ["-framerate", str(FPS), "-i", folder / "%04d.png"]
+    )
     # An integer 3/4 resize preserves both panels' aspect ratio.
     filters = (
         "scale=864:279:flags=lanczos,split[l][r];[l]palettegen=stats_mode=full[p];"
@@ -213,18 +578,66 @@ def encode(folder, frames):
             "-v",
             "error",
             "-nostdin",
-            "-framerate",
-            str(FPS),
-            "-i",
-            folder / "%04d.png",
+            "-threads",
+            "2",
+            "-filter_complex_threads",
+            "2",
+            *source,
             "-filter_complex",
             filters,
             "-loop",
             "0",
+            "-final_delay",
+            "85",
             gif,
         ]
     )
     return gif
+
+
+def score(raw, frames):
+    # Work on the decoded in-game area, excluding the title. NumPy is optional.
+    try:
+        import numpy as np
+    except ImportError:
+        return score_bytes(raw, frames)
+    pixels = (
+        np.frombuffer(raw, dtype=np.uint8).reshape(frames, 162, 576, 3).astype(np.int16)
+    )
+    left, right = np.split(pixels, 2, axis=2)
+    for side in (left, right):
+        if (np.ptp(side, axis=(1, 2, 3)) < 12).any() or any(
+            len(set(part.tobytes()[:96])) < 6 and len(set(part.tobytes())) < 6
+            for part in side.astype(np.uint8)
+        ):
+            raise ValueError("One of the views looks blank")
+    delta = np.abs(left - right)
+    changed = (delta >= 6).sum(axis=(1, 2, 3))
+    moving = (np.abs(pixels - pixels[:1]) >= 10).sum(axis=(1, 2, 3))
+    visible = (delta.max(axis=3) >= 24).sum(axis=(1, 2))
+    return changed.tolist(), moving.tolist(), visible.tolist()
+
+
+def score_bytes(raw, frames):
+    half = 288 * 3
+    size = 2 * half * 162
+
+    changed, moving, visible = [], [], []
+    for index in range(frames):
+        data = raw[index * size : (index + 1) * size]
+        a, b = (
+            b"".join(data[i : i + half] for i in range(side, size, 2 * half))
+            for side in (0, half)
+        )
+        if any(max(panel) - min(panel) < 12 or len(set(panel)) < 6 for panel in (a, b)):
+            raise ValueError("One of the views looks blank")
+        delta = [abs(x - y) for x, y in zip(a, b)]
+        changed.append(sum(d >= 6 for d in delta))
+        visible.append(
+            sum(max(delta[j : j + 3]) >= 24 for j in range(0, len(delta), 3))
+        )
+        moving.append(sum(abs(x - y) >= 10 for x, y in zip(data, raw[:size])))
+    return changed, moving, visible
 
 
 def verify(path, frames):
@@ -238,6 +651,10 @@ def verify(path, frames):
         "-v",
         "error",
         "-xerror",
+        "-threads",
+        "2",
+        "-filter_threads",
+        "1",
         "-nostdin",
         "-i",
         path,
@@ -255,24 +672,24 @@ def verify(path, frames):
         "pipe:1",
     ]
     raw = subprocess.run(command, check=True, timeout=90, stdout=subprocess.PIPE).stdout
-    half = 288 * 3
-    size = 2 * half * 162
-    if len(raw) != frames * size:
+    if len(raw) != 576 * 162 * 3 * frames:
         raise ValueError("Encoded frame count differs from the replay")
-    different = moving = False
-    for index in range(frames):
-        data = raw[index * size : (index + 1) * size]
-        a, b = (
-            b"".join(data[i : i + half] for i in range(side, size, 2 * half)) for side in (0, half)
+    changed, motion, visible = score(raw, frames)
+    if max(changed) < 90 or (frames > 1 and max(motion) < 120):
+        raise ValueError(
+            f"Insufficient change after encoding. Different channels {max(changed)}, motion {max(motion)}"
         )
-        if any(max(panel) - min(panel) < 12 or len(set(panel)) < 6 for panel in (a, b)):
-            raise ValueError("One of the views looks blank")
-        if not different and a != b:
-            different = sum(abs(x - y) >= 6 for x, y in zip(a, b)) >= 90
-        if index and not moving and data != raw[:size]:
-            moving = sum(abs(x - y) >= 10 for x, y in zip(data, raw[:size])) >= 120
-    if not different or (frames > 1 and not moving):
-        raise ValueError("No clear change between views or no motion. Keep the original for review.")
+    peak = max(
+        range(frames), key=lambda k: (visible[k], changed[k], -abs(k - frames // 2))
+    )
+    return {
+        "peak_frame": peak,
+        "peak_changed_channels": max(changed),
+        "moving_channels": max(motion),
+        "peak_area_pct": round(100 * max(visible) / (288 * 162), 3),
+        "frames_over_one_pct": sum(v >= 467 for v in visible),
+        "content": hashlib.sha256(raw).hexdigest(),
+    }
 
 
 def import_pair(pair, folder):
@@ -285,30 +702,37 @@ def import_pair(pair, folder):
                 "-select_streams",
                 "v:0",
                 "-show_entries",
-                "stream=width,height,avg_frame_rate,duration,nb_frames",
+                "stream=width,height,avg_frame_rate,duration,nb_frames:format=duration",
                 "-of",
                 "json",
                 path,
             ]
         )
-        return json.loads(meta)["streams"][0]
+        info = json.loads(meta)
+        if not info.get("streams"):
+            raise ValueError(f"No video stream in {path}")
+        stream = info["streams"][0]
+        if "duration" not in stream:
+            stream["duration"] = info.get("format", {}).get("duration", 0)
+        return stream
 
     first, second = (Path(p).resolve(strict=True) for p in pair)
     a, b = stream(first), stream(second)
     if a != b or a["width"] * 9 != a["height"] * 16:
-        raise ValueError("Match the two 16:9 files in size, rate, frame count and duration.")
-    if float(a.get("duration", 0)) > 10:
+        raise ValueError(
+            "Match the two 16:9 files in size, rate, frame count and duration."
+        )
+    motion = float(a["duration"]) > 0 or int(a.get("nb_frames", 1)) > 1
+    if float(a["duration"]) > 10:
         raise ValueError("Please use at most ten seconds per pair")
     parts = []
-    for i, title in enumerate(["WITHOUT", "WITH"]):
+    for i, title in enumerate(["A", "B"]):
         parts.append(
             f"[{i}:v]setpts=PTS-STARTPTS,scale=576:324:flags=lanczos,setsar=1,"
             f"pad=576:372:0:48:color=0x172337,drawtext=text={title}:x=18:y=12:"
             f"fontsize=21:fontcolor=white[p{i}]"
         )
-    parts.append(
-        "[p0][p1]hstack=inputs=2:shortest=1" + (",fps=12" if float(a.get("duration", 0)) > 0 else "")
-    )
+    parts.append("[p0][p1]hstack=inputs=2:shortest=1" + (",fps=12" if motion else ""))
     run(
         [
             "ffmpeg",
@@ -332,20 +756,122 @@ def import_pair(pair, folder):
     count = len(list(folder.glob("*.png")))
     if count == 0 or count > 120:
         raise ValueError("Invalid pair duration")
-    if count < 2 and (float(a.get("duration", 0)) > 0 or int(a.get("nb_frames", "1")) > 1):
+    if count < 2 and motion:
         raise ValueError("Clip is too short for a motion comparison.")
     return encode(folder, count), count
 
 
 def replay_signature(c):
-    paths = [
-        GAME / name for name in ("main.gd", "main.tscn", "project.godot", "base.gd", c.scene + ".gd")
-    ]
-    paths += sorted((GAME / "shaders").glob("*.gdshader"))
-    return hashlib.sha256((repr(c) + "".join(digest(p) for p in paths)).encode()).hexdigest()
+    # Follow the actual script dependency graph. Changing one lab no longer
+    # invalidates every unrelated capture. Include dynamically loaded speech clips.
+    paths = {
+        GAME / p for p in ("main.gd", "main.tscn", "project.godot", c.scene + ".gd")
+    }
+    pending = [GAME / (c.scene + ".gd")]
+    while pending:
+        source = pending.pop()
+        for name in re.findall(
+            r"res://([\w./-]+\.(?:gd|gdshader|wav|gdshaderinc))\b", source.read_text()
+        ):
+            dep = GAME / name
+            if dep not in paths:
+                paths.add(dep)
+                if dep.suffix != ".wav":
+                    pending.append(dep)
+    if c.scene == "strategy":
+        paths.update((GAME / "strategy_voice").glob("*.wav"))
+    label = panels().get(c.id)
+    signature = (
+        c.id,
+        c.frames,
+        c.start,
+        c.name,
+        c.scene,
+        label and (label.left, label.right, label.kind),
+        FPS,
+        "raw-v3",
+    )
+    return hashlib.sha256(
+        (repr(signature) + "".join(digest(p) for p in sorted(paths))).encode()
+    ).hexdigest()
 
 
-def stage(c, binary, pair=None, note=None):
+def check_wav(path):
+    with wave.open(str(path), "rb") as pcm:
+        if (
+            pcm.getsampwidth() != 2
+            or pcm.getnchannels() not in [1, 2]
+            or pcm.getnframes() < 1
+        ):
+            raise ValueError(f"Bad PCM audio in {path.name}")
+        spec = (pcm.getframerate(), pcm.getnchannels(), pcm.getnframes())
+        if len(pcm.readframes(spec[2])) != spec[1] * spec[2] * 2:
+            raise ValueError("Truncated PCM audio")
+        return spec
+
+
+def extras(c, path, count, stats, imported):
+    files = {}
+    if count > 1:
+        # Native lossless RGB frame from the same recording (before GIF scaling).
+        shot = stats["peak_frame"]
+        source = path.parent / "frames.rgb"
+        if source.is_file():
+            still = path.parent / "detail.png"
+            run(
+                [
+                    "ffmpeg",
+                    "-v",
+                    "error",
+                    "-nostdin",
+                    "-threads",
+                    "1",
+                    "-f",
+                    "rawvideo",
+                    "-video_size",
+                    "1152x372",
+                    "-pix_fmt",
+                    "rgb24",
+                    "-skip_initial_bytes",
+                    str(shot * 1152 * 372 * 3),
+                    "-i",
+                    source,
+                    "-frames:v",
+                    "1",
+                    "-threads",
+                    "1",
+                    still,
+                ]
+            )
+        else:
+            still = path.parent / f"{shot:04}.png"
+        files[f"previews/{c.key}.png"] = still
+    if not imported and panels().get(c.id) and panels()[c.id].kind == "audio":
+        a, b = path.parent / "a.wav", path.parent / "b.wav"
+        rate, channels, length = check_wav(a)
+        if (rate, channels, length) != check_wav(b):
+            raise ValueError("Audio pair format or timing differs")
+        if (
+            c.scene in {"sound", "ears"}
+            and abs(length / rate - (1 + c.start + 5 * (count - 1)) / 60) > 0.05
+        ):
+            raise ValueError("Audio length differs from the replay timeline.")
+        with wave.open(str(a)) as aa, wave.open(str(b)) as bb:
+            left, right = aa.readframes(length), bb.readframes(length)
+        if not any(left) and not any(right):
+            raise ValueError("Both audio channels are silent.")
+        if c.id in {420, 421} and left != right:
+            raise ValueError(
+                "The streaming examples should preserve identical audible output."
+            )
+        if c.id not in {406, 407, 420, 421} and left == right:
+            raise ValueError("No audible difference between the A and B files.")
+        files[f"audio/{c.key}-a.wav"] = a
+        files[f"audio/{c.key}-b.wav"] = b
+    return files
+
+
+def stage(c, binary, pair=None, note=None, captured=None, signature=None):
     READY.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=WORK) as tmp:
         folder = Path(tmp)
@@ -353,17 +879,33 @@ def stage(c, binary, pair=None, note=None):
             path, count = import_pair(pair, folder)
             origin = "external"
         else:
-            path, count = capture(binary, c, folder), c.frames
+            path, count = captured, c.frames
             origin = c.scene
-        verify(path, count)
+        stats = verify(path, count)
+        additional = extras(c, path, count, stats, pair is not None)
         target = READY / (c.key + path.suffix)
-        record = {"frames": count, "source": origin, "note": note or c.method, "sha256": digest(path)}
+        record = {
+            "frames": count,
+            "source": origin,
+            "note": note or c.method,
+            "sha256": digest(path),
+            "stats": stats,
+            "files": {name: digest(f) for name, f in additional.items()},
+        }
         if not pair:
             record["replay"] = replay_signature(c)
+            if signature != record["replay"]:
+                raise RuntimeError(
+                    "Scene changed during capture. Record this example again."
+                )
         meta = folder / "source.json"
         meta.write_text(json.dumps(record, ensure_ascii=False) + "\n", encoding="utf-8")
+        for name, src in additional.items():
+            (READY / name).parent.mkdir(exist_ok=True)
+            src.replace(READY / name)
         path.replace(target)
         meta.replace(READY / (c.key + ".json"))
+        (READY / (c.key + ".previous")).unlink(missing_ok=True)
         for ext in [".png", ".gif"]:
             if ext != path.suffix:
                 target.with_suffix(ext).unlink(missing_ok=True)
@@ -384,6 +926,16 @@ def prepared(c):
         or meta.get("replay") != replay_signature(c)
     ):
         raise ValueError(f"Replay changed for {c.id}. Run again with --force.")
+    expected = {f"previews/{c.key}.png"} if meta["frames"] > 1 else set()
+    if meta["source"] != "external" and panels()[c.id].kind == "audio":
+        expected.update(f"audio/{c.key}-{side}.wav" for side in "ab")
+    if set(meta.get("files", {})) != expected or any(
+        not (READY / name).is_file() or digest(READY / name) != meta["files"][name]
+        for name in expected
+    ):
+        raise ValueError(f"Supplement mismatch for {c.id}. Run again with --force.")
+    if meta["source"] != "external":
+        meta["note"] = c.method
     return path, meta
 
 
@@ -399,16 +951,48 @@ def documents(docs, changes):
             c, src, meta = changes[n]
             touched.add(n)
             prefix = m[2].removesuffix("comparisons/")
+            panel = panels()[n]
             source = meta["source"]
+            kind = {
+                "game": "Gameplay",
+                "model": "Teaching model",
+                "audio": "Listening test",
+                "meter": "Measured in this scene",
+            }[panel.kind]
+            moving = meta["frames"] > 1
             if source == "external":
-                credit = "**Gameplay capture**"
+                kind = "Contributed gameplay"
+            alt = f"{c.name}. A, left — {panel.a.rstrip('.')}. B, right — {panel.b.rstrip('.')}."
+            alt = alt.replace("[", "(").replace("]", ")").replace("\\", "/")
+            dest = f"{m[2]}{src.name}"
+            if moving:
+                image = f"[![{alt}]({m[2]}previews/{c.key}.png)]({dest})"
             else:
-                credit = f"**Game capture** · [Replay {c.id}]({prefix}game/README.md#play-a-comparison) · [Scene code]({prefix}game/{source}.gd)"
-            media = "GIF" if meta["frames"] > 1 else "screenshot"
-            alt = f"{c.name} {media}. Without on the left, with on the right."
+                image = f"![{alt}]({dest})"
+            actions = []
+            if moving:
+                actions.append(f"[Watch the GIF]({dest})")
+            if source != "external" and panel.kind == "audio":
+                actions.extend(
+                    [
+                        f"[Hear {key} · WAV]({m[2]}audio/{c.key}-{key.lower()}.wav)"
+                        for key in "AB"
+                    ]
+                )
+            section = [f"**{kind}**" + (" · " + " · ".join(actions) if actions else "")]
+            section.append(
+                f"| A · {panel.left} | B · {panel.right} |\n| --- | --- |\n| {panel.a} | {panel.b} |"
+            )
+            section.append(meta["note"] + " " + panel.context)
+            if source != "external":
+                section.append(
+                    f"`./capture --play {n}` · [How to replay]({prefix}game/README.md#play-a-comparison) · [Scene code]({prefix}game/{source}.gd)"
+                )
             return (
-                f"![{alt}]({m[2]}{src.name})\n\n"
-                f"<!-- capture {c.key} -->\n{credit}\n\n{meta['note']}\n<!-- /capture -->"
+                image
+                + f"\n\n<!-- capture {c.key} -->\n"
+                + "\n\n".join(section)
+                + "\n<!-- /capture -->"
             )
 
         stripped = re.sub(
@@ -435,25 +1019,56 @@ def sync_check():
     head = git("rev-parse", "HEAD")
     for remote in ["origin", "github"]:
         if git("ls-remote", remote, "refs/heads/main").split()[0] != head:
-            raise RuntimeError(f"{remote}/main has changed. Integrate it before publishing.")
+            raise RuntimeError(
+                f"{remote}/main has changed. Integrate it before publishing."
+            )
     if git("diff", "--cached", "--name-only"):
-        raise RuntimeError("Existing staged changes found. Finish those before publishing.")
+        raise RuntimeError(
+            "Existing staged changes found. Finish those before publishing."
+        )
 
 
-def apply(cases, publish=False):
+def supplement_paths(c):
+    return [f"previews/{c.key}.png", f"audio/{c.key}-a.wav", f"audio/{c.key}-b.wav"]
+
+
+def apply(cases, publish=False, workers=2):
+    # Validate the complete selection before modifying any tracked files.
     changes = {}
+    missing = []
     for c in cases:
         prepared_pair = prepared(c)
-        if prepared_pair:
-            path, meta = prepared_pair
-            verify(path, meta["frames"])
-            changes[c.id] = c, path, meta
-    if not changes:
-        raise ValueError("No reviewed pairs in .captures/ready for these IDs.")
+        if prepared_pair is None:
+            missing.append(c.key)
+        else:
+            changes[c.id] = (c, *prepared_pair)
+    if missing or not changes:
+        raise ValueError(
+            "Missing verified captures. Record these IDs first or select a reviewed subset with --only. "
+            + ", ".join(missing)
+        )
+    seen = {}
+
+    def inspect(item):
+        c, path, meta = item
+        return c.id, verify(path, meta["frames"])["content"]
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for n, content in pool.map(inspect, changes.values()):
+            if content in seen:
+                raise ValueError(
+                    f"Identical content below the headers for {seen[content]} and {n}. Review the replays."
+                )
+            seen[content] = n
     docs = {p: p.read_text(encoding="utf-8") for p in DOCS}
     new = documents(docs, changes)
     paths = set(new)
     for c, path, meta in changes.values():
+        paths.update(
+            MEDIA / key
+            for key in supplement_paths(c)
+            if (MEDIA / key).exists() or key in meta["files"]
+        )
         for ext in [".gif", ".png"]:
             target = MEDIA / (c.key + ext)
             if target.exists() or target.name == path.name:
@@ -475,25 +1090,36 @@ def apply(cases, publish=False):
                 "Publishing expects a clean guide. Review and commit existing edits separately."
             )
     for c, path, meta in changes.values():
-        target = MEDIA / path.name
-        temp = target.with_suffix(".tmp")
-        shutil.copyfile(path, temp)
-        temp.replace(target)
+        for name in [path.name, *meta["files"]]:
+            target = MEDIA / name
+            target.parent.mkdir(exist_ok=True)
+            temp = target.with_suffix(".tmp")
+            shutil.copyfile(READY / name, temp)
+            temp.replace(target)
     for doc, body in new.items():
         doc.write_text(body, encoding="utf-8")
     for c, path, meta in changes.values():
         old = MEDIA / (c.key + (".png" if path.suffix == ".gif" else ".gif"))
         old.unlink(missing_ok=True)
-    print(f"Applied {len(changes)} verified pairs across {len(new)} changed Markdown files.")
+        for name in supplement_paths(c):
+            if name not in meta["files"]:
+                (MEDIA / name).unlink(missing_ok=True)
+    print(
+        f"Applied {len(changes)} verified pairs across {len(new)} changed Markdown files."
+    )
     if publish:
         git("add", "-A", "--", *(str(path.relative_to(ROOT)) for path in sorted(paths)))
         if not git("diff", "--cached", "--name-only"):
             print("No new media to commit.")
             return
-        git("commit", "-m", "Replace wiki illustrations with matched gameplay captures")
+        git(
+            "commit",
+            "-m",
+            "Refresh verified comparisons, motion previews and listening examples",
+        )
         print(git("push", "origin", "main"))
         head = git("rev-parse", "HEAD")
-        for _ in range(15):
+        for _ in range(60):
             if all(
                 git("ls-remote", remote, "refs/heads/main").split()[0] == head
                 for remote in ("origin", "github")
@@ -511,11 +1137,15 @@ def main():
     actions.add_argument(
         "--check", action="store_true", help="test logic and wiki links without drawing"
     )
-    actions.add_argument("--probe", action="store_true", help="check Vulkan hardware without drawing")
+    actions.add_argument(
+        "--probe", action="store_true", help="check Vulkan hardware without drawing"
+    )
     actions.add_argument(
         "--list", action="store_true", help="list IDs, replays and outside requirements"
     )
-    actions.add_argument("--play", type=int, metavar="ID", help="run just one interactive comparison")
+    actions.add_argument(
+        "--play", type=int, metavar="ID", help="run just one interactive comparison"
+    )
     actions.add_argument(
         "--apply", action="store_true", help="copy reviewed files into the local wiki"
     )
@@ -531,21 +1161,57 @@ def main():
         help="stage synchronized local screenshots or clips",
     )
     parser.add_argument(
-        "--note", help="public one-line attribution and capture method for --import-pair"
+        "--note",
+        help="public one-line attribution and capture method for --import-pair",
+    )
+    parser.add_argument(
+        "--batch-size",
+        type=int,
+        default=24,
+        choices=range(1, 49),
+        metavar="1..48",
+        help="replays per private Godot session",
+    )
+    parser.add_argument(
+        "--encoders",
+        type=int,
+        default=2,
+        choices=range(1, 5),
+        metavar="1..4",
+        help="parallel FFmpeg jobs",
     )
     parser.add_argument("--only", help="comma-separated IDs to select, e.g. 14,520,521")
     parser.add_argument(
-        "--force", action="store_true", help="recapture even when a verified file is staged"
+        "--force",
+        action="store_true",
+        help="recapture even when a verified file is staged",
     )
     args = parser.parse_args()
     rows = load_cases()
     if args.probe:
-        return probe()
+        probe()
+        return
     if args.check:
         return check(rows)
+    if not args.list and args.play is None:
+        WORK.mkdir(exist_ok=True)
+        # Keep this descriptor open for the lifetime of the recording or publish.
+        lock = (WORK / "lock").open("a")
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as exc:
+            raise RuntimeError("Another capture or publication is running.") from exc
     if args.import_pair:
         n, off, on = args.import_pair
-        if not args.note or len(args.note) > 350 or any(c in args.note for c in "\n\r<>[]"):
+        if panels()[int(n)].kind == "audio":
+            parser.error(
+                "Video import cannot supply listening pairs. Record the built-in audio scene."
+            )
+        if (
+            not args.note
+            or len(args.note) > 350
+            or any(c in args.note for c in "\n\r<>[]")
+        ):
             parser.error(
                 "Give a short single-line public --note with source, method and permission to share."
             )
@@ -558,14 +1224,18 @@ def main():
     selection = (
         list(rows.values())
         if not args.only
-        else [rows[int(n)] for n in dict.fromkeys(args.only.split(","))]
+        else [rows[n] for n in dict.fromkeys(map(int, args.only.split(",")))]
     )
+    if args.only and args.play is not None:
+        parser.error("--play takes a single ID, omit --only.")
     if args.list:
         for c in selection:
             print(f"{c.key}  {c.scene:9}  {c.frames:2}  {c.name}  —  {c.method}")
         return
     if args.publish or args.apply:
-        return apply(selection, args.publish)
+        if hasattr(os, "nice"):
+            os.nice(9)
+        return apply(selection, args.publish, args.encoders)
     cases = [rows[args.play]] if args.play is not None else selection
     if args.only or args.play is not None:
         for c in cases:
@@ -573,32 +1243,29 @@ def main():
                 raise ValueError(f"{c.id} {c.name} — {c.method}")
     cases = [c for c in cases if c.built_in]
     if args.play is not None:
-        probe()
-        return subprocess.call(game_cmd(engine(), cases[0]), cwd=ROOT)
+        prefix = probe()
+        return subprocess.call([*prefix, *game_cmd(engine(), cases[0])], cwd=ROOT)
     if not shutil.which("ffmpeg"):
         raise RuntimeError("Install FFmpeg before capturing.")
-    queue = [c for c in cases if args.force or not prepared(c)]
-    if not queue:
-        print("All requested replays are staged. Review .captures/ready before publishing.")
-        return
-    probe()
-    binary = engine()
-    failures = []
-    for i, c in enumerate(queue, 1):
-        print(f"[{i}/{len(queue)}] {c.key} {c.name}", flush=True)
+    queue = []
+    for c in cases:
         try:
-            stage(c, binary)
-        except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
-            if args.force:
-                # An old pair must never look like the result of a failed retry.
-                old = READY / (c.key + ".json")
-                if old.exists():
-                    old.replace(old.with_suffix(".previous"))
-            print(f"Skipped {c.key} — {exc}", file=sys.stderr)
-            failures.append(c.key)
-            if i == 3 and len(failures) == 3 and "Godot rejected" in str(exc):
-                print("Stopping after three startup failures. Inspect .captures/*.log.")
-                break
+            old = None if args.force else prepared(c)
+        except ValueError as exc:
+            if "Replay changed" not in str(exc):
+                raise
+            old = None
+        if not old:
+            queue.append(c)
+    if not queue:
+        print(
+            "All requested replays are staged. Review .captures/ready before publishing."
+        )
+        return
+    if hasattr(os, "nice"):
+        os.nice(9)
+    prefix = probe()
+    failures = record(engine(), queue, args.batch_size, args.encoders, prefix)
     print("Verified pairs are in .captures/ready. Review before ./capture --publish.")
     if failures:
         print("Failed IDs — " + ",".join(failures))
@@ -609,7 +1276,13 @@ def main():
 if __name__ == "__main__":
     try:
         sys.exit(main() or 0)
-    except (OSError, RuntimeError, ValueError, KeyError, subprocess.SubprocessError) as error:
+    except (
+        OSError,
+        RuntimeError,
+        ValueError,
+        KeyError,
+        subprocess.SubprocessError,
+    ) as error:
         sys.exit(f"Capture stopped — {error}")
     except KeyboardInterrupt:
         sys.exit("Stopped. Rerun the same command to resume from the verified pairs.")
