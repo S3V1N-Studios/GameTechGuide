@@ -1,0 +1,107 @@
+[Home](../../README.md) · [Movement, animation and physics](README.md) · [A–Z](../../INDEX.md) · [How to read the pictures](../../READING.md)
+
+# Bring a character model to life
+
+**Try this.** Bend an elbow and a knee, then play the same movement on a taller character. Look for crushed joints and hands missing their targets.
+
+## On this page
+
+[Keyframe animation](#item-359) · [Motion capture (mocap)](#item-360) · [Skeletal Animation](#item-477) · [Control Rig](#item-478) · [Skinning and bone weights](#item-361) · [GPU skinning](#item-362) · [Vertex animation textures (VAT)](#item-363) · [Retargeting](#item-500) · [Animation budget allocator](#item-365)
+
+<a name="item-359"></a>
+
+## Keyframe animation
+
+**In short** — An artist sets the important poses and the computer fills in the movement between them.
+
+![Keyframe animation. Without — Only the chosen poses. With — Fill motion between poses.](../../comparisons/359.png)
+
+[↑ Top](#on-this-page)
+
+<a name="item-360"></a>
+
+## Motion capture (mocap)
+
+**In short** — Records an actor’s movements so an animated character can perform them.
+
+![Motion capture (mocap). Without — Animate a performance by eye. With — Transfer recorded movement.](../../comparisons/360.png)
+
+[↑ Top](#on-this-page)
+
+<a name="item-477"></a>
+
+## Skeletal Animation
+
+**In short** — Moves an invisible skeleton that bends the character’s outer shape.
+
+![Skeletal Animation. Without — One solid pose. With — A skeleton bends the limbs.](../../comparisons/477.png)
+
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#skeletal-animation) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+
+<a name="item-478"></a>
+
+## Control Rig
+
+**In short** — Gives an animator handles for moving a whole hand or spine without adjusting every bone separately.
+
+![Control Rig. Without — Adjust each joint separately. With — Handles guide the pose.](../../comparisons/478.png)
+
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#control-rig) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+
+<a name="item-361"></a>
+
+## Skinning and bone weights
+
+**In short** — Decide how strongly each bone pulls on nearby points of the model, so an elbow bends instead of splitting.
+
+![Skinning and bone weights. Without — Arm pulls in one solid piece. With — Points bend near the joint.](../../comparisons/361.png)
+
+[↑ Top](#on-this-page)
+
+<a name="item-362"></a>
+
+## GPU skinning
+
+**In short** — Lets the graphics chip bend animated models so the main processor has more time for gameplay.
+
+![GPU skinning. Without — Main processor bends the mesh. With — Graphics chip bends the mesh.](../../comparisons/362.png)
+
+[↑ Top](#on-this-page)
+
+<a name="item-363"></a>
+
+## Vertex animation textures (VAT)
+
+**In short** — Store the positions of a model’s points over time in pictures so the graphics chip can replay complex movement.
+
+![Vertex animation textures (VAT). Without — Calculate movement each time. With — Read precomputed movement.](../../comparisons/363.png)
+
+[↑ Top](#on-this-page)
+
+<a name="item-500"></a>
+
+## Retargeting
+
+**In short** — Adapts a movement recorded for one skeleton so a differently built character can use it.
+
+![Retargeting. Without — One skeleton size. With — Same pose on a smaller body.](../../comparisons/500.png)
+
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#retargeting) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+
+<a name="item-365"></a>
+
+## Animation budget allocator
+
+**In short** — Gives nearby or important characters more frequent animation updates when there are too many to update equally.
+
+![Animation budget allocator. Without — Update everyone equally. With — Spend more on the hero.](../../comparisons/365.png)
+
+[↑ Top](#on-this-page)
+
+## Further reading
+
+[Bone weights](https://learnopengl.com/Guest-Articles/2020/Skeletal-Animation) · [Vertex animation](https://www.sidefx.com/docs/houdini/nodes/out/labs--vertex_animation_textures-3.0.html) · [Blending](https://dev.epicgames.com/documentation/en-us/unreal-engine/animation-blueprint-blend-nodes-in-unreal-engine) · [Animation budgets](https://dev.epicgames.com/documentation/en-us/unreal-engine/animation-budget-allocator-in-unreal-engine) · [Water simulation](https://dev.epicgames.com/documentation/en-us/unreal-engine/fluid-simulation-in-unreal-engine---overview) · [Motion warping](https://dev.epicgames.com/documentation/unreal-engine/motion-warping-in-unreal-engine)
+
+---
+
+[← Make objects fall, bounce and break](physics.md) · [Movement, animation and physics](README.md) · [A–Z](../../INDEX.md) · [Plant feet and connect movements →](feet.md)

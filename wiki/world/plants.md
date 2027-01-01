@@ -1,0 +1,127 @@
+[Home](../../README.md) · [Worlds, sky and water](README.md) · [A–Z](../../INDEX.md) · [How to read the pictures](../../READING.md)
+
+# Fill the landscape with life
+
+**Try this.** Walk from grass to a rocky slope. Look for evenly spaced plants, harsh ground seams and leaves that go black against the sky.
+
+## On this page
+
+[Procedural Scattering](#item-207) · [Biome Rules](#item-208) · [Ground Cover](#item-209) · [Rocks & Debris Scattering](#item-210) · [Terrain Blending](#item-211) · [Landscape Layers](#item-212) · [Grass Instancing](#item-200) · [Tree Impostors](#item-202) · [Two-Sided Foliage Shading](#item-117) · [Foliage Translucency](#item-203) · [Leaf Backlighting](#item-204)
+
+<a name="item-207"></a>
+
+## Procedural Scattering
+
+**In short** — Places many objects using rules and a little randomness, saving artists from planting every tree.
+
+![Procedural Scattering. Without — A few hand-placed trees. With — Rules fill a grove.](../../comparisons/207.png)
+
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#procedural-scattering) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+
+<a name="item-208"></a>
+
+## Biome Rules
+
+**In short** — Decide what grows where based on conditions like rainfall, altitude and slope.
+
+![Biome Rules. Without — One kind of ground. With — Rocks and grass in separate zones.](../../comparisons/208.png)
+
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#biome-rules) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+
+<a name="item-209"></a>
+
+## Ground Cover
+
+**In short** — Fills bare ground with small details like twigs, weeds and fallen leaves.
+
+![Ground Cover. Without — Bare hillside. With — Grass breaks up empty ground.](../../comparisons/209.png)
+
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#ground-cover) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+
+<a name="item-210"></a>
+
+## Rocks & Debris Scattering
+
+**In short** — Places stones and loose pieces in believable groups, like rubble beneath a cliff.
+
+![Rocks & Debris Scattering. Without — Clean grass. With — Stones scattered near the ground.](../../comparisons/210.png)
+
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#rocks-and-debris-scattering) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+
+<a name="item-211"></a>
+
+## Terrain Blending
+
+**In short** — Softens the seam where a rock or building meets the ground by mixing their surface details.
+
+![Terrain Blending. Without — A hard ground seam. With — Rock fades into turf.](../../comparisons/211.png)
+
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#terrain-blending) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+
+<a name="item-212"></a>
+
+## Landscape Layers
+
+**In short** — Let artists paint or combine grass, dirt, rock and other surfaces across a landscape.
+
+![Landscape Layers. Without — Just two surface colors. With — Several blended layers.](../../comparisons/212.png)
+
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#landscape-layers) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+
+<a name="item-200"></a>
+
+## Grass Instancing
+
+**In short** — Draws many copies of a few grass clumps with different sizes and rotations.
+
+![Grass Instancing. Without — Only a few hand-placed clumps. With — Copies fill the field.](../../comparisons/200.png)
+
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#grass-instancing) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+
+<a name="item-202"></a>
+
+## Tree Impostors
+
+**In short** — Swap distant trees for pictures to keep a forest affordable to draw.
+
+![Tree Impostors. Without — Distant 3D branches. With — A cheaper flat tree.](../../comparisons/202.png)
+
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#tree-impostors) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+
+<a name="item-117"></a>
+
+## Two-Sided Foliage Shading
+
+**In short** — Lights both sides of thin leaf shapes so their undersides can glow in sunlight.
+
+![Two-Sided Foliage Shading. Without — Underside goes dark. With — Luminous leaf undersides.](../../comparisons/117.png)
+
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#two-sided-foliage-shading) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+
+<a name="item-203"></a>
+
+## Foliage Translucency
+
+**In short** — Lets light filter through thin leaves, tinting the light you see from underneath.
+
+![Foliage Translucency. Without — Dark leaves against the sky. With — Green light comes through.](../../comparisons/203.png)
+
+Compare [Two-Sided Foliage Shading](../../wiki/world/plants.md#item-117) · [Leaf Backlighting](../../wiki/world/plants.md#item-204) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#foliage-translucency) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+
+<a name="item-204"></a>
+
+## Leaf Backlighting
+
+**In short** — Makes leaves glow when you look through them toward the sun.
+
+![Leaf Backlighting. Without — Leaves block the sun. With — Sun glows along leaf veins.](../../comparisons/204.png)
+
+[WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#leaf-backlighting) &nbsp; · &nbsp; [↑ Top](#on-this-page)
+
+## Further reading
+
+[PBR basics](https://learnopengl.com/PBR/Theory) · [Detailed material models](https://google.github.io/filament/Filament.md.html)
+
+---
+
+[← Bring wind and weather into the level](weather.md) · [Worlds, sky and water](README.md) · [A–Z](../../INDEX.md) · [Make rivers and oceans move →](water.md)
