@@ -16,6 +16,10 @@
 
 ![Context-sensitive prompts. Without — Guess how to use the door. With — See the available action.](../../comparisons/402.png)
 
+<!-- capture 402 -->
+*Illustration* · [Play example 402](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-403"></a>
@@ -25,6 +29,10 @@
 **In short** — Swaps button pictures when a player switches from a keyboard to a controller.
 
 ![Input glyph switching. Without — Keyboard hint on a controller. With — Show the controller button.](../../comparisons/403.png)
+
+<!-- capture 403 -->
+*Illustration* · [Play example 403](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 
@@ -36,6 +44,10 @@
 
 ![Diegetic UI (In-World HUD). Without — Health in the screen corner. With — Health on the character.](../../comparisons/530.png)
 
+<!-- capture 530 -->
+*Illustration* · [Play example 530](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#diegetic-ui-in-world-hud) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-531"></a>
@@ -46,6 +58,10 @@
 
 ![Spatial UI / World-Space Markers. Without — Find the goal by guessing. With — Marker stays above the goal.](../../comparisons/531.png)
 
+<!-- capture 531 -->
+*Illustration* · [Play example 531](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#spatial-ui-world-space-markers) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-543"></a>
@@ -55,6 +71,10 @@
 **In short** — Lets players move the camera away from the character to compose their own shots.
 
 ![Photo Mode & Free Cam. Without — Gameplay information visible. With — Clear frame for a picture.](../../comparisons/543.png)
+
+<!-- capture 543 -->
+*Illustration* · [Play example 543](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#photo-mode-and-free-cam) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 

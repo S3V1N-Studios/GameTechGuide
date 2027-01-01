@@ -16,6 +16,10 @@
 
 ![Friction and restitution. Without — Bounces keep their height. With — Energy fades after each bounce.](../../comparisons/354.png)
 
+<!-- capture 354 -->
+*Illustration* · [Play example 354](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-355"></a>
@@ -25,6 +29,10 @@
 **In short** — Limit how objects move together, like a door hinge or a rope holding up a bridge.
 
 ![Joints and constraints. Without — Ball falls freely. With — Joint keeps it attached.](../../comparisons/355.png)
+
+<!-- capture 355 -->
+*Illustration* · [Play example 355](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 
@@ -36,6 +44,10 @@
 
 ![Sleeping bodies. Without — Update an unmoving object. With — Sleep until disturbed.](../../comparisons/356.png)
 
+<!-- capture 356 -->
+*Illustration* · [Contribute footage for 356](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-510"></a>
@@ -45,6 +57,10 @@
 **In short** — Moves solid shapes according to weight, speed, spin and collisions without bending them.
 
 ![Rigid Body Physics. Without — Block ignores gravity. With — Block tumbles onto the floor.](../../comparisons/510.png)
+
+<!-- capture 510 -->
+*Illustration* · [Play example 510](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#rigid-body-physics) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -56,6 +72,10 @@
 
 ![Vehicle Physics. Without — Body stays level on a slope. With — Wheels and body follow the road.](../../comparisons/511.png)
 
+<!-- capture 511 -->
+*Illustration* · [Contribute footage for 511](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#vehicle-physics) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-512"></a>
@@ -65,6 +85,10 @@
 **In short** — Allows objects to dent, stretch or wobble when pushed, like a ball of jelly.
 
 ![Soft Body. Without — Ball stays round. With — A soft ball compresses on impact.](../../comparisons/512.png)
+
+<!-- capture 512 -->
+*Illustration* · [Contribute footage for 512](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#soft-body) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -76,6 +100,10 @@
 
 ![Destruction. Without — Wall stays intact. With — A section gives way.](../../comparisons/508.png)
 
+<!-- capture 508 -->
+*Illustration* · [Play example 508](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#destruction) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-509"></a>
@@ -86,6 +114,10 @@
 
 ![Fracture. Without — Single solid block. With — Pieces split along cracks.](../../comparisons/509.png)
 
+<!-- capture 509 -->
+*Illustration* · [Contribute footage for 509](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#fracture) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-513"></a>
@@ -95,6 +127,10 @@
 **In short** — Adds loose pieces left by breakage, like chips skittering across a floor.
 
 ![Debris. Without — Nothing left on the floor. With — Fragments scatter after impact.](../../comparisons/513.png)
+
+<!-- capture 513 -->
+*Illustration* · [Play example 513](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#debris) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 

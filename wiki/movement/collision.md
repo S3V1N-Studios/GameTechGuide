@@ -16,6 +16,10 @@
 
 ![Collider / collision proxy. Without — Detailed mesh to test. With — One simple capsule.](../../comparisons/346.png)
 
+<!-- capture 346 -->
+*Illustration* · [Play example 346](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-347"></a>
@@ -25,6 +29,10 @@
 **In short** — First find pairs that might touch, then check those pairs carefully to determine actual contact.
 
 ![Broad phase and narrow phase. Without — Check all possible pairs. With — Group candidates before testing.](../../comparisons/347.png)
+
+<!-- capture 347 -->
+*Illustration* · [Play example 347](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 
@@ -36,6 +44,10 @@
 
 ![Continuous collision detection (CCD). Without — Ball jumps through the wall. With — Test the whole path.](../../comparisons/348.png)
 
+<!-- capture 348 -->
+*Illustration* · [Play example 348](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-349"></a>
@@ -45,6 +57,10 @@
 **In short** — Sends out an invisible line to ask what it hits first, useful for aiming and finding the floor.
 
 ![Raycast. Without — No test along the aim line. With — A thin line finds the wall.](../../comparisons/349.png)
+
+<!-- capture 349 -->
+*Illustration* · [Play example 349](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 
@@ -56,6 +72,10 @@
 
 ![Shape cast / sweep. Without — A line tests only the center. With — Test the space a body needs.](../../comparisons/350.png)
 
+<!-- capture 350 -->
+*Illustration* · [Play example 350](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-351"></a>
@@ -66,6 +86,10 @@
 
 ![Triggers / sensors. Without — Walking by has no effect. With — Crossing the region activates it.](../../comparisons/351.png)
 
+<!-- capture 351 -->
+*Illustration* · [Play example 351](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-352"></a>
@@ -75,6 +99,10 @@
 **In short** — Set which groups can interact, so a pickup can notice a player but ignore loose stones.
 
 ![Collision layers and masks. Without — A rock can fire the checkpoint. With — Only the player triggers it.](../../comparisons/352.png)
+
+<!-- capture 352 -->
+*Illustration* · [Play example 352](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 

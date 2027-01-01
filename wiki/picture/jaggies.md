@@ -18,6 +18,10 @@ The examples show the goal each option shares. Engines and devices can produce d
 
 ![MSAA. Without — Hard pixel steps. With — Check several spots per pixel.](../../comparisons/218.png)
 
+<!-- capture 218 -->
+*Illustration* · [Play example 218](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 Compare [FXAA](../../wiki/picture/jaggies.md#item-219) · [SMAA](../../wiki/picture/jaggies.md#item-220) · [TAA (Temporal Anti-Aliasing)](../../wiki/picture/jaggies.md#item-213) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#msaa) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-219"></a>
@@ -27,6 +31,10 @@ Compare [FXAA](../../wiki/picture/jaggies.md#item-219) · [SMAA](../../wiki/pict
 **In short** — Fast approximate anti-aliasing smooths edges in the finished picture quickly, sometimes softening fine detail too.
 
 ![FXAA. Without — Harsh steps. With — Soften edges in the final image.](../../comparisons/219.png)
+
+<!-- capture 219 -->
+*Illustration* · [Play example 219](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#fxaa) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -38,6 +46,10 @@ Compare [FXAA](../../wiki/picture/jaggies.md#item-219) · [SMAA](../../wiki/pict
 
 ![SMAA. Without — Visible steps. With — Blend along the diagonal.](../../comparisons/220.png)
 
+<!-- capture 220 -->
+*Illustration* · [Play example 220](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#smaa) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-213"></a>
@@ -47,6 +59,10 @@ Compare [FXAA](../../wiki/picture/jaggies.md#item-219) · [SMAA](../../wiki/pict
 **In short** — Combines information from several frames to calm flickering edges. Moving objects can leave faint trails.
 
 ![TAA (Temporal Anti-Aliasing). Without — Old edges shimmer or trail. With — Combine aligned frames.](../../comparisons/213.png)
+
+<!-- capture 213 -->
+*Illustration* · [Play example 213](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 Compare [MSAA](../../wiki/picture/jaggies.md#item-218) · [SMAA](../../wiki/picture/jaggies.md#item-220) · [Motion Vectors](../../wiki/picture/ghosting.md#item-223) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#taa-temporal-anti-aliasing) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -58,6 +74,10 @@ Compare [MSAA](../../wiki/picture/jaggies.md#item-218) · [SMAA](../../wiki/pict
 
 ![Supersampling (SSAA). Without — Jagged edges at native size. With — Draw bigger, then shrink.](../../comparisons/285.png)
 
+<!-- capture 285 -->
+*Illustration* · [Play example 285](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 Compare [MSAA](../../wiki/picture/jaggies.md#item-218) · [DLAA (Deep Learning Anti-Aliasing)](../../wiki/picture/jaggies.md#item-291) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-291"></a>
@@ -67,6 +87,10 @@ Compare [MSAA](../../wiki/picture/jaggies.md#item-218) · [DLAA (Deep Learning A
 **In short** — Uses NVIDIA’s AI smoothing at the target resolution when picture quality matters more than saving drawing work.
 
 ![DLAA (Deep Learning Anti-Aliasing). Without — Native resolution with jaggies. With — AI smooths edges at native size.](../../comparisons/291.png)
+
+<!-- capture 291 -->
+*Illustration* · [Contribute footage for 291](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 

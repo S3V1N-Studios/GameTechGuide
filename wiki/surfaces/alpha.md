@@ -16,6 +16,10 @@
 
 ![Alpha testing / cutout. Without — A solid rectangle. With — Holes in a cutout.](../../comparisons/264.png)
 
+<!-- capture 264 -->
+*Illustration* · [Play example 264](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-265"></a>
@@ -25,6 +29,10 @@
 **In short** — Mixes see-through pixels with what’s behind them. Drawing overlapping glass in the wrong order can look strange.
 
 ![Alpha blending. Without — One surface hides another. With — See through the overlap.](../../comparisons/265.png)
+
+<!-- capture 265 -->
+*Illustration* · [Play example 265](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 
@@ -36,6 +44,10 @@
 
 ![Premultiplied alpha. Without — Dark fringe on the border. With — Color fades with opacity.](../../comparisons/266.png)
 
+<!-- capture 266 -->
+*Illustration* · [Contribute footage for 266](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-267"></a>
@@ -45,6 +57,10 @@
 **In short** — Combines layers like smoke without sorting every piece. The overlap is approximate.
 
 ![Weighted blended order-independent transparency (OIT). Without — Overlap in drawing order. With — Blend layers by weight.](../../comparisons/267.png)
+
+<!-- capture 267 -->
+*Illustration* · [Contribute footage for 267](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 
@@ -56,6 +72,10 @@
 
 ![Depth peeling. Without — Layer order unclear. With — Process one depth at a time.](../../comparisons/268.png)
 
+<!-- capture 268 -->
+*Illustration* · [Contribute footage for 268](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-205"></a>
@@ -65,6 +85,10 @@
 **In short** — Turns opacity into partial coverage of a pixel’s samples, helping thin leaves and fences look smoother with MSAA.
 
 ![Alpha-to-Coverage. Without — Ragged leaf edges. With — Partial coverage at the edges.](../../comparisons/205.png)
+
+<!-- capture 205 -->
+*Illustration* · [Play example 205](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#alpha-to-coverage) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 

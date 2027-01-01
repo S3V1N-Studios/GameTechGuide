@@ -16,6 +16,10 @@
 
 ![Landscape Sculpting. Without — Level ground. With — Raised hills and low valleys.](../../comparisons/549.png)
 
+<!-- capture 549 -->
+*Illustration* · [Play example 549](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#landscape-sculpting) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-391"></a>
@@ -25,6 +29,10 @@
 **In short** — Stores one ground height per map point. Simple for hills, but caves need another method.
 
 ![Heightfield terrain. Without — No height information. With — Store one height per location.](../../comparisons/391.png)
+
+<!-- capture 391 -->
+*Illustration* · [Play example 391](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 
@@ -36,6 +44,10 @@
 
 ![Marching cubes. Without — Solid ground only. With — A surface can wrap around caves.](../../comparisons/392.png)
 
+<!-- capture 392 -->
+*Illustration* · [Contribute footage for 392](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-393"></a>
@@ -45,6 +57,10 @@
 **In short** — Combines neighboring block faces into larger rectangles so a flat wall needs fewer triangles.
 
 ![Greedy voxel meshing. Without — Many squares in a wall. With — Merge flat neighboring faces.](../../comparisons/393.png)
+
+<!-- capture 393 -->
+*Illustration* · [Contribute footage for 393](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 
@@ -56,6 +72,10 @@
 
 ![Geometry clipmaps. Without — Uniform terrain detail. With — Smaller cells near the player.](../../comparisons/395.png)
 
+<!-- capture 395 -->
+*Illustration* · [Contribute footage for 395](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-390"></a>
@@ -65,6 +85,10 @@
 **In short** — Simulates water washing soil downhill to carve riverbeds and soften slopes.
 
 ![Hydraulic erosion. Without — Untouched slope. With — Water cuts a channel.](../../comparisons/390.png)
+
+<!-- capture 390 -->
+*Illustration* · [Contribute footage for 390](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 
@@ -76,6 +100,10 @@
 
 ![3D Gaussian splatting. Without — Separate photos of a tree. With — Soft points form a 3D view.](../../comparisons/394.png)
 
+<!-- capture 394 -->
+*Illustration* · [Contribute footage for 394](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-476"></a>
@@ -85,6 +113,10 @@
 **In short** — Reconstructs real objects or terrain from overlapping photos taken from different angles.
 
 ![Photogrammetry Realism. Without — Uniform surface. With — Fine irregular details.](../../comparisons/476.png)
+
+<!-- capture 476 -->
+*Illustration* · [Contribute footage for 476](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=story#photogrammetry-realism) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 

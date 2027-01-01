@@ -16,6 +16,10 @@
 
 ![Normal Maps. Without — Flat bricks. With — Light catches raised edges.](../../comparisons/097.png)
 
+<!-- capture 097 -->
+*Illustration* · [Play example 97](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 Compare [Parallax Occlusion Mapping (POM)](../../wiki/surfaces/depth.md#item-101) · [Displacement](../../wiki/surfaces/depth.md#item-102) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#normal-maps) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-98"></a>
@@ -25,6 +29,10 @@ Compare [Parallax Occlusion Mapping (POM)](../../wiki/surfaces/depth.md#item-101
 **In short** — Add a second layer of tiny bumps, like leather grain that becomes visible close up.
 
 ![Detail Normal Maps. Without — Only broad surface shapes. With — Tiny pits catch the light.](../../comparisons/098.png)
+
+<!-- capture 098 -->
+*Illustration* · [Play example 98](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#detail-normal-maps) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -36,6 +44,10 @@ Compare [Parallax Occlusion Mapping (POM)](../../wiki/surfaces/depth.md#item-101
 
 ![Height Maps. Without — No height information. With — Light bars show taller spots.](../../comparisons/100.png)
 
+<!-- capture 100 -->
+*Illustration* · [Play example 100](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#height-maps) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-101"></a>
@@ -45,6 +57,10 @@ Compare [Parallax Occlusion Mapping (POM)](../../wiki/surfaces/depth.md#item-101
 **In short** — Shifts the visible texture as you look sideways to fake deep cracks while the outer shape stays flat.
 
 ![Parallax Occlusion Mapping (POM). Without — Flat image. With — Deep grooves when viewed sideways.](../../comparisons/101.png)
+
+<!-- capture 101 -->
+*Illustration* · [Play example 101](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 Compare [Normal Maps](../../wiki/surfaces/depth.md#item-97) · [Displacement](../../wiki/surfaces/depth.md#item-102) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#parallax-occlusion-mapping-pom) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -56,6 +72,10 @@ Compare [Normal Maps](../../wiki/surfaces/depth.md#item-97) · [Displacement](..
 
 ![Displacement. Without — Straight silhouette. With — Real ridges on the outline.](../../comparisons/102.png)
 
+<!-- capture 102 -->
+*Illustration* · [Play example 102](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 Compare [Normal Maps](../../wiki/surfaces/depth.md#item-97) · [Parallax Occlusion Mapping (POM)](../../wiki/surfaces/depth.md#item-101) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#displacement) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-103"></a>
@@ -65,6 +85,10 @@ Compare [Normal Maps](../../wiki/surfaces/depth.md#item-97) · [Parallax Occlusi
 **In short** — Divides big triangles into smaller ones so a surface can bend or take on extra detail.
 
 ![Tessellation. Without — Few surface points. With — Extra points follow the curve.](../../comparisons/103.png)
+
+<!-- capture 103 -->
+*Illustration* · [Play example 103](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#tessellation) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -76,6 +100,10 @@ Compare [Normal Maps](../../wiki/surfaces/depth.md#item-97) · [Parallax Occlusi
 
 ![Micro-Displacement. Without — Flat at close range. With — Small peaks break the outline.](../../comparisons/104.png)
 
+<!-- capture 104 -->
+*Illustration* · [Play example 104](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#micro-displacement) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-121"></a>
@@ -85,6 +113,10 @@ Compare [Normal Maps](../../wiki/surfaces/depth.md#item-97) · [Parallax Occlusi
 **In short** — Overlay fine patterns, like concrete pores, so close-ups stay sharp.
 
 ![Detail Textures. Without — Plain close-up. With — Fine stone grain.](../../comparisons/121.png)
+
+<!-- capture 121 -->
+*Illustration* · [Play example 121](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#detail-textures) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 

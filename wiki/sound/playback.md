@@ -16,6 +16,10 @@
 
 ![Voice limiting and prioritization. Without — Too many sounds compete. With — Keep the warning audible.](../../comparisons/419.png)
 
+<!-- capture 419 -->
+*Illustration* · [Play example 419](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-420"></a>
@@ -25,6 +29,10 @@
 **In short** — Stops spending work on an inaudible sound while tracking where it should resume if you move closer.
 
 ![Voice virtualization. Without — Process a silent sound. With — Keep time, skip silent work.](../../comparisons/420.png)
+
+<!-- capture 420 -->
+*Illustration* · [Contribute footage for 420](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 
@@ -36,6 +44,10 @@
 
 ![Audio streaming. Without — Load a whole recording. With — Read it in small pieces.](../../comparisons/421.png)
 
+<!-- capture 421 -->
+*Illustration* · [Contribute footage for 421](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-422"></a>
@@ -46,6 +58,10 @@
 
 ![Audio event middleware (FMOD Studio, Wwise). Without — One sound per action. With — A designer combines reactions.](../../comparisons/422.png)
 
+<!-- capture 422 -->
+*Illustration* · [Contribute footage for 422](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-423"></a>
@@ -55,6 +71,10 @@
 **In short** — Controls how much sound is prepared ahead of time. Smaller buffers reduce delay but leave less room for a slow update.
 
 ![Audio buffer size. Without — Large buffer, longer delay. With — Small buffer, faster start.](../../comparisons/423.png)
+
+<!-- capture 423 -->
+*Illustration* · [Contribute footage for 423](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 

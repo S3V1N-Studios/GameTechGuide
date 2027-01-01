@@ -16,6 +16,10 @@
 
 ![Hardware Ray Tracing. Without — General calculations. With — Dedicated hardware finds hits.](../../comparisons/079.png)
 
+<!-- capture 079 -->
+*Illustration* · [Contribute footage for 79](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#hardware-ray-tracing) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-80"></a>
@@ -25,6 +29,10 @@
 **In short** — Let an ordinary graphics program ask a question like “Is anything between this point and the lamp?”
 
 ![Ray Queries / Inline Ray Tracing. Without — Separate search through objects. With — Ask for a hit while drawing.](../../comparisons/080.png)
+
+<!-- capture 080 -->
+*Illustration* · [Contribute footage for 80](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#ray-queries-inline-ray-tracing) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -36,6 +44,10 @@
 
 ![BVH (Bounding Volume Hierarchy). Without — Check each triangle. With — Skip entire boxes.](../../comparisons/081.png)
 
+<!-- capture 081 -->
+*Illustration* · [Contribute footage for 81](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#bvh-bounding-volume-hierarchy) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-82"></a>
@@ -45,6 +57,10 @@
 **In short** — A bottom-level structure groups one model’s triangles. A top-level one organizes the copies placed around the world.
 
 ![TLAS / BLAS. Without — Search loose triangles. With — Group models, then their copies.](../../comparisons/082.png)
+
+<!-- capture 082 -->
+*Illustration* · [Contribute footage for 82](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#tlas-blas) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -56,6 +72,10 @@
 
 ![RT Global Illumination (RTGI). Without — Dark beside the lit patch. With — Rays carry light to nearby walls.](../../comparisons/083.png)
 
+<!-- capture 083 -->
+*Illustration* · [Play example 83](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 Compare [Global Illumination (GI)](../../wiki/lighting/bounce.md#item-1) · [Real-time GI](../../wiki/lighting/bounce.md#item-2) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#rt-global-illumination-rtgi) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-84"></a>
@@ -65,6 +85,10 @@ Compare [Global Illumination (GI)](../../wiki/lighting/bounce.md#item-1) · [Rea
 **In short** — Another name for ray-traced reflections. A shiny helmet can show what’s behind the camera.
 
 ![RT Reflections. Without — View missing from the water. With — Rays find off-screen objects.](../../comparisons/084.png)
+
+<!-- capture 084 -->
+*Illustration* · [Play example 84](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 Compare [Ray-Traced Reflections](../../wiki/lighting/mirrors.md#item-72) · [Screen-Space Reflections (SSR)](../../wiki/lighting/mirrors.md#item-66) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#rt-reflections) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -76,6 +100,10 @@ Compare [Ray-Traced Reflections](../../wiki/lighting/mirrors.md#item-72) · [Scr
 
 ![RT Shadows. Without — Sun reaches the whole ground. With — Rays find objects in its path.](../../comparisons/085.png)
 
+<!-- capture 085 -->
+*Illustration* · [Play example 85](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 Compare [Ray-Traced Shadows](../../wiki/lighting/blockers.md#item-53) · [Shadow Maps](../../wiki/lighting/shadows.md#item-43) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#rt-shadows) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-86"></a>
@@ -85,6 +113,10 @@ Compare [Ray-Traced Shadows](../../wiki/lighting/blockers.md#item-53) · [Shadow
 **In short** — Traces light through see-through materials so thick glass can bend the view behind it.
 
 ![RT Translucency. Without — Objects show straight through. With — Light bends through the surface.](../../comparisons/086.png)
+
+<!-- capture 086 -->
+*Illustration* · [Play example 86](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#rt-translucency) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -96,6 +128,10 @@ Compare [Ray-Traced Shadows](../../wiki/lighting/blockers.md#item-53) · [Shadow
 
 ![RT Caustics. Without — Plain pool floor. With — Rays focus into bright lines.](../../comparisons/087.png)
 
+<!-- capture 087 -->
+*Illustration* · [Contribute footage for 87](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 Compare [Water Caustics](../../wiki/world/underwater.md#item-187) · [Refraction](../../wiki/world/underwater.md#item-189) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#rt-caustics) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-88"></a>
@@ -105,6 +141,10 @@ Compare [Water Caustics](../../wiki/world/underwater.md#item-187) · [Refraction
 **In short** — Follows many possible light paths through a scene. More paths reduce grain but take more time.
 
 ![Path Tracing. Without — One segment ends on contact. With — Light follows a longer path.](../../comparisons/088.png)
+
+<!-- capture 088 -->
+*Illustration* · [Play example 88](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 Compare [Hardware Ray Tracing](../../wiki/lighting/rays.md#item-79) · [Denoising](../../wiki/lighting/noise.md#item-89) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#path-tracing) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 

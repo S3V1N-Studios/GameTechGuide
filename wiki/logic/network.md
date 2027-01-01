@@ -16,6 +16,10 @@
 
 ![Server authority. Without — Players disagree on score. With — One shared result.](../../comparisons/424.png)
 
+<!-- capture 424 -->
+*Illustration* · [Play example 424](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-425"></a>
@@ -25,6 +29,10 @@
 **In short** — How often the game or server advances its simulation. The screen can draw more or fewer times than this.
 
 ![Tick rate. Without — Long gaps between updates. With — More simulation updates.](../../comparisons/425.png)
+
+<!-- capture 425 -->
+*Illustration* · [Play example 425](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 
@@ -36,6 +44,10 @@
 
 ![State replication. Without — Only one player sees it open. With — The other player sees it too.](../../comparisons/426.png)
 
+<!-- capture 426 -->
+*Illustration* · [Play example 426](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-433"></a>
@@ -45,6 +57,10 @@
 **In short** — Sends player commands and has each machine run the same simulation. Everyone must agree on the result.
 
 ![Deterministic lockstep. Without — Send the whole state. With — Repeat the same commands.](../../comparisons/433.png)
+
+<!-- capture 433 -->
+*Illustration* · [Play example 433](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 
@@ -56,6 +72,10 @@
 
 ![Delta compression. Without — Send every property. With — Send only the changed value.](../../comparisons/434.png)
 
+<!-- capture 434 -->
+*Illustration* · [Play example 434](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-435"></a>
@@ -66,6 +86,10 @@
 
 ![Interest management. Without — Send every player location. With — Send nearby changes.](../../comparisons/435.png)
 
+<!-- capture 435 -->
+*Illustration* · [Play example 435](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-436"></a>
@@ -75,6 +99,10 @@
 **In short** — Groups players using factors like skill, connection quality, party size and time spent waiting.
 
 ![Matchmaking. Without — First available players. With — Group by skill and connection.](../../comparisons/436.png)
+
+<!-- capture 436 -->
+*Illustration* · [Contribute footage for 436](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 

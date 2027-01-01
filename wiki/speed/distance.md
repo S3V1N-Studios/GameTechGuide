@@ -16,6 +16,10 @@
 
 ![Level of Detail (LOD). Without — Same mesh even far away. With — Fewer faces in the distance.](../../comparisons/138.png)
 
+<!-- capture 138 -->
+*Illustration* · [Play example 138](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 Compare [HLOD (Hierarchical LOD)](../../wiki/speed/distance.md#item-139) · [Frustum Culling](../../wiki/speed/visibility.md#item-156) · [Dithered LOD Transition](../../wiki/speed/distance.md#item-206) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#level-of-detail-lod) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-139"></a>
@@ -25,6 +29,10 @@ Compare [HLOD (Hierarchical LOD)](../../wiki/speed/distance.md#item-139) · [Fru
 **In short** — Replaces a distant group of objects with one simplified model, like a whole city block.
 
 ![HLOD (Hierarchical LOD). Without — Draw many faraway items. With — Replace the group with one model.](../../comparisons/139.png)
+
+<!-- capture 139 -->
+*Illustration* · [Play example 139](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#hlod-hierarchical-lod) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -36,6 +44,10 @@ Compare [HLOD (Hierarchical LOD)](../../wiki/speed/distance.md#item-139) · [Fru
 
 ![Virtual Geometry (Nanite-style). Without — Full detail at every size. With — Choose small pieces by size.](../../comparisons/140.png)
 
+<!-- capture 140 -->
+*Illustration* · [Contribute footage for 140](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#virtual-geometry-nanite-style) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-141"></a>
@@ -45,6 +57,10 @@ Compare [HLOD (Hierarchical LOD)](../../wiki/speed/distance.md#item-139) · [Fru
 **In short** — Split a model into small triangle groups so invisible pieces can be skipped.
 
 ![Meshlets / Cluster Culling. Without — Send every triangle. With — Skip hidden groups in gray.](../../comparisons/141.png)
+
+<!-- capture 141 -->
+*Illustration* · [Contribute footage for 141](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#meshlets-cluster-culling) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -56,6 +72,10 @@ Compare [HLOD (Hierarchical LOD)](../../wiki/speed/distance.md#item-139) · [Fru
 
 ![Instancing. Without — One request beneath each tree. With — One request per stand.](../../comparisons/144.png)
 
+<!-- capture 144 -->
+*Illustration* · [Play example 144](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 Compare [Draw Call Batching](../../wiki/speed/rendering.md#item-228) · [Hierarchical Instanced Meshes](../../wiki/speed/distance.md#item-145) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#instancing) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-145"></a>
@@ -65,6 +85,10 @@ Compare [Draw Call Batching](../../wiki/speed/rendering.md#item-228) · [Hierarc
 **In short** — Group repeated objects into smaller neighborhoods so a hidden part of a forest can be skipped at once.
 
 ![Hierarchical Instanced Meshes. Without — All tree groups active. With — Skip a hidden group.](../../comparisons/145.png)
+
+<!-- capture 145 -->
+*Illustration* · [Contribute footage for 145](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#hierarchical-instanced-meshes) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -76,6 +100,10 @@ Compare [Draw Call Batching](../../wiki/speed/rendering.md#item-228) · [Hierarc
 
 ![Impostors. Without — Many faces in a distant tree. With — A flat picture takes its place.](../../comparisons/146.png)
 
+<!-- capture 146 -->
+*Illustration* · [Contribute footage for 146](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#impostors) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-147"></a>
@@ -85,6 +113,10 @@ Compare [Draw Call Batching](../../wiki/speed/rendering.md#item-228) · [Hierarc
 **In short** — Store pictures from many directions on one sheet and blend between them as you circle the object.
 
 ![Octahedral Impostors. Without — Rotate a full 3D tree. With — Choose the closest angle.](../../comparisons/147.png)
+
+<!-- capture 147 -->
+*Illustration* · [Contribute footage for 147](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#octahedral-impostors) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -96,6 +128,10 @@ Compare [Draw Call Batching](../../wiki/speed/rendering.md#item-228) · [Hierarc
 
 ![Billboards. Without — A full model. With — A card facing the viewer.](../../comparisons/148.png)
 
+<!-- capture 148 -->
+*Illustration* · [Play example 148](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#billboards) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-206"></a>
@@ -105,6 +141,10 @@ Compare [Draw Call Batching](../../wiki/speed/rendering.md#item-228) · [Hierarc
 **In short** — Swaps scattered pixels between two levels of detail so a tree changes shape gradually.
 
 ![Dithered LOD Transition. Without — A sudden change in tree detail. With — Scattered pixels ease the swap.](../../comparisons/206.png)
+
+<!-- capture 206 -->
+*Illustration* · [Contribute footage for 206](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#dithered-lod-transition) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 

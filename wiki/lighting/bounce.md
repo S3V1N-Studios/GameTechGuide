@@ -16,6 +16,10 @@
 
 ![Global Illumination (GI). Without — Only the window is bright. With — The floor lights the room.](../../comparisons/001.png)
 
+<!-- capture 001 -->
+*Illustration* · [Play example 1](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 Compare [Real-time GI](../../wiki/lighting/bounce.md#item-2) · [Baked GI](../../wiki/lighting/bounce.md#item-3) · [Color Bleeding](../../wiki/lighting/bounce.md#item-14) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#global-illumination-gi) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-14"></a>
@@ -25,6 +29,10 @@ Compare [Real-time GI](../../wiki/lighting/bounce.md#item-2) · [Baked GI](../..
 **In short** — Lets a red carpet tint the underside of a white sofa pink.
 
 ![Color Bleeding. Without — Red wall, white ball. With — Red wall tints the ball.](../../comparisons/014.png)
+
+<!-- capture 014 -->
+*Illustration* · [Play example 14](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 Compare [Global Illumination (GI)](../../wiki/lighting/bounce.md#item-1) · [Subsurface Scattering (SSS)](../../wiki/surfaces/coatings.md#item-114) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#color-bleeding) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -36,6 +44,10 @@ Compare [Global Illumination (GI)](../../wiki/lighting/bounce.md#item-1) · [Sub
 
 ![Multi-Bounce Indirect Light. Without — Light stops at the floor. With — Light reaches the next wall.](../../comparisons/013.png)
 
+<!-- capture 013 -->
+*Illustration* · [Play example 13](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#multi-bounce-indirect-light) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-2"></a>
@@ -45,6 +57,10 @@ Compare [Global Illumination (GI)](../../wiki/lighting/bounce.md#item-1) · [Sub
 **In short** — Updates bounced light as you play, so opening a door can brighten the room.
 
 ![Real-time GI. Without — Door opens, room stays dark. With — Daylight follows the door.](../../comparisons/002.png)
+
+<!-- capture 002 -->
+*Illustration* · [Play example 2](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 Compare [Baked GI](../../wiki/lighting/bounce.md#item-3) · [Screen-Space GI (SSGI)](../../wiki/lighting/indirect.md#item-11) · [Lumen-style Hybrid GI](../../wiki/lighting/indirect.md#item-12) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#real-time-gi) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -56,6 +72,10 @@ Compare [Baked GI](../../wiki/lighting/bounce.md#item-3) · [Screen-Space GI (SS
 
 ![Baked GI. Without — No stored bounce light. With — Soft light calculated earlier.](../../comparisons/003.png)
 
+<!-- capture 003 -->
+*Illustration* · [Contribute footage for 3](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#baked-gi) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-4"></a>
@@ -65,6 +85,10 @@ Compare [Baked GI](../../wiki/lighting/bounce.md#item-3) · [Screen-Space GI (SS
 **In short** — Store lighting calculated ahead of time in pictures wrapped around walls, floors and other scenery.
 
 ![Lightmaps. Without — Bare walls and floor. With — Lighting painted onto surfaces.](../../comparisons/004.png)
+
+<!-- capture 004 -->
+*Illustration* · [Contribute footage for 4](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 Compare [Baked GI](../../wiki/lighting/bounce.md#item-3) · [Light Probes](../../wiki/lighting/bounce.md#item-5) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#lightmaps) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -76,6 +100,10 @@ Compare [Baked GI](../../wiki/lighting/bounce.md#item-3) · [Light Probes](../..
 
 ![Light Probes. Without — Ball ignores the room. With — Ball picks up nearby light.](../../comparisons/005.png)
 
+<!-- capture 005 -->
+*Illustration* · [Contribute footage for 5](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 Compare [Lightmaps](../../wiki/lighting/bounce.md#item-4) · [Irradiance Volumes](../../wiki/lighting/bounce.md#item-6) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#light-probes) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-6"></a>
@@ -85,6 +113,10 @@ Compare [Lightmaps](../../wiki/lighting/bounce.md#item-4) · [Irradiance Volumes
 **In short** — Fill a region with light samples so objects between them can blend nearby readings.
 
 ![Irradiance Volumes. Without — Same light everywhere. With — Mix light from a 3D grid.](../../comparisons/006.png)
+
+<!-- capture 006 -->
+*Illustration* · [Contribute footage for 6](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#irradiance-volumes) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -96,6 +128,10 @@ Compare [Lightmaps](../../wiki/lighting/bounce.md#item-4) · [Irradiance Volumes
 
 ![Skylight Occlusion. Without — Sky shines inside a closet. With — The roof blocks the sky.](../../comparisons/016.png)
 
+<!-- capture 016 -->
+*Illustration* · [Play example 16](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#skylight-occlusion) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-39"></a>
@@ -105,6 +141,10 @@ Compare [Lightmaps](../../wiki/lighting/bounce.md#item-4) · [Irradiance Volumes
 **In short** — Keeps light from slipping through solid walls, for example by rejecting light samples from the next room.
 
 ![Light Leaking Prevention. Without — Light slips through the wall. With — The solid wall keeps light out.](../../comparisons/039.png)
+
+<!-- capture 039 -->
+*Illustration* · [Play example 39](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#light-leaking-prevention) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 

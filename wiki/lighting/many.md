@@ -16,6 +16,10 @@
 
 ![LTC Area Lights. Without — Tiny highlight. With — Wide panel in the reflection.](../../comparisons/024.png)
 
+<!-- capture 024 -->
+*Illustration* · [Play example 24](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#ltc-area-lights) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-34"></a>
@@ -25,6 +29,10 @@
 **In short** — Divides the camera view into 3D blocks so each spot checks only the lights that can reach its block.
 
 ![Clustered Forward / Deferred Lighting. Without — Check every light. With — Check lights near this object.](../../comparisons/034.png)
+
+<!-- capture 034 -->
+*Illustration* · [Play example 34](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#clustered-forward-deferred-lighting) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -36,6 +44,10 @@
 
 ![Tiled Lighting. Without — Every light per screen tile. With — Only lights reaching the tile.](../../comparisons/035.png)
 
+<!-- capture 035 -->
+*Illustration* · [Contribute footage for 35](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#tiled-lighting) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-36"></a>
@@ -45,6 +57,10 @@
 **In short** — Picks a few promising lights to estimate the effect of a crowd of them.
 
 ![Many-Light Sampling. Without — Try the entire crowd. With — Pick promising lights.](../../comparisons/036.png)
+
+<!-- capture 036 -->
+*Illustration* · [Contribute footage for 36](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#many-light-sampling) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -56,6 +72,10 @@
 
 ![ReSTIR. Without — Start each search over. With — Neighbors share good samples.](../../comparisons/037.png)
 
+<!-- capture 037 -->
+*Illustration* · [Contribute footage for 37](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#restir) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-38"></a>
@@ -65,6 +85,10 @@
 **In short** — Tests a few likely lights at each pixel and cleans up the speckles, so more lights can cast shadows at once.
 
 ![MegaLights-style Stochastic Lighting. Without — A few active lamps. With — Many lamps share a budget.](../../comparisons/038.png)
+
+<!-- capture 038 -->
+*Illustration* · [Contribute footage for 38](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 Compare [Many-Light Sampling](../../wiki/lighting/many.md#item-36) · [ReSTIR](../../wiki/lighting/many.md#item-37) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#megalights-style-stochastic-lighting) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 

@@ -16,6 +16,10 @@
 
 ![Navigation mesh (navmesh). Without — Characters head into a wall. With — Walkable areas lead around it.](../../comparisons/370.png)
 
+<!-- capture 370 -->
+*Illustration* · [Contribute footage for 370](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 Compare [A* pathfinding](../../wiki/logic/routes.md#item-371) · [Local avoidance / RVO](../../wiki/logic/routes.md#item-374) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-371"></a>
@@ -25,6 +29,10 @@ Compare [A* pathfinding](../../wiki/logic/routes.md#item-371) · [Local avoidanc
 **In short** — Searches for a low-cost route by combining the distance already traveled with a guess at what’s left.
 
 ![A* pathfinding. Without — Straight line is blocked. With — Follow a route around the wall.](../../comparisons/371.png)
+
+<!-- capture 371 -->
+*Illustration* · [Play example 371](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 
@@ -36,6 +44,10 @@ Compare [A* pathfinding](../../wiki/logic/routes.md#item-371) · [Local avoidanc
 
 ![Dijkstra’s algorithm. Without — Only the starting square known. With — Highlight reachable squares.](../../comparisons/372.png)
 
+<!-- capture 372 -->
+*Illustration* · [Play example 372](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-373"></a>
@@ -45,6 +57,10 @@ Compare [A* pathfinding](../../wiki/logic/routes.md#item-371) · [Local avoidanc
 **In short** — Give each patch of ground a direction toward a shared goal so crowds can follow the same route map.
 
 ![Flow fields. Without — Each unit needs a route. With — Follow shared direction arrows.](../../comparisons/373.png)
+
+<!-- capture 373 -->
+*Illustration* · [Play example 373](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 
@@ -56,6 +72,10 @@ Compare [A* pathfinding](../../wiki/logic/routes.md#item-371) · [Local avoidanc
 
 ![Local avoidance / RVO. Without — Crowd bunches up. With — Characters steer apart.](../../comparisons/374.png)
 
+<!-- capture 374 -->
+*Illustration* · [Play example 374](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-375"></a>
@@ -66,6 +86,10 @@ Compare [A* pathfinding](../../wiki/logic/routes.md#item-371) · [Local avoidanc
 
 ![Steering and flocking. Without — A clump of agents. With — A spaced-out formation.](../../comparisons/375.png)
 
+<!-- capture 375 -->
+*Illustration* · [Play example 375](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-376"></a>
@@ -75,6 +99,10 @@ Compare [A* pathfinding](../../wiki/logic/routes.md#item-371) · [Local avoidanc
 **In short** — Tell a character where it can jump a gap, climb a ladder or take a lift between walkable areas.
 
 ![Off-mesh links. Without — Gap breaks the route. With — A jump connects both sides.](../../comparisons/376.png)
+
+<!-- capture 376 -->
+*Illustration* · [Play example 376](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 

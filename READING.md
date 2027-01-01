@@ -11,6 +11,8 @@ Start with something you can see, hear or feel. If you keep missing jumps, open 
 
 ## What the pictures mean
 
+Look below each picture. **Game capture** means a still or GIF from [Beacon Run](game/README.md). **Gameplay capture** means a matched pair from another game, with a note about its source. **Illustration** marks a teaching picture. A linked replay number tells you which example to play, even while the illustration is still in place.
+
 **Without** shows a simpler baseline, an earlier state or the problem you might see. **With** shows a change. The second choice can cost more, change the look or simply be a matter of taste. Many options are alternatives.
 
 - **Scenes** show where to look. Compare the same edge, surface or character on both sides. Some differences are exaggerated for small screens.
@@ -20,6 +22,10 @@ Start with something you can see, hear or feel. If you keep missing jumps, open 
 - **Process diagrams** follow arrows from one step to the next. Rows inside a step show choices or work that can be handled together. They simplify what the software does.
 
 ![Input buffering. A jump pressed before landing is lost on the left. On the right it fires when the character lands.](comparisons/521.png)
+
+<!-- capture 521 -->
+*Illustration* · [Play example 521](game/README.md#play-a-comparison)
+<!-- /capture -->
 
 The diagrams are original teaching illustrations. They share scenes when several techniques aim for the same visible result. They don’t show exact vendor output, measured speedups or recorded audio. For motion, try the suggested test in your own game. For a larger picture, open the image.
 
@@ -53,4 +59,4 @@ The starting vocabulary comes from [WorkflowShelf](https://workflowshelf.com/voc
 
 The other 200 entries give separate explanations to topics without a standalone card in that index, including a few concepts mentioned under other names. The count includes aliases, artistic techniques, game design choices and ways of organizing work inside an engine. Some named products have hardware requirements.
 
-The guide uses its own explanations and artwork. Links below the topic guides lead to engine documentation, research and worked examples. No third-party screenshots, videos or audio are bundled.
+The guide uses original explanations, illustrations and game scenes. The links below the topic guides lead to engine documentation, research and worked examples. Outside gameplay contributions need permission and a source note.

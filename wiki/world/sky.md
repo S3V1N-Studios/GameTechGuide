@@ -16,6 +16,10 @@
 
 ![Physical Sky Atmosphere. Without — Blank sky. With — Color varies with sun and air.](../../comparisons/165.png)
 
+<!-- capture 165 -->
+*Illustration* · [Play example 165](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#physical-sky-atmosphere) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-166"></a>
@@ -25,6 +29,10 @@
 **In short** — Describes how tiny air molecules scatter blue light more strongly, giving us blue skies and reddish sunsets.
 
 ![Rayleigh Scattering. Without — No blue from air molecules. With — Blue scattered across the sky.](../../comparisons/166.png)
+
+<!-- capture 166 -->
+*Illustration* · [Play example 166](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#rayleigh-scattering) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -36,6 +44,10 @@
 
 ![Mie Scattering. Without — Clean air. With — Light spreads through haze.](../../comparisons/167.png)
 
+<!-- capture 167 -->
+*Illustration* · [Play example 167](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#mie-scattering) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-168"></a>
@@ -45,6 +57,10 @@
 **In short** — Makes distant hills fade toward the sky color and lose contrast, helping you judge distance.
 
 ![Aerial Perspective. Without — Far hills as bold as near trees. With — Hills fade with distance.](../../comparisons/168.png)
+
+<!-- capture 168 -->
+*Illustration* · [Play example 168](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#aerial-perspective) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -56,6 +72,10 @@
 
 ![Sky Dome. Without — Solid backdrop. With — A sky around the world.](../../comparisons/177.png)
 
+<!-- capture 177 -->
+*Illustration* · [Play example 177](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#sky-dome) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-178"></a>
@@ -65,6 +85,10 @@
 **In short** — Adds stars, sky glow and other distant details so the night sky has depth and direction.
 
 ![Star Field / Night Sky. Without — Empty night sky. With — A field of stars.](../../comparisons/178.png)
+
+<!-- capture 178 -->
+*Illustration* · [Play example 178](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#star-field-night-sky) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -76,6 +100,10 @@
 
 ![Moonlight. Without — Dark silhouettes. With — Moonlit shapes.](../../comparisons/179.png)
 
+<!-- capture 179 -->
+*Illustration* · [Play example 179](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#moonlight) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-175"></a>
@@ -85,6 +113,10 @@
 **In short** — Build clouds with depth so light can pass through thin edges and you can fly inside.
 
 ![Volumetric Clouds. Without — Empty sky. With — Clouds with thickness.](../../comparisons/175.png)
+
+<!-- capture 175 -->
+*Illustration* · [Contribute footage for 175](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#volumetric-clouds) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 

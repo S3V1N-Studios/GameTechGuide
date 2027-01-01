@@ -16,6 +16,10 @@
 
 ![Virtual Texturing. Without — All image data kept ready. With — Only lit pages kept ready.](../../comparisons/161.png)
 
+<!-- capture 161 -->
+*Illustration* · [Contribute footage for 161](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#virtual-texturing) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-162"></a>
@@ -25,6 +29,10 @@
 **In short** — Saves details drawn by the game into reusable texture pages, helping roads and rocks blend into terrain.
 
 ![Runtime Virtual Texturing. Without — Rock ends at a hard line. With — Share ground detail across edges.](../../comparisons/162.png)
+
+<!-- capture 162 -->
+*Illustration* · [Contribute footage for 162](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#runtime-virtual-texturing) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -36,6 +44,10 @@
 
 ![Texture Streaming. Without — All pictures stay full size. With — Spend detail where it matters.](../../comparisons/164.png)
 
+<!-- capture 164 -->
+*Illustration* · [Contribute footage for 164](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#texture-streaming) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-263"></a>
@@ -45,6 +57,10 @@
 **In short** — Stores picture blocks in compact formats the graphics chip can read directly, trading some detail for memory.
 
 ![Texture compression (BCn, ASTC, ETC2). Without — Full texture in memory. With — Compact blocks in memory.](../../comparisons/263.png)
+
+<!-- capture 263 -->
+*Illustration* · [Contribute footage for 263](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 
@@ -56,6 +72,10 @@
 
 ![Asset cooking. Without — Convert at launch. With — Convert before shipping.](../../comparisons/330.png)
 
+<!-- capture 330 -->
+*Illustration* · [Contribute footage for 330](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-331"></a>
@@ -65,6 +85,10 @@
 **In short** — A common way to bring models, materials and animation into a game. GLB packs the data into a binary file.
 
 ![glTF / GLB. Without — Several custom files. With — A shared format for a model.](../../comparisons/331.png)
+
+<!-- capture 331 -->
+*Illustration* · [Contribute footage for 331](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 
@@ -76,6 +100,10 @@
 
 ![KTX2 and Basis Universal. Without — Separate downloads to prepare. With — One package adapts on load.](../../comparisons/332.png)
 
+<!-- capture 332 -->
+*Illustration* · [Contribute footage for 332](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-333"></a>
@@ -86,6 +114,10 @@
 
 ![Mesh compression and quantization. Without — Keep full precision. With — Use fewer bits per point.](../../comparisons/333.png)
 
+<!-- capture 333 -->
+*Illustration* · [Contribute footage for 333](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-334"></a>
@@ -95,6 +127,10 @@
 **In short** — Orders triangles so the graphics chip can reuse corner calculations it just did.
 
 ![Vertex cache optimization. Without — Calculate shared corner again. With — Reuse the previous result.](../../comparisons/334.png)
+
+<!-- capture 334 -->
+*Illustration* · [Contribute footage for 334](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 

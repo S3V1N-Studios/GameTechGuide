@@ -16,6 +16,10 @@
 
 ![Perspective projection and field of view (FOV). Without — Tight view. With — Wider view from the same spot.](../../comparisons/242.png)
 
+<!-- capture 242 -->
+*Illustration* · [Play example 242](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-461"></a>
@@ -25,6 +29,10 @@
 **In short** — Together these decide how much of the scene fits in the picture from one position.
 
 ![Focal Length / Sensor Size. Without — A wider view. With — Longer lens fills the frame.](../../comparisons/461.png)
+
+<!-- capture 461 -->
+*Illustration* · [Play example 461](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#focal-length-sensor-size) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -36,6 +44,10 @@
 
 ![Physical Camera (Aperture, Shutter, ISO). Without — Everything looks in focus. With — Wide aperture softens the hills.](../../comparisons/459.png)
 
+<!-- capture 459 -->
+*Illustration* · [Play example 459](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#physical-camera-aperture-shutter-iso) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-460"></a>
@@ -45,6 +57,10 @@
 **In short** — A virtual movie camera with controls for lenses, framing and focus.
 
 ![Cine Camera. Without — One fixed viewpoint. With — Control the shot like a camera.](../../comparisons/460.png)
+
+<!-- capture 460 -->
+*Illustration* · [Play example 460](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#cine-camera) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -56,6 +72,10 @@
 
 ![Forced Perspective. Without — Different scales with distance. With — Equal scales from a raised angle.](../../comparisons/464.png)
 
+<!-- capture 464 -->
+*Illustration* · [Play example 464](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#forced-perspective) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-465"></a>
@@ -66,6 +86,10 @@
 
 ![Isometric Perspective. Without — Far boxes look smaller. With — Every box keeps its size.](../../comparisons/465.png)
 
+<!-- capture 465 -->
+*Illustration* · [Play example 465](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#isometric-perspective) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-466"></a>
@@ -75,6 +99,10 @@
 **In short** — Keeps distant objects the same apparent size as nearby ones, useful for maps and building games.
 
 ![Orthographic Projection. Without — Farther boxes appear smaller. With — Parallel view keeps sizes equal.](../../comparisons/466.png)
+
+<!-- capture 466 -->
+*Illustration* · [Play example 466](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#orthographic-projection) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 

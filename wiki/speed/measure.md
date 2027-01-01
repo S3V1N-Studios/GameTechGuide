@@ -16,6 +16,10 @@
 
 ![Frame Budget. Without — Slow frames cross the target. With — Frames fit the time available.](../../comparisons/226.png)
 
+<!-- capture 226 -->
+*Illustration* · [Contribute footage for 226](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 Compare [Frame pacing](../../wiki/speed/measure.md#item-315) · [Frame-time graph and 99th percentile](../../wiki/speed/measure.md#item-316) · [GPU Profiling](../../wiki/speed/measure.md#item-227) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#frame-budget) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-315"></a>
@@ -25,6 +29,10 @@ Compare [Frame pacing](../../wiki/speed/measure.md#item-315) · [Frame-time grap
 **In short** — Spaces pictures evenly. A steady 60 frames per second can feel smoother than a higher average with frequent pauses.
 
 ![Frame pacing. Without — Frames arrive in bursts. With — Frames arrive evenly.](../../comparisons/315.png)
+
+<!-- capture 315 -->
+*Illustration* · [Contribute footage for 315](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 Compare [Frame-time graph and 99th percentile](../../wiki/speed/measure.md#item-316) · [Frame rate cap / FPS limiter](../../wiki/speed/display.md#item-317) · [Variable refresh rate (VRR, FreeSync, G-SYNC)](../../wiki/speed/display.md#item-319) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -36,6 +44,10 @@ Compare [Frame-time graph and 99th percentile](../../wiki/speed/measure.md#item-
 
 ![Frame-time graph and 99th percentile. Without — Average hides the hitch. With — Tall bar reveals the slow frame.](../../comparisons/316.png)
 
+<!-- capture 316 -->
+*Illustration* · [Contribute footage for 316](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-227"></a>
@@ -45,6 +57,10 @@ Compare [Frame-time graph and 99th percentile](../../wiki/speed/measure.md#item-
 **In short** — Measures which drawing jobs take the graphics chip the most time, like shadows or water.
 
 ![GPU Profiling. Without — Only the total time is known. With — Find the expensive drawing job.](../../comparisons/227.png)
+
+<!-- capture 227 -->
+*Illustration* · [Contribute footage for 227](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#gpu-profiling) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -56,6 +72,10 @@ Compare [Frame-time graph and 99th percentile](../../wiki/speed/measure.md#item-
 
 ![CPU profiling. Without — Only total time is known. With — Identify expensive game logic.](../../comparisons/323.png)
 
+<!-- capture 323 -->
+*Illustration* · [Contribute footage for 323](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-324"></a>
@@ -66,6 +86,10 @@ Compare [Frame-time graph and 99th percentile](../../wiki/speed/measure.md#item-
 
 ![Frame debugger (RenderDoc). Without — Only the broken result is visible. With — Find the draw that went wrong.](../../comparisons/324.png)
 
+<!-- capture 324 -->
+*Illustration* · [Contribute footage for 324](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-326"></a>
@@ -75,6 +99,10 @@ Compare [Frame-time graph and 99th percentile](../../wiki/speed/measure.md#item-
 **In short** — Bundle settings like shadows, view distance and effects so players can trade detail for speed on their hardware.
 
 ![Graphics quality presets and scalability. Without — One setting for all devices. With — Choose a suitable level.](../../comparisons/326.png)
+
+<!-- capture 326 -->
+*Illustration* · [Play example 326](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 

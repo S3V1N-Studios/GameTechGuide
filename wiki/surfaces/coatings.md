@@ -16,6 +16,10 @@
 
 ![Clear Coat. Without — Bare paint. With — Clear layer catches extra shine.](../../comparisons/110.png)
 
+<!-- capture 110 -->
+*Illustration* · [Play example 110](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 Compare [Roughness Maps](../../wiki/surfaces/finish.md#item-99) · [Metallic / Roughness Workflow](../../wiki/surfaces/finish.md#item-95) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#clear-coat) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-111"></a>
@@ -25,6 +29,10 @@ Compare [Roughness Maps](../../wiki/surfaces/finish.md#item-99) · [Metallic / R
 **In short** — Stretches highlights along a preferred direction, like the shine on brushed metal or hair.
 
 ![Anisotropy. Without — Round highlight. With — Highlight stretched in one direction.](../../comparisons/111.png)
+
+<!-- capture 111 -->
+*Illustration* · [Play example 111](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#anisotropy) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -36,6 +44,10 @@ Compare [Roughness Maps](../../wiki/surfaces/finish.md#item-99) · [Metallic / R
 
 ![Sheen. Without — Hard outline. With — Fine fibers catch edge light.](../../comparisons/112.png)
 
+<!-- capture 112 -->
+*Illustration* · [Play example 112](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#sheen) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-113"></a>
@@ -45,6 +57,10 @@ Compare [Roughness Maps](../../wiki/surfaces/finish.md#item-99) · [Metallic / R
 **In short** — Makes a thin coating change color with the viewing angle, like a soap bubble.
 
 ![Thin-Film Iridescence. Without — One paint color. With — A shifting rainbow coating.](../../comparisons/113.png)
+
+<!-- capture 113 -->
+*Illustration* · [Play example 113](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#thin-film-iridescence) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -56,6 +72,10 @@ Compare [Roughness Maps](../../wiki/surfaces/finish.md#item-99) · [Metallic / R
 
 ![Subsurface Scattering (SSS). Without — Light stops at the surface. With — Light spreads under the skin.](../../comparisons/114.png)
 
+<!-- capture 114 -->
+*Illustration* · [Play example 114](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 Compare [Skin Shading](../../wiki/movement/personality.md#item-498) · [Screen-Space Subsurface Scattering](../../wiki/surfaces/coatings.md#item-115) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#subsurface-scattering-sss) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-115"></a>
@@ -65,6 +85,10 @@ Compare [Skin Shading](../../wiki/movement/personality.md#item-498) · [Screen-S
 **In short** — Blends light across nearby visible pixels to mimic the soft look of skin.
 
 ![Screen-Space Subsurface Scattering. Without — Hard shading. With — Warm light spreads to nearby pixels.](../../comparisons/115.png)
+
+<!-- capture 115 -->
+*Illustration* · [Play example 115](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#screen-space-subsurface-scattering) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -76,6 +100,10 @@ Compare [Skin Shading](../../wiki/movement/personality.md#item-498) · [Screen-S
 
 ![Translucency. Without — Block hidden behind the ball. With — A hazy shape shows through.](../../comparisons/116.png)
 
+<!-- capture 116 -->
+*Illustration* · [Play example 116](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#translucency) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-118"></a>
@@ -85,6 +113,10 @@ Compare [Skin Shading](../../wiki/movement/personality.md#item-498) · [Screen-S
 **In short** — Describes light passing through a surface, whether the result looks clear or cloudy.
 
 ![Transmission. Without — Light blocked. With — Background visible through glass.](../../comparisons/118.png)
+
+<!-- capture 118 -->
+*Illustration* · [Play example 118](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#transmission) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 

@@ -16,6 +16,10 @@
 
 ![Keyframe animation. Without — Only the chosen poses. With — Fill motion between poses.](../../comparisons/359.png)
 
+<!-- capture 359 -->
+*Illustration* · [Play example 359](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-360"></a>
@@ -25,6 +29,10 @@
 **In short** — Records an actor’s movements so an animated character can perform them.
 
 ![Motion capture (mocap). Without — Animate a performance by eye. With — Transfer recorded movement.](../../comparisons/360.png)
+
+<!-- capture 360 -->
+*Illustration* · [Contribute footage for 360](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 
@@ -36,6 +44,10 @@
 
 ![Skeletal Animation. Without — One solid pose. With — A skeleton bends the limbs.](../../comparisons/477.png)
 
+<!-- capture 477 -->
+*Illustration* · [Play example 477](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#skeletal-animation) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-478"></a>
@@ -45,6 +57,10 @@
 **In short** — Gives an animator handles for moving a whole hand or spine without adjusting every bone separately.
 
 ![Control Rig. Without — Adjust each joint separately. With — Handles guide the pose.](../../comparisons/478.png)
+
+<!-- capture 478 -->
+*Illustration* · [Play example 478](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#control-rig) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -56,6 +72,10 @@
 
 ![Skinning and bone weights. Without — Arm pulls in one solid piece. With — Points bend near the joint.](../../comparisons/361.png)
 
+<!-- capture 361 -->
+*Illustration* · [Contribute footage for 361](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-362"></a>
@@ -65,6 +85,10 @@
 **In short** — Lets the graphics chip bend animated models so the main processor has more time for gameplay.
 
 ![GPU skinning. Without — Main processor bends the mesh. With — Graphics chip bends the mesh.](../../comparisons/362.png)
+
+<!-- capture 362 -->
+*Illustration* · [Contribute footage for 362](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 
@@ -76,6 +100,10 @@
 
 ![Vertex animation textures (VAT). Without — Calculate movement each time. With — Read precomputed movement.](../../comparisons/363.png)
 
+<!-- capture 363 -->
+*Illustration* · [Contribute footage for 363](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-500"></a>
@@ -86,6 +114,10 @@
 
 ![Retargeting. Without — One skeleton size. With — Same pose on a smaller body.](../../comparisons/500.png)
 
+<!-- capture 500 -->
+*Illustration* · [Contribute footage for 500](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#retargeting) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-365"></a>
@@ -95,6 +127,10 @@
 **In short** — Gives nearby or important characters more frequent animation updates when there are too many to update equally.
 
 ![Animation budget allocator. Without — Update everyone equally. With — Spend more on the hero.](../../comparisons/365.png)
+
+<!-- capture 365 -->
+*Illustration* · [Play example 365](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 

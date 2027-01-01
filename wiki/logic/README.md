@@ -17,6 +17,10 @@ Enemies get stuck, crowds bunch up or online players jump around. Pick the close
 
 ![A* pathfinding. Without — Straight line is blocked. With — Follow a route around the wall.](../../comparisons/371.png)
 
+<!-- capture 371 -->
+*Illustration* · [Play example 371](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 ## All options
 
 **[Help characters find a route](routes.md)**

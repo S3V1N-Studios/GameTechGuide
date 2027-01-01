@@ -19,6 +19,10 @@ Feet slide, bodies look stiff or objects pass through walls. Pick the closest ma
 
 ![Foot IK / Foot Placement. Without — One foot hangs in the air. With — Feet planted on different steps.](../../comparisons/481.png)
 
+<!-- capture 481 -->
+*Illustration* · [Play example 481](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 ## All options
 
 **[Keep movement consistent at different frame rates](timing.md)**

@@ -23,6 +23,10 @@ The game stutters, controls lag or large areas take too long to load. Pick the c
 
 ![Frame Budget. Without — Slow frames cross the target. With — Frames fit the time available.](../../comparisons/226.png)
 
+<!-- capture 226 -->
+*Illustration* · [Contribute footage for 226](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 ## All options
 
 **[Find the cause of stutter](measure.md)**

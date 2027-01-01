@@ -1,0 +1,615 @@
+#!/usr/bin/env python3
+"""Capture matched Godot replays, review locally, then update the Markdown wiki."""
+
+import argparse
+import csv
+import hashlib
+import json
+import os
+import platform
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.request
+import zipfile
+from dataclasses import dataclass
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+GAME = ROOT / "game"
+CACHE = ROOT / ".game-cache"
+WORK = ROOT / ".captures"
+READY = WORK / "ready"
+MEDIA = ROOT / "comparisons"
+URL = "https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip"
+ZIP_HASH = "df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893"
+BIN_HASH = "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a"
+FPS = 12
+DOCS = [ROOT / "README.md", ROOT / "READING.md", *sorted((ROOT / "wiki").rglob("*.md"))]
+LINK = re.compile(r"!\[([^\n]*)\]\(((?:\.\./)*comparisons/)(\d{3})\.(png|gif)\)")
+ERROR = re.compile(r"(?mi)^[ \t]*(?:(?:SCRIPT|SHADER) )?ERROR\b|^BEACON ERROR")
+
+
+@dataclass(frozen=True)
+class Case:
+    id: int
+    scene: str
+    frames: int
+    start: int
+    name: str
+    method: str
+
+    @property
+    def key(self):
+        return f"{self.id:03}"
+
+    @property
+    def built_in(self):
+        return self.scene != "external"
+
+
+def load_cases():
+    rows = {}
+    with (GAME / "cases.tsv").open(encoding="utf-8") as f:
+        for n, scene, frames, start, name, method in list(
+            csv.reader(f, delimiter="\t", quoting=csv.QUOTE_NONE)
+        )[1:]:
+            c = Case(int(n), scene, int(frames), int(start), name, method)
+            if c.id in rows or not c.name or not c.method or c.start < 0:
+                raise ValueError(f"Invalid row {n}")
+            if c.built_in != (c.frames > 0) or (c.built_in and not (GAME / f"{scene}.gd").is_file()):
+                raise ValueError(f"Missing scene or invalid frame count for {n}")
+            rows[c.id] = c
+    return rows
+
+
+def run(args, timeout=120, **kw):
+    p = subprocess.run(
+        args,
+        cwd=ROOT,
+        check=False,
+        timeout=timeout,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        errors="replace",
+        **kw,
+    )
+    if p.returncode:
+        raise RuntimeError(f"{args[0]} failed\n{p.stdout[-2000:]}")
+    return p.stdout
+
+
+def digest(path):
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for block in iter(lambda: f.read(2**20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def engine():
+    if os.getenv("GODOT"):
+        binary = os.environ["GODOT"]
+    else:
+        if sys.platform != "linux" or platform.machine() != "x86_64":
+            raise RuntimeError("Set GODOT to an official Godot 4.8 stable executable.")
+        CACHE.mkdir(exist_ok=True)
+        binary = CACHE / "godot-4.8"
+        if not binary.exists():
+            print("Fetching the official Godot 4.8 Linux build into .game-cache", flush=True)
+            with tempfile.TemporaryDirectory(dir=CACHE) as temp:
+                path = Path(temp) / "engine.zip"
+                with urllib.request.urlopen(URL, timeout=120) as src, path.open("wb") as dst:
+                    shutil.copyfileobj(src, dst)
+                if digest(path) != ZIP_HASH:
+                    raise RuntimeError(
+                        "Download checksum mismatch. Set GODOT to a trusted 4.8 build."
+                    )
+                exe = Path(temp) / "godot"
+                with zipfile.ZipFile(path) as archive, exe.open("wb") as out:
+                    out.write(archive.read("Godot_v4.8-stable_linux.x86_64"))
+                exe.chmod(0o755)
+                exe.replace(binary)
+        if digest(binary) != BIN_HASH:
+            raise RuntimeError("Cached Godot checksum mismatch. Check .game-cache or set GODOT.")
+    if not run([binary, "--version"]).startswith("4.8.stable.official.6b1d9928d"):
+        raise RuntimeError("Use the official Godot 4.8 stable build, commit 6b1d9928d.")
+    return binary
+
+
+def probe():
+    if not shutil.which("vulkaninfo"):
+        raise RuntimeError("Install vulkan-tools for the Vulkan device check. No game started.")
+    summary = run(["vulkaninfo", "--summary"], timeout=25)
+    names = re.findall(r"deviceName\s*=\s*(.*)", summary)
+    print("Vulkan sees " + (", ".join(names) or "no devices"), flush=True)
+    if not re.search(
+        r"deviceType\s*=\s*(?:PHYSICAL_DEVICE_TYPE_)?(?:DISCRETE|INTEGRATED)_GPU", summary
+    ):
+        raise RuntimeError(
+            "No physical Vulkan GPU detected. No game started. Check your driver and restart after driver updates."
+        )
+
+
+def check(rows):
+    seen = set()
+    for doc in DOCS:
+        text = doc.read_text(encoding="utf-8")
+        for match in LINK.finditer(text):
+            file = doc.parent / (match[2] + match[3] + "." + match[4])
+            if not file.is_file() or int(match[3]) not in rows:
+                raise ValueError(f"Broken image in {doc} at {match[3]}")
+        for n, block in re.findall(
+            r'<a name="item-(\d+)"></a>(.*?)(?=<a name="item-|\Z)', text, re.DOTALL
+        ):
+            c = rows[int(n)]
+            if c.id in seen or f"## {c.name}\n" not in block or f"comparisons/{c.key}." not in block:
+                raise ValueError(f"Entry mapping mismatch for {n} in {doc}")
+            seen.add(c.id)
+    if seen != set(rows):
+        raise ValueError(f"Missing wiki entries {set(rows) - seen}")
+    print(f"Verified {len(seen)} item anchors, names and media paths.", flush=True)
+    print(run([sys.executable, GAME / "test_wiki.py"]).strip())
+    args = [engine(), "--headless", "--disable-render-loop", "--path", GAME]
+    for cmd in [["--check-only", "--script", "res://main.gd"], ["--script", "res://tests.gd"]]:
+        result = run(args + cmd, timeout=420)
+        if ERROR.search(result):
+            raise RuntimeError(result[:2500])
+        if "--check-only" not in cmd:
+            expected = 2 * sum(c.built_in for c in rows.values())
+            if f"BEACON tests {expected} disabled-view replays, 0 failures" not in result:
+                raise RuntimeError(result[-2500:])
+        print(result.strip())
+
+
+def game_cmd(binary, c, folder=None):
+    cmd = [
+        binary,
+        "--path",
+        GAME,
+        "--rendering-method",
+        "forward_plus",
+        "--rendering-driver",
+        "vulkan",
+    ]
+    if folder:
+        cmd += ["--fixed-fps", "60", "--audio-driver", "Dummy", "--disable-vsync"]
+    return cmd + ["--", str(c.id)] + ([folder] if folder else [])
+
+
+def capture(binary, c, dest):
+    log = WORK / f"{c.key}.log"
+    with log.open("wb") as stream:
+        p = subprocess.run(
+            game_cmd(binary, c, dest),
+            cwd=ROOT,
+            check=False,
+            timeout=300,
+            stdout=stream,
+            stderr=subprocess.STDOUT,
+        )
+    text = log.read_text(errors="replace")
+    if p.returncode or ERROR.search(text) or f"BEACON complete {c.id} {c.frames}" not in text:
+        raise RuntimeError(f"Godot rejected the capture. See {log.relative_to(ROOT)}\n{text[-450:]}")
+    return encode(dest, c.frames)
+
+
+def encode(folder, frames):
+    if frames == 1:
+        return folder / "0000.png"
+    gif = folder / "capture.gif"
+    # An integer 3/4 resize preserves both panels' aspect ratio.
+    filters = (
+        "scale=864:279:flags=lanczos,split[l][r];[l]palettegen=stats_mode=full[p];"
+        "[r][p]paletteuse=dither=bayer:bayer_scale=3:diff_mode=rectangle"
+    )
+    run(
+        [
+            "ffmpeg",
+            "-v",
+            "error",
+            "-nostdin",
+            "-framerate",
+            str(FPS),
+            "-i",
+            folder / "%04d.png",
+            "-filter_complex",
+            filters,
+            "-loop",
+            "0",
+            gif,
+        ]
+    )
+    return gif
+
+
+def verify(path, frames):
+    if frames < 1 or frames > 120 or path.stat().st_size > 10_000_000:
+        raise ValueError("Unexpected frame count or file exceeds 10 MB")
+    # Inspect the encoded payload below the title strip. Neither the labels nor
+    # two different backgrounds behind the headings can satisfy these checks.
+    fmt = "1152:324:0:48" if path.suffix == ".png" else "864:243:0:36"
+    command = [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-xerror",
+        "-nostdin",
+        "-i",
+        path,
+        "-an",
+        "-vf",
+        f"format=rgb24,crop={fmt},scale=576:162:flags=area",
+        "-fps_mode",
+        "passthrough",
+        "-frames:v",
+        str(frames + 1),
+        "-f",
+        "rawvideo",
+        "-pix_fmt",
+        "rgb24",
+        "pipe:1",
+    ]
+    raw = subprocess.run(command, check=True, timeout=90, stdout=subprocess.PIPE).stdout
+    half = 288 * 3
+    size = 2 * half * 162
+    if len(raw) != frames * size:
+        raise ValueError("Encoded frame count differs from the replay")
+    different = moving = False
+    for index in range(frames):
+        data = raw[index * size : (index + 1) * size]
+        a, b = (
+            b"".join(data[i : i + half] for i in range(side, size, 2 * half)) for side in (0, half)
+        )
+        if any(max(panel) - min(panel) < 12 or len(set(panel)) < 6 for panel in (a, b)):
+            raise ValueError("One of the views looks blank")
+        if not different and a != b:
+            different = sum(abs(x - y) >= 6 for x, y in zip(a, b)) >= 90
+        if index and not moving and data != raw[:size]:
+            moving = sum(abs(x - y) >= 10 for x, y in zip(data, raw[:size])) >= 120
+    if not different or (frames > 1 and not moving):
+        raise ValueError("No clear change between views or no motion. Keep the original for review.")
+
+
+def import_pair(pair, folder):
+    def stream(path):
+        meta = run(
+            [
+                "ffprobe",
+                "-v",
+                "error",
+                "-select_streams",
+                "v:0",
+                "-show_entries",
+                "stream=width,height,avg_frame_rate,duration,nb_frames",
+                "-of",
+                "json",
+                path,
+            ]
+        )
+        return json.loads(meta)["streams"][0]
+
+    first, second = (Path(p).resolve(strict=True) for p in pair)
+    a, b = stream(first), stream(second)
+    if a != b or a["width"] * 9 != a["height"] * 16:
+        raise ValueError("Match the two 16:9 files in size, rate, frame count and duration.")
+    if float(a.get("duration", 0)) > 10:
+        raise ValueError("Please use at most ten seconds per pair")
+    parts = []
+    for i, title in enumerate(["WITHOUT", "WITH"]):
+        parts.append(
+            f"[{i}:v]setpts=PTS-STARTPTS,scale=576:324:flags=lanczos,setsar=1,"
+            f"pad=576:372:0:48:color=0x172337,drawtext=text={title}:x=18:y=12:"
+            f"fontsize=21:fontcolor=white[p{i}]"
+        )
+    parts.append(
+        "[p0][p1]hstack=inputs=2:shortest=1" + (",fps=12" if float(a.get("duration", 0)) > 0 else "")
+    )
+    run(
+        [
+            "ffmpeg",
+            "-v",
+            "error",
+            "-nostdin",
+            "-i",
+            first,
+            "-i",
+            second,
+            "-an",
+            "-filter_complex",
+            ";".join(parts),
+            "-frames:v",
+            "121",
+            "-start_number",
+            "0",
+            folder / "%04d.png",
+        ]
+    )
+    count = len(list(folder.glob("*.png")))
+    if count == 0 or count > 120:
+        raise ValueError("Invalid pair duration")
+    if count < 2 and (float(a.get("duration", 0)) > 0 or int(a.get("nb_frames", "1")) > 1):
+        raise ValueError("Clip is too short for a motion comparison.")
+    return encode(folder, count), count
+
+
+def replay_signature(c):
+    paths = [
+        GAME / name for name in ("main.gd", "main.tscn", "project.godot", "base.gd", c.scene + ".gd")
+    ]
+    paths += sorted((GAME / "shaders").glob("*.gdshader"))
+    return hashlib.sha256((repr(c) + "".join(digest(p) for p in paths)).encode()).hexdigest()
+
+
+def stage(c, binary, pair=None, note=None):
+    READY.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=WORK) as tmp:
+        folder = Path(tmp)
+        if pair:
+            path, count = import_pair(pair, folder)
+            origin = "external"
+        else:
+            path, count = capture(binary, c, folder), c.frames
+            origin = c.scene
+        verify(path, count)
+        target = READY / (c.key + path.suffix)
+        record = {"frames": count, "source": origin, "note": note or c.method, "sha256": digest(path)}
+        if not pair:
+            record["replay"] = replay_signature(c)
+        meta = folder / "source.json"
+        meta.write_text(json.dumps(record, ensure_ascii=False) + "\n", encoding="utf-8")
+        path.replace(target)
+        meta.replace(READY / (c.key + ".json"))
+        for ext in [".png", ".gif"]:
+            if ext != path.suffix:
+                target.with_suffix(ext).unlink(missing_ok=True)
+
+
+def prepared(c):
+    file = READY / (c.key + ".json")
+    if not file.exists():
+        return None
+    meta = json.loads(file.read_text(encoding="utf-8"))
+    suffix = ".gif" if meta["frames"] > 1 else ".png"
+    path = file.with_suffix(suffix)
+    if not path.is_file() or digest(path) != meta["sha256"]:
+        raise ValueError(f"Staging mismatch for {c.id}. Capture it again with --force.")
+    if meta["source"] != "external" and (
+        c.scene != meta["source"]
+        or c.frames != meta["frames"]
+        or meta.get("replay") != replay_signature(c)
+    ):
+        raise ValueError(f"Replay changed for {c.id}. Run again with --force.")
+    return path, meta
+
+
+def documents(docs, changes):
+    result = {}
+    touched = set()
+    for doc, old in docs.items():
+
+        def replace(m):
+            n = int(m[3])
+            if n not in changes:
+                return m[0]
+            c, src, meta = changes[n]
+            touched.add(n)
+            prefix = m[2].removesuffix("comparisons/")
+            source = meta["source"]
+            if source == "external":
+                credit = "**Gameplay capture**"
+            else:
+                credit = f"**Game capture** · [Replay {c.id}]({prefix}game/README.md#play-a-comparison) · [Scene code]({prefix}game/{source}.gd)"
+            media = "GIF" if meta["frames"] > 1 else "screenshot"
+            alt = f"{c.name} {media}. Without on the left, with on the right."
+            return (
+                f"![{alt}]({m[2]}{src.name})\n\n"
+                f"<!-- capture {c.key} -->\n{credit}\n\n{meta['note']}\n<!-- /capture -->"
+            )
+
+        stripped = re.sub(
+            r"\n\n<!-- capture (\d+) -->\n.*?\n<!-- /capture -->",
+            lambda m: "" if int(m[1]) in changes else m[0],
+            old,
+            flags=re.DOTALL,
+        )
+        new = LINK.sub(replace, stripped)
+        if new != old:
+            result[doc] = new
+    if touched != set(changes):
+        raise ValueError(f"Missing Markdown reference for {set(changes) - touched}")
+    return result
+
+
+def git(*args):
+    return run(["git", *args], timeout=600).strip()
+
+
+def sync_check():
+    if git("branch", "--show-current") != "main":
+        raise RuntimeError("Publish from main only.")
+    head = git("rev-parse", "HEAD")
+    for remote in ["origin", "github"]:
+        if git("ls-remote", remote, "refs/heads/main").split()[0] != head:
+            raise RuntimeError(f"{remote}/main has changed. Integrate it before publishing.")
+    if git("diff", "--cached", "--name-only"):
+        raise RuntimeError("Existing staged changes found. Finish those before publishing.")
+
+
+def apply(cases, publish=False):
+    changes = {}
+    for c in cases:
+        prepared_pair = prepared(c)
+        if prepared_pair:
+            path, meta = prepared_pair
+            verify(path, meta["frames"])
+            changes[c.id] = c, path, meta
+    if not changes:
+        raise ValueError("No reviewed pairs in .captures/ready for these IDs.")
+    docs = {p: p.read_text(encoding="utf-8") for p in DOCS}
+    new = documents(docs, changes)
+    paths = set(new)
+    for c, path, meta in changes.values():
+        for ext in [".gif", ".png"]:
+            target = MEDIA / (c.key + ext)
+            if target.exists() or target.name == path.name:
+                paths.add(target)
+    if publish:
+        sync_check()
+        if git(
+            "status",
+            "--porcelain",
+            "--",
+            "game",
+            "capture",
+            "wiki",
+            "README.md",
+            "READING.md",
+            "comparisons",
+        ):
+            raise RuntimeError(
+                "Publishing expects a clean guide. Review and commit existing edits separately."
+            )
+    for c, path, meta in changes.values():
+        target = MEDIA / path.name
+        temp = target.with_suffix(".tmp")
+        shutil.copyfile(path, temp)
+        temp.replace(target)
+    for doc, body in new.items():
+        doc.write_text(body, encoding="utf-8")
+    for c, path, meta in changes.values():
+        old = MEDIA / (c.key + (".png" if path.suffix == ".gif" else ".gif"))
+        old.unlink(missing_ok=True)
+    print(f"Applied {len(changes)} verified pairs across {len(new)} changed Markdown files.")
+    if publish:
+        git("add", "-A", "--", *(str(path.relative_to(ROOT)) for path in sorted(paths)))
+        if not git("diff", "--cached", "--name-only"):
+            print("No new media to commit.")
+            return
+        git("commit", "-m", "Replace wiki illustrations with matched gameplay captures")
+        print(git("push", "origin", "main"))
+        head = git("rev-parse", "HEAD")
+        for _ in range(15):
+            if all(
+                git("ls-remote", remote, "refs/heads/main").split()[0] == head
+                for remote in ("origin", "github")
+            ):
+                print("Gitea and GitHub both have " + head)
+                break
+            time.sleep(2)
+        else:
+            raise RuntimeError("Pushed to Gitea. GitHub delivery is still unconfirmed.")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    actions = parser.add_mutually_exclusive_group()
+    actions.add_argument(
+        "--check", action="store_true", help="test logic and wiki links without drawing"
+    )
+    actions.add_argument("--probe", action="store_true", help="check Vulkan hardware without drawing")
+    actions.add_argument(
+        "--list", action="store_true", help="list IDs, replays and outside requirements"
+    )
+    actions.add_argument("--play", type=int, metavar="ID", help="run just one interactive comparison")
+    actions.add_argument(
+        "--apply", action="store_true", help="copy reviewed files into the local wiki"
+    )
+    actions.add_argument(
+        "--publish",
+        action="store_true",
+        help="apply reviewed files to a clean wiki, commit and push origin/main",
+    )
+    actions.add_argument(
+        "--import-pair",
+        nargs=3,
+        metavar=("ID", "OFF", "ON"),
+        help="stage synchronized local screenshots or clips",
+    )
+    parser.add_argument(
+        "--note", help="public one-line attribution and capture method for --import-pair"
+    )
+    parser.add_argument("--only", help="comma-separated IDs to select, e.g. 14,520,521")
+    parser.add_argument(
+        "--force", action="store_true", help="recapture even when a verified file is staged"
+    )
+    args = parser.parse_args()
+    rows = load_cases()
+    if args.probe:
+        return probe()
+    if args.check:
+        return check(rows)
+    if args.import_pair:
+        n, off, on = args.import_pair
+        if not args.note or len(args.note) > 350 or any(c in args.note for c in "\n\r<>[]"):
+            parser.error(
+                "Give a short single-line public --note with source, method and permission to share."
+            )
+        c = rows[int(n)]
+        if not args.force and prepared(c):
+            parser.error("Pair already staged. Use --force to replace it.")
+        stage(c, None, [off, on], args.note)
+        print("Ready for review in .captures/ready")
+        return
+    selection = (
+        list(rows.values())
+        if not args.only
+        else [rows[int(n)] for n in dict.fromkeys(args.only.split(","))]
+    )
+    if args.list:
+        for c in selection:
+            print(f"{c.key}  {c.scene:9}  {c.frames:2}  {c.name}  —  {c.method}")
+        return
+    if args.publish or args.apply:
+        return apply(selection, args.publish)
+    cases = [rows[args.play]] if args.play is not None else selection
+    if args.only or args.play is not None:
+        for c in cases:
+            if not c.built_in:
+                raise ValueError(f"{c.id} {c.name} — {c.method}")
+    cases = [c for c in cases if c.built_in]
+    if args.play is not None:
+        probe()
+        return subprocess.call(game_cmd(engine(), cases[0]), cwd=ROOT)
+    if not shutil.which("ffmpeg"):
+        raise RuntimeError("Install FFmpeg before capturing.")
+    queue = [c for c in cases if args.force or not prepared(c)]
+    if not queue:
+        print("All requested replays are staged. Review .captures/ready before publishing.")
+        return
+    probe()
+    binary = engine()
+    failures = []
+    for i, c in enumerate(queue, 1):
+        print(f"[{i}/{len(queue)}] {c.key} {c.name}", flush=True)
+        try:
+            stage(c, binary)
+        except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
+            if args.force:
+                # An old pair must never look like the result of a failed retry.
+                old = READY / (c.key + ".json")
+                if old.exists():
+                    old.replace(old.with_suffix(".previous"))
+            print(f"Skipped {c.key} — {exc}", file=sys.stderr)
+            failures.append(c.key)
+            if i == 3 and len(failures) == 3 and "Godot rejected" in str(exc):
+                print("Stopping after three startup failures. Inspect .captures/*.log.")
+                break
+    print("Verified pairs are in .captures/ready. Review before ./capture --publish.")
+    if failures:
+        print("Failed IDs — " + ",".join(failures))
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main() or 0)
+    except (OSError, RuntimeError, ValueError, KeyError, subprocess.SubprocessError) as error:
+        sys.exit(f"Capture stopped — {error}")
+    except KeyboardInterrupt:
+        sys.exit("Stopped. Rerun the same command to resume from the verified pairs.")

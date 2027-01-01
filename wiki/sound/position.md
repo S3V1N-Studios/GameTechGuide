@@ -16,6 +16,10 @@
 
 ![Spatial Audio. Without — No directional clue. With — Sound localized on the left.](../../comparisons/566.png)
 
+<!-- capture 566 -->
+*Illustration* · [Play example 566](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 Compare [HRTF](../../wiki/sound/position.md#item-567) · [Occlusion / Obstruction](../../wiki/sound/position.md#item-568) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=audio#spatial-audio) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-567"></a>
@@ -25,6 +29,10 @@ Compare [HRTF](../../wiki/sound/position.md#item-567) · [Occlusion / Obstructio
 **In short** — A head-related transfer function mimics how your head and ears shape sound, helping you locate it over headphones.
 
 ![HRTF. Without — Both ears hear the same thing. With — A cue from behind and left.](../../comparisons/567.png)
+
+<!-- capture 567 -->
+*Illustration* · [Contribute footage for 567](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=audio#hrtf) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -36,6 +44,10 @@ Compare [HRTF](../../wiki/sound/position.md#item-567) · [Occlusion / Obstructio
 
 ![Distance attenuation. Without — Same volume far away. With — Quieter with distance.](../../comparisons/412.png)
 
+<!-- capture 412 -->
+*Illustration* · [Play example 412](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-413"></a>
@@ -45,6 +57,10 @@ Compare [HRTF](../../wiki/sound/position.md#item-567) · [Occlusion / Obstructio
 **In short** — Make a speaker or horn sound louder in front than behind it.
 
 ![Directional sound cones. Without — Same strength all around. With — Louder in front of the source.](../../comparisons/413.png)
+
+<!-- capture 413 -->
+*Illustration* · [Play example 413](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 
@@ -56,6 +72,10 @@ Compare [HRTF](../../wiki/sound/position.md#item-567) · [Occlusion / Obstructio
 
 ![Occlusion / Obstruction. Without — Direct sound through a wall. With — The barrier muffles it.](../../comparisons/568.png)
 
+<!-- capture 568 -->
+*Illustration* · [Play example 568](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=audio#occlusion-obstruction) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-414"></a>
@@ -65,6 +85,10 @@ Compare [HRTF](../../wiki/sound/position.md#item-567) · [Occlusion / Obstructio
 **In short** — Softens high sounds so a voice seems muffled behind a door or underwater.
 
 ![Low-pass filtering. Without — Sharp high notes. With — Muffled sound through a wall.](../../comparisons/414.png)
+
+<!-- capture 414 -->
+*Illustration* · [Play example 414](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 
@@ -76,6 +100,10 @@ Compare [HRTF](../../wiki/sound/position.md#item-567) · [Occlusion / Obstructio
 
 ![Reverb Zones. Without — Short sound in open air. With — Reflections fill the room.](../../comparisons/569.png)
 
+<!-- capture 569 -->
+*Illustration* · [Play example 569](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=audio#reverb-zones) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-570"></a>
@@ -85,6 +113,10 @@ Compare [HRTF](../../wiki/sound/position.md#item-567) · [Occlusion / Obstructio
 **In short** — Uses a recording of how a space responds to a sound to give new sounds that same echo.
 
 ![Convolution Reverb. Without — Dry impulse. With — A recorded room tail.](../../comparisons/570.png)
+
+<!-- capture 570 -->
+*Illustration* · [Contribute footage for 570](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=audio#convolution-reverb) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -96,6 +128,10 @@ Compare [HRTF](../../wiki/sound/position.md#item-567) · [Occlusion / Obstructio
 
 ![Ambisonics. Without — A fixed direction. With — Surrounding sound field.](../../comparisons/571.png)
 
+<!-- capture 571 -->
+*Illustration* · [Contribute footage for 571](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=audio#ambisonics) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-576"></a>
@@ -105,6 +141,10 @@ Compare [HRTF](../../wiki/sound/position.md#item-567) · [Occlusion / Obstructio
 **In short** — Shifts pitch as a sound source approaches or recedes, like a passing siren.
 
 ![Doppler Effect. Without — Same pitch throughout. With — Pitch drops after passing.](../../comparisons/576.png)
+
+<!-- capture 576 -->
+*Illustration* · [Play example 576](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=audio#doppler-effect) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 

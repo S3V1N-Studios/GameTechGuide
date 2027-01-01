@@ -16,6 +16,10 @@
 
 ![Client-side prediction. Without — Wait for a round trip. With — Move locally right away.](../../comparisons/427.png)
 
+<!-- capture 427 -->
+*Illustration* · [Play example 427](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 Compare [Server reconciliation](../../wiki/logic/lag.md#item-428) · [Snapshot interpolation](../../wiki/logic/lag.md#item-429) · [Rollback netcode (GGPO)](../../wiki/logic/lag.md#item-432) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-428"></a>
@@ -25,6 +29,10 @@ Compare [Server reconciliation](../../wiki/logic/lag.md#item-428) · [Snapshot i
 **In short** — Corrects a prediction using the server’s answer, then reapplies any newer inputs.
 
 ![Server reconciliation. Without — Prediction drifts off course. With — Correct it and replay input.](../../comparisons/428.png)
+
+<!-- capture 428 -->
+*Illustration* · [Play example 428](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 
@@ -36,6 +44,10 @@ Compare [Server reconciliation](../../wiki/logic/lag.md#item-428) · [Snapshot i
 
 ![Snapshot interpolation. Without — Opponents jump between reports. With — Draw the positions in between.](../../comparisons/429.png)
 
+<!-- capture 429 -->
+*Illustration* · [Play example 429](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-430"></a>
@@ -45,6 +57,10 @@ Compare [Server reconciliation](../../wiki/logic/lag.md#item-428) · [Snapshot i
 **In short** — Guesses where another player will be based on recent motion. A sudden turn can make the guess wrong.
 
 ![Extrapolation. Without — Freeze between updates. With — Guess forward until the next one.](../../comparisons/430.png)
+
+<!-- capture 430 -->
+*Illustration* · [Play example 430](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 
@@ -56,6 +72,10 @@ Compare [Server reconciliation](../../wiki/logic/lag.md#item-428) · [Snapshot i
 
 ![Lag compensation / server rewind. Without — Judge against a later position. With — Check where the target was.](../../comparisons/431.png)
 
+<!-- capture 431 -->
+*Illustration* · [Play example 431](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-432"></a>
@@ -65,6 +85,10 @@ Compare [Server reconciliation](../../wiki/logic/lag.md#item-428) · [Snapshot i
 **In short** — Predicts missing inputs, then rewinds and quickly replays the game if the real inputs differ.
 
 ![Rollback netcode (GGPO). Without — Wait for late controls. With — Predict, then fix a wrong guess.](../../comparisons/432.png)
+
+<!-- capture 432 -->
+*Illustration* · [Play example 432](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 

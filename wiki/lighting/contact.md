@@ -18,6 +18,10 @@ The examples show the goal each option shares. Engines and devices can produce d
 
 ![Blob shadows. Without — Height hard to judge. With — A landing spot under the jump.](../../comparisons/282.png)
 
+<!-- capture 282 -->
+*Illustration* · [Play example 282](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 Compare [Contact Shadows](../../wiki/lighting/contact.md#item-49) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-49"></a>
@@ -27,6 +31,10 @@ Compare [Contact Shadows](../../wiki/lighting/contact.md#item-49) &nbsp; · &nbs
 **In short** — Add tiny shadows where objects almost touch, like the line under a boot.
 
 ![Contact Shadows. Without — Ball seems to float. With — A dark seam under the ball.](../../comparisons/049.png)
+
+<!-- capture 049 -->
+*Illustration* · [Contribute footage for 49](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 Compare [Ambient Occlusion (AO)](../../wiki/lighting/contact.md#item-56) · [Blob shadows](../../wiki/lighting/contact.md#item-282) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#contact-shadows) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -38,6 +46,10 @@ Compare [Ambient Occlusion (AO)](../../wiki/lighting/contact.md#item-56) · [Blo
 
 ![Ambient Occlusion (AO). Without — Everything lit evenly. With — Corners and joins darken.](../../comparisons/056.png)
 
+<!-- capture 056 -->
+*Illustration* · [Play example 56](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 Compare [Contact Shadows](../../wiki/lighting/contact.md#item-49) · [SSAO](../../wiki/lighting/contact.md#item-57) · [Ray-Traced AO (RTAO)](../../wiki/lighting/contact.md#item-60) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#ambient-occlusion-ao) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-57"></a>
@@ -47,6 +59,10 @@ Compare [Contact Shadows](../../wiki/lighting/contact.md#item-49) · [SSAO](../.
 **In short** — Uses distances in the current picture to guess which corners need darkening. Short for screen-space ambient occlusion.
 
 ![SSAO. Without — No screen depth check. With — Darkening around visible stones.](../../comparisons/057.png)
+
+<!-- capture 057 -->
+*Illustration* · [Play example 57](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#ssao) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -58,6 +74,10 @@ Compare [Contact Shadows](../../wiki/lighting/contact.md#item-49) · [SSAO](../.
 
 ![HBAO+. Without — Open and sheltered look alike. With — Raised edges shade the gaps.](../../comparisons/058.png)
 
+<!-- capture 058 -->
+*Illustration* · [Contribute footage for 58](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#hbao-plus) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-59"></a>
@@ -67,6 +87,10 @@ Compare [Contact Shadows](../../wiki/lighting/contact.md#item-49) · [SSAO](../.
 **In short** — Ground-truth ambient occlusion estimates how enclosed a spot is by measuring the angles blocked around it.
 
 ![GTAO. Without — Bright cracks. With — Blocked angles darken the cracks.](../../comparisons/059.png)
+
+<!-- capture 059 -->
+*Illustration* · [Contribute footage for 59](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#gtao) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -78,6 +102,10 @@ Compare [Contact Shadows](../../wiki/lighting/contact.md#item-49) · [SSAO](../.
 
 ![Ray-Traced AO (RTAO). Without — No check around the object. With — Light blocked by nearby shapes.](../../comparisons/060.png)
 
+<!-- capture 060 -->
+*Illustration* · [Play example 60](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#ray-traced-ao-rtao) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-61"></a>
@@ -87,6 +115,10 @@ Compare [Contact Shadows](../../wiki/lighting/contact.md#item-49) · [SSAO](../.
 **In short** — Uses distances to nearby objects to estimate how much sky they hide.
 
 ![Distance Field AO. Without — No nearby shelter detected. With — Surfaces shield each other.](../../comparisons/061.png)
+
+<!-- capture 061 -->
+*Illustration* · [Contribute footage for 61](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#distance-field-ao) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -98,6 +130,10 @@ Compare [Contact Shadows](../../wiki/lighting/contact.md#item-49) · [SSAO](../.
 
 ![Baked AO. Without — Unpainted crevices. With — Shading stored on the model.](../../comparisons/062.png)
 
+<!-- capture 062 -->
+*Illustration* · [Contribute footage for 62](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#baked-ao) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-63"></a>
@@ -107,6 +143,10 @@ Compare [Contact Shadows](../../wiki/lighting/contact.md#item-49) · [SSAO](../.
 **In short** — Dials down shiny reflections in sheltered spots, so the underside of a car doesn’t gleam like open sky.
 
 ![Specular Occlusion. Without — Sky reflection in a gap. With — Less shine under cover.](../../comparisons/063.png)
+
+<!-- capture 063 -->
+*Illustration* · [Play example 63](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#specular-occlusion) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -118,6 +158,10 @@ Compare [Contact Shadows](../../wiki/lighting/contact.md#item-49) · [SSAO](../.
 
 ![Micro-Shadowing. Without — Flat light on tiny details. With — Each bump shades its base.](../../comparisons/064.png)
 
+<!-- capture 064 -->
+*Illustration* · [Contribute footage for 64](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#micro-shadowing) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-65"></a>
@@ -128,6 +172,10 @@ Compare [Contact Shadows](../../wiki/lighting/contact.md#item-49) · [SSAO](../.
 
 ![Horizon-Based Occlusion. Without — Same brightness in the hollows. With — Nearby ridges hide the sky.](../../comparisons/065.png)
 
+<!-- capture 065 -->
+*Illustration* · [Contribute footage for 65](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#horizon-based-occlusion) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-284"></a>
@@ -137,6 +185,10 @@ Compare [Contact Shadows](../../wiki/lighting/contact.md#item-49) · [SSAO](../.
 **In short** — Estimates which directions are blocked and where nearby color may bounce, instead of just darkening a corner.
 
 ![Screen-space directional occlusion (SSDO). Without — Bright in every gap. With — Shade from nearby shapes.](../../comparisons/284.png)
+
+<!-- capture 284 -->
+*Illustration* · [Contribute footage for 284](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 

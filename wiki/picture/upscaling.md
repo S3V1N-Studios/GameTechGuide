@@ -18,6 +18,10 @@ The examples show the goal each option shares. Engines and devices can produce d
 
 ![Resolution scaling. Without — More pixels to draw. With — Lower the internal resolution.](../../comparisons/325.png)
 
+<!-- capture 325 -->
+*Illustration* · [Play example 325](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-224"></a>
@@ -27,6 +31,10 @@ The examples show the goal each option shares. Engines and devices can produce d
 **In short** — Shrinks the picture the game draws when the graphics chip gets busy, then enlarges it for display.
 
 ![Dynamic Resolution. Without — Draw every pixel under load. With — Temporarily lower detail.](../../comparisons/224.png)
+
+<!-- capture 224 -->
+*Illustration* · [Play example 224](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 Compare [Resolution scaling](../../wiki/picture/upscaling.md#item-325) · [Frame Generation](../../wiki/speed/display.md#item-225) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#dynamic-resolution) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -38,6 +46,10 @@ Compare [Resolution scaling](../../wiki/picture/upscaling.md#item-325) · [Frame
 
 ![Spatial upscaling. Without — Small image enlarged directly. With — Rebuild using this picture.](../../comparisons/286.png)
 
+<!-- capture 286 -->
+*Illustration* · [Play example 286](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-287"></a>
@@ -47,6 +59,10 @@ Compare [Resolution scaling](../../wiki/picture/upscaling.md#item-325) · [Frame
 **In short** — Combines smaller pictures taken over time to reconstruct detail. Wrong motion information can leave trails.
 
 ![Temporal upscaling. Without — Only one picture to work with. With — Use clues from earlier pictures.](../../comparisons/287.png)
+
+<!-- capture 287 -->
+*Illustration* · [Play example 287](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 Compare [TSR (Temporal Super Resolution)](../../wiki/picture/upscaling.md#item-214) · [Motion Vectors](../../wiki/picture/ghosting.md#item-223) · [Disocclusion detection](../../wiki/picture/ghosting.md#item-294) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -58,6 +74,10 @@ Compare [TSR (Temporal Super Resolution)](../../wiki/picture/upscaling.md#item-2
 
 ![TSR (Temporal Super Resolution). Without — A small picture enlarged. With — Earlier views help rebuild edges.](../../comparisons/214.png)
 
+<!-- capture 214 -->
+*Illustration* · [Play example 214](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 Compare [Temporal upscaling](../../wiki/picture/upscaling.md#item-287) · [TAA (Temporal Anti-Aliasing)](../../wiki/picture/jaggies.md#item-213) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#tsr-temporal-super-resolution) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-215"></a>
@@ -67,6 +87,10 @@ Compare [Temporal upscaling](../../wiki/picture/upscaling.md#item-287) · [TAA (
 **In short** — NVIDIA’s Deep Learning Super Sampling family uses AI to rebuild detail. Super Resolution is the upscaling part.
 
 ![DLSS. Without — Low resolution staircase. With — DLSS reconstructs a finer edge.](../../comparisons/215.png)
+
+<!-- capture 215 -->
+*Illustration* · [Contribute footage for 215](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 Compare [FSR](../../wiki/picture/upscaling.md#item-216) · [XeSS](../../wiki/picture/upscaling.md#item-217) · [Frame Generation](../../wiki/speed/display.md#item-225) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#dlss) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -78,6 +102,10 @@ Compare [FSR](../../wiki/picture/upscaling.md#item-216) · [XeSS](../../wiki/pic
 
 ![FSR. Without — Fewer original pixels. With — FSR enlarges the frame.](../../comparisons/216.png)
 
+<!-- capture 216 -->
+*Illustration* · [Play example 216](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 Compare [DLSS](../../wiki/picture/upscaling.md#item-215) · [XeSS](../../wiki/picture/upscaling.md#item-217) · [Spatial upscaling](../../wiki/picture/upscaling.md#item-286) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#fsr) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-217"></a>
@@ -87,6 +115,10 @@ Compare [DLSS](../../wiki/picture/upscaling.md#item-215) · [XeSS](../../wiki/pi
 **In short** — Intel’s Xe Super Sampling uses AI and earlier frames to reconstruct a higher-resolution image.
 
 ![XeSS. Without — Coarse diagonal. With — XeSS fills out the edge.](../../comparisons/217.png)
+
+<!-- capture 217 -->
+*Illustration* · [Contribute footage for 217](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 Compare [DLSS](../../wiki/picture/upscaling.md#item-215) · [FSR](../../wiki/picture/upscaling.md#item-216) · [Temporal upscaling](../../wiki/picture/upscaling.md#item-287) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#xess) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -98,6 +130,10 @@ Compare [DLSS](../../wiki/picture/upscaling.md#item-215) · [FSR](../../wiki/pic
 
 ![NVIDIA Image Scaling (NIS). Without — Plain enlargement. With — Single-frame scaling and sharpening.](../../comparisons/289.png)
 
+<!-- capture 289 -->
+*Illustration* · [Contribute footage for 289](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-290"></a>
@@ -107,6 +143,10 @@ Compare [DLSS](../../wiki/picture/upscaling.md#item-215) · [FSR](../../wiki/pic
 **In short** — Apple’s tools for making a smaller rendered picture fill a larger display, with options that can reuse earlier frames.
 
 ![MetalFX upscaling. Without — Small input picture. With — Reconstructed output on Apple devices.](../../comparisons/290.png)
+
+<!-- capture 290 -->
+*Illustration* · [Contribute footage for 290](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 
@@ -118,6 +158,10 @@ Compare [DLSS](../../wiki/picture/upscaling.md#item-215) · [FSR](../../wiki/pic
 
 ![Checkerboard rendering. Without — Draw every pixel. With — Alternate drawn and filled pixels.](../../comparisons/288.png)
 
+<!-- capture 288 -->
+*Illustration* · [Contribute footage for 288](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-297"></a>
@@ -127,6 +171,10 @@ Compare [DLSS](../../wiki/picture/upscaling.md#item-215) · [FSR](../../wiki/pic
 **In short** — Adjusts sharpening to the nearby detail so soft parts gain definition without pushing every edge equally hard.
 
 ![Contrast Adaptive Sharpening (CAS). Without — A fuzzy edge. With — Boost nearby contrast.](../../comparisons/297.png)
+
+<!-- capture 297 -->
+*Illustration* · [Contribute footage for 297](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 

@@ -16,6 +16,10 @@
 
 ![Mesh, vertices and indices. Without — Unconnected corners. With — Connect the corners in order.](../../comparisons/238.png)
 
+<!-- capture 238 -->
+*Illustration* · [Contribute footage for 238](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-239"></a>
@@ -25,6 +29,10 @@
 **In short** — A tiny program that moves each corner of a model into place for the camera.
 
 ![Vertex shader. Without — Coordinates on the model. With — Corners positioned for the view.](../../comparisons/239.png)
+
+<!-- capture 239 -->
+*Illustration* · [Play example 239](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 
@@ -36,6 +44,10 @@
 
 ![Rasterization. Without — Triangle outline. With — Covered pixels filled in.](../../comparisons/237.png)
 
+<!-- capture 237 -->
+*Illustration* · [Contribute footage for 237](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-240"></a>
@@ -45,6 +57,10 @@
 **In short** — A tiny program that works out a surface’s color at a spot on the screen.
 
 ![Fragment shader / pixel shader. Without — One plain color. With — Color calculated at each spot.](../../comparisons/240.png)
+
+<!-- capture 240 -->
+*Illustration* · [Play example 240](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 
@@ -56,6 +72,10 @@
 
 ![Depth buffer / Z-buffer. Without — Last surface drawn wins. With — Nearest solid surface wins.](../../comparisons/243.png)
 
+<!-- capture 243 -->
+*Illustration* · [Play example 243](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-244"></a>
@@ -65,6 +85,10 @@
 **In short** — Flips the depth scale. With the right floating-point setup, distant surfaces are less likely to flicker through each other.
 
 ![Reversed Z. Without — Two far surfaces fight. With — Separate their depths.](../../comparisons/244.png)
+
+<!-- capture 244 -->
+*Illustration* · [Contribute footage for 244](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 
@@ -76,6 +100,10 @@
 
 ![Stencil buffer. Without — Paint across the whole screen. With — Restrict paint to a shape.](../../comparisons/245.png)
 
+<!-- capture 245 -->
+*Illustration* · [Contribute footage for 245](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-249"></a>
@@ -85,6 +113,10 @@
 **In short** — Draws into an image the game can use later, like the live picture on a security monitor.
 
 ![Render to texture / framebuffer object (FBO). Without — Send view to the display. With — Show the view inside a scene.](../../comparisons/249.png)
+
+<!-- capture 249 -->
+*Illustration* · [Contribute footage for 249](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 
@@ -96,6 +128,10 @@
 
 ![Signed distance field (SDF). Without — A simple in-or-out test. With — Know distance and side.](../../comparisons/276.png)
 
+<!-- capture 276 -->
+*Illustration* · [Play example 276](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-277"></a>
@@ -105,6 +141,10 @@
 **In short** — Moves along a ray in safe steps based on the distance to the nearest surface, slowing near a hit.
 
 ![Sphere tracing / distance-field ray marching. Without — Tiny steps all the way. With — Long steps in empty space.](../../comparisons/277.png)
+
+<!-- capture 277 -->
+*Illustration* · [Play example 277](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 

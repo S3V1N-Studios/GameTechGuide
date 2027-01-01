@@ -16,6 +16,10 @@
 
 ![Frame rate cap / FPS limiter. Without — Draw whenever possible. With — Leave space between frames.](../../comparisons/317.png)
 
+<!-- capture 317 -->
+*Illustration* · [Contribute footage for 317](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-318"></a>
@@ -25,6 +29,10 @@
 **In short** — Waits for a screen refresh before swapping pictures to prevent a visible tear. It can add delay.
 
 ![Vertical synchronization (VSync). Without — Swap during refresh. With — Swap at refresh boundaries.](../../comparisons/318.png)
+
+<!-- capture 318 -->
+*Illustration* · [Contribute footage for 318](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 
@@ -36,6 +44,10 @@
 
 ![Variable refresh rate (VRR, FreeSync, G-SYNC). Without — Fixed display rhythm. With — Display follows the game.](../../comparisons/319.png)
 
+<!-- capture 319 -->
+*Illustration* · [Contribute footage for 319](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-320"></a>
@@ -45,6 +57,10 @@
 **In short** — Keep two or three image slots so one can be displayed while another is drawn. Queuing more finished frames can add delay.
 
 ![Double and triple buffering. Without — Wait for one image slot. With — Draw while another is visible.](../../comparisons/320.png)
+
+<!-- capture 320 -->
+*Illustration* · [Contribute footage for 320](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 
@@ -56,6 +72,10 @@
 
 ![Input latency / input-to-photon latency. Without — Long wait after a press. With — Faster visible response.](../../comparisons/321.png)
 
+<!-- capture 321 -->
+*Illustration* · [Play example 321](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 Compare [Frame Generation](../../wiki/speed/display.md#item-225) · [Low-latency scheduling (Reflex, Anti-Lag 2, XeLL)](../../wiki/speed/display.md#item-322) · [Responsive Controls](../../wiki/play/input.md#item-525) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-322"></a>
@@ -65,6 +85,10 @@ Compare [Frame Generation](../../wiki/speed/display.md#item-225) · [Low-latency
 **In short** — Times the main processor’s work so fewer old frames wait for the graphics chip and newer input can appear sooner.
 
 ![Low-latency scheduling (Reflex, Anti-Lag 2, XeLL). Without — Commands sit in the queue. With — Newer input just before drawing.](../../comparisons/322.png)
+
+<!-- capture 322 -->
+*Illustration* · [Contribute footage for 322](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 
@@ -76,6 +100,10 @@ Compare [Frame Generation](../../wiki/speed/display.md#item-225) · [Low-latency
 
 ![Frame Generation. Without — Only real frames shown. With — Extra pictures, same inputs.](../../comparisons/225.png)
 
+<!-- capture 225 -->
+*Illustration* · [Contribute footage for 225](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 Compare [Multi Frame Generation (MFG)](../../wiki/speed/display.md#item-293) · [Input latency / input-to-photon latency](../../wiki/speed/display.md#item-321) · [Frame pacing](../../wiki/speed/measure.md#item-315) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#frame-generation) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-293"></a>
@@ -85,6 +113,10 @@ Compare [Multi Frame Generation (MFG)](../../wiki/speed/display.md#item-293) · 
 **In short** — Inserts several estimated pictures between game-rendered ones. A low underlying frame rate can still feel sluggish.
 
 ![Multi Frame Generation (MFG). Without — Only rendered frames. With — Several pictures inserted per gap.](../../comparisons/293.png)
+
+<!-- capture 293 -->
+*Illustration* · [Contribute footage for 293](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 Compare [Frame Generation](../../wiki/speed/display.md#item-225) · [Input latency / input-to-photon latency](../../wiki/speed/display.md#item-321) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 

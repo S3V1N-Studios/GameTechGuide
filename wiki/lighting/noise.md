@@ -18,6 +18,10 @@ The examples show the goal each option shares. Engines and devices can produce d
 
 ![Denoising. Without — Speckled picture. With — Cleaner surfaces.](../../comparisons/089.png)
 
+<!-- capture 089 -->
+*Illustration* · [Play example 89](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#denoising) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-90"></a>
@@ -27,6 +31,10 @@ The examples show the goal each option shares. Engines and devices can produce d
 **In short** — Uses past frames and nearby pixels to smooth grainy areas while keeping clear edges sharp.
 
 ![SVGF / Temporal Denoiser. Without — Grain changes every frame. With — Blend reliable earlier samples.](../../comparisons/090.png)
+
+<!-- capture 090 -->
+*Illustration* · [Contribute footage for 90](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#svgf-temporal-denoiser) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -38,6 +46,10 @@ The examples show the goal each option shares. Engines and devices can produce d
 
 ![NRD-style Denoising. Without — Scattered noisy points. With — Cleaned lighting signal.](../../comparisons/091.png)
 
+<!-- capture 091 -->
+*Illustration* · [Contribute footage for 91](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#nrd-style-denoising) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-292"></a>
@@ -47,6 +59,10 @@ The examples show the goal each option shares. Engines and devices can produce d
 **In short** — Uses AI to turn sparse ray samples into steadier reflections and lighting, replacing several separate cleanup filters.
 
 ![Ray Reconstruction (DLSS RR). Without — Grainy ray samples. With — Reconstructed light and detail.](../../comparisons/292.png)
+
+<!-- capture 292 -->
+*Illustration* · [Contribute footage for 292](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 
@@ -58,6 +74,10 @@ The examples show the goal each option shares. Engines and devices can produce d
 
 ![Importance Sampling. Without — Even effort everywhere. With — More samples on the bright area.](../../comparisons/092.png)
 
+<!-- capture 092 -->
+*Illustration* · [Play example 92](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#importance-sampling) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-93"></a>
@@ -67,6 +87,10 @@ The examples show the goal each option shares. Engines and devices can produce d
 **In short** — Spaces guesses so leftover noise looks like fine grain instead of distracting clumps.
 
 ![Blue Noise Sampling. Without — Random points form clumps. With — More even spacing.](../../comparisons/093.png)
+
+<!-- capture 093 -->
+*Illustration* · [Contribute footage for 93](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#blue-noise-sampling) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 

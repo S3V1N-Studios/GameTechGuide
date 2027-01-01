@@ -16,6 +16,10 @@
 
 ![PBR (Physically Based Rendering). Without — Painted flat color. With — Finish responds to light.](../../comparisons/094.png)
 
+<!-- capture 094 -->
+*Illustration* · [Play example 94](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 Compare [Metallic / Roughness Workflow](../../wiki/surfaces/finish.md#item-95) · [Albedo / Base Color](../../wiki/surfaces/finish.md#item-96) · [Roughness Maps](../../wiki/surfaces/finish.md#item-99) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#pbr-physically-based-rendering) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-95"></a>
@@ -25,6 +29,10 @@ Compare [Metallic / Roughness Workflow](../../wiki/surfaces/finish.md#item-95) �
 **In short** — Describes a surface with two main questions. Is it metal? How smooth is it?
 
 ![Metallic / Roughness Workflow. Without — Chalky surface. With — A metallic finish.](../../comparisons/095.png)
+
+<!-- capture 095 -->
+*Illustration* · [Play example 95](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#metallic-roughness-workflow) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -36,6 +44,10 @@ Compare [Metallic / Roughness Workflow](../../wiki/surfaces/finish.md#item-95) �
 
 ![Albedo / Base Color. Without — Neutral starting color. With — Teal pigment under the light.](../../comparisons/096.png)
 
+<!-- capture 096 -->
+*Illustration* · [Play example 96](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#albedo-base-color) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-99"></a>
@@ -45,6 +57,10 @@ Compare [Metallic / Roughness Workflow](../../wiki/surfaces/finish.md#item-95) �
 **In short** — Mark which patches give a sharp reflection and which spread it out, like greasy fingerprints on glass.
 
 ![Roughness Maps. Without — Mirror-like surface. With — Rougher finish spreads light.](../../comparisons/099.png)
+
+<!-- capture 099 -->
+*Illustration* · [Play example 99](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 Compare [Metallic / Roughness Workflow](../../wiki/surfaces/finish.md#item-95) · [Specular Highlights](../../wiki/lighting/mirrors.md#item-77) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#roughness-maps) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -56,6 +72,10 @@ Compare [Metallic / Roughness Workflow](../../wiki/surfaces/finish.md#item-95) �
 
 ![Image-Based Lighting (IBL). Without — Ball ignores the landscape. With — Sky and trees in the finish.](../../comparisons/019.png)
 
+<!-- capture 019 -->
+*Illustration* · [Play example 19](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 Compare [Reflection Probes](../../wiki/lighting/mirrors.md#item-68) · [HDRI Environment Lighting](../../wiki/surfaces/finish.md#item-20) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#image-based-lighting-ibl) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-20"></a>
@@ -65,6 +85,10 @@ Compare [Reflection Probes](../../wiki/lighting/mirrors.md#item-68) · [HDRI Env
 **In short** — Uses a panorama that remembers how much brighter the sun is than the clouds.
 
 ![HDRI Environment Lighting. Without — No bright sky in the finish. With — Sun glints on metal.](../../comparisons/020.png)
+
+<!-- capture 020 -->
+*Illustration* · [Play example 20](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#hdri-environment-lighting) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -76,6 +100,10 @@ Compare [Reflection Probes](../../wiki/lighting/mirrors.md#item-68) · [HDRI Env
 
 ![Diffuse reflection. Without — Flat painted color. With — Light scatters in many directions.](../../comparisons/271.png)
 
+<!-- capture 271 -->
+*Illustration* · [Play example 271](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-272"></a>
@@ -85,6 +113,10 @@ Compare [Reflection Probes](../../wiki/lighting/mirrors.md#item-68) · [HDRI Env
 **In short** — Brightens a matte surface when it faces a light and dims it as it turns away.
 
 ![Lambert shading. Without — Same shade across the ball. With — Darker where it turns away.](../../comparisons/272.png)
+
+<!-- capture 272 -->
+*Illustration* · [Play example 272](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 
@@ -96,6 +128,10 @@ Compare [Reflection Probes](../../wiki/lighting/mirrors.md#item-68) · [HDRI Env
 
 ![Blinn–Phong shading. Without — Matte surface. With — A small bright spot.](../../comparisons/273.png)
 
+<!-- capture 273 -->
+*Illustration* · [Play example 273](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-120"></a>
@@ -105,6 +141,10 @@ Compare [Reflection Probes](../../wiki/lighting/mirrors.md#item-68) · [HDRI Env
 **In short** — Models a surface as many tiny mirrors. GGX describes their tilts, which control the shape of the shine.
 
 ![GGX / Microfacet BRDF. Without — Plain diffuse surface. With — A shaped reflection.](../../comparisons/120.png)
+
+<!-- capture 120 -->
+*Illustration* · [Play example 120](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#ggx-microfacet-brdf) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -116,6 +156,10 @@ Compare [Reflection Probes](../../wiki/lighting/mirrors.md#item-68) · [HDRI Env
 
 ![Multi-Scatter Energy Compensation. Without — Rough metal loses brightness. With — Lost light restored.](../../comparisons/119.png)
 
+<!-- capture 119 -->
+*Illustration* · [Contribute footage for 119](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#multi-scatter-energy-compensation) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-275"></a>
@@ -125,6 +169,10 @@ Compare [Reflection Probes](../../wiki/lighting/mirrors.md#item-68) · [HDRI Env
 **In short** — Does light math in values that add correctly, then converts colors for display. Helps avoid muddy blends.
 
 ![Linear lighting and sRGB. Without — Mix display colors directly. With — Mix by actual light strength.](../../comparisons/275.png)
+
+<!-- capture 275 -->
+*Illustration* · [Contribute footage for 275](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 

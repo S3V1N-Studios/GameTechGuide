@@ -18,6 +18,10 @@ Sprites look blurry, silhouettes disappear or impacts feel weak. Pick the closes
 
 ![Cel Shading / Toon Shading. Without — Continuous shading. With — Bands of color.](../../comparisons/469.png)
 
+<!-- capture 469 -->
+*Illustration* · [Play example 469](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 ## All options
 
 **[Keep pixel art crisp and build 2D levels](pixel.md)**

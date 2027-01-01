@@ -16,6 +16,10 @@
 
 ![Emergent Gameplay / Systemic Physics. Without — A single scripted effect. With — Fire and structure interact.](../../comparisons/538.png)
 
+<!-- capture 538 -->
+*Illustration* · [Contribute footage for 538](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#emergent-gameplay-systemic-physics) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-539"></a>
@@ -25,6 +29,10 @@
 **In short** — Changes the challenge based on how the player is doing, like offering more supplies after repeated failures.
 
 ![Dynamic Difficulty Adjustment (DDA). Without — Same pressure after failures. With — Help arrives after retries.](../../comparisons/539.png)
+
+<!-- capture 539 -->
+*Illustration* · [Contribute footage for 539](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#dynamic-difficulty-adjustment-dda) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -36,6 +44,10 @@
 
 ![Environmental Hazards & Interactive Props. Without — Block is decorative. With — Hit the block to break it.](../../comparisons/540.png)
 
+<!-- capture 540 -->
+*Illustration* · [Contribute footage for 540](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#environmental-hazards-and-interactive-props) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-542"></a>
@@ -46,6 +58,10 @@
 
 ![Traversal & Parkour Flow. Without — Movement stops at the ledge. With — Vault across the gap.](../../comparisons/542.png)
 
+<!-- capture 542 -->
+*Illustration* · [Contribute footage for 542](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#traversal-and-parkour-flow) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-383"></a>
@@ -55,6 +71,10 @@
 **In short** — Adjusts the timing and placement of events to give players breathing room between bursts of action.
 
 ![AI director. Without — Pressure with little rest. With — Breaks between encounters.](../../comparisons/383.png)
+
+<!-- capture 383 -->
+*Illustration* · [Contribute footage for 383](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 

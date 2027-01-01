@@ -17,6 +17,10 @@ Sounds feel flat, footsteps repeat or dialogue gets buried. Pick the closest mat
 
 ![Spatial Audio. Without — No directional clue. With — Sound localized on the left.](../../comparisons/566.png)
 
+<!-- capture 566 -->
+*Illustration* · [Play example 566](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 ## All options
 
 **[Tell where a sound comes from](position.md)**

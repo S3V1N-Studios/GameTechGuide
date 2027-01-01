@@ -16,6 +16,10 @@
 
 ![Frustum Culling. Without — Work beyond the viewing cone. With — Skip trees outside the cone.](../../comparisons/156.png)
 
+<!-- capture 156 -->
+*Illustration* · [Play example 156](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 Compare [Occlusion Culling](../../wiki/speed/visibility.md#item-157) · [Distance Culling](../../wiki/speed/visibility.md#item-159) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#frustum-culling) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-157"></a>
@@ -25,6 +29,10 @@ Compare [Occlusion Culling](../../wiki/speed/visibility.md#item-157) · [Distanc
 **In short** — Skips objects hidden behind other objects, like furniture behind a solid wall.
 
 ![Occlusion Culling. Without — Draw behind the wall. With — Skip the hidden trees.](../../comparisons/157.png)
+
+<!-- capture 157 -->
+*Illustration* · [Contribute footage for 157](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 Compare [Frustum Culling](../../wiki/speed/visibility.md#item-156) · [Hi-Z Occlusion](../../wiki/speed/visibility.md#item-158) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#occlusion-culling) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -36,6 +44,10 @@ Compare [Frustum Culling](../../wiki/speed/visibility.md#item-156) · [Hi-Z Occl
 
 ![Hi-Z Occlusion. Without — Test hidden trees one by one. With — Rule out a whole covered area.](../../comparisons/158.png)
 
+<!-- capture 158 -->
+*Illustration* · [Contribute footage for 158](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#hi-z-occlusion) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-159"></a>
@@ -45,6 +57,10 @@ Compare [Frustum Culling](../../wiki/speed/visibility.md#item-156) · [Hi-Z Occl
 **In short** — Stops drawing small objects beyond a chosen distance.
 
 ![Distance Culling. Without — Draw distant trees. With — Stop beyond the chosen range.](../../comparisons/159.png)
+
+<!-- capture 159 -->
+*Illustration* · [Play example 159](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#distance-culling) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -56,6 +72,10 @@ Compare [Frustum Culling](../../wiki/speed/visibility.md#item-156) · [Hi-Z Occl
 
 ![Back-face culling. Without — Send both sides. With — Skip the back of the box.](../../comparisons/246.png)
 
+<!-- capture 246 -->
+*Illustration* · [Play example 246](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-247"></a>
@@ -65,6 +85,10 @@ Compare [Frustum Culling](../../wiki/speed/visibility.md#item-156) · [Hi-Z Occl
 **In short** — Draws just the nearest depths first so hidden surfaces can skip expensive coloring work.
 
 ![Depth prepass / Z-prepass. Without — Color objects before hiding them. With — Check depth before coloring.](../../comparisons/247.png)
+
+<!-- capture 247 -->
+*Illustration* · [Contribute footage for 247](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 
@@ -76,6 +100,10 @@ Compare [Frustum Culling](../../wiki/speed/visibility.md#item-156) · [Hi-Z Occl
 
 ![Early Z. Without — Color a hidden point. With — Reject the point early.](../../comparisons/248.png)
 
+<!-- capture 248 -->
+*Illustration* · [Contribute footage for 248](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-233"></a>
@@ -86,6 +114,10 @@ Compare [Frustum Culling](../../wiki/speed/visibility.md#item-156) · [Hi-Z Occl
 
 ![Overdraw Reduction. Without — Color the hidden furniture too. With — Paint the visible wall once.](../../comparisons/233.png)
 
+<!-- capture 233 -->
+*Illustration* · [Contribute footage for 233](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#overdraw-reduction) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-341"></a>
@@ -95,6 +127,10 @@ Compare [Frustum Culling](../../wiki/speed/visibility.md#item-156) · [Hi-Z Occl
 **In short** — Uses doorways and room connections to skip whole areas the camera cannot see.
 
 ![Portal and room culling. Without — Other rooms still drawn. With — The wall hides the next room.](../../comparisons/341.png)
+
+<!-- capture 341 -->
+*Illustration* · [Contribute footage for 341](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 

@@ -16,6 +16,10 @@
 
 ![Temporal Reprojection. Without — Past and present poses. With — Find matching points.](../../comparisons/221.png)
 
+<!-- capture 221 -->
+*Illustration* · [Play example 221](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#temporal-reprojection) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-222"></a>
@@ -25,6 +29,10 @@
 **In short** — Shifts the camera’s sampling position by a fraction of a pixel each frame to gather different clues.
 
 ![Jitter. Without — Same spot every time. With — Slightly different sample spots.](../../comparisons/222.png)
+
+<!-- capture 222 -->
+*Illustration* · [Play example 222](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#jitter) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -36,6 +44,10 @@
 
 ![Motion Vectors. Without — Two positions, no connection. With — Arrows track movement.](../../comparisons/223.png)
 
+<!-- capture 223 -->
+*Illustration* · [Play example 223](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#motion-vectors) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-294"></a>
@@ -45,6 +57,10 @@
 **In short** — Spots newly revealed areas, like the wall behind a moving car, so old car pixels don’t stick to the wall.
 
 ![Disocclusion detection. Without — Old pose covers the wall. With — Reveal the wall after movement.](../../comparisons/294.png)
+
+<!-- capture 294 -->
+*Illustration* · [Contribute footage for 294](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 
@@ -56,6 +72,10 @@
 
 ![History rejection and clamping. Without — Stale colors leave a trail. With — Limit old colors.](../../comparisons/295.png)
 
+<!-- capture 295 -->
+*Illustration* · [Contribute footage for 295](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-296"></a>
@@ -65,6 +85,10 @@
 **In short** — Flag pixels like sparks or glass where an upscaler should trust the current picture more than older ones.
 
 ![Reactive masks. Without — Moving detail sticks around. With — Favor new pixels in marked areas.](../../comparisons/296.png)
+
+<!-- capture 296 -->
+*Illustration* · [Contribute footage for 296](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 

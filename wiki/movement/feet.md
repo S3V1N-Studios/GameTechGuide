@@ -16,6 +16,10 @@
 
 ![IK (Inverse Kinematics). Without — Hand stops short. With — Elbow bends to reach the target.](../../comparisons/479.png)
 
+<!-- capture 479 -->
+*Illustration* · [Play example 479](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#ik-inverse-kinematics) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-480"></a>
@@ -25,6 +29,10 @@
 **In short** — Moves the spine, hips and limbs together so a character can lean across a table to reach something.
 
 ![Full-Body IK. Without — Only the arm reaches. With — Body leans in too.](../../comparisons/480.png)
+
+<!-- capture 480 -->
+*Illustration* · [Contribute footage for 480](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#full-body-ik) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -36,6 +44,10 @@
 
 ![Foot IK / Foot Placement. Without — One foot hangs in the air. With — Feet planted on different steps.](../../comparisons/481.png)
 
+<!-- capture 481 -->
+*Illustration* · [Play example 481](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 Compare [IK (Inverse Kinematics)](../../wiki/movement/feet.md#item-479) · [Root Motion](../../wiki/movement/feet.md#item-486) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#foot-ik-foot-placement) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-486"></a>
@@ -45,6 +57,10 @@ Compare [IK (Inverse Kinematics)](../../wiki/movement/feet.md#item-479) · [Root
 **In short** — Lets the animation itself move the character through the world, helping feet stay in sync with the ground.
 
 ![Root Motion. Without — Stride slips over the ground. With — Feet travel with the body.](../../comparisons/486.png)
+
+<!-- capture 486 -->
+*Illustration* · [Contribute footage for 486](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#root-motion) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -56,6 +72,10 @@ Compare [IK (Inverse Kinematics)](../../wiki/movement/feet.md#item-479) · [Root
 
 ![Motion Warping. Without — Animation misses the ledge. With — Adjust the landing position.](../../comparisons/487.png)
 
+<!-- capture 487 -->
+*Illustration* · [Contribute footage for 487](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#motion-warping) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-488"></a>
@@ -65,6 +85,10 @@ Compare [IK (Inverse Kinematics)](../../wiki/movement/feet.md#item-479) · [Root
 **In short** — Calculates motion as you play, like a creature choosing where to plant each leg.
 
 ![Procedural Animation. Without — Repeat a fixed pose. With — Adapt the pose to a target.](../../comparisons/488.png)
+
+<!-- capture 488 -->
+*Illustration* · [Play example 488](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#procedural-animation) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -76,6 +100,10 @@ Compare [IK (Inverse Kinematics)](../../wiki/movement/feet.md#item-479) · [Root
 
 ![Motion Matching. Without — Always use the same next pose. With — Choose the closest recorded move.](../../comparisons/482.png)
 
+<!-- capture 482 -->
+*Illustration* · [Contribute footage for 482](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#motion-matching) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-483"></a>
@@ -85,6 +113,10 @@ Compare [IK (Inverse Kinematics)](../../wiki/movement/feet.md#item-479) · [Root
 **In short** — Mixes motions so a walk can turn smoothly into a run.
 
 ![Animation Blending. Without — Sudden jump between poses. With — Intermediate poses bridge the gap.](../../comparisons/483.png)
+
+<!-- capture 483 -->
+*Illustration* · [Play example 483](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#animation-blending) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -96,6 +128,10 @@ Compare [IK (Inverse Kinematics)](../../wiki/movement/feet.md#item-479) · [Root
 
 ![Blend Spaces. Without — A single running clip. With — Direction and speed shape a stride.](../../comparisons/484.png)
 
+<!-- capture 484 -->
+*Illustration* · [Contribute footage for 484](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#blend-spaces) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-485"></a>
@@ -105,6 +141,10 @@ Compare [IK (Inverse Kinematics)](../../wiki/movement/feet.md#item-479) · [Root
 **In short** — Choose which action plays and when it can change, like switching from jumping to landing on contact.
 
 ![State Machines. Without — One move keeps looping. With — Change state on input or contact.](../../comparisons/485.png)
+
+<!-- capture 485 -->
+*Illustration* · [Contribute footage for 485](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#state-machines) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -116,6 +156,10 @@ Compare [IK (Inverse Kinematics)](../../wiki/movement/feet.md#item-479) · [Root
 
 ![Additive Animation. Without — Just the walk. With — Add a reach over the walk.](../../comparisons/489.png)
 
+<!-- capture 489 -->
+*Illustration* · [Play example 489](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#additive-animation) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-366"></a>
@@ -126,6 +170,10 @@ Compare [IK (Inverse Kinematics)](../../wiki/movement/feet.md#item-479) · [Root
 
 ![Inertialization. Without — A sharp change of pose. With — Settle gradually into the pose.](../../comparisons/366.png)
 
+<!-- capture 366 -->
+*Illustration* · [Contribute footage for 366](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-364"></a>
@@ -135,6 +183,10 @@ Compare [IK (Inverse Kinematics)](../../wiki/movement/feet.md#item-479) · [Root
 **In short** — Trigger a sound, footprint or hit at a chosen moment in a movement, like the instant a boot lands.
 
 ![Animation events / notifies. Without — Steps and sounds drift apart. With — Sound matches foot contact.](../../comparisons/364.png)
+
+<!-- capture 364 -->
+*Illustration* · [Contribute footage for 364](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 

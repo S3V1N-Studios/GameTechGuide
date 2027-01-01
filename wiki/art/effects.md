@@ -16,6 +16,10 @@
 
 ![Particle Systems. Without — No particles. With — Many separate sparks.](../../comparisons/501.png)
 
+<!-- capture 501 -->
+*Illustration* · [Play example 501](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#particle-systems) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-502"></a>
@@ -25,6 +29,10 @@
 **In short** — Move the work of updating particles to the graphics chip so large crowds of sparks are possible.
 
 ![GPU Particles. Without — Small particle group. With — Many particles updated together.](../../comparisons/502.png)
+
+<!-- capture 502 -->
+*Illustration* · [Play example 502](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#gpu-particles) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -36,6 +44,10 @@
 
 ![Niagara-style VFX. Without — One fixed effect. With — Connect stages to shape the effect.](../../comparisons/503.png)
 
+<!-- capture 503 -->
+*Illustration* · [Contribute footage for 503](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#niagara-style-vfx) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-504"></a>
@@ -45,6 +57,10 @@
 **In short** — Play small pictures from a sheet in sequence, like flipping pages to animate an explosion.
 
 ![Flipbook Textures. Without — One still picture. With — A sequence of changing frames.](../../comparisons/504.png)
+
+<!-- capture 504 -->
+*Illustration* · [Contribute footage for 504](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#flipbook-textures) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -56,6 +72,10 @@
 
 ![Soft Particles. Without — Hard edge against ground. With — Particle fades near the ground.](../../comparisons/505.png)
 
+<!-- capture 505 -->
+*Illustration* · [Contribute footage for 505](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#soft-particles) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-507"></a>
@@ -65,6 +85,10 @@
 **In short** — Moves heat, smoke and swirling air together so a plume curls as it rises.
 
 ![Smoke / Fire Simulation. Without — Static flame. With — Hot gas rises and curls.](../../comparisons/507.png)
+
+<!-- capture 507 -->
+*Illustration* · [Contribute footage for 507](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#smoke-fire-simulation) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -76,6 +100,10 @@
 
 ![Particle collision. Without — Sparks pass through the floor. With — Sparks bounce off the ground.](../../comparisons/369.png)
 
+<!-- capture 369 -->
+*Illustration* · [Play example 369](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-515"></a>
@@ -85,6 +113,10 @@
 **In short** — Work on the camera’s picture, like putting raindrops on the player’s visor.
 
 ![Screen-Space Effects. Without — Clear camera. With — Droplets on the lens.](../../comparisons/515.png)
+
+<!-- capture 515 -->
+*Illustration* · [Play example 515](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#screen-space-effects) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -96,6 +128,10 @@
 
 ![Sprite trails / afterimages. Without — One pose. With — Fading poses show a dash.](../../comparisons/313.png)
 
+<!-- capture 313 -->
+*Illustration* · [Play example 313](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-314"></a>
@@ -105,6 +141,10 @@
 **In short** — Join recent positions into a strip, useful for a sword arc, skid mark or comet tail.
 
 ![Ribbon and trail renderers. Without — Path disappears. With — A strip traces the movement.](../../comparisons/314.png)
+
+<!-- capture 314 -->
+*Illustration* · [Play example 314](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 

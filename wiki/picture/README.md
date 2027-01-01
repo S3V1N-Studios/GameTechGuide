@@ -21,6 +21,10 @@ Edges shimmer, the image looks washed out or the camera feels wrong. Pick the cl
 
 ![Bloom. Without — Bright disk. With — A soft halo spreads outward.](../../comparisons/447.png)
 
+<!-- capture 447 -->
+*Illustration* · [Play example 447](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 ## All options
 
 **[Smooth jagged and shimmering edges](jaggies.md)**

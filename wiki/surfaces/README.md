@@ -20,6 +20,10 @@ Everything looks plastic, blurry, repetitive or too clean. Pick the closest matc
 
 ![Normal Maps. Without — Flat bricks. With — Light catches raised edges.](../../comparisons/097.png)
 
+<!-- capture 097 -->
+*Illustration* · [Play example 97](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 ## All options
 
 **[Make metal, plastic and chalk look different](finish.md)**

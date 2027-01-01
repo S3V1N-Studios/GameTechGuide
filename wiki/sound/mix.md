@@ -16,6 +16,10 @@
 
 ![Audio buses / submixes. Without — One volume control. With — Adjust groups separately.](../../comparisons/415.png)
 
+<!-- capture 415 -->
+*Illustration* · [Play example 415](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-416"></a>
@@ -25,6 +29,10 @@
 **In short** — Reduces the gap between quiet and loud sounds so dialogue stays audible without explosions getting too loud.
 
 ![Dynamic range compression / night mode. Without — Whispers and huge peaks. With — Smaller difference in loudness.](../../comparisons/416.png)
+
+<!-- capture 416 -->
+*Illustration* · [Play example 416](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 Compare [Limiter](../../wiki/sound/mix.md#item-417) · [Sidechain Ducking](../../wiki/sound/mix.md#item-581) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -36,6 +44,10 @@ Compare [Limiter](../../wiki/sound/mix.md#item-417) · [Sidechain Ducking](../..
 
 ![Limiter. Without — Loud peaks break the limit. With — Peaks stay below the ceiling.](../../comparisons/417.png)
 
+<!-- capture 417 -->
+*Illustration* · [Play example 417](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-574"></a>
@@ -45,6 +57,10 @@ Compare [Limiter](../../wiki/sound/mix.md#item-417) · [Sidechain Ducking](../..
 **In short** — Adjusts the balance of sounds as the action changes so important cues stay audible.
 
 ![Dynamic Mixing. Without — Sounds compete with speech. With — Make room for important voices.](../../comparisons/574.png)
+
+<!-- capture 574 -->
+*Illustration* · [Play example 574](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=audio#dynamic-mixing) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -56,6 +72,10 @@ Compare [Limiter](../../wiki/sound/mix.md#item-417) · [Sidechain Ducking](../..
 
 ![Sidechain Ducking. Without — Music competes with the voice. With — Music dips under speech.](../../comparisons/581.png)
 
+<!-- capture 581 -->
+*Illustration* · [Play example 581](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 Compare [Audio buses / submixes](../../wiki/sound/mix.md#item-415) · [Dynamic range compression / night mode](../../wiki/sound/mix.md#item-416) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=audio#sidechain-ducking) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-573"></a>
@@ -66,6 +86,10 @@ Compare [Audio buses / submixes](../../wiki/sound/mix.md#item-415) · [Dynamic r
 
 ![Adaptive Music. Without — Same layers throughout. With — A layer joins in danger.](../../comparisons/573.png)
 
+<!-- capture 573 -->
+*Illustration* · [Contribute footage for 573](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=audio#adaptive-music) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-580"></a>
@@ -75,6 +99,10 @@ Compare [Audio buses / submixes](../../wiki/sound/mix.md#item-415) · [Dynamic r
 **In short** — Starts a sound from the next scene early so the transition feels connected.
 
 ![Sound Bridge (Audio Pre-Lap). Without — Hear the new place after the cut. With — Hear it before the picture changes.](../../comparisons/580.png)
+
+<!-- capture 580 -->
+*Illustration* · [Contribute footage for 580](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=audio#sound-bridge-audio-pre-lap) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 

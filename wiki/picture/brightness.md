@@ -18,6 +18,10 @@ The examples show the goal each option shares. Engines and devices can produce d
 
 ![HDR Rendering. Without — Sky brightness hits a ceiling. With — Keep the range of light.](../../comparisons/437.png)
 
+<!-- capture 437 -->
+*Illustration* · [Play example 437](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 Compare [Tone Mapping](../../wiki/picture/brightness.md#item-438) · [HDR display output (HDR10, scRGB)](../../wiki/picture/brightness.md#item-298) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#hdr-rendering) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-438"></a>
@@ -27,6 +31,10 @@ Compare [Tone Mapping](../../wiki/picture/brightness.md#item-438) · [HDR displa
 **In short** — Fits the scene’s bright and dark areas into what your display can show without losing all the cloud detail.
 
 ![Tone Mapping. Without — Highlights wash out. With — Fit detail onto the display.](../../comparisons/438.png)
+
+<!-- capture 438 -->
+*Illustration* · [Play example 438](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 Compare [HDR Rendering](../../wiki/picture/brightness.md#item-437) · [ACES](../../wiki/picture/brightness.md#item-439) · [AgX](../../wiki/picture/brightness.md#item-441) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#tone-mapping) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -38,6 +46,10 @@ Compare [HDR Rendering](../../wiki/picture/brightness.md#item-437) · [ACES](../
 
 ![ACES. Without — Harsh bright areas. With — A gentler highlight transition.](../../comparisons/439.png)
 
+<!-- capture 439 -->
+*Illustration* · [Play example 439](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#aces) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-440"></a>
@@ -47,6 +59,10 @@ Compare [HDR Rendering](../../wiki/picture/brightness.md#item-437) · [ACES](../
 **In short** — Gradually compresses bright and dark extremes for a softer, film-like picture.
 
 ![Filmic Tone Curve. Without — Clipped white sky. With — Rounded highlight contrast.](../../comparisons/440.png)
+
+<!-- capture 440 -->
+*Illustration* · [Play example 440](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#filmic-tone-curve) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -58,6 +74,10 @@ Compare [HDR Rendering](../../wiki/picture/brightness.md#item-437) · [ACES](../
 
 ![AgX. Without — Abruptly white highlights. With — Color eases toward white.](../../comparisons/441.png)
 
+<!-- capture 441 -->
+*Illustration* · [Play example 441](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#agx) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-444"></a>
@@ -67,6 +87,10 @@ Compare [HDR Rendering](../../wiki/picture/brightness.md#item-437) · [ACES](../
 **In short** — Adjusts brightness over time, like your eyes getting used to a dark tunnel.
 
 ![Auto-Exposure / Eye Adaptation. Without — View stays too dark. With — Brightness adapts to the scene.](../../comparisons/444.png)
+
+<!-- capture 444 -->
+*Illustration* · [Play example 444](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#auto-exposure-eye-adaptation) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -78,6 +102,10 @@ Compare [HDR Rendering](../../wiki/picture/brightness.md#item-437) · [ACES](../
 
 ![EV100 Exposure. Without — Low exposure. With — Brighter exposure setting.](../../comparisons/445.png)
 
+<!-- capture 445 -->
+*Illustration* · [Play example 445](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#ev100-exposure) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-446"></a>
@@ -88,6 +116,10 @@ Compare [HDR Rendering](../../wiki/picture/brightness.md#item-437) · [ACES](../
 
 ![Local Exposure. Without — Foreground too dark. With — Lift the dark parts.](../../comparisons/446.png)
 
+<!-- capture 446 -->
+*Illustration* · [Contribute footage for 446](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#local-exposure) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-298"></a>
@@ -97,6 +129,10 @@ Compare [HDR Rendering](../../wiki/picture/brightness.md#item-437) · [ACES](../
 **In short** — Sends a wider brightness range to a compatible screen so a bright sky can really outshine the room beneath it.
 
 ![HDR display output (HDR10, scRGB). Without — Highlights limited by the display. With — A brighter range for sunlight.](../../comparisons/298.png)
+
+<!-- capture 298 -->
+*Illustration* · [Contribute footage for 298](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 

@@ -16,6 +16,10 @@
 
 ![Streaming. Without — All areas loaded together. With — Load one area as you go.](../../comparisons/160.png)
 
+<!-- capture 160 -->
+*Illustration* · [Contribute footage for 160](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#streaming) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-544"></a>
@@ -25,6 +29,10 @@
 **In short** — Splits a world into cells that can load separately as the player travels.
 
 ![World Partition / Streaming. Without — Keep the whole map ready. With — Load cells around the player.](../../comparisons/544.png)
+
+<!-- capture 544 -->
+*Illustration* · [Contribute footage for 544](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#world-partition-streaming) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -36,6 +44,10 @@
 
 ![Open World Streaming. Without — Pause at a region boundary. With — Prepare land while travelling.](../../comparisons/545.png)
 
+<!-- capture 545 -->
+*Illustration* · [Contribute footage for 545](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#open-world-streaming) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-327"></a>
@@ -45,6 +57,10 @@
 **In short** — Reads assets in the background so opening a door doesn’t have to freeze the game.
 
 ![Asynchronous loading. Without — World pauses to load. With — Load while play continues.](../../comparisons/327.png)
+
+<!-- capture 327 -->
+*Illustration* · [Contribute footage for 327](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 
@@ -56,6 +72,10 @@
 
 ![Prefetching. Without — Read when you reach the door. With — Read before you arrive.](../../comparisons/328.png)
 
+<!-- capture 328 -->
+*Illustration* · [Contribute footage for 328](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-329"></a>
@@ -65,6 +85,10 @@
 **In short** — On supported systems, the game can request many asset reads efficiently and let the graphics chip unpack compressed data.
 
 ![DirectStorage and GPU decompression. Without — Main processor unpacks data. With — Graphics chip unpacks data.](../../comparisons/329.png)
+
+<!-- capture 329 -->
+*Illustration* · [Contribute footage for 329](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 
@@ -76,6 +100,10 @@
 
 ![Floating origin / origin rebasing. Without — Huge numbers lose tiny steps. With — Keep the player near zero.](../../comparisons/340.png)
 
+<!-- capture 340 -->
+*Illustration* · [Contribute footage for 340](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-342"></a>
@@ -86,6 +114,10 @@
 
 ![Simulation LOD / update throttling. Without — Every character updated equally. With — Distant characters update less.](../../comparisons/342.png)
 
+<!-- capture 342 -->
+*Illustration* · [Play example 342](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-234"></a>
@@ -95,6 +127,10 @@
 **In short** — Moves assets in and out of limited memory so nearby scenery has room for its high-detail versions.
 
 ![Memory Streaming. Without — Every region takes memory. With — Swap old data for new.](../../comparisons/234.png)
+
+<!-- capture 234 -->
+*Illustration* · [Contribute footage for 234](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#memory-streaming) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 

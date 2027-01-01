@@ -23,6 +23,10 @@ The level feels empty, hard to explore or frozen in place. Pick the closest matc
 
 ![Water Reflections. Without — Blue water only. With — Broken reflections of scenery.](../../comparisons/194.png)
 
+<!-- capture 194 -->
+*Illustration* · [Play example 194](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 ## All options
 
 **[Build a level people can read](layout.md)**

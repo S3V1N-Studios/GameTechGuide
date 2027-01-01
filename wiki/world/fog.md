@@ -16,6 +16,10 @@
 
 ![Height Fog. Without — Valley stays clear. With — Mist collects down low.](../../comparisons/169.png)
 
+<!-- capture 169 -->
+*Illustration* · [Play example 169](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#height-fog) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-170"></a>
@@ -25,6 +29,10 @@
 **In short** — Thins fog rapidly as you climb, then more gradually higher up.
 
 ![Exponential Height Fog. Without — Clear ground. With — Fog thickens quickly near ground.](../../comparisons/170.png)
+
+<!-- capture 170 -->
+*Illustration* · [Play example 170](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#exponential-height-fog) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -36,6 +44,10 @@
 
 ![Volumetric Fog. Without — No visible light in air. With — Beams reach through the mist.](../../comparisons/171.png)
 
+<!-- capture 171 -->
+*Illustration* · [Play example 171](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#volumetric-fog) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-172"></a>
@@ -45,6 +57,10 @@
 **In short** — Cuts the space in front of the camera into little 3D cells so the game can light fog in patches.
 
 ![Froxel Fog. Without — Light the picture as a whole. With — Light the fog in small cells.](../../comparisons/172.png)
+
+<!-- capture 172 -->
+*Illustration* · [Play example 172](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#froxel-fog) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -56,6 +72,10 @@
 
 ![God Rays / Light Shafts. Without — No visible beams. With — Shafts pass through the gaps.](../../comparisons/173.png)
 
+<!-- capture 173 -->
+*Illustration* · [Play example 173](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 Compare [Crepuscular Rays](../../wiki/world/fog.md#item-174) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#god-rays-light-shafts) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-174"></a>
@@ -65,6 +85,10 @@ Compare [Crepuscular Rays](../../wiki/world/fog.md#item-174) &nbsp; · &nbsp; [W
 **In short** — The name for sunbeams seen through gaps in clouds or trees. A natural example of light shafts.
 
 ![Crepuscular Rays. Without — Clear daylight. With — Sun fans beneath clouds.](../../comparisons/174.png)
+
+<!-- capture 174 -->
+*Illustration* · [Play example 174](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 Compare [God Rays / Light Shafts](../../wiki/world/fog.md#item-173) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#crepuscular-rays) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -76,6 +100,10 @@ Compare [God Rays / Light Shafts](../../wiki/world/fog.md#item-173) &nbsp; · &n
 
 ![Dust / Haze. Without — Clear view. With — Dust softens distant shapes.](../../comparisons/183.png)
 
+<!-- capture 183 -->
+*Illustration* · [Play example 183](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#dust-haze) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-184"></a>
@@ -85,6 +113,10 @@ Compare [God Rays / Light Shafts](../../wiki/world/fog.md#item-173) &nbsp; · &n
 **In short** — Warps the view slightly above a hot road or engine to imitate moving air.
 
 ![Heat Shimmer. Without — Still air. With — Hot air distorts the view.](../../comparisons/184.png)
+
+<!-- capture 184 -->
+*Illustration* · [Play example 184](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#heat-shimmer) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 

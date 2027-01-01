@@ -16,6 +16,10 @@
 
 ![Sprites. Without — Simple position marker. With — A character picture.](../../comparisons/301.png)
 
+<!-- capture 301 -->
+*Illustration* · [Play example 301](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-302"></a>
@@ -25,6 +29,10 @@
 **In short** — Build a level from repeated picture tiles, like making a town from squares of road, grass and roof.
 
 ![Tilemaps. Without — Blank grid. With — Repeated landscape tiles.](../../comparisons/302.png)
+
+<!-- capture 302 -->
+*Illustration* · [Play example 302](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 
@@ -36,6 +44,10 @@
 
 ![Autotiling / terrain sets. Without — Disconnected path pieces. With — Connect neighboring tiles.](../../comparisons/303.png)
 
+<!-- capture 303 -->
+*Illustration* · [Play example 303](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-304"></a>
@@ -45,6 +57,10 @@
 **In short** — Moves distant background layers more slowly than nearby ones to make a flat scene feel deep.
 
 ![Parallax scrolling. Without — Layers move the same distance. With — Distant hills move less.](../../comparisons/304.png)
+
+<!-- capture 304 -->
+*Illustration* · [Play example 304](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 
@@ -56,6 +72,10 @@
 
 ![Integer scaling and pixel snapping. Without — Soft, uneven pixels. With — Crisp pixel grid.](../../comparisons/305.png)
 
+<!-- capture 305 -->
+*Illustration* · [Play example 305](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-306"></a>
@@ -65,6 +85,10 @@
 **In short** — Gives a flat drawing directions for light to bounce from, so a torch reveals bumps as it passes.
 
 ![2D normal mapping. Without — Flat color on a sprite. With — Lighting suggests depth.](../../comparisons/306.png)
+
+<!-- capture 306 -->
+*Illustration* · [Contribute footage for 306](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 
@@ -76,6 +100,10 @@
 
 ![2D shadow casting. Without — No blocking outline. With — The shape casts a shadow.](../../comparisons/307.png)
 
+<!-- capture 307 -->
+*Illustration* · [Contribute footage for 307](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-308"></a>
@@ -85,6 +113,10 @@
 **In short** — Changes a small color table to turn the same sprite into different teams, outfits or seasons.
 
 ![Palette swapping. Without — Red outfit. With — A different color palette.](../../comparisons/308.png)
+
+<!-- capture 308 -->
+*Illustration* · [Play example 308](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 
@@ -96,6 +128,10 @@
 
 ![Signed distance field text (SDF / MSDF). Without — Fuzzy enlarged letters. With — Smooth text at large sizes.](../../comparisons/311.png)
 
+<!-- capture 311 -->
+*Illustration* · [Contribute footage for 311](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-312"></a>
@@ -105,6 +141,10 @@
 **In short** — Stretches the middle and sides of a panel while keeping its corners the same shape.
 
 ![Nine-slice scaling. Without — Corners stretch with the button. With — Corners keep their shape.](../../comparisons/312.png)
+
+<!-- capture 312 -->
+*Illustration* · [Play example 312](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 

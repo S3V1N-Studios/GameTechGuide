@@ -16,6 +16,10 @@
 
 ![Procedural Scattering. Without — A few hand-placed trees. With — Rules fill a grove.](../../comparisons/207.png)
 
+<!-- capture 207 -->
+*Illustration* · [Play example 207](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#procedural-scattering) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-208"></a>
@@ -25,6 +29,10 @@
 **In short** — Decide what grows where based on conditions like rainfall, altitude and slope.
 
 ![Biome Rules. Without — One kind of ground. With — Rocks and grass in separate zones.](../../comparisons/208.png)
+
+<!-- capture 208 -->
+*Illustration* · [Play example 208](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#biome-rules) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -36,6 +44,10 @@
 
 ![Ground Cover. Without — Bare hillside. With — Grass breaks up empty ground.](../../comparisons/209.png)
 
+<!-- capture 209 -->
+*Illustration* · [Play example 209](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#ground-cover) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-210"></a>
@@ -45,6 +57,10 @@
 **In short** — Places stones and loose pieces in believable groups, like rubble beneath a cliff.
 
 ![Rocks & Debris Scattering. Without — Clean grass. With — Stones scattered near the ground.](../../comparisons/210.png)
+
+<!-- capture 210 -->
+*Illustration* · [Play example 210](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#rocks-and-debris-scattering) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -56,6 +72,10 @@
 
 ![Terrain Blending. Without — A hard ground seam. With — Rock fades into turf.](../../comparisons/211.png)
 
+<!-- capture 211 -->
+*Illustration* · [Play example 211](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#terrain-blending) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-212"></a>
@@ -65,6 +85,10 @@
 **In short** — Let artists paint or combine grass, dirt, rock and other surfaces across a landscape.
 
 ![Landscape Layers. Without — Just two surface colors. With — Several blended layers.](../../comparisons/212.png)
+
+<!-- capture 212 -->
+*Illustration* · [Play example 212](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#landscape-layers) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -76,6 +100,10 @@
 
 ![Grass Instancing. Without — Only a few hand-placed clumps. With — Copies fill the field.](../../comparisons/200.png)
 
+<!-- capture 200 -->
+*Illustration* · [Play example 200](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#grass-instancing) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-202"></a>
@@ -85,6 +113,10 @@
 **In short** — Swap distant trees for pictures to keep a forest affordable to draw.
 
 ![Tree Impostors. Without — Distant 3D branches. With — A cheaper flat tree.](../../comparisons/202.png)
+
+<!-- capture 202 -->
+*Illustration* · [Contribute footage for 202](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#tree-impostors) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -96,6 +128,10 @@
 
 ![Two-Sided Foliage Shading. Without — Underside goes dark. With — Luminous leaf undersides.](../../comparisons/117.png)
 
+<!-- capture 117 -->
+*Illustration* · [Play example 117](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#two-sided-foliage-shading) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-203"></a>
@@ -106,6 +142,10 @@
 
 ![Foliage Translucency. Without — Dark leaves against the sky. With — Green light comes through.](../../comparisons/203.png)
 
+<!-- capture 203 -->
+*Illustration* · [Play example 203](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 Compare [Two-Sided Foliage Shading](../../wiki/world/plants.md#item-117) · [Leaf Backlighting](../../wiki/world/plants.md#item-204) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#foliage-translucency) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-204"></a>
@@ -115,6 +155,10 @@ Compare [Two-Sided Foliage Shading](../../wiki/world/plants.md#item-117) · [Lea
 **In short** — Makes leaves glow when you look through them toward the sun.
 
 ![Leaf Backlighting. Without — Leaves block the sun. With — Sun glows along leaf veins.](../../comparisons/204.png)
+
+<!-- capture 204 -->
+*Illustration* · [Play example 204](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#leaf-backlighting) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 

@@ -16,6 +16,10 @@
 
 ![Compute shader. Without — Update items in turn. With — Work on many items together.](../../comparisons/241.png)
 
+<!-- capture 241 -->
+*Illustration* · [Contribute footage for 241](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-229"></a>
@@ -25,6 +29,10 @@
 **In short** — Runs calculations alongside drawing when the graphics chip has room and neither job needs the other’s results.
 
 ![Async Compute. Without — Jobs wait in line. With — Independent jobs overlap.](../../comparisons/229.png)
+
+<!-- capture 229 -->
+*Illustration* · [Contribute footage for 229](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#async-compute) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -36,6 +44,10 @@
 
 ![Shader Caching. Without — Build shader again. With — Use the saved program.](../../comparisons/230.png)
 
+<!-- capture 230 -->
+*Illustration* · [Contribute footage for 230](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#shader-caching) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-231"></a>
@@ -45,6 +57,10 @@
 **In short** — Prepares combinations of graphics programs and drawing settings, called pipeline state objects, to reduce first-use hiccups.
 
 ![PSO Precaching. Without — First use pauses play. With — Prepare settings while loading.](../../comparisons/231.png)
+
+<!-- capture 231 -->
+*Illustration* · [Contribute footage for 231](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#pso-precaching) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -56,6 +72,10 @@
 
 ![Variable Rate Shading. Without — Same effort across the view. With — Spend less work at the sides.](../../comparisons/232.png)
 
+<!-- capture 232 -->
+*Illustration* · [Contribute footage for 232](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#variable-rate-shading) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-299"></a>
@@ -66,6 +86,10 @@
 
 ![Foveated rendering. Without — Same effort across the view. With — Fine detail near the gaze point.](../../comparisons/299.png)
 
+<!-- capture 299 -->
+*Illustration* · [Contribute footage for 299](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-300"></a>
@@ -75,6 +99,10 @@
 **In short** — Draw slightly different views for each eye. Multiview lets them share some drawing work.
 
 ![Stereo rendering and multiview. Without — Draw each eye separately. With — Share work between both eyes.](../../comparisons/300.png)
+
+<!-- capture 300 -->
+*Illustration* · [Contribute footage for 300](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 

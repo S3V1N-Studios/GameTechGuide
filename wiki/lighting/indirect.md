@@ -16,6 +16,10 @@
 
 ![Screen-Space GI (SSGI). Without — No bounce from the floor. With — Use light inside the view.](../../comparisons/011.png)
 
+<!-- capture 011 -->
+*Illustration* · [Play example 11](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#screen-space-gi-ssgi) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-12"></a>
@@ -25,6 +29,10 @@
 **In short** — Checks the current picture first, then traces through a 3D version of the scene to fill gaps.
 
 ![Lumen-style Hybrid GI. Without — Visible information runs out. With — Trace beyond the picture.](../../comparisons/012.png)
+
+<!-- capture 012 -->
+*Illustration* · [Contribute footage for 12](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#lumen-style-hybrid-gi) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -36,6 +44,10 @@
 
 ![DDGI (Dynamic Diffuse Global Illumination). Without — Old lighting stays put. With — Rays update the light probes.](../../comparisons/007.png)
 
+<!-- capture 007 -->
+*Illustration* · [Contribute footage for 7](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#ddgi-dynamic-diffuse-global-illumination) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-8"></a>
@@ -45,6 +57,10 @@
 **In short** — Saves recent light calculations so nearby pixels or later frames can reuse them.
 
 ![Radiance Cache. Without — Calculate the light again. With — Keep useful light samples.](../../comparisons/008.png)
+
+<!-- capture 008 -->
+*Illustration* · [Contribute footage for 8](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#radiance-cache) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -56,6 +72,10 @@
 
 ![Surfel GI. Without — No light samples on surfaces. With — Collect light along surfaces.](../../comparisons/009.png)
 
+<!-- capture 009 -->
+*Illustration* · [Contribute footage for 9](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#surfel-gi) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-10"></a>
@@ -65,6 +85,10 @@
 **In short** — Divides the world into little cubes and uses their light to estimate the bounce.
 
 ![Voxel GI (VXGI). Without — Solid walls only. With — Track light in little cubes.](../../comparisons/010.png)
+
+<!-- capture 010 -->
+*Illustration* · [Contribute footage for 10](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#voxel-gi-vxgi) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -76,6 +100,10 @@
 
 ![Light propagation volumes (LPV). Without — Light stays near the window. With — Nearby cells pass light along.](../../comparisons/278.png)
 
+<!-- capture 278 -->
+*Illustration* · [Contribute footage for 278](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-279"></a>
@@ -85,6 +113,10 @@
 **In short** — Uses a distance map of the scenery to estimate how changing lights bounce around buildings and landscapes.
 
 ![Signed distance field GI (SDFGI). Without — Scenery stays flat. With — Changing light bounces off walls.](../../comparisons/279.png)
+
+<!-- capture 279 -->
+*Illustration* · [Play example 279](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 
@@ -96,6 +128,10 @@
 
 ![Spherical Harmonics (SH) Lighting. Without — One color for every direction. With — Keep the broad light directions.](../../comparisons/018.png)
 
+<!-- capture 018 -->
+*Illustration* · [Contribute footage for 18](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#spherical-harmonics-sh-lighting) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-17"></a>
@@ -106,6 +142,10 @@
 
 ![Bent Normals. Without — No preferred light direction. With — Favor the open side.](../../comparisons/017.png)
 
+<!-- capture 017 -->
+*Illustration* · [Play example 17](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#bent-normals) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-33"></a>
@@ -115,6 +155,10 @@
 **In short** — Tell a renderer where to look for incoming light, like sampling a window instead of the whole wall.
 
 ![Light Portals. Without — Search the whole room. With — Look through the window.](../../comparisons/033.png)
+
+<!-- capture 033 -->
+*Illustration* · [Contribute footage for 33](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#light-portals) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 

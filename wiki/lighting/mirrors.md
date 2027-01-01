@@ -16,6 +16,10 @@
 
 ![Screen-Space Reflections (SSR). Without — Water shows only its own color. With — Visible scenery appears in water.](../../comparisons/066.png)
 
+<!-- capture 066 -->
+*Illustration* · [Play example 66](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 Compare [Planar Reflections](../../wiki/lighting/mirrors.md#item-71) · [Ray-Traced Reflections](../../wiki/lighting/mirrors.md#item-72) · [Hybrid Reflections (SSR + RT Fallback)](../../wiki/lighting/mirrors.md#item-73) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#screen-space-reflections-ssr) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-68"></a>
@@ -25,6 +29,10 @@ Compare [Planar Reflections](../../wiki/lighting/mirrors.md#item-71) · [Ray-Tra
 **In short** — Supply nearby objects with a stored view of their surroundings, useful for shiny metal.
 
 ![Reflection Probes. Without — No surrounding view. With — Nearby scenery on the ball.](../../comparisons/068.png)
+
+<!-- capture 068 -->
+*Illustration* · [Play example 68](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#reflection-probes) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -36,6 +44,10 @@ Compare [Planar Reflections](../../wiki/lighting/mirrors.md#item-71) · [Ray-Tra
 
 ![Reflection Captures. Without — Nothing stored for reflections. With — Save a view to reuse.](../../comparisons/069.png)
 
+<!-- capture 069 -->
+*Illustration* · [Play example 69](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#reflection-captures) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-70"></a>
@@ -45,6 +57,10 @@ Compare [Planar Reflections](../../wiki/lighting/mirrors.md#item-71) · [Ray-Tra
 **In short** — Adjust a stored reflection as you move through a room so the reflected walls appear in the right place.
 
 ![Box-Projected / Parallax-Corrected Cubemaps. Without — Reflection drifts sideways. With — The roof lines up with its image.](../../comparisons/070.png)
+
+<!-- capture 070 -->
+*Illustration* · [Play example 70](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#box-projected-parallax-corrected-cubemaps) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -56,6 +72,10 @@ Compare [Planar Reflections](../../wiki/lighting/mirrors.md#item-71) · [Ray-Tra
 
 ![Planar Reflections. Without — Flat blue lake. With — A second camera mirrors the hut.](../../comparisons/071.png)
 
+<!-- capture 071 -->
+*Illustration* · [Play example 71](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 Compare [Screen-Space Reflections (SSR)](../../wiki/lighting/mirrors.md#item-66) · [Ray-Traced Reflections](../../wiki/lighting/mirrors.md#item-72) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#planar-reflections) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-72"></a>
@@ -65,6 +85,10 @@ Compare [Screen-Space Reflections (SSR)](../../wiki/lighting/mirrors.md#item-66)
 **In short** — Follow a reflected ray into the 3D world so a puddle can show a building behind you.
 
 ![Ray-Traced Reflections. Without — Hidden tree missing. With — A tree behind you can appear.](../../comparisons/072.png)
+
+<!-- capture 072 -->
+*Illustration* · [Play example 72](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 Compare [RT Reflections](../../wiki/lighting/rays.md#item-84) · [Hybrid Reflections (SSR + RT Fallback)](../../wiki/lighting/mirrors.md#item-73) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#ray-traced-reflections) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -76,6 +100,10 @@ Compare [RT Reflections](../../wiki/lighting/rays.md#item-84) · [Hybrid Reflect
 
 ![Hybrid Reflections (SSR + RT Fallback). Without — Screen view only. With — Extra ray fills a missing area.](../../comparisons/073.png)
 
+<!-- capture 073 -->
+*Illustration* · [Contribute footage for 73](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 Compare [Screen-Space Reflections (SSR)](../../wiki/lighting/mirrors.md#item-66) · [Ray-Traced Reflections](../../wiki/lighting/mirrors.md#item-72) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#hybrid-reflections-ssr-plus-rt-fallback) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-67"></a>
@@ -85,6 +113,10 @@ Compare [Screen-Space Reflections (SSR)](../../wiki/lighting/mirrors.md#item-66)
 **In short** — Searches rough copies of the depth map first, then checks finer ones where a reflection is likely.
 
 ![Hi-Z SSR. Without — Check small steps along a ray. With — Skip empty stretches.](../../comparisons/067.png)
+
+<!-- capture 067 -->
+*Illustration* · [Contribute footage for 67](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#hi-z-ssr) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -96,6 +128,10 @@ Compare [Screen-Space Reflections (SSR)](../../wiki/lighting/mirrors.md#item-66)
 
 ![Stochastic SSR. Without — A hard mirror. With — Mixed directions soften details.](../../comparisons/074.png)
 
+<!-- capture 074 -->
+*Illustration* · [Contribute footage for 74](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#stochastic-ssr) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-75"></a>
@@ -105,6 +141,10 @@ Compare [Screen-Space Reflections (SSR)](../../wiki/lighting/mirrors.md#item-66)
 **In short** — Spread reflected shapes into a blur on slightly rough surfaces, like a face reflected in brushed metal.
 
 ![Glossy Reflections. Without — Sharp reflected edges. With — A softer reflection.](../../comparisons/075.png)
+
+<!-- capture 075 -->
+*Illustration* · [Play example 75](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#glossy-reflections) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -116,6 +156,10 @@ Compare [Screen-Space Reflections (SSR)](../../wiki/lighting/mirrors.md#item-66)
 
 ![Fresnel. Without — Same strength at every angle. With — More reflection toward horizon.](../../comparisons/076.png)
 
+<!-- capture 076 -->
+*Illustration* · [Play example 76](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#fresnel) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-77"></a>
@@ -126,6 +170,10 @@ Compare [Screen-Space Reflections (SSR)](../../wiki/lighting/mirrors.md#item-66)
 
 ![Specular Highlights. Without — Dull finish. With — A bright glint.](../../comparisons/077.png)
 
+<!-- capture 077 -->
+*Illustration* · [Play example 77](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#specular-highlights) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-78"></a>
@@ -135,6 +183,10 @@ Compare [Screen-Space Reflections (SSR)](../../wiki/lighting/mirrors.md#item-66)
 **In short** — Calms sparkles on distant shiny objects by smoothing tiny changes in the direction their surfaces face.
 
 ![Specular Anti-Aliasing. Without — Tiny sparkling points. With — Calmer highlights.](../../comparisons/078.png)
+
+<!-- capture 078 -->
+*Illustration* · [Contribute footage for 78](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#specular-anti-aliasing) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 

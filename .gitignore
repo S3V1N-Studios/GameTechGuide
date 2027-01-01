@@ -1,0 +1,7 @@
+.game-cache/
+.captures/
+__pycache__/
+game/.godot/
+game/*.uid
+game/**/*.uid
+game/**/*.import

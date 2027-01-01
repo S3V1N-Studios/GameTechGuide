@@ -16,6 +16,10 @@
 
 ![Facial Animation. Without — Neutral expression. With — Brows and mouth show emotion.](../../comparisons/495.png)
 
+<!-- capture 495 -->
+*Illustration* · [Play example 495](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#facial-animation) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-496"></a>
@@ -25,6 +29,10 @@
 **In short** — Mix alternate versions of a shape, like blending a neutral face with a smile.
 
 ![Blend Shapes / Morph Targets. Without — Base facial shape. With — Blend toward a smile.](../../comparisons/496.png)
+
+<!-- capture 496 -->
+*Illustration* · [Contribute footage for 496](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#blend-shapes-morph-targets) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -36,6 +44,10 @@
 
 ![Eye Shading. Without — Flat dark eyes. With — Wet highlights and iris detail.](../../comparisons/497.png)
 
+<!-- capture 497 -->
+*Illustration* · [Play example 497](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#eye-shading) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-498"></a>
@@ -45,6 +57,10 @@
 **In short** — Combines skin color, fine texture, surface shine and light spreading beneath the surface.
 
 ![Skin Shading. Without — An opaque surface. With — Warm light beneath the surface.](../../comparisons/498.png)
+
+<!-- capture 498 -->
+*Illustration* · [Contribute footage for 498](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 Compare [Subsurface Scattering (SSS)](../../wiki/surfaces/coatings.md#item-114) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#skin-shading) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -56,6 +72,10 @@ Compare [Subsurface Scattering (SSS)](../../wiki/surfaces/coatings.md#item-114) 
 
 ![Hair / Groom. Without — Smooth head. With — A styled hair silhouette.](../../comparisons/493.png)
 
+<!-- capture 493 -->
+*Illustration* · [Play example 493](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#hair-groom) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-494"></a>
@@ -65,6 +85,10 @@ Compare [Subsurface Scattering (SSS)](../../wiki/surfaces/coatings.md#item-114) 
 **In short** — Draws many individual hairs so light can catch fine wisps around the head.
 
 ![Strand Hair. Without — Solid hair shape. With — Fine strands at the edges.](../../comparisons/494.png)
+
+<!-- capture 494 -->
+*Illustration* · [Play example 494](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#strand-hair) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -76,6 +100,10 @@ Compare [Subsurface Scattering (SSS)](../../wiki/surfaces/coatings.md#item-114) 
 
 ![Cloth Simulation. Without — A stiff cape. With — Cloth bends in the air.](../../comparisons/492.png)
 
+<!-- capture 492 -->
+*Illustration* · [Play example 492](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#cloth-simulation) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-499"></a>
@@ -85,6 +113,10 @@ Compare [Subsurface Scattering (SSS)](../../wiki/surfaces/coatings.md#item-114) 
 **In short** — Adds movement caused by another motion, like a backpack bouncing as someone runs.
 
 ![Secondary Motion. Without — Backpack stays fixed. With — Backpack swings with the step.](../../comparisons/499.png)
+
+<!-- capture 499 -->
+*Illustration* · [Play example 499](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#secondary-motion) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -96,6 +128,10 @@ Compare [Subsurface Scattering (SSS)](../../wiki/surfaces/coatings.md#item-114) 
 
 ![Ragdoll. Without — Stiff upright pose. With — Body tumbles after impact.](../../comparisons/490.png)
 
+<!-- capture 490 -->
+*Illustration* · [Contribute footage for 490](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#ragdoll) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-491"></a>
@@ -105,6 +141,10 @@ Compare [Subsurface Scattering (SSS)](../../wiki/surfaces/coatings.md#item-114) 
 **In short** — Uses simulated forces to follow an animated pose while still reacting to pushes.
 
 ![Physical Animation. Without — Pose ignores the impact. With — Body yields under a push.](../../comparisons/491.png)
+
+<!-- capture 491 -->
+*Illustration* · [Contribute footage for 491](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#physical-animation) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 

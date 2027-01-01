@@ -16,6 +16,10 @@
 
 ![Screen-Space Shadows. Without — Missing small shadows. With — Visible trees block the light.](../../comparisons/050.png)
 
+<!-- capture 050 -->
+*Illustration* · [Contribute footage for 50](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 Compare [Ray-Traced Shadows](../../wiki/lighting/blockers.md#item-53) · [RT Shadows](../../wiki/lighting/rays.md#item-85) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#screen-space-shadows) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-51"></a>
@@ -25,6 +29,10 @@ Compare [Ray-Traced Shadows](../../wiki/lighting/blockers.md#item-53) · [RT Sha
 **In short** — Use a 3D map of distances to nearby surfaces to estimate where light gets blocked.
 
 ![Distance Field Shadows. Without — No distance information. With — Soft shade follows the trees.](../../comparisons/051.png)
+
+<!-- capture 051 -->
+*Illustration* · [Contribute footage for 51](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#distance-field-shadows) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -36,6 +44,10 @@ Compare [Ray-Traced Shadows](../../wiki/lighting/blockers.md#item-53) · [RT Sha
 
 ![Capsule Shadows. Without — No shade under the runner. With — Soft limb shadows.](../../comparisons/052.png)
 
+<!-- capture 052 -->
+*Illustration* · [Contribute footage for 52](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#capsule-shadows) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-53"></a>
@@ -45,6 +57,10 @@ Compare [Ray-Traced Shadows](../../wiki/lighting/blockers.md#item-53) · [RT Sha
 **In short** — Follow lines from a surface toward a light to see what gets in the way.
 
 ![Ray-Traced Shadows. Without — No rays toward the sun. With — Trees interrupt sunlight.](../../comparisons/053.png)
+
+<!-- capture 053 -->
+*Illustration* · [Play example 53](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 Compare [RT Shadows](../../wiki/lighting/rays.md#item-85) · [Shadow Maps](../../wiki/lighting/shadows.md#item-43) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#ray-traced-shadows) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -56,6 +72,10 @@ Compare [RT Shadows](../../wiki/lighting/rays.md#item-85) · [Shadow Maps](../..
 
 ![Cloud Shadows. Without — Even light on the ground. With — Clouds darken the hillside.](../../comparisons/054.png)
 
+<!-- capture 054 -->
+*Illustration* · [Play example 54](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 Compare [Cloud Shadow Projection](../../wiki/lighting/blockers.md#item-176) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#cloud-shadows) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-176"></a>
@@ -65,6 +85,10 @@ Compare [Cloud Shadow Projection](../../wiki/lighting/blockers.md#item-176) &nbs
 **In short** — Projects the cloud pattern onto the landscape to make the moving shade called cloud shadows.
 
 ![Cloud Shadow Projection. Without — Even ground brightness. With — Cloud shapes cast shade.](../../comparisons/176.png)
+
+<!-- capture 176 -->
+*Illustration* · [Play example 176](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 Compare [Cloud Shadows](../../wiki/lighting/blockers.md#item-54) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#cloud-shadow-projection) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 

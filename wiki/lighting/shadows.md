@@ -16,6 +16,10 @@
 
 ![Shadow Maps. Without — Block has no shadow. With — Sunlight stops at the block.](../../comparisons/043.png)
 
+<!-- capture 043 -->
+*Illustration* · [Play example 43](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 Compare [PCF Soft Shadows](../../wiki/lighting/shadows.md#item-47) · [PCSS (Percentage-Closer Soft Shadows)](../../wiki/lighting/shadows.md#item-48) · [Ray-Traced Shadows](../../wiki/lighting/blockers.md#item-53) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#shadow-maps) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-55"></a>
@@ -25,6 +29,10 @@ Compare [PCF Soft Shadows](../../wiki/lighting/shadows.md#item-47) · [PCSS (Per
 **In short** — Nudges the shadow comparison to stop speckles. Too much makes shadows detach from feet.
 
 ![Shadow Bias / Slope Bias. Without — Shadow separates from object. With — Bias tuned to keep contact.](../../comparisons/055.png)
+
+<!-- capture 055 -->
+*Illustration* · [Play example 55](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#shadow-bias-slope-bias) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -36,6 +44,10 @@ Compare [PCF Soft Shadows](../../wiki/lighting/shadows.md#item-47) · [PCSS (Per
 
 ![PCF Soft Shadows. Without — Stair steps. With — A softer edge.](../../comparisons/047.png)
 
+<!-- capture 047 -->
+*Illustration* · [Play example 47](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 Compare [PCSS (Percentage-Closer Soft Shadows)](../../wiki/lighting/shadows.md#item-48) · [Cascaded Shadow Maps (CSM)](../../wiki/lighting/shadows.md#item-44) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#pcf-soft-shadows) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-48"></a>
@@ -45,6 +57,10 @@ Compare [PCSS (Percentage-Closer Soft Shadows)](../../wiki/lighting/shadows.md#i
 **In short** — Measure the gap between an object and its shadow to make the shadow sharper nearby and softer farther away.
 
 ![PCSS (Percentage-Closer Soft Shadows). Without — Same edge everywhere. With — Softer away from the block.](../../comparisons/048.png)
+
+<!-- capture 048 -->
+*Illustration* · [Play example 48](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 Compare [PCF Soft Shadows](../../wiki/lighting/shadows.md#item-47) · [Ray-Traced Shadows](../../wiki/lighting/blockers.md#item-53) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#pcss-percentage-closer-soft-shadows) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -56,6 +72,10 @@ Compare [PCF Soft Shadows](../../wiki/lighting/shadows.md#item-47) · [Ray-Trace
 
 ![Cascaded Shadow Maps (CSM). Without — One coarse map for all trees. With — Sharper near the camera.](../../comparisons/044.png)
 
+<!-- capture 044 -->
+*Illustration* · [Play example 44](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#cascaded-shadow-maps-csm) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-45"></a>
@@ -65,6 +85,10 @@ Compare [PCF Soft Shadows](../../wiki/lighting/shadows.md#item-47) · [Ray-Trace
 **In short** — Fades between shadow maps so the change in detail doesn’t make a stripe across the ground.
 
 ![Cascade Blending. Without — A hard line across the ground. With — A smooth change in detail.](../../comparisons/045.png)
+
+<!-- capture 045 -->
+*Illustration* · [Play example 45](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#cascade-blending) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -76,6 +100,10 @@ Compare [PCF Soft Shadows](../../wiki/lighting/shadows.md#item-47) · [Ray-Trace
 
 ![Virtual Shadow Maps. Without — Jagged blocks at the edges. With — Spend detail on visible shadows.](../../comparisons/046.png)
 
+<!-- capture 046 -->
+*Illustration* · [Contribute footage for 46](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#virtual-shadow-maps) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-281"></a>
@@ -86,6 +114,10 @@ Compare [PCF Soft Shadows](../../wiki/lighting/shadows.md#item-47) · [Ray-Trace
 
 ![Variance shadow maps. Without — Hard shadow edge. With — Blur using stored depth statistics.](../../comparisons/281.png)
 
+<!-- capture 281 -->
+*Illustration* · [Contribute footage for 281](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-280"></a>
@@ -95,6 +127,10 @@ Compare [PCF Soft Shadows](../../wiki/lighting/shadows.md#item-47) · [Ray-Trace
 **In short** — Reuses a shadow until the light or something casting that shadow moves.
 
 ![Shadow map caching. Without — Redraw the same shadow. With — Keep it until something moves.](../../comparisons/280.png)
+
+<!-- capture 280 -->
+*Illustration* · [Contribute footage for 280](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 

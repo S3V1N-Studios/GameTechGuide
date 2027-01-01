@@ -16,6 +16,10 @@
 
 ![White Balance. Without — Figures appear similar in size. With — Size suggests a giant.](../../comparisons/463.png)
 
+<!-- capture 463 -->
+*Illustration* · [Play example 463](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#white-balance) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-442"></a>
@@ -25,6 +29,10 @@
 **In short** — Tunes the whole picture’s colors and contrast, like giving a winter level cooler shadows.
 
 ![Color Grading. Without — Neutral scene. With — Warmer mood.](../../comparisons/442.png)
+
+<!-- capture 442 -->
+*Illustration* · [Play example 442](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#color-grading) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -36,6 +44,10 @@
 
 ![LUTs. Without — Original palette. With — Apply a stored warm palette.](../../comparisons/443.png)
 
+<!-- capture 443 -->
+*Illustration* · [Play example 443](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#luts) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-269"></a>
@@ -45,6 +57,10 @@
 **In short** — Adds a tiny pattern or noise to hide visible stripes in smooth skies and dark gradients.
 
 ![Dithering for color banding. Without — Visible stripes in the sky. With — A gentler color change.](../../comparisons/269.png)
+
+<!-- capture 269 -->
+*Illustration* · [Contribute footage for 269](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 
@@ -56,6 +72,10 @@
 
 ![Vignette. Without — Even brightness. With — Corners fall into shadow.](../../comparisons/455.png)
 
+<!-- capture 455 -->
+*Illustration* · [Play example 455](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#vignette) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-456"></a>
@@ -65,6 +85,10 @@
 **In short** — Adds fine moving speckles for a film texture. It can make small details harder to read.
 
 ![Film Grain. Without — Clean image. With — A fine layer of grain.](../../comparisons/456.png)
+
+<!-- capture 456 -->
+*Illustration* · [Play example 456](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#film-grain) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -76,6 +100,10 @@
 
 ![Chromatic Aberration. Without — Color channels line up. With — Colored fringes near edges.](../../comparisons/454.png)
 
+<!-- capture 454 -->
+*Illustration* · [Play example 454](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#chromatic-aberration) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-458"></a>
@@ -85,6 +113,10 @@
 **In short** — Increases contrast around edges to make a soft image look crisper. Too much adds halos.
 
 ![Sharpening. Without — Soft boundaries. With — Stronger edge contrast.](../../comparisons/458.png)
+
+<!-- capture 458 -->
+*Illustration* · [Play example 458](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=film#sharpening) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 

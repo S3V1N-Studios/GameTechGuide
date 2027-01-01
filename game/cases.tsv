@@ -1,0 +1,584 @@
+id	scene	frames	start	name	method
+1	room	1	70	Global Illumination (GI)	Watch the white sphere beside the red wall as Godot SDFGI adds reflected light.
+2	room	32	0	Real-time GI	The light switches on. Watch the shaded side of the sphere with dynamic SDFGI.
+3	external	0	0	Baked GI	Requires a separate implementation or matched gameplay captures.
+4	external	0	0	Lightmaps	Requires a separate implementation or matched gameplay captures.
+5	external	0	0	Light Probes	Requires a separate implementation or matched gameplay captures.
+6	external	0	0	Irradiance Volumes	Requires a separate implementation or matched gameplay captures.
+7	external	0	0	DDGI (Dynamic Diffuse Global Illumination)	Requires a separate implementation or matched gameplay captures.
+8	external	0	0	Radiance Cache	Requires a separate implementation or matched gameplay captures.
+9	external	0	0	Surfel GI	Requires a separate implementation or matched gameplay captures.
+10	external	0	0	Voxel GI (VXGI)	Requires a separate implementation or matched gameplay captures.
+11	room	1	70	Screen-Space GI (SSGI)	Godot SSIL adds a screen-space bounce in the workshop.
+12	external	0	0	Lumen-style Hybrid GI	Requires a separate implementation or matched gameplay captures.
+13	room	1	70	Multi-Bounce Indirect Light	Compare SDFGI bounce feedback of zero and one in the same room.
+14	room	1	70	Color Bleeding	Watch the white sphere beside the red wall as Godot SDFGI adds reflected light.
+15	room	1	70	Sky Light	Sky ambient light reaches the unlit surfaces.
+16	room	1	70	Skylight Occlusion	Compare SDFGI occlusion on either side of the wall.
+17	room	1	70	Bent Normals	A bent normal texture steers ambient lighting on the sphere.
+18	external	0	0	Spherical Harmonics (SH) Lighting	Requires a separate implementation or matched gameplay captures.
+19	room	1	70	Image-Based Lighting (IBL)	Compare sky reflections on the metal.
+20	room	1	70	HDRI Environment Lighting	The same floating-point panorama has clipped or bright window radiance.
+21	harbor	1	70	Physical Sun & Sky	Compare the sky over the lighthouse and the horizon.
+22	harbor	1	70	Directional Light	The directional light illuminates the entire pier.
+23	room	1	70	Point / Spot / Rect / Area Lights	Switch the shadow-casting point light on.
+24	room	1	70	LTC Area Lights	Switch on a rectangular Godot area light.
+25	external	0	0	IES Light Profiles	Requires a separate implementation or matched gameplay captures.
+26	room	1	70	Light Functions / Gobos / Cookies	Project a window pattern from a spotlight.
+27	room	1	70	Emissive Lighting	SDFGI lets the glowing wall light its surroundings.
+28	room	1	70	Practical Lights	Add visible fixtures at the two light sources.
+29	room	1	70	Motivated Lighting	Move the key light to line up with the lamp.
+30	room	1	70	Three-Point Lighting	Look at the coat as the extra light reaches it.
+31	room	1	70	Rim Light	Look at the coat as the extra light reaches it.
+32	room	1	70	Bounce Card / Fill Light	Look at the coat as the extra light reaches it.
+33	external	0	0	Light Portals	Requires a separate implementation or matched gameplay captures.
+34	room	1	70	Clustered Forward / Deferred Lighting	The right side shows the engine’s clustered light debug view.
+35	external	0	0	Tiled Lighting	Requires a separate implementation or matched gameplay captures.
+36	external	0	0	Many-Light Sampling	Requires a separate implementation or matched gameplay captures.
+37	external	0	0	ReSTIR	Requires a separate implementation or matched gameplay captures.
+38	external	0	0	MegaLights-style Stochastic Lighting	Requires a separate implementation or matched gameplay captures.
+39	room	1	70	Light Leaking Prevention	Compare SDFGI occlusion on either side of the wall.
+40	external	0	0	Physically Based Light Units (Lux, Lumens, Candela)	Requires a separate implementation or matched gameplay captures.
+41	room	1	70	Kelvin Color Temperature	Compare warm and cool light colors on the same materials.
+42	harbor	31	0	Time-of-Day Lighting	Watch the sun color and shadows change toward sunset.
+43	room	1	70	Shadow Maps	Compare the point light’s shadow under the display stand.
+44	harbor	31	0	Cascaded Shadow Maps (CSM)	Check shadow edges along the pier as the camera moves.
+45	harbor	31	0	Cascade Blending	Check shadow edges along the pier as the camera moves.
+46	external	0	0	Virtual Shadow Maps	Requires a separate implementation or matched gameplay captures.
+47	room	1	70	PCF Soft Shadows	Compare the point light’s shadow under the display stand.
+48	room	1	70	PCSS (Percentage-Closer Soft Shadows)	Compare the point light’s shadow under the display stand.
+49	external	0	0	Contact Shadows	Requires a separate implementation or matched gameplay captures.
+50	external	0	0	Screen-Space Shadows	Requires a separate implementation or matched gameplay captures.
+51	external	0	0	Distance Field Shadows	Requires a separate implementation or matched gameplay captures.
+52	external	0	0	Capsule Shadows	Requires a separate implementation or matched gameplay captures.
+53	trace	26	0	Ray-Traced Shadows	Watch light move across the spheres. A custom GPU shader intersects rays with geometry.
+54	harbor	31	0	Cloud Shadows	Moving cloud geometry casts real shadows across the pier.
+55	room	1	70	Shadow Bias / Slope Bias	Compare the point light’s shadow under the display stand.
+56	room	1	70	Ambient Occlusion (AO)	Godot SSAO darkens recesses around the stand and crates.
+57	room	1	70	SSAO	Godot SSAO darkens recesses around the stand and crates.
+58	external	0	0	HBAO+	Requires a separate implementation or matched gameplay captures.
+59	external	0	0	GTAO	Requires a separate implementation or matched gameplay captures.
+60	trace	1	70	Ray-Traced AO (RTAO)	Inspect the spheres and floor. The analytic shader uses one indirect bounce for path sampling.
+61	external	0	0	Distance Field AO	Requires a separate implementation or matched gameplay captures.
+62	external	0	0	Baked AO	Requires a separate implementation or matched gameplay captures.
+63	room	1	70	Specular Occlusion	Compare specular occlusion on the metal.
+64	external	0	0	Micro-Shadowing	Requires a separate implementation or matched gameplay captures.
+65	external	0	0	Horizon-Based Occlusion	Requires a separate implementation or matched gameplay captures.
+66	room	28	0	Screen-Space Reflections (SSR)	Follow the reflection in the polished floor as the camera moves.
+67	external	0	0	Hi-Z SSR	Requires a separate implementation or matched gameplay captures.
+68	room	28	0	Reflection Probes	Watch the metal as the camera passes the room’s reflection probe.
+69	room	28	0	Reflection Captures	Watch the metal as the camera passes the room’s reflection probe.
+70	room	28	0	Box-Projected / Parallax-Corrected Cubemaps	Watch the metal as the camera passes the room’s reflection probe.
+71	trace	1	70	Planar Reflections	Inspect the spheres and floor. The analytic shader uses one indirect bounce for path sampling.
+72	trace	26	0	Ray-Traced Reflections	Watch light move across the spheres. A custom GPU shader intersects rays with geometry.
+73	external	0	0	Hybrid Reflections (SSR + RT Fallback)	Requires a separate implementation or matched gameplay captures.
+74	external	0	0	Stochastic SSR	Requires a separate implementation or matched gameplay captures.
+75	room	26	0	Glossy Reflections	Watch reflected highlights travel across the copper.
+76	trace	26	0	Fresnel	Watch light move across the spheres. A custom GPU shader intersects rays with geometry.
+77	room	26	0	Specular Highlights	Watch reflected highlights travel across the copper.
+78	external	0	0	Specular Anti-Aliasing	Requires a separate implementation or matched gameplay captures.
+79	external	0	0	Hardware Ray Tracing	Use a compatible device and native implementation. Capture a measurable difference.
+80	external	0	0	Ray Queries / Inline Ray Tracing	Use a compatible device and native implementation. Capture a measurable difference.
+81	external	0	0	BVH (Bounding Volume Hierarchy)	Use a compatible device and native implementation. Capture a measurable difference.
+82	external	0	0	TLAS / BLAS	Use a compatible device and native implementation. Capture a measurable difference.
+83	trace	1	70	RT Global Illumination (RTGI)	Inspect the spheres and floor. The analytic shader uses one indirect bounce for path sampling.
+84	trace	26	0	RT Reflections	Watch light move across the spheres. A custom GPU shader intersects rays with geometry.
+85	trace	26	0	RT Shadows	Watch light move across the spheres. A custom GPU shader intersects rays with geometry.
+86	trace	26	0	RT Translucency	Watch light move across the spheres. A custom GPU shader intersects rays with geometry.
+87	external	0	0	RT Caustics	Requires a separate implementation or matched gameplay captures.
+88	trace	1	70	Path Tracing	Inspect the spheres and floor. The analytic shader uses one indirect bounce for path sampling.
+89	trace	1	70	Denoising	Compare noisy single-ray occlusion with a Gaussian filter over neighboring random samples.
+90	external	0	0	SVGF / Temporal Denoiser	Requires a separate implementation or matched gameplay captures.
+91	external	0	0	NRD-style Denoising	Requires a separate implementation or matched gameplay captures.
+92	trace	1	70	Importance Sampling	Inspect the spheres and floor. The analytic shader uses one indirect bounce for path sampling.
+93	external	0	0	Blue Noise Sampling	Requires a separate implementation or matched gameplay captures.
+94	room	1	70	PBR (Physically Based Rendering)	Compare unlit albedo with the shaded sphere under the workshop lights.
+95	room	1	70	Metallic / Roughness Workflow	Look at the surface of the central sphere.
+96	room	1	70	Albedo / Base Color	Look at the surface of the central sphere.
+97	room	1	70	Normal Maps	Look at the surface of the central sphere.
+98	room	1	70	Detail Normal Maps	Look at the surface of the central sphere.
+99	room	1	70	Roughness Maps	Look at the surface of the central sphere.
+100	room	1	70	Height Maps	Look at the surface of the central sphere.
+101	room	26	0	Parallax Occlusion Mapping (POM)	Follow the raised pattern as the view changes.
+102	room	1	70	Displacement	Check the slab’s silhouette. The tessellation case changes the grid density before applying the same displacement.
+103	room	1	70	Tessellation	Check the slab’s silhouette. The tessellation case changes the grid density before applying the same displacement.
+104	room	1	70	Micro-Displacement	Check the slab’s silhouette. The tessellation case changes the grid density before applying the same displacement.
+105	room	1	70	Triplanar Mapping	Look at the surface of the central sphere.
+106	room	1	70	Layered Materials	Look at the surface of the central sphere.
+107	room	1	70	Material Blending	Look at the tile boundaries and coverage on the sloping slab.
+108	room	1	70	Vertex Color Blending	Look at the tile boundaries and coverage on the sloping slab.
+109	room	1	70	Height-Based Blending	Look at the tile boundaries and coverage on the sloping slab.
+110	room	26	0	Clear Coat	Look for changes to the reflection as the camera moves.
+111	room	26	0	Anisotropy	Look for changes to the reflection as the camera moves.
+112	room	1	70	Sheen	Godot’s rim response models a fabric-like sheen at glancing angles.
+113	trace	28	0	Thin-Film Iridescence	A view-dependent interference approximation shifts the color on the central sphere.
+114	room	26	0	Subsurface Scattering (SSS)	Compare the backlit sphere with and without the material’s scattering or transmission.
+115	room	26	0	Screen-Space Subsurface Scattering	Compare the backlit sphere with and without the material’s scattering or transmission.
+116	room	26	0	Translucency	Compare the backlit sphere with and without the material’s scattering or transmission.
+117	harbor	1	70	Two-Sided Foliage Shading	Look through the grass toward the sun.
+118	room	26	0	Transmission	Compare the backlit sphere with and without the material’s scattering or transmission.
+119	external	0	0	Multi-Scatter Energy Compensation	Requires a separate implementation or matched gameplay captures.
+120	room	1	70	GGX / Microfacet BRDF	Compare direct specular response with the GGX lobe enabled.
+121	room	1	70	Detail Textures	Look at the surface of the central sphere.
+122	external	0	0	Texture Atlases	Requires a separate implementation or matched gameplay captures.
+123	external	0	0	Trim Sheets	Requires a separate implementation or matched gameplay captures.
+124	room	1	70	Tileable Textures	Look at the surface of the central sphere.
+125	room	1	70	Texture Bombing / Anti-Tiling	Look at the tile boundaries and coverage on the sloping slab.
+126	room	1	70	Stochastic Texturing	Look at the tile boundaries and coverage on the sloping slab.
+127	room	1	70	Decals	Look for the red mark on the curved display.
+128	room	1	70	Deferred Decals	Look for the red mark on the curved display.
+129	room	1	70	Mesh Decals	Look for the red mark on the curved display.
+130	room	1	70	Wear & Tear / Edge Wear	Look at the tile boundaries and coverage on the sloping slab.
+131	room	1	70	Weathering	Look at the tile boundaries and coverage on the sloping slab.
+132	room	1	70	Grime / Dirt Masks	Look at the tile boundaries and coverage on the sloping slab.
+133	external	0	0	Curvature Maps	Requires a separate implementation or matched gameplay captures.
+134	room	1	70	Wetness / Rain Puddles	Look at the tile boundaries and coverage on the sloping slab.
+135	room	1	70	Snow Accumulation	Look at the tile boundaries and coverage on the sloping slab.
+136	room	1	70	Moss / Age Layers	Look at the tile boundaries and coverage on the sloping slab.
+137	room	1	70	Procedural Materials	Look at the tile boundaries and coverage on the sloping slab.
+138	harbor	28	0	Level of Detail (LOD)	Simplify the firs and compare visible primitive counts.
+139	swarm	27	0	HLOD (Hierarchical LOD)	Watch the live counter while the same turret fires. Counts describe this scene, not a measured speedup.
+140	external	0	0	Virtual Geometry (Nanite-style)	Requires a separate implementation or matched gameplay captures.
+141	external	0	0	Meshlets / Cluster Culling	Requires a separate implementation or matched gameplay captures.
+142	external	0	0	GPU-Driven Rendering	Requires a separate implementation or matched gameplay captures.
+143	external	0	0	Indirect Draw	Requires a separate implementation or matched gameplay captures.
+144	harbor	1	70	Instancing	Compare identical grass blades submitted separately or in a MultiMesh. Counts come from the viewport.
+145	external	0	0	Hierarchical Instanced Meshes	Requires a separate implementation or matched gameplay captures.
+146	external	0	0	Impostors	Requires a separate implementation or matched gameplay captures.
+147	external	0	0	Octahedral Impostors	Requires a separate implementation or matched gameplay captures.
+148	harbor	26	0	Billboards	The flat banner turns toward the moving camera.
+149	room	1	70	Mesh Simplification	Compare the sphere with 64 radial segments and with eight.
+150	external	0	0	Bevel / Chamfer Edges	Requires a separate implementation or matched gameplay captures.
+151	external	0	0	Weighted Normals	Requires a separate implementation or matched gameplay captures.
+152	external	0	0	Smoothing Groups	Requires a separate implementation or matched gameplay captures.
+153	harbor	1	70	Silhouette Detail	Check the tower, pier and courier as you look toward the shore.
+154	garden	1	70	Kitbashing	Look at how house parts or entire buildings repeat along the path.
+155	garden	1	70	Modular Assets	Look at how house parts or entire buildings repeat along the path.
+156	swarm	27	0	Frustum Culling	Watch the live counter while the same turret fires. Counts describe this scene, not a measured speedup.
+157	external	0	0	Occlusion Culling	Requires a separate implementation or matched gameplay captures.
+158	external	0	0	Hi-Z Occlusion	Requires a separate implementation or matched gameplay captures.
+159	swarm	27	0	Distance Culling	Watch the live counter while the same turret fires. Counts describe this scene, not a measured speedup.
+160	external	0	0	Streaming	Requires a separate implementation or matched gameplay captures.
+161	external	0	0	Virtual Texturing	Requires a separate implementation or matched gameplay captures.
+162	external	0	0	Runtime Virtual Texturing	Requires a separate implementation or matched gameplay captures.
+163	harbor	1	70	Mipmapping	Look along the tiled road toward the distance.
+164	external	0	0	Texture Streaming	Requires a separate implementation or matched gameplay captures.
+165	harbor	1	70	Physical Sky Atmosphere	Compare the sky over the lighthouse and the horizon.
+166	harbor	1	70	Rayleigh Scattering	Compare the sky over the lighthouse and the horizon.
+167	harbor	1	70	Mie Scattering	Compare the sky over the lighthouse and the horizon.
+168	harbor	1	70	Aerial Perspective	Inspect the far shore and low ground in the fog.
+169	harbor	1	70	Height Fog	Inspect the far shore and low ground in the fog.
+170	harbor	1	70	Exponential Height Fog	Inspect the far shore and low ground in the fog.
+171	room	1	70	Volumetric Fog	The spotlight illuminates the workshop air through Godot volumetric fog.
+172	room	1	70	Froxel Fog	The spotlight illuminates the workshop air through Godot volumetric fog.
+173	room	1	70	God Rays / Light Shafts	The spotlight illuminates the workshop air through Godot volumetric fog.
+174	harbor	1	70	Crepuscular Rays	Check the tower, pier and courier as you look toward the shore.
+175	external	0	0	Volumetric Clouds	Requires a separate implementation or matched gameplay captures.
+176	harbor	31	0	Cloud Shadow Projection	Moving cloud geometry casts real shadows across the pier.
+177	harbor	1	70	Sky Dome	Compare the sky over the lighthouse and the horizon.
+178	harbor	1	70	Star Field / Night Sky	Compare the sky and pier at night.
+179	harbor	1	70	Moonlight	Compare the sky and pier at night.
+180	harbor	30	0	Weather System	Watch the rain cross the harbor.
+181	harbor	30	0	Rain / Snow Particles	Watch the rain cross the harbor.
+182	harbor	30	0	Wind System	Watch the blade tips as the courier runs through grass.
+183	room	1	70	Dust / Haze	The spotlight illuminates the workshop air through Godot volumetric fog.
+184	harbor	28	0	Heat Shimmer	Watch the screen effect during the replay.
+185	external	0	0	FFT Ocean	Requires a separate implementation or matched gameplay captures.
+186	harbor	30	0	Gerstner Waves	Watch the water around the buoy and rocks. The caustic pattern and current are procedural.
+187	harbor	30	0	Water Caustics	Watch the water around the buoy and rocks. The caustic pattern and current are procedural.
+188	harbor	1	70	Underwater Fog	The camera is beneath the water surface.
+189	harbor	30	0	Refraction	Watch the water around the buoy and rocks. The caustic pattern and current are procedural.
+190	harbor	30	0	Foam	Watch the water around the buoy and rocks. The caustic pattern and current are procedural.
+191	harbor	30	0	Shoreline Waves	Watch the water around the buoy and rocks. The caustic pattern and current are procedural.
+192	harbor	30	0	Flow Maps	Watch the water around the buoy and rocks. The caustic pattern and current are procedural.
+193	harbor	1	70	Depth-Based Water Color	The water shader reconstructs depth to the rocks below.
+194	harbor	25	0	Water Reflections	Compare Godot screen-space reflections on the water.
+195	room	1	70	Wet Surfaces	Look at the tile boundaries and coverage on the sloping slab.
+196	harbor	30	0	Ripples	Watch the water around the buoy and rocks. The caustic pattern and current are procedural.
+197	harbor	30	0	Foliage Wind Animation	Watch the blade tips as the courier runs through grass.
+198	harbor	30	0	Vertex Wind	Watch the blade tips as the courier runs through grass.
+199	external	0	0	Pivot Painter	Requires a separate implementation or matched gameplay captures.
+200	harbor	1	70	Grass Instancing	Compare identical grass blades submitted separately or in a MultiMesh. Counts come from the viewport.
+201	harbor	30	0	Grass Interaction	Watch the blade tips as the courier runs through grass.
+202	external	0	0	Tree Impostors	Requires a separate implementation or matched gameplay captures.
+203	harbor	1	70	Foliage Translucency	Look through the grass toward the sun.
+204	harbor	1	70	Leaf Backlighting	Look through the grass toward the sun.
+205	room	1	70	Alpha-to-Coverage	Compare cutout edges under 4× MSAA.
+206	external	0	0	Dithered LOD Transition	Requires a separate implementation or matched gameplay captures.
+207	harbor	1	70	Procedural Scattering	Compare the distribution of plants or stones beside the path.
+208	harbor	1	70	Biome Rules	Compare the distribution of plants or stones beside the path.
+209	harbor	1	70	Ground Cover	Compare the distribution of plants or stones beside the path.
+210	harbor	1	70	Rocks & Debris Scattering	Compare the distribution of plants or stones beside the path.
+211	room	1	70	Terrain Blending	Look at the tile boundaries and coverage on the sloping slab.
+212	room	1	70	Landscape Layers	Look at the tile boundaries and coverage on the sloping slab.
+213	harbor	28	0	TAA (Temporal Anti-Aliasing)	Compare Godot temporal AA during the camera pan.
+214	harbor	28	0	TSR (Temporal Super Resolution)	Godot FSR 2 demonstrates temporal upscaling from 48% resolution.
+215	external	0	0	DLSS	Use a compatible device and native implementation. Capture a measurable difference.
+216	harbor	28	0	FSR	Godot FSR 1 reconstructs the moving view from 48% resolution.
+217	external	0	0	XeSS	Use a compatible device and native implementation. Capture a measurable difference.
+218	harbor	1	70	MSAA	Inspect the thin railings and far window edges.
+219	harbor	1	70	FXAA	Inspect the thin railings and far window edges.
+220	harbor	1	70	SMAA	Inspect the thin railings and far window edges.
+221	harbor	28	0	Temporal Reprojection	Compare Godot temporal AA during the camera pan.
+222	harbor	24	0	Jitter	The camera alternates between two subpixel sample positions.
+223	room	24	0	Motion Vectors	The right view shows Godot’s motion vectors.
+224	harbor	30	0	Dynamic Resolution	A scripted load window lowers render scale, then restores it. This isolates the resolution change.
+225	external	0	0	Frame Generation	Use a compatible device and native implementation. Capture a measurable difference.
+226	external	0	0	Frame Budget	Record the in-game profiler or debug view with the feature off and on.
+227	external	0	0	GPU Profiling	Record the in-game profiler or debug view with the feature off and on.
+228	harbor	1	70	Draw Call Batching	Compare identical grass blades submitted separately or in a MultiMesh. Counts come from the viewport.
+229	external	0	0	Async Compute	Record the in-game profiler or debug view with the feature off and on.
+230	external	0	0	Shader Caching	Record the in-game profiler or debug view with the feature off and on.
+231	external	0	0	PSO Precaching	Record the in-game profiler or debug view with the feature off and on.
+232	external	0	0	Variable Rate Shading	Requires a separate implementation or matched gameplay captures.
+233	external	0	0	Overdraw Reduction	Record the in-game profiler or debug view with the feature off and on.
+234	external	0	0	Memory Streaming	Record the in-game profiler or debug view with the feature off and on.
+235	external	0	0	Bindless Rendering	Record the in-game profiler or debug view with the feature off and on.
+236	external	0	0	Render Graph	Record the in-game profiler or debug view with the feature off and on.
+237	external	0	0	Rasterization	Requires a separate implementation or matched gameplay captures.
+238	external	0	0	Mesh, vertices and indices	Requires a separate implementation or matched gameplay captures.
+239	room	26	0	Vertex shader	The vertex shader waves the surface of the slab.
+240	room	1	70	Fragment shader / pixel shader	The fragment shader colors the tiles from procedural noise.
+241	external	0	0	Compute shader	Requires a separate implementation or matched gameplay captures.
+242	harbor	1	70	Perspective projection and field of view (FOV)	Compare the apparent size and angle of the pier and tower.
+243	room	1	70	Depth buffer / Z-buffer	Inspect the visibility of the ball behind the plank or through the cutouts.
+244	external	0	0	Reversed Z	Requires a separate implementation or matched gameplay captures.
+245	external	0	0	Stencil buffer	Requires a separate implementation or matched gameplay captures.
+246	room	1	70	Back-face culling	Inspect the visibility of the ball behind the plank or through the cutouts.
+247	external	0	0	Depth prepass / Z-prepass	Requires a separate implementation or matched gameplay captures.
+248	external	0	0	Early Z	Requires a separate implementation or matched gameplay captures.
+249	external	0	0	Render to texture / framebuffer object (FBO)	Requires a separate implementation or matched gameplay captures.
+250	external	0	0	Forward rendering	Requires a separate implementation or matched gameplay captures.
+251	external	0	0	Deferred shading and G-buffer	Requires a separate implementation or matched gameplay captures.
+252	room	1	70	Forward+	The right side shows the engine’s clustered light debug view.
+253	external	0	0	Visibility buffer	Requires a separate implementation or matched gameplay captures.
+254	room	1	70	UV mapping	Look at the surface of the central sphere.
+255	room	1	70	Texel density	Look at the surface of the central sphere.
+256	pixels	1	70	Nearest-neighbor filtering	Look at the courier, tiles and interface.
+257	pixels	1	70	Bilinear filtering	Look at the courier, tiles and interface.
+258	harbor	1	70	Trilinear filtering	Look along the tiled road toward the distance.
+259	harbor	1	70	Anisotropic filtering (AF)	Look along the tiled road toward the distance.
+260	harbor	1	70	Mipmap bias	Look along the tiled road toward the distance.
+261	external	0	0	Texture arrays	Requires a separate implementation or matched gameplay captures.
+262	external	0	0	Channel packing	Requires a separate implementation or matched gameplay captures.
+263	external	0	0	Texture compression (BCn, ASTC, ETC2)	Requires a separate implementation or matched gameplay captures.
+264	room	1	70	Alpha testing / cutout	Look at the surface of the central sphere.
+265	room	1	70	Alpha blending	Look at the surface of the central sphere.
+266	external	0	0	Premultiplied alpha	Requires a separate implementation or matched gameplay captures.
+267	external	0	0	Weighted blended order-independent transparency (OIT)	Requires a separate implementation or matched gameplay captures.
+268	external	0	0	Depth peeling	Requires a separate implementation or matched gameplay captures.
+269	external	0	0	Dithering for color banding	Requires a separate implementation or matched gameplay captures.
+270	room	1	70	Direct lighting	Switch the shadow-casting point light on.
+271	room	1	70	Diffuse reflection	Compare unlit albedo with the shaded sphere under the workshop lights.
+272	room	1	70	Lambert shading	Compare unlit albedo with the shaded sphere under the workshop lights.
+273	trace	1	70	Blinn–Phong shading	Inspect the spheres and floor. The analytic shader uses one indirect bounce for path sampling.
+274	room	1	70	Inverse-square falloff	Compare shallow point-light falloff with inverse-square attenuation.
+275	external	0	0	Linear lighting and sRGB	Requires a separate implementation or matched gameplay captures.
+276	trace	1	70	Signed distance field (SDF)	A sphere-tracing loop steps through a signed distance field to reveal a rounded block.
+277	trace	1	70	Sphere tracing / distance-field ray marching	A sphere-tracing loop steps through a signed distance field to reveal a rounded block.
+278	external	0	0	Light propagation volumes (LPV)	Requires a separate implementation or matched gameplay captures.
+279	room	1	70	Signed distance field GI (SDFGI)	Watch the white sphere beside the red wall as Godot SDFGI adds reflected light.
+280	external	0	0	Shadow map caching	Record the in-game profiler or debug view with the feature off and on.
+281	external	0	0	Variance shadow maps	Requires a separate implementation or matched gameplay captures.
+282	room	24	0	Blob shadows	A dark flattened mesh tracks the courier’s feet.
+283	room	1	70	Light linking / lighting channels	The key light excludes the courier’s render layer on the right.
+284	external	0	0	Screen-space directional occlusion (SSDO)	Requires a separate implementation or matched gameplay captures.
+285	harbor	1	70	Supersampling (SSAA)	Inspect the thin railings and far window edges.
+286	harbor	28	0	Spatial upscaling	Godot FSR 1 reconstructs the moving view from 48% resolution.
+287	harbor	28	0	Temporal upscaling	Godot FSR 2 demonstrates temporal upscaling from 48% resolution.
+288	external	0	0	Checkerboard rendering	Requires a separate implementation or matched gameplay captures.
+289	external	0	0	NVIDIA Image Scaling (NIS)	Use a compatible device and native implementation. Capture a measurable difference.
+290	external	0	0	MetalFX upscaling	Use a compatible device and native implementation. Capture a measurable difference.
+291	external	0	0	DLAA (Deep Learning Anti-Aliasing)	Use a compatible device and native implementation. Capture a measurable difference.
+292	external	0	0	Ray Reconstruction (DLSS RR)	Use a compatible device and native implementation. Capture a measurable difference.
+293	external	0	0	Multi Frame Generation (MFG)	Use a compatible device and native implementation. Capture a measurable difference.
+294	external	0	0	Disocclusion detection	Requires a separate implementation or matched gameplay captures.
+295	external	0	0	History rejection and clamping	Requires a separate implementation or matched gameplay captures.
+296	external	0	0	Reactive masks	Requires a separate implementation or matched gameplay captures.
+297	external	0	0	Contrast Adaptive Sharpening (CAS)	Requires a separate implementation or matched gameplay captures.
+298	external	0	0	HDR display output (HDR10, scRGB)	Use a compatible device and native implementation. Capture a measurable difference.
+299	external	0	0	Foveated rendering	Requires a separate implementation or matched gameplay captures.
+300	external	0	0	Stereo rendering and multiview	Requires a separate implementation or matched gameplay captures.
+301	pixels	1	70	Sprites	Look at the courier, tiles and interface.
+302	pixels	1	70	Tilemaps	Look at the courier, tiles and interface.
+303	pixels	1	70	Autotiling / terrain sets	Look at the courier, tiles and interface.
+304	pixels	28	0	Parallax scrolling	Follow the tiny boots and distant mountain edges during the run.
+305	pixels	28	0	Integer scaling and pixel snapping	Follow the tiny boots and distant mountain edges during the run.
+306	external	0	0	2D normal mapping	Requires a separate implementation or matched gameplay captures.
+307	external	0	0	2D shadow casting	Requires a separate implementation or matched gameplay captures.
+308	pixels	1	70	Palette swapping	Look at the courier, tiles and interface.
+309	room	1	70	Outline shaders / inverted hull	An expanded, inward-facing shell outlines the courier.
+310	harbor	1	70	Edge detection / Sobel filter	Compare the post-processing pass on the same harbor frame.
+311	external	0	0	Signed distance field text (SDF / MSDF)	Requires a separate implementation or matched gameplay captures.
+312	pixels	1	70	Nine-slice scaling	Look at the courier, tiles and interface.
+313	run	25	0	Sprite trails / afterimages	Watch what lingers behind the courier.
+314	run	25	0	Ribbon and trail renderers	Watch what lingers behind the courier.
+315	external	0	0	Frame pacing	Record the in-game profiler or debug view with the feature off and on.
+316	external	0	0	Frame-time graph and 99th percentile	Record the in-game profiler or debug view with the feature off and on.
+317	external	0	0	Frame rate cap / FPS limiter	Record the in-game profiler or debug view with the feature off and on.
+318	external	0	0	Vertical synchronization (VSync)	Use a compatible device and native implementation. Capture a measurable difference.
+319	external	0	0	Variable refresh rate (VRR, FreeSync, G-SYNC)	Use a compatible device and native implementation. Capture a measurable difference.
+320	external	0	0	Double and triple buffering	Record the in-game profiler or debug view with the feature off and on.
+321	run	25	0	Input latency / input-to-photon latency	The same stick changes direction with a twelve-tick input queue or immediate response.
+322	external	0	0	Low-latency scheduling (Reflex, Anti-Lag 2, XeLL)	Use a compatible device and native implementation. Capture a measurable difference.
+323	external	0	0	CPU profiling	Record the in-game profiler or debug view with the feature off and on.
+324	external	0	0	Frame debugger (RenderDoc)	Record the in-game profiler or debug view with the feature off and on.
+325	harbor	1	70	Resolution scaling	Inspect the railing and distant trees. The HUD stays at full resolution.
+326	harbor	1	70	Graphics quality presets and scalability	Inspect the railing and distant trees. The HUD stays at full resolution.
+327	external	0	0	Asynchronous loading	Record the in-game profiler or debug view with the feature off and on.
+328	external	0	0	Prefetching	Record the in-game profiler or debug view with the feature off and on.
+329	external	0	0	DirectStorage and GPU decompression	Use a compatible device and native implementation. Capture a measurable difference.
+330	external	0	0	Asset cooking	Record the in-game profiler or debug view with the feature off and on.
+331	external	0	0	glTF / GLB	Record the in-game profiler or debug view with the feature off and on.
+332	external	0	0	KTX2 and Basis Universal	Record the in-game profiler or debug view with the feature off and on.
+333	external	0	0	Mesh compression and quantization	Record the in-game profiler or debug view with the feature off and on.
+334	external	0	0	Vertex cache optimization	Record the in-game profiler or debug view with the feature off and on.
+335	swarm	27	0	Object pooling	Watch the live counter while the same turret fires. Counts describe this scene, not a measured speedup.
+336	external	0	0	Job system / task graph	Record the in-game profiler or debug view with the feature off and on.
+337	external	0	0	Data-oriented design	Record the in-game profiler or debug view with the feature off and on.
+338	external	0	0	Entity component system (ECS)	Record the in-game profiler or debug view with the feature off and on.
+339	swarm	27	0	Spatial partitioning (grid, quadtree, octree)	Watch the live counter while the same turret fires. Counts describe this scene, not a measured speedup.
+340	external	0	0	Floating origin / origin rebasing	Record the in-game profiler or debug view with the feature off and on.
+341	external	0	0	Portal and room culling	Record the in-game profiler or debug view with the feature off and on.
+342	swarm	27	0	Simulation LOD / update throttling	Watch the live counter while the same turret fires. Counts describe this scene, not a measured speedup.
+343	run	25	0	Fixed timestep	Watch the bouncing ball between simulation steps.
+344	run	25	0	Physics interpolation	Watch the bouncing ball between simulation steps.
+345	run	22	0	Substepping	A fast ball crosses a thin barrier between two discrete positions.
+346	run	32	0	Collider / collision proxy	Watch the ball after release.
+347	swarm	27	0	Broad phase and narrow phase	Watch the live counter while the same turret fires. Counts describe this scene, not a measured speedup.
+348	run	22	0	Continuous collision detection (CCD)	A fast ball crosses a thin barrier between two discrete positions.
+349	swarm	28	0	Raycast	A forward ray finds the closest enemy hull in the firing lane.
+350	run	22	0	Shape cast / sweep	A fast ball crosses a thin barrier between two discrete positions.
+351	run	25	0	Triggers / sensors	Watch the red gate and remaining health.
+352	run	25	0	Collision layers and masks	Watch the red gate and remaining health.
+353	run	25	0	Kinematic character controller	The motion controller handles the platform, gravity and jump input.
+354	run	32	0	Friction and restitution	Watch the ball after release.
+355	run	32	0	Joints and constraints	Watch the ball after release.
+356	external	0	0	Sleeping bodies	Record the in-game profiler or debug view with the feature off and on.
+357	external	0	0	Camera collision / spring arm	Requires a separate implementation or matched gameplay captures.
+358	run	30	0	Acceleration and braking curves	Watch the courier brake and reverse.
+359	rig	27	0	Keyframe animation	Watch the two-bone arm reach toward the moving ring.
+360	external	0	0	Motion capture (mocap)	Requires a separate implementation or matched gameplay captures.
+361	external	0	0	Skinning and bone weights	Requires a separate implementation or matched gameplay captures.
+362	external	0	0	GPU skinning	Requires a separate implementation or matched gameplay captures.
+363	external	0	0	Vertex animation textures (VAT)	Requires a separate implementation or matched gameplay captures.
+364	external	0	0	Animation events / notifies	Requires a separate implementation or matched gameplay captures.
+365	swarm	27	0	Animation budget allocator	Watch the live counter while the same turret fires. Counts describe this scene, not a measured speedup.
+366	external	0	0	Inertialization	Requires a separate implementation or matched gameplay captures.
+367	harbor	30	0	Buoyancy	A damped buoy follows the wave height instead of sinking.
+368	external	0	0	Shallow-water simulation	Requires a separate implementation or matched gameplay captures.
+369	run	25	0	Particle collision	Watch the crate fragments after contact.
+370	external	0	0	Navigation mesh (navmesh)	Requires a separate implementation or matched gameplay captures.
+371	maze	34	0	A* pathfinding	Compare the route to the gold ring through the same level.
+372	maze	34	0	Dijkstra’s algorithm	Compare the route to the gold ring through the same level.
+373	maze	34	0	Flow fields	Watch the blue guards steer toward the ring.
+374	maze	34	0	Local avoidance / RVO	Watch the blue guards steer toward the ring.
+375	maze	34	0	Steering and flocking	Watch the blue guards steer toward the ring.
+376	maze	34	0	Off-mesh links	Compare the route to the gold ring through the same level.
+377	external	0	0	Behavior trees	Requires a separate implementation or matched gameplay captures.
+378	maze	34	0	Blackboard	Watch what the guards can see, remember and share.
+379	external	0	0	Utility AI	Requires a separate implementation or matched gameplay captures.
+380	external	0	0	Goal-oriented action planning (GOAP)	Requires a separate implementation or matched gameplay captures.
+381	maze	34	0	AI perception and memory	Watch what the guards can see, remember and share.
+382	external	0	0	Environment query system (EQS)	Requires a separate implementation or matched gameplay captures.
+383	external	0	0	AI director	Requires a separate implementation or matched gameplay captures.
+384	garden	1	70	Seeded generation	Both rows use the same random seed on the right. Compare the order of the props.
+385	harbor	1	70	Perlin and simplex noise	Look at the height of the terrain tiles along the shore.
+386	harbor	1	70	Fractal Brownian motion (fBm)	Look at the height of the terrain tiles along the shore.
+387	harbor	1	70	Voronoi / cellular noise	Look at the height of the terrain tiles along the shore.
+388	harbor	1	70	Poisson disk sampling	Compare the distribution of plants or stones beside the path.
+389	external	0	0	Wave Function Collapse (WFC)	Requires a separate implementation or matched gameplay captures.
+390	external	0	0	Hydraulic erosion	Requires a separate implementation or matched gameplay captures.
+391	harbor	1	70	Heightfield terrain	Look at the height of the terrain tiles along the shore.
+392	external	0	0	Marching cubes	Requires a separate implementation or matched gameplay captures.
+393	external	0	0	Greedy voxel meshing	Requires a separate implementation or matched gameplay captures.
+394	external	0	0	3D Gaussian splatting	Requires a separate implementation or matched gameplay captures.
+395	external	0	0	Geometry clipmaps	Requires a separate implementation or matched gameplay captures.
+396	pixels	26	0	Input mapping and rebinding	Watch the controls, cues or targeting during the run.
+397	run	25	0	Stick dead zones	Replay the same stick deflection with a different response.
+398	run	25	0	Sensitivity and response curves	Replay the same stick deflection with a different response.
+399	external	0	0	Gyro aiming	Use a compatible device and native implementation. Capture a measurable difference.
+400	pixels	26	0	Aim slowdown and magnetism	Watch the controls, cues or targeting during the run.
+401	pixels	26	0	Hold / toggle options	Watch the controls, cues or targeting during the run.
+402	pixels	26	0	Context-sensitive prompts	Watch the controls, cues or targeting during the run.
+403	pixels	26	0	Input glyph switching	Watch the controls, cues or targeting during the run.
+404	pixels	1	70	UI scaling and text reflow	Look at the courier, tiles and interface.
+405	pixels	1	70	Color-independent cues	Look at the courier, tiles and interface.
+406	pixels	26	0	Subtitles and closed captions	Watch the controls, cues or targeting during the run.
+407	pixels	1	70	Visual sound indicators	Look at the courier, tiles and interface.
+408	run	25	0	Reduced motion and flash controls	Compare flash and camera movement during the hit.
+409	external	0	0	Menu narration / text-to-speech	Requires sound or sensory evidence. A silent GIF alone cannot demonstrate this.
+410	run	23	0	Assist mode	The jump button is pressed four ticks after walking off the edge. The right view grants seven ticks of grace.
+411	run	25	0	Checkpointing and autosave	Compare the fall with a respawn at the last checkpoint.
+412	sound	36	0	Distance attenuation	Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
+413	sound	36	0	Directional sound cones	Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
+414	sound	36	0	Low-pass filtering	Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
+415	sound	36	0	Audio buses / submixes	Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
+416	sound	36	0	Dynamic range compression / night mode	Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
+417	sound	36	0	Limiter	Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
+418	sound	36	0	Sound variations / round robin	Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
+419	sound	36	0	Voice limiting and prioritization	Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
+420	external	0	0	Voice virtualization	Requires sound or sensory evidence. A silent GIF alone cannot demonstrate this.
+421	external	0	0	Audio streaming	Requires sound or sensory evidence. A silent GIF alone cannot demonstrate this.
+422	external	0	0	Audio event middleware (FMOD Studio, Wwise)	Requires sound or sensory evidence. A silent GIF alone cannot demonstrate this.
+423	external	0	0	Audio buffer size	Requires sound or sensory evidence. A silent GIF alone cannot demonstrate this.
+424	maze	34	0	Server authority	Local simulation. Gold shows the client. Blue tracks the latest delivered server position one lane over.
+425	maze	34	0	Tick rate	Local simulation. Gold shows the client. Blue tracks the latest delivered server position one lane over.
+426	maze	34	0	State replication	Local simulation. Gold shows the client. Blue tracks the latest delivered server position one lane over.
+427	maze	34	0	Client-side prediction	Local simulation. Gold shows the client. Blue tracks the latest delivered server position one lane over.
+428	maze	34	0	Server reconciliation	Local simulation. Gold shows the client. Blue tracks the latest delivered server position one lane over.
+429	maze	34	0	Snapshot interpolation	Local simulation. Gold shows the client. Blue tracks the latest delivered server position one lane over.
+430	maze	34	0	Extrapolation	Local simulation. Gold shows the client. Blue tracks the latest delivered server position one lane over.
+431	maze	25	0	Lag compensation / server rewind	A local server checks the courier’s position on arrival or rewinds to the tick when the shot was fired.
+432	maze	31	0	Rollback netcode (GGPO)	Local rollback example. Late directional inputs correct the stored state, then recent ticks are simulated again.
+433	maze	31	0	Deterministic lockstep	Two local peers advance independently or wait for the same input tick.
+434	maze	27	0	Delta compression	Compare bytes written for eight 32-bit values with sending only changed fields and their indices.
+435	swarm	27	0	Interest management	Watch the live counter while the same turret fires. Counts describe this scene, not a measured speedup.
+436	external	0	0	Matchmaking	Requires a separate implementation or matched gameplay captures.
+437	trace	1	70	HDR Rendering	Compare clipping radiance before tone mapping with retaining highlights.
+438	room	1	70	Tone Mapping	Compare linear output with the selected tone curve under bright light.
+439	room	1	70	ACES	Compare linear output with the selected tone curve under bright light.
+440	room	1	70	Filmic Tone Curve	Compare linear output with the selected tone curve under bright light.
+441	room	1	70	AgX	Compare linear output with the selected tone curve under bright light.
+442	harbor	1	70	Color Grading	Compare the post-processing pass on the same harbor frame.
+443	room	1	70	LUTs	A one-dimensional lookup table remaps the colors.
+444	room	34	0	Auto-Exposure / Eye Adaptation	A lamp brightens suddenly. Watch how the exposure settles.
+445	room	1	70	EV100 Exposure	Change exposure by 1.5 stops.
+446	external	0	0	Local Exposure	Requires a separate implementation or matched gameplay captures.
+447	room	1	70	Bloom	Bright windows and bulbs spread a halo into the darker room.
+448	harbor	28	0	Lens Flare	Watch the screen effect during the replay.
+449	harbor	28	0	Anamorphic Flare	Watch the screen effect during the replay.
+450	room	1	70	Depth of Field (DoF)	Compare the focus on the lamp and windows behind the stand.
+451	room	1	70	Bokeh	Compare the focus on the lamp and windows behind the stand.
+452	harbor	28	0	Motion Blur	Watch the screen effect during the replay.
+453	external	0	0	Per-Object Motion Blur	Requires a separate implementation or matched gameplay captures.
+454	harbor	1	70	Chromatic Aberration	Compare the post-processing pass on the same harbor frame.
+455	harbor	1	70	Vignette	Compare the post-processing pass on the same harbor frame.
+456	harbor	28	0	Film Grain	Watch the screen effect during the replay.
+457	harbor	1	70	Lens Distortion	Compare the post-processing pass on the same harbor frame.
+458	harbor	1	70	Sharpening	Compare the post-processing pass on the same harbor frame.
+459	room	1	70	Physical Camera (Aperture, Shutter, ISO)	Compare the focus on the lamp and windows behind the stand.
+460	harbor	1	70	Cine Camera	Check the tower, pier and courier as you look toward the shore.
+461	harbor	1	70	Focal Length / Sensor Size	Compare the apparent size and angle of the pier and tower.
+462	run	25	0	Camera Shake	Follow the courier and camera at the moment of impact.
+463	harbor	1	70	White Balance	Compare the post-processing pass on the same harbor frame.
+464	harbor	1	70	Forced Perspective	Check the tower, pier and courier as you look toward the shore.
+465	harbor	1	70	Isometric Perspective	Compare the apparent size and angle of the pier and tower.
+466	harbor	1	70	Orthographic Projection	Compare the apparent size and angle of the pier and tower.
+467	room	33	0	Rack Focus / Focus Pull	Focus moves from the stand to the rear wall.
+468	external	0	0	Stylized PBR (Painterly Realism)	Requires a separate implementation or matched gameplay captures.
+469	room	1	70	Cel Shading / Toon Shading	Switch the sphere to Godot’s toon diffuse and specular response.
+470	run	26	0	Stepped Animation (On 2s & Halftone)	The pose updates at 12 Hz while movement continues.
+471	run	25	0	Anime Sakuga & Impact Frames	Watch for the brief flash or particles as the crate breaks.
+472	room	1	70	Low-Poly / Retro PS1 Aesthetic	Compare the sphere with 64 radial segments and with eight.
+473	external	0	0	Pixel Art & HD-2D	Requires a separate implementation or matched gameplay captures.
+474	garden	1	70	Voxel Art	Compare a smooth tower with one built from a cubic grid.
+475	harbor	1	70	Comic Ink & Crosshatching	Compare the post-processing pass on the same harbor frame.
+476	external	0	0	Photogrammetry Realism	Requires a separate implementation or matched gameplay captures.
+477	rig	27	0	Skeletal Animation	Watch the two-bone arm reach toward the moving ring.
+478	rig	27	0	Control Rig	Watch the two-bone arm reach toward the moving ring.
+479	rig	27	0	IK (Inverse Kinematics)	Watch the two-bone arm reach toward the moving ring.
+480	external	0	0	Full-Body IK	Requires a separate implementation or matched gameplay captures.
+481	rig	1	70	Foot IK / Foot Placement	The rear leg extends to the lower surface.
+482	external	0	0	Motion Matching	Requires a separate implementation or matched gameplay captures.
+483	run	25	0	Animation Blending	Watch the limbs and scarf during the run and jump.
+484	external	0	0	Blend Spaces	Requires a separate implementation or matched gameplay captures.
+485	external	0	0	State Machines	Requires a separate implementation or matched gameplay captures.
+486	external	0	0	Root Motion	Requires a separate implementation or matched gameplay captures.
+487	external	0	0	Motion Warping	Requires a separate implementation or matched gameplay captures.
+488	run	25	0	Procedural Animation	Watch the limbs and scarf during the run and jump.
+489	run	25	0	Additive Animation	Watch the limbs and scarf during the run and jump.
+490	external	0	0	Ragdoll	Requires a separate implementation or matched gameplay captures.
+491	external	0	0	Physical Animation	Requires a separate implementation or matched gameplay captures.
+492	rig	28	0	Cloth Simulation	The scarf or hair uses constrained chains of moving points.
+493	rig	28	0	Hair / Groom	The scarf or hair uses constrained chains of moving points.
+494	rig	28	0	Strand Hair	The scarf or hair uses constrained chains of moving points.
+495	rig	26	0	Facial Animation	Watch the eyes under the brim as the courier turns.
+496	external	0	0	Blend Shapes / Morph Targets	Requires a separate implementation or matched gameplay captures.
+497	rig	26	0	Eye Shading	Watch the eyes under the brim as the courier turns.
+498	external	0	0	Skin Shading	Requires a separate implementation or matched gameplay captures.
+499	run	25	0	Secondary Motion	Watch the limbs and scarf during the run and jump.
+500	external	0	0	Retargeting	Requires a separate implementation or matched gameplay captures.
+501	run	25	0	Particle Systems	Watch the crate fragments after contact.
+502	run	25	0	GPU Particles	Watch for the brief flash or particles as the crate breaks.
+503	external	0	0	Niagara-style VFX	Requires a separate implementation or matched gameplay captures.
+504	external	0	0	Flipbook Textures	Requires a separate implementation or matched gameplay captures.
+505	external	0	0	Soft Particles	Requires a separate implementation or matched gameplay captures.
+506	external	0	0	Fluid Simulation	Requires a separate implementation or matched gameplay captures.
+507	external	0	0	Smoke / Fire Simulation	Requires a separate implementation or matched gameplay captures.
+508	run	25	0	Destruction	Watch the crate fragments after contact.
+509	external	0	0	Fracture	Requires a separate implementation or matched gameplay captures.
+510	run	32	0	Rigid Body Physics	Watch the ball after release.
+511	external	0	0	Vehicle Physics	Requires a separate implementation or matched gameplay captures.
+512	external	0	0	Soft Body	Requires a separate implementation or matched gameplay captures.
+513	run	25	0	Debris	Watch the crate fragments after contact.
+514	run	25	0	Impact Effects	Watch the crate fragments after contact.
+515	harbor	28	0	Screen-Space Effects	Watch the screen effect during the replay.
+516	run	25	0	Hit Stop	Follow the courier and camera at the moment of impact.
+517	run	25	0	Screen Shake	Follow the courier and camera at the moment of impact.
+518	run	29	0	Camera Lag / Smoothing	Watch the camera when the courier reverses direction.
+519	run	29	0	Camera Look-Ahead	Watch the camera when the courier reverses direction.
+520	run	23	0	Coyote Time	The jump button is pressed four ticks after walking off the edge. The right view grants seven ticks of grace.
+521	run	23	0	Input Buffering	The button is pressed just before landing. The right view remembers it for nine ticks.
+522	run	25	0	Animation Canceling	Cancel the attack’s recovery with a movement input.
+523	run	25	0	Juice	Follow the courier and camera at the moment of impact.
+524	external	0	0	Haptics / Rumble	Requires sound or sensory evidence. A silent GIF alone cannot demonstrate this.
+525	run	25	0	Responsive Controls	The same stick changes direction with a twelve-tick input queue or immediate response.
+526	run	30	0	Easing Curves	Watch the courier brake and reverse.
+527	run	25	0	Squash & Stretch	Watch the coat just before takeoff and on landing.
+528	run	25	0	Anticipation	Watch the coat just before takeoff and on landing.
+529	run	25	0	Follow-Through	Watch the limbs and scarf during the run and jump.
+530	run	25	0	Diegetic UI (In-World HUD)	Watch the character, pickup or hazard for the in-world cue.
+531	run	25	0	Spatial UI / World-Space Markers	Watch the character, pickup or hazard for the in-world cue.
+532	run	25	0	Telegraphing & Anticipation Cues	Watch the character, pickup or hazard for the in-world cue.
+533	run	25	0	Hitboxes & Hurtboxes	Watch the character, pickup or hazard for the in-world cue.
+534	run	25	0	I-Frames (Invincibility Frames)	Watch the red gate and remaining health.
+535	run	25	0	Parry & Stagger Window	A button press inside the timing window deflects the impact.
+536	pixels	26	0	Camera Lock-On & Soft Targeting	Watch the controls, cues or targeting during the run.
+537	maze	1	70	Procedural Dungeon Generation	Compare the available routes around the walls.
+538	external	0	0	Emergent Gameplay / Systemic Physics	Requires a separate implementation or matched gameplay captures.
+539	external	0	0	Dynamic Difficulty Adjustment (DDA)	Requires a separate implementation or matched gameplay captures.
+540	external	0	0	Environmental Hazards & Interactive Props	Requires a separate implementation or matched gameplay captures.
+541	maze	34	0	Stealth Vision Cones & Light Gems	Watch what the guards can see, remember and share.
+542	external	0	0	Traversal & Parkour Flow	Requires a separate implementation or matched gameplay captures.
+543	harbor	30	0	Photo Mode & Free Cam	A camera orbit moves independently of the courier.
+544	external	0	0	World Partition / Streaming	Requires a separate implementation or matched gameplay captures.
+545	external	0	0	Open World Streaming	Requires a separate implementation or matched gameplay captures.
+546	maze	1	70	Procedural Content Generation (PCG)	Compare the available routes around the walls.
+547	garden	1	70	Data Layers	The tree layer switches on without changing the road.
+548	garden	1	70	Level Instances	Look at how house parts or entire buildings repeat along the path.
+549	harbor	1	70	Landscape Sculpting	Look at the height of the terrain tiles along the shore.
+550	garden	33	0	Spline Tools	Follow the courier along the route to the house.
+551	garden	33	0	Road Generation	Follow the courier along the route to the house.
+552	harbor	1	70	Set Dressing	Look at the pier’s layout and the objects that guide your eye.
+553	harbor	1	70	Environmental Storytelling	Check the tower, pier and courier as you look toward the shore.
+554	harbor	1	70	Composition	Look at the pier’s layout and the objects that guide your eye.
+555	harbor	1	70	Leading Lines	Look at the pier’s layout and the objects that guide your eye.
+556	harbor	1	70	Value Hierarchy	Check the tower, pier and courier as you look toward the shore.
+557	harbor	1	70	Color Scripting	Compare the post-processing pass on the same harbor frame.
+558	harbor	1	70	Silhouette Readability	Check the tower, pier and courier as you look toward the shore.
+559	harbor	1	70	Scale Reference	Look at the pier’s layout and the objects that guide your eye.
+560	harbor	1	70	Clutter / Props	Look at the pier’s layout and the objects that guide your eye.
+561	harbor	1	70	Sightlines & Framing Corridors	Check the tower, pier and courier as you look toward the shore.
+562	harbor	1	70	Landmarks & Wayfinding	Look at the pier’s layout and the objects that guide your eye.
+563	garden	33	0	Verticality & Multi-Level Design	Follow the courier along the route to the house.
+564	harbor	1	70	Grayboxing / Whiteboxing	Look at the pier’s layout and the objects that guide your eye.
+565	maze	1	70	Chokepoints & Flanking Routes	Compare the available routes around the walls.
+566	sound	36	0	Spatial Audio	Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
+567	external	0	0	HRTF	Requires sound or sensory evidence. A silent GIF alone cannot demonstrate this.
+568	sound	36	0	Occlusion / Obstruction	Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
+569	sound	36	0	Reverb Zones	Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
+570	external	0	0	Convolution Reverb	Requires sound or sensory evidence. A silent GIF alone cannot demonstrate this.
+571	external	0	0	Ambisonics	Requires sound or sensory evidence. A silent GIF alone cannot demonstrate this.
+572	sound	36	0	Procedural Audio	Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
+573	external	0	0	Adaptive Music	Requires sound or sensory evidence. A silent GIF alone cannot demonstrate this.
+574	sound	36	0	Dynamic Mixing	Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
+575	sound	36	0	Footstep Surface Detection	Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
+576	sound	36	0	Doppler Effect	Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
+577	sound	36	0	Ambient Soundscapes	Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
+578	sound	36	0	Foley Sound Effects	Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
+579	external	0	0	Diegetic vs Non-Diegetic Sound	Requires sound or sensory evidence. A silent GIF alone cannot demonstrate this.
+580	external	0	0	Sound Bridge (Audio Pre-Lap)	Requires sound or sensory evidence. A silent GIF alone cannot demonstrate this.
+581	sound	36	0	Sidechain Ducking	Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
+582	sound	36	0	Sub-Bass / LFE Impact	Silent replay of live stereo output meters. In play mode, hold Tab to hear the right side. Release to hear the left.
+583	external	0	0	Room Tone & Walla	Requires sound or sensory evidence. A silent GIF alone cannot demonstrate this.

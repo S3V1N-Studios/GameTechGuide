@@ -16,6 +16,10 @@
 
 ![Object pooling. Without — Make a new object each time. With — Return objects for reuse.](../../comparisons/335.png)
 
+<!-- capture 335 -->
+*Illustration* · [Play example 335](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-336"></a>
@@ -25,6 +29,10 @@
 **In short** — Breaks work into jobs that can run on different processor cores when they don’t depend on one another.
 
 ![Job system / task graph. Without — One job after another. With — Independent work runs together.](../../comparisons/336.png)
+
+<!-- capture 336 -->
+*Illustration* · [Contribute footage for 336](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 
@@ -36,6 +44,10 @@
 
 ![Data-oriented design. Without — Scattered data requires jumps. With — Related data sits together.](../../comparisons/337.png)
 
+<!-- capture 337 -->
+*Illustration* · [Contribute footage for 337](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-338"></a>
@@ -46,6 +58,10 @@
 
 ![Entity component system (ECS). Without — Handle each type separately. With — Move everything with a position.](../../comparisons/338.png)
 
+<!-- capture 338 -->
+*Illustration* · [Contribute footage for 338](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-339"></a>
@@ -55,6 +71,10 @@
 **In short** — Divides space into neighborhoods so a nearby-object search can skip most of the world.
 
 ![Spatial partitioning (grid, quadtree, octree). Without — Search the whole map. With — Check nearby areas only.](../../comparisons/339.png)
+
+<!-- capture 339 -->
+*Illustration* · [Play example 339](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 

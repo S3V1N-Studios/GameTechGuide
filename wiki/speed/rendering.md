@@ -16,6 +16,10 @@
 
 ![Forward rendering. Without — Lighting as a later step. With — Light while drawing each object.](../../comparisons/250.png)
 
+<!-- capture 250 -->
+*Illustration* · [Contribute footage for 250](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-251"></a>
@@ -25,6 +29,10 @@
 **In short** — Stores surface facts like color and tilt first, then lights the visible surfaces in a separate step.
 
 ![Deferred shading and G-buffer. Without — Light one object at a time. With — Light stored surfaces together.](../../comparisons/251.png)
+
+<!-- capture 251 -->
+*Illustration* · [Contribute footage for 251](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 
@@ -36,6 +44,10 @@
 
 ![Forward+. Without — Every lamp checked. With — A short list per tile.](../../comparisons/252.png)
 
+<!-- capture 252 -->
+*Illustration* · [Play example 252](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-253"></a>
@@ -45,6 +57,10 @@
 **In short** — Stores which triangle won each pixel and looks up surface details later, saving space compared with storing many properties.
 
 ![Visibility buffer. Without — Store many details per pixel. With — Start with a triangle number.](../../comparisons/253.png)
+
+<!-- capture 253 -->
+*Illustration* · [Contribute footage for 253](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 
@@ -56,6 +72,10 @@
 
 ![GPU-Driven Rendering. Without — CPU lists everything to draw. With — Graphics chip chooses the list.](../../comparisons/142.png)
 
+<!-- capture 142 -->
+*Illustration* · [Contribute footage for 142](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#gpu-driven-rendering) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-143"></a>
@@ -65,6 +85,10 @@
 **In short** — Reads drawing instructions from a memory buffer, so the graphics chip can prepare work for itself.
 
 ![Indirect Draw. Without — Wait for the main processor. With — Read commands from memory.](../../comparisons/143.png)
+
+<!-- capture 143 -->
+*Illustration* · [Contribute footage for 143](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#indirect-draw) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -76,6 +100,10 @@
 
 ![Draw Call Batching. Without — Many separate requests. With — One combined request.](../../comparisons/228.png)
 
+<!-- capture 228 -->
+*Illustration* · [Play example 228](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#draw-call-batching) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-235"></a>
@@ -86,6 +114,10 @@
 
 ![Bindless Rendering. Without — Switch images one by one. With — Pick images from one list.](../../comparisons/235.png)
 
+<!-- capture 235 -->
+*Illustration* · [Contribute footage for 235](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#bindless-rendering) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-236"></a>
@@ -95,6 +127,10 @@
 **In short** — Maps which drawing jobs need results from other jobs so the engine can order work and reuse memory.
 
 ![Render Graph. Without — Jobs can stall each other. With — Order jobs by what they need.](../../comparisons/236.png)
+
+<!-- capture 236 -->
+*Illustration* · [Contribute footage for 236](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#render-graph) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 

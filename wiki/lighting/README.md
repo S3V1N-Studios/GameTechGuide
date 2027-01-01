@@ -24,6 +24,10 @@ Rooms look flat, objects float or mirrors lose reflections. Pick the closest mat
 
 ![Global Illumination (GI). Without — Only the window is bright. With — The floor lights the room.](../../comparisons/001.png)
 
+<!-- capture 001 -->
+*Illustration* · [Play example 1](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 ## All options
 
 **[Give a flat scene depth](lamps.md)**

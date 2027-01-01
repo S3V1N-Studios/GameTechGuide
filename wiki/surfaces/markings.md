@@ -16,6 +16,10 @@
 
 ![Decals. Without — Blank wall. With — A painted arrow.](../../comparisons/127.png)
 
+<!-- capture 127 -->
+*Illustration* · [Play example 127](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#decals) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-128"></a>
@@ -25,6 +29,10 @@
 **In short** — Add stamps to stored surface information before lighting, so a mark can change shine as well as color.
 
 ![Deferred Decals. Without — Light the original wall. With — Stamp first, then add light.](../../comparisons/128.png)
+
+<!-- capture 128 -->
+*Illustration* · [Play example 128](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#deferred-decals) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -36,6 +44,10 @@
 
 ![Mesh Decals. Without — Bare surface. With — An arrow on a thin extra layer.](../../comparisons/129.png)
 
+<!-- capture 129 -->
+*Illustration* · [Play example 129](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#mesh-decals) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-122"></a>
@@ -45,6 +57,10 @@
 **In short** — Pack several small pictures into one larger picture so objects can share a texture.
 
 ![Texture Atlases. Without — Separate picture files. With — Several pictures share one sheet.](../../comparisons/122.png)
+
+<!-- capture 122 -->
+*Illustration* · [Contribute footage for 122](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#texture-atlases) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -56,6 +72,10 @@
 
 ![Trim Sheets. Without — One surface at a time. With — Reusable strips on a sheet.](../../comparisons/123.png)
 
+<!-- capture 123 -->
+*Illustration* · [Contribute footage for 123](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#trim-sheets) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-261"></a>
@@ -66,6 +86,10 @@
 
 ![Texture arrays. Without — Tiles packed beside each other. With — Tiles on separate layers.](../../comparisons/261.png)
 
+<!-- capture 261 -->
+*Illustration* · [Contribute footage for 261](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-262"></a>
@@ -75,6 +99,10 @@
 **In short** — Stores several grayscale maps in the red, green and blue parts of one image, saving texture lookups.
 
 ![Channel packing. Without — Three files for three properties. With — Share one image.](../../comparisons/262.png)
+
+<!-- capture 262 -->
+*Illustration* · [Contribute footage for 262](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 

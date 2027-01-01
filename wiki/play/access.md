@@ -16,6 +16,10 @@
 
 ![UI scaling and text reflow. Without — Small, crowded instructions. With — Larger text wraps neatly.](../../comparisons/404.png)
 
+<!-- capture 404 -->
+*Illustration* · [Play example 404](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-405"></a>
@@ -25,6 +29,10 @@
 **In short** — Pair color with icons, shapes or patterns so players can tell teams and warnings apart without relying on color alone.
 
 ![Color-independent cues. Without — Colors alone tell teams apart. With — Shapes identify the teams too.](../../comparisons/405.png)
+
+<!-- capture 405 -->
+*Illustration* · [Play example 405](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 
@@ -36,6 +44,10 @@
 
 ![Subtitles and closed captions. Without — Only an audible clue. With — Words explain the sound.](../../comparisons/406.png)
 
+<!-- capture 406 -->
+*Illustration* · [Play example 406](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 Compare [Visual sound indicators](../../wiki/play/access.md#item-407) · [Menu narration / text-to-speech](../../wiki/play/access.md#item-409) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-407"></a>
@@ -45,6 +57,10 @@ Compare [Visual sound indicators](../../wiki/play/access.md#item-407) · [Menu n
 **In short** — Show where important noises come from, useful when a player can’t hear them.
 
 ![Visual sound indicators. Without — No clue when muted. With — An arrow points to the noise.](../../comparisons/407.png)
+
+<!-- capture 407 -->
+*Illustration* · [Play example 407](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 
@@ -56,6 +72,10 @@ Compare [Visual sound indicators](../../wiki/play/access.md#item-407) · [Menu n
 
 ![Menu narration / text-to-speech. Without — Read the current option. With — Hear the current option.](../../comparisons/409.png)
 
+<!-- capture 409 -->
+*Illustration* · [Contribute footage for 409](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-410"></a>
@@ -66,6 +86,10 @@ Compare [Visual sound indicators](../../wiki/play/access.md#item-407) · [Menu n
 
 ![Assist mode. Without — A narrow timing window. With — More time to act.](../../comparisons/410.png)
 
+<!-- capture 410 -->
+*Illustration* · [Play example 410](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-411"></a>
@@ -75,6 +99,10 @@ Compare [Visual sound indicators](../../wiki/play/access.md#item-407) · [Menu n
 **In short** — Preserve recent progress so a mistake or interruption doesn’t force a long replay.
 
 ![Checkpointing and autosave. Without — Replay the route after a fall. With — Resume at the checkpoint.](../../comparisons/411.png)
+
+<!-- capture 411 -->
+*Illustration* · [Play example 411](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [↑ Top](#on-this-page)
 

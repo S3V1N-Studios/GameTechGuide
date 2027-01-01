@@ -16,6 +16,10 @@
 
 ![Mesh Simplification. Without — Many small faces. With — Fewer faces keep the shape.](../../comparisons/149.png)
 
+<!-- capture 149 -->
+*Illustration* · [Play example 149](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#mesh-simplification) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-150"></a>
@@ -25,6 +29,10 @@
 **In short** — Soften sharp corners with a narrow slope or curve that catches a line of light.
 
 ![Bevel / Chamfer Edges. Without — Sharp corner. With — A narrow rim catches light.](../../comparisons/150.png)
+
+<!-- capture 150 -->
+*Illustration* · [Contribute footage for 150](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#bevel-chamfer-edges) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -36,6 +44,10 @@
 
 ![Weighted Normals. Without — Uneven edge lighting. With — Light favors broad panels.](../../comparisons/151.png)
 
+<!-- capture 151 -->
+*Illustration* · [Contribute footage for 151](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#weighted-normals) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-152"></a>
@@ -46,6 +58,10 @@
 
 ![Smoothing Groups. Without — A hard shading break. With — Neighbors share a smooth edge.](../../comparisons/152.png)
 
+<!-- capture 152 -->
+*Illustration* · [Contribute footage for 152](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#smoothing-groups) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-153"></a>
@@ -55,6 +71,10 @@
 **In short** — Puts detail on the outer edge of a shape, where even a shadow would show it.
 
 ![Silhouette Detail. Without — Plain roofline. With — Teeth change the outline.](../../comparisons/153.png)
+
+<!-- capture 153 -->
+*Illustration* · [Play example 153](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#silhouette-detail) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 

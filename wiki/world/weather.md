@@ -16,6 +16,10 @@
 
 ![Weather System. Without — Clear weather. With — Clouds and rain arrive together.](../../comparisons/180.png)
 
+<!-- capture 180 -->
+*Illustration* · [Play example 180](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#weather-system) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-181"></a>
@@ -25,6 +29,10 @@
 **In short** — Animate lots of little streaks or flakes around the camera to show precipitation.
 
 ![Rain / Snow Particles. Without — Clear air. With — Snowflakes pass the camera.](../../comparisons/181.png)
+
+<!-- capture 181 -->
+*Illustration* · [Play example 181](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#rain-snow-particles) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -36,6 +44,10 @@
 
 ![Wind System. Without — Everything still. With — Trees and grass lean together.](../../comparisons/182.png)
 
+<!-- capture 182 -->
+*Illustration* · [Play example 182](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#wind-system) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-197"></a>
@@ -45,6 +57,10 @@
 **In short** — Makes plants sway with the breeze so a forest moves in waves.
 
 ![Foliage Wind Animation. Without — Rigid tree. With — Crown bends with the breeze.](../../comparisons/197.png)
+
+<!-- capture 197 -->
+*Illustration* · [Play example 197](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#foliage-wind-animation) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -56,6 +72,10 @@
 
 ![Vertex Wind. Without — Fixed points. With — Treetop bends, roots stay put.](../../comparisons/198.png)
 
+<!-- capture 198 -->
+*Illustration* · [Play example 198](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#vertex-wind) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-199"></a>
@@ -65,6 +85,10 @@
 **In short** — Saves hinge positions in pictures so the graphics chip knows where each branch should bend.
 
 ![Pivot Painter. Without — One stiff trunk. With — Branches turn at marked hinges.](../../comparisons/199.png)
+
+<!-- capture 199 -->
+*Illustration* · [Contribute footage for 199](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#pivot-painter) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -76,6 +100,10 @@
 
 ![Grass Interaction. Without — Grass stays upright. With — Grass parts around the runner.](../../comparisons/201.png)
 
+<!-- capture 201 -->
+*Illustration* · [Play example 201](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#grass-interaction) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-195"></a>
@@ -85,6 +113,10 @@
 **In short** — Make soaked objects look darker or shinier, like rocks just above the waterline.
 
 ![Wet Surfaces. Without — Dry stone. With — Glossy wet spots.](../../comparisons/195.png)
+
+<!-- capture 195 -->
+*Illustration* · [Play example 195](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#wet-surfaces) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 

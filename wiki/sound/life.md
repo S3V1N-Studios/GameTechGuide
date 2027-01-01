@@ -16,6 +16,10 @@
 
 ![Ambient Soundscapes. Without — One background loop. With — Layers from different directions.](../../comparisons/577.png)
 
+<!-- capture 577 -->
+*Illustration* · [Play example 577](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=audio#ambient-soundscapes) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-583"></a>
@@ -25,6 +29,10 @@
 **In short** — Fill quiet gaps with the natural sound of a room or the indistinct murmur of a crowd.
 
 ![Room Tone & Walla. Without — Silent gaps. With — Low room or crowd sound.](../../comparisons/583.png)
+
+<!-- capture 583 -->
+*Illustration* · [Contribute footage for 583](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=audio#room-tone-and-walla) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -36,6 +44,10 @@
 
 ![Foley Sound Effects. Without — Movement with no detail. With — Cloth follows each step.](../../comparisons/578.png)
 
+<!-- capture 578 -->
+*Illustration* · [Play example 578](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=audio#foley-sound-effects) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-575"></a>
@@ -45,6 +57,10 @@
 **In short** — Checks what’s under each foot to choose a crunch, splash or tap.
 
 ![Footstep Surface Detection. Without — Same tap on every surface. With — Choose by surface underfoot.](../../comparisons/575.png)
+
+<!-- capture 575 -->
+*Illustration* · [Play example 575](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 Compare [Sound variations / round robin](../../wiki/sound/life.md#item-418) · [Foley Sound Effects](../../wiki/sound/life.md#item-578) &nbsp; · &nbsp; [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=audio#footstep-surface-detection) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -56,6 +72,10 @@ Compare [Sound variations / round robin](../../wiki/sound/life.md#item-418) · [
 
 ![Sound variations / round robin. Without — Exactly the same tap repeats. With — Alternate recordings add variety.](../../comparisons/418.png)
 
+<!-- capture 418 -->
+*Illustration* · [Play example 418](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-572"></a>
@@ -65,6 +85,10 @@ Compare [Sound variations / round robin](../../wiki/sound/life.md#item-418) · [
 **In short** — Makes or changes sounds using rules, like an engine note that follows the motor’s speed.
 
 ![Procedural Audio. Without — One unchanging engine sound. With — Engine sound follows speed.](../../comparisons/572.png)
+
+<!-- capture 572 -->
+*Illustration* · [Play example 572](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=audio#procedural-audio) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -76,6 +100,10 @@ Compare [Sound variations / round robin](../../wiki/sound/life.md#item-418) · [
 
 ![Diegetic vs Non-Diegetic Sound. Without — All sounds grouped together. With — Separate world and player cues.](../../comparisons/579.png)
 
+<!-- capture 579 -->
+*Illustration* · [Contribute footage for 579](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=audio#diegetic-vs-non-diegetic-sound) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-582"></a>
@@ -85,6 +113,10 @@ Compare [Sound variations / round robin](../../wiki/sound/life.md#item-418) · [
 **In short** — Adds a low thump you can feel. LFE is a separate channel for low-frequency effects.
 
 ![Sub-Bass / LFE Impact. Without — Thin impact. With — Strong low-end thump.](../../comparisons/582.png)
+
+<!-- capture 582 -->
+*Illustration* · [Play example 582](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=audio#sub-bass-lfe-impact) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 

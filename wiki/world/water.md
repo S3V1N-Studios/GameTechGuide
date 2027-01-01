@@ -16,6 +16,10 @@
 
 ![FFT Ocean. Without — A flat sheet. With — Many wave sizes overlap.](../../comparisons/185.png)
 
+<!-- capture 185 -->
+*Illustration* · [Contribute footage for 185](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#fft-ocean) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-186"></a>
@@ -25,6 +29,10 @@
 **In short** — Move points on the water in loops to create rolling waves with sharper crests.
 
 ![Gerstner Waves. Without — Flat horizon. With — Rolling wave crests.](../../comparisons/186.png)
+
+<!-- capture 186 -->
+*Illustration* · [Play example 186](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#gerstner-waves) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -36,6 +44,10 @@
 
 ![Foam. Without — Bare water. With — Bubbles on the crest.](../../comparisons/190.png)
 
+<!-- capture 190 -->
+*Illustration* · [Play example 190](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#foam) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-191"></a>
@@ -45,6 +57,10 @@
 **In short** — Roll in and break as the water gets shallow, helping the ocean meet the beach naturally.
 
 ![Shoreline Waves. Without — Still shallows. With — Waves break into foam.](../../comparisons/191.png)
+
+<!-- capture 191 -->
+*Illustration* · [Play example 191](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#shoreline-waves) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -56,6 +72,10 @@
 
 ![Flow Maps. Without — No current direction. With — Arrows route the current.](../../comparisons/192.png)
 
+<!-- capture 192 -->
+*Illustration* · [Play example 192](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#flow-maps) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
 <a name="item-196"></a>
@@ -65,6 +85,10 @@
 **In short** — Send little waves outward from a splash, a footstep or a raindrop.
 
 ![Ripples. Without — Still surface. With — Rings spread from a drop.](../../comparisons/196.png)
+
+<!-- capture 196 -->
+*Illustration* · [Play example 196](../../game/README.md#play-a-comparison)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#ripples) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 
@@ -76,6 +100,10 @@
 
 ![Shallow-water simulation. Without — Still water near an obstacle. With — Waves spread across the surface.](../../comparisons/368.png)
 
+<!-- capture 368 -->
+*Illustration* · [Contribute footage for 368](../../game/README.md#import-matched-footage)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-367"></a>
@@ -86,6 +114,10 @@
 
 ![Buoyancy. Without — Object sinks. With — Water pushes it up.](../../comparisons/367.png)
 
+<!-- capture 367 -->
+*Illustration* · [Play example 367](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 [↑ Top](#on-this-page)
 
 <a name="item-506"></a>
@@ -95,6 +127,10 @@
 **In short** — Calculates how a liquid or gas flows around obstacles and pushes nearby material.
 
 ![Fluid Simulation. Without — One rigid splash. With — Liquid breaks into droplets.](../../comparisons/506.png)
+
+<!-- capture 506 -->
+*Illustration* · [Contribute footage for 506](../../game/README.md#import-matched-footage)
+<!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#fluid-simulation) &nbsp; · &nbsp; [↑ Top](#on-this-page)
 

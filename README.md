@@ -2,7 +2,7 @@
 
 **What would you like to improve in your game?** Pick a problem, compare the pictures, then try one change in your own scene. You can start without knowing the name of the technique.
 
-[Browse all 583 names](INDEX.md) · [How to read the comparisons](READING.md) · [Suggest a change](CONTRIBUTING.md)
+[Browse all 583 names](INDEX.md) · [How to read the comparisons](READING.md) · [Play the examples](game/README.md) · [Suggest a change](CONTRIBUTING.md)
 
 | Explore a section | Jump straight to a problem or goal |
 | --- | --- |
@@ -23,6 +23,10 @@
 
 ![Color Bleeding. Without — Red wall, white ball. With — Red wall tints the ball.](comparisons/014.png)
 
+<!-- capture 014 -->
+*Illustration* · [Play example 14](game/README.md#play-a-comparison)
+<!-- /capture -->
+
 Try it with a red wall and a white ball. Change the wall to blue. Watch the side of the ball closest to the wall.
 
 ## Three quick experiments
@@ -33,6 +37,6 @@ Try it with a red wall and a white ball. Change the wall to blue. Watch the side
 
 ## About the wiki
 
-**10 sections · 70 guides · 583 comparisons.** The pictures are original illustrations. For changes you can’t see directly, the guide uses diagrams of movement, timing, sound or work inside the game. They describe the idea and don’t measure a particular engine or device.
+**10 sections · 70 guides · 583 comparisons.** Look for **Game capture** under a recorded example. Pictures marked **Illustration** explain the idea while a matching recording is pending. [Play the comparison game](game/README.md) to try the built-in replays, inspect the source or make screenshots and GIFs.
 
 The [WorkflowShelf game vocabulary](https://workflowshelf.com/vocab/?domain=games) supplied 236 entry names. The guide also covers 147 related entries from its other sections and 200 additional topics. Some names describe different ways to create the same effect. [Sources and scope](READING.md#sources-and-scope) explain how to compare them.

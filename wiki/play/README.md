@@ -18,6 +18,10 @@ Jumps feel unfair, menus are hard to read or players miss cues. Pick the closest
 
 ![Coyote Time. Without — A late jump is lost. With — Jump still counts past the edge.](../../comparisons/520.png)
 
+<!-- capture 520 -->
+*Illustration* · [Play example 520](../../game/README.md#play-a-comparison)
+<!-- /capture -->
+
 ## All options
 
 **[Make buttons and aiming feel right](input.md)**
