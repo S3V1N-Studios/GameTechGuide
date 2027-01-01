@@ -23,6 +23,21 @@ Start with something you can see, hear or feel. If you keep missing jumps, open 
 
 The diagrams are original teaching illustrations. They share scenes when several techniques aim for the same visible result. They don’t show exact vendor output, measured speedups or recorded audio. For motion, try the suggested test in your own game. For a larger picture, open the image.
 
+## Words you’ll see often
+
+| Word | Everyday meaning |
+| --- | --- |
+| Frame | One picture in the sequence you see while playing. FPS counts pictures per second. |
+| Frame time | How long one picture takes. At 60 FPS, a steady pace means about 16.7 milliseconds per picture. |
+| CPU and GPU | The CPU handles general game work. The GPU is the chip that draws the scene and handles many calculations in parallel. |
+| Mesh | The shape of a model, usually built from triangles. |
+| Texture | A picture or a sheet of data used to color a surface or control a detail like shine. |
+| Shader | A small program that runs on the graphics chip. It might place a corner of a model or calculate a pixel’s color. |
+| Render | Turn a description of the world into a picture. |
+| Screen space | Use the current camera view. A reflection can disappear if its source leaves the screen. |
+| Spatial and temporal | Spatial methods look across one picture. Temporal methods also use information from other moments. |
+| Latency | The wait between an action and the result you see, hear or feel. |
+
 ## Make a fair test
 
 1. Save a short scene that reliably shows the problem. Use the same camera, resolution and movement for both tries.
