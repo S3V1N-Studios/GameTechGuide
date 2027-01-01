@@ -1,8 +1,8 @@
 # Game Tech Guide
 
-**What would you like to improve in your game?** Find the problem below, compare A and B, then try one change in your own scene. You can explore all 583 examples without installing anything.
+**What would you like to improve in your game?** Find the problem below, compare A and B, then try one change in your own scene. You can explore all 623 examples without installing anything.
 
-[Browse all 583 names](INDEX.md) · [How to read the comparisons](READING.md) · [Play the examples](game/README.md) · [What runs for real](IMPLEMENTATIONS.md) · [Suggest a change](CONTRIBUTING.md)
+[Browse all 623 names](INDEX.md) · [How to read the comparisons](READING.md) · [Play the examples](game/README.md) · [What runs for real](IMPLEMENTATIONS.md) · [Suggest a change](CONTRIBUTING.md)
 
 **Start with a missed jump.** [A late press](wiki/play/input.md#item-520) can still count just after leaving a ledge. [An early press](wiki/play/input.md#item-521) can be saved until landing. Which one feels unfair in your game?
 
@@ -12,6 +12,7 @@
 | [Materials and textures](wiki/surfaces/README.md) | [Plastic look](wiki/surfaces/finish.md) · [Flat stone](wiki/surfaces/depth.md) · [Blurry roads](wiki/surfaces/coverage.md) | [Normal Maps](wiki/surfaces/depth.md#item-97) · Still |
 | [Picture quality and camera](wiki/picture/README.md) | [Jagged edges](wiki/picture/jaggies.md) · [Ghost trails](wiki/picture/ghosting.md) · [Dark rooms](wiki/picture/brightness.md) | [MSAA](wiki/picture/jaggies.md#item-218) · Still |
 | [Worlds, sky and water](wiki/world/README.md) | [Lost players](wiki/world/layout.md) · [Weather](wiki/world/weather.md) · [Water](wiki/world/water.md) | [Moonlight](wiki/world/sky.md#item-179) · Still |
+| [Voxel games](wiki/voxel/README.md) | [Slow edits](wiki/voxel/updates.md) · [Flat blocks](wiki/voxel/lighting.md) · [Gaps in terrain](wiki/voxel/surfaces.md) | [Binary greedy meshing](wiki/voxel/meshing.md#item-585) · Measured |
 | [2D, art direction and effects](wiki/art/README.md) | [Art style](wiki/art/style.md) · [Pixel art](wiki/art/pixel.md) · [Weak hits](wiki/art/impact.md) | [Comic Ink & Crosshatching](wiki/art/style.md#item-475) · Still |
 | [Movement, animation and physics](wiki/movement/README.md) | [Sliding feet](wiki/movement/feet.md) · [Missed collisions](wiki/movement/collision.md) · [Choppy motion](wiki/movement/timing.md) | [IK (Inverse Kinematics)](wiki/movement/feet.md#item-479) · Motion |
 | [Controls, game feel and accessibility](wiki/play/README.md) | [Missed jumps](wiki/play/input.md) · [Combat](wiki/play/combat.md) · [Accessibility](wiki/play/access.md) | [Coyote Time](wiki/play/input.md#item-520) · Motion |
@@ -45,8 +46,12 @@ Which object belongs in front? Look at the edge of the teal plank. The sphere dr
 - **Look along a road.** [Read the painted 17](wiki/surfaces/coverage.md#item-259) from the same shallow angle with two filtering settings.
 - **Listen for “Watch the gate!”** [Compare the warning over the surf](wiki/sound/mix.md#item-581) and notice when the background returns.
 
+## How much does it cost to break a bridge?
+
+[Explore 40 voxel comparisons](wiki/voxel/README.md) or [run the valley benchmark](game/README.md#voxel-benchmark). Follow the camera through a forest, a mine and a village. Check the time for an ordinary frame and for one that rebuilds the bridge.
+
 ## About the wiki
 
-**10 sections · 70 guides · 583 comparisons.** Each example comes from [Beacon Run](game/README.md), a small Godot game included here. [Run a replay or make your own captures](game/README.md#play-a-comparison).
+**11 sections · 77 guides · 623 comparisons.** Each example comes from [Beacon Run](game/README.md), a small Godot game included here. [Run a replay or make your own captures](game/README.md#play-a-comparison).
 
-The [WorkflowShelf game vocabulary](https://workflowshelf.com/vocab/?domain=games) inspired 236 entries. The guide also covers 147 related entries from its other sections and 200 additional topics. Some names describe different ways to create the same effect. [Sources and scope](READING.md#sources-and-scope) explain how to compare them.
+The [WorkflowShelf game vocabulary](https://workflowshelf.com/vocab/?domain=games) inspired 236 entries. The guide also covers 147 related entries from its other sections and 240 additional topics. Some names describe different ways to create the same effect. [Sources and scope](READING.md#sources-and-scope) explain how to compare them.

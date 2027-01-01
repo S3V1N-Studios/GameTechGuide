@@ -1,0 +1,59 @@
+case	statistic	metric	unit	A	B
+589	value	Mesh payload	B	2208000	92000
+589	median	GPU clear + draw	ms	0.012288	0.013312
+589	value	Vertices submitted	vertices	138000	138000
+589	max	GPU clear + draw	ms	0.018432	0.013312
+589	1	GPU clear + draw	ms	0.018432	0.012288
+589	2	GPU clear + draw	ms	0.014336	0.013312
+589	3	GPU clear + draw	ms	0.013312	0.013312
+589	4	GPU clear + draw	ms	0.013312	0.013312
+589	5	GPU clear + draw	ms	0.012288	0.013312
+589	6	GPU clear + draw	ms	0.013312	0.013312
+589	7	GPU clear + draw	ms	0.012288	0.013312
+589	8	GPU clear + draw	ms	0.013312	0.013312
+589	9	GPU clear + draw	ms	0.012288	0.012288
+589	10	GPU clear + draw	ms	0.013312	0.013312
+589	11	GPU clear + draw	ms	0.012288	0.012288
+589	12	GPU clear + draw	ms	0.014336	0.013312
+589	13	GPU clear + draw	ms	0.012288	0.012288
+589	14	GPU clear + draw	ms	0.013312	0.013312
+589	15	GPU clear + draw	ms	0.012288	0.012288
+589	16	GPU clear + draw	ms	0.013312	0.013312
+589	17	GPU clear + draw	ms	0.013312	0.012288
+589	18	GPU clear + draw	ms	0.013312	0.013312
+589	19	GPU clear + draw	ms	0.012288	0.012288
+589	20	GPU clear + draw	ms	0.013312	0.013312
+589	21	GPU clear + draw	ms	0.012288	0.012288
+589	22	GPU clear + draw	ms	0.012288	0.013312
+589	23	GPU clear + draw	ms	0.013312	0.012288
+589	24	GPU clear + draw	ms	0.013312	0.013312
+589	25	GPU clear + draw	ms	0.012288	0.012288
+589	26	GPU clear + draw	ms	0.013312	0.012288
+589	27	GPU clear + draw	ms	0.013312	0.012288
+589	28	GPU clear + draw	ms	0.013312	0.012288
+589	29	GPU clear + draw	ms	0.012288	0.013312
+589	30	GPU clear + draw	ms	0.013312	0.012288
+589	31	GPU clear + draw	ms	0.012288	0.013312
+589	32	GPU clear + draw	ms	0.012288	0.012288
+589	33	GPU clear + draw	ms	0.012288	0.012288
+589	34	GPU clear + draw	ms	0.013312	0.013312
+589	35	GPU clear + draw	ms	0.012288	0.012288
+589	36	GPU clear + draw	ms	0.012288	0.013312
+589	37	GPU clear + draw	ms	0.012288	0.013312
+589	38	GPU clear + draw	ms	0.012288	0.013312
+589	39	GPU clear + draw	ms	0.013312	0.012288
+589	40	GPU clear + draw	ms	0.012288	0.013312
+589	41	GPU clear + draw	ms	0.012288	0.012288
+589	42	GPU clear + draw	ms	0.013312	0.013312
+589	43	GPU clear + draw	ms	0.012288	0.012288
+589	44	GPU clear + draw	ms	0.012288	0.013312
+589	45	GPU clear + draw	ms	0.012288	0.012288
+589	46	GPU clear + draw	ms	0.013312	0.013312
+589	47	GPU clear + draw	ms	0.012288	0.012288
+589	48	GPU clear + draw	ms	0.013312	0.013312
+589	49	GPU clear + draw	ms	0.012288	0.012288
+589	50	GPU clear + draw	ms	0.013312	0.013312
+589	51	GPU clear + draw	ms	0.012288	0.012288
+589	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+589	device	GPU	-	NVIDIA GeForce RTX 4060 Ti/PCIe/SSE2	NVIDIA GeForce RTX 4060 Ti/PCIe/SSE2
+589	device	OpenGL	-	4.5.0 NVIDIA 595.112.13	4.5.0 NVIDIA 595.112.13

@@ -4,6 +4,8 @@
 
 **Try this.** Repeat the same slow part three times. Compare individual frame times on the main processor and the graphics chip. Look at the spikes before the average.
 
+Try [GPU timestamps](../voxel/hardware.md#item-616) to separate submission and execution. The [voxel benchmark](../voxel/README.md#follow-the-benchmark-route) also measures the frames that rebuild a bridge.
+
 ## On this page
 
 **Try first** · [The game misses its frame budget](#item-226) — Frame Budget

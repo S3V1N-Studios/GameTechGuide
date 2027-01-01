@@ -1,0 +1,58 @@
+case	statistic	metric	unit	A	B
+618	value	Changed pixels	px/frame	1774.95652173913	0
+618	median	Shadow maps + shading	ms	0.03072	0.03072
+618	max	Shadow maps + shading	ms	1.56672	1.220608
+618	1	Shadow maps + shading	ms	0.032768	0.03072
+618	2	Shadow maps + shading	ms	0.03072	0.03072
+618	3	Shadow maps + shading	ms	0.03072	0.03072
+618	4	Shadow maps + shading	ms	0.03072	0.031744
+618	5	Shadow maps + shading	ms	0.03072	0.036864
+618	6	Shadow maps + shading	ms	0.03072	0.03072
+618	7	Shadow maps + shading	ms	0.03072	0.03072
+618	8	Shadow maps + shading	ms	0.03072	0.03072
+618	9	Shadow maps + shading	ms	0.03072	0.031744
+618	10	Shadow maps + shading	ms	0.029696	0.039936
+618	11	Shadow maps + shading	ms	0.03072	0.03072
+618	12	Shadow maps + shading	ms	0.03072	0.03072
+618	13	Shadow maps + shading	ms	0.03072	0.031744
+618	14	Shadow maps + shading	ms	0.03072	0.03072
+618	15	Shadow maps + shading	ms	0.037888	0.03072
+618	16	Shadow maps + shading	ms	0.03072	0.03072
+618	17	Shadow maps + shading	ms	1.328128	0.031744
+618	18	Shadow maps + shading	ms	0.03072	0.031744
+618	19	Shadow maps + shading	ms	0.03072	0.038912
+618	20	Shadow maps + shading	ms	0.03072	0.03072
+618	21	Shadow maps + shading	ms	0.03072	0.03072
+618	22	Shadow maps + shading	ms	0.03072	0.03072
+618	23	Shadow maps + shading	ms	0.03072	0.03072
+618	24	Shadow maps + shading	ms	0.03072	0.036864
+618	25	Shadow maps + shading	ms	0.03072	0.03072
+618	26	Shadow maps + shading	ms	0.03072	0.03072
+618	27	Shadow maps + shading	ms	0.03072	0.03072
+618	28	Shadow maps + shading	ms	0.03072	0.03072
+618	29	Shadow maps + shading	ms	0.036864	0.03072
+618	30	Shadow maps + shading	ms	0.03072	0.03072
+618	31	Shadow maps + shading	ms	0.03072	0.03072
+618	32	Shadow maps + shading	ms	0.03072	0.03072
+618	33	Shadow maps + shading	ms	1.56672	0.037888
+618	34	Shadow maps + shading	ms	0.03072	0.03072
+618	35	Shadow maps + shading	ms	0.031744	0.03072
+618	36	Shadow maps + shading	ms	0.03072	0.03072
+618	37	Shadow maps + shading	ms	0.03072	0.03072
+618	38	Shadow maps + shading	ms	0.029696	0.037888
+618	39	Shadow maps + shading	ms	0.03072	0.03072
+618	40	Shadow maps + shading	ms	0.03072	0.03072
+618	41	Shadow maps + shading	ms	0.029696	0.03072
+618	42	Shadow maps + shading	ms	0.03072	0.03072
+618	43	Shadow maps + shading	ms	0.036864	0.03072
+618	44	Shadow maps + shading	ms	0.03072	0.03072
+618	45	Shadow maps + shading	ms	0.03072	0.03072
+618	46	Shadow maps + shading	ms	0.03072	0.03072
+618	47	Shadow maps + shading	ms	0.03072	0.036864
+618	48	Shadow maps + shading	ms	0.03072	0.03072
+618	49	Shadow maps + shading	ms	0.03072	1.220608
+618	50	Shadow maps + shading	ms	0.031744	0.03072
+618	51	Shadow maps + shading	ms	0.03072	0.03072
+618	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+618	device	GPU	-	NVIDIA GeForce RTX 4060 Ti/PCIe/SSE2	NVIDIA GeForce RTX 4060 Ti/PCIe/SSE2
+618	device	OpenGL	-	4.5.0 NVIDIA 595.112.13	4.5.0 NVIDIA 595.112.13

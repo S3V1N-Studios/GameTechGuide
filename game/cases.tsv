@@ -582,3 +582,43 @@ id	scene	frames	start	name	method
 581	sound	37	0	Sidechain Ducking	Follow the background trace through “Watch the gate!” and the pause after the last word.
 582	sound	37	0	Sub-Bass / LFE Impact	Compare the low band after each hit, especially on speakers that reproduce bass.
 583	ears	61	0	Room Tone & Walla	Listen between the call and reply in the empty lobby, then compare the gap at rush hour.
+584	voxel	1	0	Hidden face elimination	Look under the bridge. Lowering the front half after meshing reveals which faces survived.
+585	voxel	1	0	Binary greedy meshing	Follow the dark outlines on the roofs and bridge. Each rectangle is one quad.
+586	voxel	1	0	Dirty chunk remeshing	Look around the edited bridge. Gold marks rebuilt regions and blue marks reused geometry.
+587	voxel	1	0	Asynchronous chunk generation	Compare main-thread time with time to finish both jobs. The tint identifies who built the valley.
+588	voxel	24	0	Chunk update budgeting	Watch gold replace blue as chunks finish. Each update is held for half a second.
+589	voxel	1	0	Packed quads and vertex pulling	Check the roof edges for gaps, then compare mesh size and GPU time.
+590	voxel	1	0	Cave visibility culling	Follow the lamps to the far arch. Compare the face counts for the same view.
+591	voxel	1	0	Chunk size optimization	Compare the gold area around the edited cabin roof and the total number of nonempty meshes.
+592	voxel	1	0	Palette-based voxel storage	Check the roofs and windows after decoding, then compare payload size and restore time.
+593	voxel	1	0	Run-length encoding	Compare the forest canopy and ground after restoration. Check the payload and time below.
+594	voxel	1	0	Specialized voxel collision	Trace the path through the cutaway. Pink marks blocked poses and green marks clear ones.
+595	voxel	1	0	Sparse voxel octrees	Look at the sky between islands and compare the bytes needed to store this scene.
+596	voxel	1	0	Empty-space skipping	Compare treetops and roofs in the first-hit height map, then check voxel probes.
+597	voxel	1	0	GPU voxel meshing	Compare the skyline and tree outlines. The benchmark also checks faces hidden from view.
+598	voxel	1	0	Vertex-based voxel ambient occlusion	Inspect the base of each column and the seams under the arches.
+599	voxel	1	0	Flood-fill voxel lighting	Follow the glow from the three lamps onto the low walls in front of them.
+600	voxel	1	0	Colored block lighting	Compare the floor tiles below the orange, violet and cyan lamps.
+601	voxel	1	0	Directional voxel skylighting	Trace the shadows of the elevated beams across the tiled floor.
+602	voxel	1	0	Procedural per-block color variation	Look between the two lamps. Both views merge the wall, but the right shader picks a tint from each brick’s world coordinates.
+603	voxel	1	0	Shader-based edge bevels	Follow the stair treads and the tops of the four pillars. The right shader tilts the surface normal near exposed edges.
+604	voxel	1	0	Connected block textures	Trace the gold trim around the center window. Each pane checks for matching glass above, below and on both sides.
+605	voxel	1	0	Voxel material transitions	Look at the fork in the path. On the right each corner takes a dirt weight from up to four adjacent cells and the shader blends across the face.
+606	voxel	1	0	Greedy mesh texture repetition	Count the masonry courses between the lamps. The same tile covers each merged rectangle once on the left and once per block on the right.
+607	voxel	1	0	Voxel water surface meshing	Follow the dark steps across the stream. On the right neighboring columns share corner heights averaged from the wet cells touching each corner.
+608	voxel	1	0	Surface nets	Trace the sandstone arch around the sky opening and along its top edge.
+609	voxel	1	0	Dual contouring	Inspect the golden battlements and the two upper corners of the gateway.
+610	voxel	1	0	Transvoxel	Look for pale triangles of sky between the green hills below the snowy peaks.
+611	voxel	1	0	Block-preserving voxel LOD	Compare the roof tiles, bridge posts and snowy ridgeline at the same camera distance.
+612	voxel	1	0	Multi-draw indirect	Check the tree canopy across chunk boundaries. Compare the number of API calls with CPU submission time.
+613	voxel	1	0	Persistent mapped buffers	Check the waterline for missing blocks while comparing the number of mappings per update.
+614	voxel	1	0	GPU memory suballocation	Compare the rock faces and the number of buffers needed to draw the same chunks.
+615	voxel	1	0	SIMD vectorization	Compare snow on the roofs and trees. Check the time to update the same number of cells.
+616	voxel	1	0	GPU timestamp queries	Compare the intervals under the identical lake views. Both clocks observe the same draw.
+617	voxel	1	0	Adaptive quality scaling	Inspect the soft shadows between the cottages and compare how many sun directions the shader samples.
+618	voxel	24	0	Stabilized shadow cascades	Watch where the diagonal tree shadow crosses the sandy path as the camera slides sideways.
+619	voxel	24	0	Alpha-coverage-preserving mipmaps	Watch the grass beside the path near the fence as the camera backs away.
+620	voxel	24	0	Temporal occlusion culling	Watch the houses emerge from behind the trees. Compare the chunk counts and GPU times below the matching views.
+621	voxel	1	0	Shader divergence reduction	Compare mixed groups below the forest. Check that the light beneath the branches stays the same.
+622	voxel	1	0	Memory bandwidth profiling	Compare copy time and throughput. The tunnel shows the first valley reconstructed from each destination buffer.
+623	voxel	1	0	CPU/GPU bottleneck identification	Compare CPU work and GPU draw time below the panorama. The triangle count stays fixed.

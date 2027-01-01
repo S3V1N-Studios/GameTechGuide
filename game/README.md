@@ -12,7 +12,9 @@ Watch the gold jump mark. Both couriers press jump four ticks after leaving the 
 
 Now try `./capture --play 521`. This time the press comes **before landing**. Only B remembers the tap long enough to jump again.
 
-**Beacon Run** has a built-in replay for all 583 entries. Replace `520` with the number beside any comparison. To look up a few at once, run `./capture --list --only 14,144,520,581`. The list includes a cue for where to look or what to listen for. You can also [browse the guide](../README.md) and open its pictures, loops and audio without installing the game.
+**Beacon Run** has a built-in replay for all 623 entries. Replace `520` with the number beside any comparison. To look up a few at once, run `./capture --list --only 14,144,520,581`. The list includes a cue for where to look or what to listen for. You can also [browse the guide](../README.md) and open its pictures, loops and audio without installing the game.
+
+For the new [voxel benchmark](#voxel-benchmark), run `./capture --benchmark` to time four laps or `./capture --play 585` to inspect the merged rectangles.
 
 ## Take control
 
@@ -61,6 +63,58 @@ Run these checks separately from the repository root.
 `--check` checks the guide’s entry and image mappings, exercises Markdown replacement in memory and steps both sides of every replay with drawing disabled. It can run without a display. You still need to record and review the result to check GPU shaders, pictures and sound.
 
 On Linux, a machine with a separate driver setup can use an optional executable at `~/.config/gametechguide/gpu-wrapper`. It takes a command followed by its arguments and runs that command with the local driver environment. The launcher tries the ordinary driver first and retries through this wrapper only if the probe fails to find physical hardware. An explicit `VK_DRIVER_FILES` or `VK_ICD_FILENAMES` selection takes precedence. The engine checks the selected GPU again before starting a scene.
+
+## Voxel benchmark
+
+[Browse the 40 voxel comparisons](../wiki/voxel/README.md) · [Watch the route](../comparisons/valley.gif) · [See the recorded timings](../comparisons/measurements/valley/summary.tsv)
+
+The benchmark runs offscreen on Linux x86-64. It uses Python 3.10+, g++ with C++17 and SSE2, the OpenGL and EGL development headers and libraries, and a hardware OpenGL 4.5 core driver with EGL device enumeration and timer queries. Debian package names include `g++`, `libgl-dev` and `libegl-dev`. The first run compiles the [native program](native/voxel/main.cpp) into the ignored cache. No SDK downloads or graphical session are needed for the route. Add FFmpeg for the optional GIF.
+
+### Run the same camera path twice
+
+```sh
+./capture --benchmark
+./capture --benchmark --seed 42 --laps 6 --preview
+```
+
+A draws one quad for each exposed face. B merges adjacent faces of the same material with bit masks. Both use the same [64 × 32 × 64 valley](native/voxel/valley.cpp), camera, shaders, shadows and edits. The generator varies the terrain roughness and trees with the seed. Use a seed from 0 to 4,294,967,295 and 1 to 50 paired laps. The defaults are seed 73 and four laps.
+
+The [route](native/voxel/tour.cpp) spends 40 frames each on the ridge, forest, mine, village, bridge and lake. It removes the center of the bridge at frame 180 and restores it at 220, counting from zero. Both edits rebuild the whole mesh and shadow map. To compare a full rebuild with a local one, see [586](../wiki/voxel/updates.md#item-586).
+
+The native program expands each mesh into unit faces to check its surface and materials before timing. A warm-up lap compares 60 pairs of images, including the edits. The largest frame-wide mean absolute RGB difference must be under one level on a 0–255 scale. Tiny differences are possible along triangle edges. Timed laps alternate which side runs first. A GPU wait ends each frame. Keep other GPU work low and repeat a run before drawing conclusions from small differences.
+
+Every run prints a new directory under `.captures/valley-*`. Files from earlier runs stay intact.
+
+| File | What to check |
+| --- | --- |
+| [frames.tsv](../comparisons/measurements/valley/frames.tsv) | One row per frame and side. Filter `changed_cells` for edits, then compare the cost with ordinary frames. |
+| [summary.tsv](../comparisons/measurements/valley/summary.tsv) | Initial triangle count and memory, median CPU submission and GPU drawing, wall-clock median, 99th percentile, maximum and median edit frame. Includes hardware, resolution, seed and image error. |
+| [valley.gif](../comparisons/valley.gif) | Optional `--preview` of the merged mesh. Every fourth frame of the untimed lap plays at 12 FPS. |
+
+**Read the clocks separately.** `mesh_host_ms` covers the edit and CPU-side rebuild, including buffer and shadow setup calls. `draw_host_ms` covers timer and draw submission. `draw_gpu_ms` measures only the main draw on the GPU. `frame_wall_ms` covers the entire synchronous step through query retrieval, including any rebuild. CPU and GPU work can overlap within that interval. Adding the columns would double-count some work. These are 576 × 324 offscreen measurements. Display, input, simulation and pipelining between frames are outside this test. Bytes refer to the dense cell array and vertex buffer payload, excluding allocator overhead, textures and temporary buffers.
+
+### Run a specific experiment
+
+```sh
+./capture --play 585
+./capture --only 585,586,598,620 --force
+./capture --only "$(seq -s, 584 623)" --batch-size 40 --force
+```
+
+IDs 584–623 also use the [Godot and Vulkan setup](#what-you-need) for replay and recording. The native program runs both alternatives and checks their outputs first. Godot shows the resulting frames and measurements together. Space toggles the meters. Up and Down cycle through measurements. On motion examples, hold Left or Right to step through the saved frames. R restarts playback. Launch the command again for new timings.
+
+The last command measures all pairs before encoding any of them. Smaller batches need less temporary space. Recording stages images, GIFs and TSVs in `.captures/ready`. Follow the [review and apply instructions](#apply-reviewed-results) to update the local guide.
+
+### Read a comparison table
+
+The two columns refer to the same workload, except for the change described above the table. Some experiments use smaller, purpose-built scenes so an edge, tunnel or texture stays visible. Each [TSV](../comparisons/measurements/585.tsv) gives units, exact counts, numbered pairs in collection order, hardware and timing summaries. A microsecond (µs, `us` in the file) is 0.001 ms. A shorter bar means a smaller value. That can mean fewer triangles, less time, or lower throughput, so check the label.
+
+- CPU intervals use a monotonic clock. GPU intervals use OpenGL elapsed-time queries or paired device timestamps. The table names the measured stage. A test that waits for a GPU result includes that wait in its wall time.
+- The usual test warms up each side five times, then alternates A/B and B/A for 51 measured pairs. Table labels give the actual number of samples. The [timestamp comparison](../wiki/voxel/hardware.md#item-616) times one draw with both clocks. The [adaptive test](../wiki/voxel/hardware.md#item-617) changes the sample count in response to recorded GPU time.
+- Medians and percentiles use the nearest rank. Below 100 samples the file reports a maximum because the 99th percentile would select that same sample. A tie can reflect timer precision. Compare whole workloads before choosing an optimization.
+- `./capture --check` recomputes summaries from the checked-in samples and exercises the replay reader. Recording with `--force` reruns the native algorithms and their correctness checks on your hardware.
+
+The [transition-cell tables](native/voxel/transvoxel_tables.inc) in [610](../wiki/voxel/surfaces.md#item-610) come from [Eric Lengyel’s Transvoxel repository](https://github.com/EricLengyel/Transvoxel). The source includes the MIT copyright and permission notice. Retain it when distributing the tables or binaries containing them.
 
 ## Native Vulkan examples
 

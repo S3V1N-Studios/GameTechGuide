@@ -1,0 +1,3 @@
+side	seed	frames	cells_bytes	initial_triangles	initial_vertex_bytes	median_host_submit_ms	median_gpu_draw_ms	median_wall_ms	p99_wall_ms	max_wall_ms	median_edit_wall_ms	max_mean_rgb_error_255	width	height	cpu	gpu	driver
+unit	73	960	131072	46000	3312000	0.002725	0.034816	0.045452	3.788866	5.945031	4.229258	0.00702660608139	576	324	Intel(R) Core(TM) Ultra 5 245KF	NVIDIA GeForce RTX 4060 Ti/PCIe/SSE2	4.5.0 NVIDIA 595.112.13
+greedy	73	960	131072	16216	1167552	0.003709	0.02048	0.031418	3.461495	3.787817	1.809899	0.00702660608139	576	324	Intel(R) Core(TM) Ultra 5 245KF	NVIDIA GeForce RTX 4060 Ti/PCIe/SSE2	4.5.0 NVIDIA 595.112.13

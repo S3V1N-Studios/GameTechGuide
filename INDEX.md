@@ -2,7 +2,7 @@
 
 # A–Z of game technology
 
-Search for a name, an ID such as **#520**, or a phrase below with **Ctrl+F** or **⌘F**. Each of the 583 names opens its comparison.
+Search for a name, an ID such as **#520**, or a phrase below with **Ctrl+F** or **⌘F**. Each of the 623 names opens its comparison.
 
 [Jump to the letters](#letters) · [Related names](#related-names)
 
@@ -82,6 +82,13 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | [Understand how the picture gets drawn](wiki/speed/drawing.md) | [A ball shows through a post](wiki/speed/drawing.md#item-243) · [Understand which pixels a triangle covers](wiki/speed/drawing.md#item-237) · [Mask a shape with a stencil](wiki/speed/drawing.md#item-245) |
 | [Choose how to light and draw each frame](wiki/speed/rendering.md) | [Too many drawing requests](wiki/speed/rendering.md#item-228) · [Trace the work for one surface](wiki/speed/rendering.md#item-250) · [Sort lights for a busy scene](wiki/speed/rendering.md#item-252) |
 | [Make better use of graphics hardware](wiki/speed/hardware.md) | [A new effect stalls the first visit](wiki/speed/hardware.md#item-230) · [Prepare pipeline combinations early](wiki/speed/hardware.md#item-231) · [Run other work on the graphics chip](wiki/speed/hardware.md#item-241) |
+| [Draw a block world with fewer triangles](wiki/voxel/meshing.md) | [Remove buried faces](wiki/voxel/meshing.md#item-584) · [Join neighboring faces](wiki/voxel/meshing.md#item-585) · [Build a mesh on the GPU](wiki/voxel/meshing.md#item-597) |
+| [Prevent stutter while digging and exploring](wiki/voxel/updates.md) | [Rebuild only affected chunks](wiki/voxel/updates.md#item-586) · [Limit work per update](wiki/voxel/updates.md#item-588) · [Skip disconnected caves](wiki/voxel/updates.md#item-590) |
+| [Fit more terrain into memory](wiki/voxel/storage.md) | [Pack a small material palette](wiki/voxel/storage.md#item-592) · [Compress long runs of air](wiki/voxel/storage.md#item-593) · [Measure memory traffic](wiki/voxel/storage.md#item-622) |
+| [Give block worlds light and depth](wiki/voxel/lighting.md) | [Shade recessed corners](wiki/voxel/lighting.md#item-598) · [Spread light through openings](wiki/voxel/lighting.md#item-599) · [Steady moving shadows](wiki/voxel/lighting.md#item-618) |
+| [Make blocks, water and grass look natural](wiki/voxel/materials.md) | [Vary the color of each brick](wiki/voxel/materials.md#item-602) · [Keep stonework at block scale](wiki/voxel/materials.md#item-606) · [Connect flowing water](wiki/voxel/materials.md#item-607) |
+| [Shape smooth caves and sharp ridges](wiki/voxel/surfaces.md) | [Round off a rocky arch](wiki/voxel/surfaces.md#item-608) · [Keep a square gateway sharp](wiki/voxel/surfaces.md#item-609) · [Join two terrain resolutions](wiki/voxel/surfaces.md#item-610) |
+| [Find what limits the frame rate](wiki/voxel/hardware.md) | [Find the bottleneck](wiki/voxel/hardware.md#item-623) · [Time the graphics chip](wiki/voxel/hardware.md#item-616) · [Adapt quality to a budget](wiki/voxel/hardware.md#item-617) |
 
 ## Related names
 
@@ -107,6 +114,8 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 
 | ID | Name | What it does |
 | --- | --- | --- |
+| #617 | [Adaptive quality scaling](wiki/voxel/hardware.md#item-617) | Adaptive quality uses recent rendering time to choose how much detail to calculate. Fewer rays can leave steps along shadow edges. |
+| #619 | [Alpha-coverage-preserving mipmaps](wiki/voxel/materials.md#item-619) | A mipmap is a smaller copy of a texture. Rescaling its opacity values helps the same fraction of the texture pass the visibility test. |
 | #371 | [A* pathfinding](wiki/logic/routes.md#item-371) | A* compares routes by adding the cost so far to an estimate of the cost left to reach the goal. It explores the lowest total first. |
 | #358 | [Acceleration and braking curves](wiki/movement/timing.md#item-358) | Control how quickly movement starts, reaches full speed and stops, changing whether a character feels nimble or heavy. |
 | #439 | [ACES](wiki/picture/brightness.md#item-439) | A color management system for keeping colors consistent. Games often borrow its way of showing bright highlights. |
@@ -135,6 +144,7 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #330 | [Asset cooking](wiki/speed/storage.md#item-330) | Prepares art, sound and models for the target device when the game is built, saving conversion work when it loads. |
 | #410 | [Assist mode](wiki/play/access.md#item-410) | Lets players change specific challenges like timing windows, game speed or damage taken. |
 | #229 | [Async Compute](wiki/speed/hardware.md#item-229) | Runs calculations alongside drawing when the graphics chip has room and neither job needs the other’s results. |
+| #587 | [Asynchronous chunk generation](wiki/voxel/updates.md#item-587) | Asynchronous generation lets another thread prepare terrain while the game continues other work. |
 | #327 | [Asynchronous loading](wiki/speed/loading.md#item-327) | Reads assets in the background so opening a door doesn’t have to freeze the game. |
 | #423 | [Audio buffer size](wiki/sound/playback.md#item-423) | Controls how much sound is prepared ahead of time. Smaller buffers reduce delay but leave less room for a slow update. |
 | #415 | [Audio buses / submixes](wiki/sound/mix.md#item-415) | Route groups of sounds through shared controls so players can adjust voices, effects and music separately. |
@@ -157,6 +167,7 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #150 | [Bevel / Chamfer Edges](wiki/art/shape.md#item-150) | Soften sharp corners with a narrow slope or curve that catches a line of light. |
 | #257 | [Bilinear filtering](wiki/surfaces/coverage.md#item-257) | Mixes the four closest texture dots so a close-up looks smoother. |
 | #148 | [Billboards](wiki/speed/distance.md#item-148) | Turn a flat picture toward the camera so a sign stays readable as you walk around it. |
+| #585 | [Binary greedy meshing](wiki/voxel/meshing.md#item-585) | Binary greedy meshing uses groups of bits to find exposed faces and merges matching neighbors into rectangles. |
 | #235 | [Bindless Rendering](wiki/speed/rendering.md#item-235) | Lets the graphics chip pick from a large list of textures without asking the main processor to switch each one. |
 | #208 | [Biome Rules](wiki/world/plants.md#item-208) | Decide what grows where based on conditions like rainfall, altitude and slope. |
 | #378 | [Blackboard](wiki/logic/decisions.md#item-378) | A blackboard stores facts that different decisions or characters can share. One guard can record a sighting so another knows where to look. |
@@ -164,6 +175,7 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #484 | [Blend Spaces](wiki/movement/feet.md#item-484) | Blend movements according to speed and direction, so a runner can ease into a sidestep. |
 | #273 | [Blinn–Phong shading](wiki/surfaces/finish.md#item-273) | Adds a shiny spot where the surface faces halfway between the light and the viewer. A higher shininess setting makes the spot smaller. |
 | #282 | [Blob shadows](wiki/lighting/contact.md#item-282) | Put a soft dark patch beneath an object so you can tell where a jump will land. |
+| #611 | [Block-preserving voxel LOD](wiki/voxel/meshing.md#item-611) | Block-preserving level of detail groups eight cells into one cube. Here, at least four must be occupied and the most common solid material wins. |
 | #447 | [Bloom](wiki/picture/lens.md#item-447) | Spreads a soft halo around bright spots. A sign can look luminous without lighting the wall beside it. |
 | #93 | [Blue Noise Sampling](wiki/lighting/noise.md#item-93) | Spreads sample points out so the remaining noise looks like fine grain with few distracting clumps. |
 | #451 | [Bokeh](wiki/picture/lens.md#item-451) | Describes the appearance of out-of-focus areas. A blurred point of light can take the shape of the lens opening. |
@@ -187,12 +199,15 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #52 | [Capsule Shadows](wiki/lighting/blockers.md#item-52) | Use simple rounded shapes in place of a character’s limbs to draw soft shadows with less work. |
 | #45 | [Cascade Blending](wiki/lighting/shadows.md#item-45) | Fades between shadow maps so the change in detail doesn’t make a stripe across the ground. |
 | #44 | [Cascaded Shadow Maps (CSM)](wiki/lighting/shadows.md#item-44) | Give nearby sun shadows a detailed map and distant ones coarser maps. |
+| #590 | [Cave visibility culling](wiki/voxel/updates.md#item-590) | Cave culling follows openings between chunks from the camera and retains their bordering walls. It can safely omit disconnected chambers. |
 | #469 | [Cel Shading / Toon Shading](wiki/art/style.md#item-469) | Turns gradual shading into a few crisp strips of light and shade for a cartoon look. |
 | #262 | [Channel packing](wiki/surfaces/markings.md#item-262) | Stores several grayscale maps in the red, green and blue parts of one image, saving texture lookups. |
 | #288 | [Checkerboard rendering](wiki/picture/upscaling.md#item-288) | Draws alternating groups of pixels and reconstructs the missing ones from nearby samples or earlier frames. |
 | #411 | [Checkpointing and autosave](wiki/play/access.md#item-411) | A checkpoint sets where you restart after a mistake. Autosave records progress automatically so you can resume after leaving the game. |
 | #565 | [Chokepoints & Flanking Routes](wiki/world/layout.md#item-565) | A chokepoint is a narrow passage that is easy to defend. A flanking route lets players approach from another side. |
 | #454 | [Chromatic Aberration](wiki/picture/color.md#item-454) | Separates colors slightly near edges to mimic the colored fringes of a real lens. |
+| #591 | [Chunk size optimization](wiki/voxel/updates.md#item-591) | Chunk size controls how much terrain is rebuilt together and how many separate meshes the engine manages. |
+| #588 | [Chunk update budgeting](wiki/voxel/updates.md#item-588) | Chunk update budgeting caps how much terrain work the game performs in each update. |
 | #460 | [Cine Camera](wiki/picture/framing.md#item-460) | A virtual movie camera with controls for lenses, framing and focus. |
 | #110 | [Clear Coat](wiki/surfaces/coatings.md#item-110) | Adds a smooth transparent layer over a material, like lacquer over car paint. |
 | #427 | [Client-side prediction](wiki/logic/lag.md#item-427) | Moves your character immediately using your own controls while the server’s answer is still traveling. |
@@ -204,12 +219,14 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #346 | [Collider / collision proxy](wiki/movement/collision.md#item-346) | Gives a complex object a simpler physical shape, like using a capsule for a person. |
 | #352 | [Collision layers and masks](wiki/movement/collision.md#item-352) | A layer identifies the group an object belongs to. A mask selects which groups to check, so a gate can detect a player and ignore a stone. |
 | #14 | [Color Bleeding](wiki/lighting/bounce.md#item-14) | Happens when light bouncing off a colored surface tints nearby objects. A red wall can make one side of a white ball look pink. |
+| #600 | [Colored block lighting](wiki/voxel/lighting.md#item-600) | Colored block lighting stores red, green and blue light levels separately at each cell. Each channel keeps the strongest value that reaches it. |
 | #442 | [Color Grading](wiki/picture/color.md#item-442) | Adjusts the colors and contrast of a finished image, for example to give a daylight scene a warm evening look. |
 | #557 | [Color Scripting](wiki/world/building.md#item-557) | Plans how colors change through a story, like shifting from cool blue to red as danger approaches. |
 | #405 | [Color-independent cues](wiki/play/access.md#item-405) | Pair color with icons, shapes or patterns so players can tell teams and warnings apart without relying on color alone. |
 | #475 | [Comic Ink & Crosshatching](wiki/art/style.md#item-475) | Uses outlines and crossing pen strokes to show shapes and shadows like a comic artist. |
 | #554 | [Composition](wiki/world/layout.md#item-554) | Arranges the view so the important object catches the eye first. |
 | #241 | [Compute shader](wiki/speed/hardware.md#item-241) | A program that runs calculations on the graphics chip. It can update many dust particles at once. |
+| #604 | [Connected block textures](wiki/voxel/materials.md#item-604) | Connected textures choose which details to draw on a block by looking at the material of its neighbors. |
 | #49 | [Contact Shadows](wiki/lighting/contact.md#item-49) | Add tiny shadows where objects almost touch, like the line under a boot. |
 | #402 | [Context-sensitive prompts](wiki/play/interface.md#item-402) | Show the action available right now and the actual button assigned to it. |
 | #348 | [Continuous collision detection (CCD)](wiki/movement/collision.md#item-348) | Checks the path between positions so a fast ball is less likely to pass through a thin wall. |
@@ -217,6 +234,7 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #478 | [Control Rig](wiki/movement/rig.md#item-478) | Gives an animator handles for moving a whole hand or spine without adjusting every bone separately. |
 | #570 | [Convolution Reverb](wiki/sound/position.md#item-570) | Applies a space’s pattern of reflections to a new sound. The pattern can come from a real room or be created to simulate one. |
 | #520 | [Coyote Time](wiki/play/input.md#item-520) | Lets a jump still count just after you’ve run off a ledge. |
+| #623 | [CPU/GPU bottleneck identification](wiki/voxel/hardware.md#item-623) | A bottleneck is the stage that limits performance. Removing mesh preparation while keeping the draw fixed tests how much the CPU side contributes. |
 | #323 | [CPU profiling](wiki/speed/measure.md#item-323) | Times game logic, physics and other work on the main processor to find out what’s keeping a frame waiting. |
 | #174 | [Crepuscular Rays](wiki/world/fog.md#item-174) | Sunbeams become visible when sunlight streams through gaps in trees or clouds and scatters in hazy air. |
 | #133 | [Curvature Maps](wiki/surfaces/age.md#item-133) | Identify ridges and grooves so a tool can put chipped paint on edges and dirt in recesses. |
@@ -249,10 +267,12 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #579 | [Diegetic vs Non-Diegetic Sound](wiki/sound/life.md#item-579) | Diegetic sound comes from inside the game world, like an alert on a radio. Non-diegetic sound goes straight to the player, like a warning from the interface. |
 | #271 | [Diffuse reflection](wiki/surfaces/finish.md#item-271) | Scatters light in many directions, so the broad patch of color on a matte surface stays visible as you move. |
 | #372 | [Dijkstra’s algorithm](wiki/logic/routes.md#item-372) | Dijkstra’s algorithm explores locations in order of travel cost from the start. When sand is hard to cross, a longer route around it can cost less. |
+| #601 | [Directional voxel skylighting](wiki/voxel/lighting.md#item-601) | Directional skylighting tracks which directions have an unobstructed path to the sky. Blending these values makes shade depend on the angle of incoming light. |
 | #270 | [Direct lighting](wiki/lighting/lamps.md#item-270) | Comes straight from a source to a surface. A divider blocks direct light from a lamp on the other side. |
 | #22 | [Directional Light](wiki/lighting/lamps.md#item-22) | Sends parallel light across the whole world, like a distant sun. |
 | #413 | [Directional sound cones](wiki/sound/position.md#item-413) | Make a speaker or horn sound louder in front than behind it. |
 | #329 | [DirectStorage and GPU decompression](wiki/speed/loading.md#item-329) | Loads many pieces of a game together and can let the graphics chip unpack them while the main processor does other work. |
+| #586 | [Dirty chunk remeshing](wiki/voxel/updates.md#item-586) | Dirty chunk remeshing rebuilds only the regions whose surfaces an edit could change. |
 | #294 | [Disocclusion detection](wiki/picture/ghosting.md#item-294) | Detects areas that have just come into view so colors from a moving character don’t linger on the wall behind it. |
 | #102 | [Displacement](wiki/surfaces/depth.md#item-102) | Moves points on a model to raise ridges or lower valleys, changing the surface and its outline. |
 | #412 | [Distance attenuation](wiki/sound/position.md#item-412) | Makes a sound quieter as you move away from it. |
@@ -266,6 +286,7 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #576 | [Doppler Effect](wiki/sound/position.md#item-576) | Makes a passing sound seem higher in pitch as it approaches and lower as it moves away. |
 | #320 | [Double and triple buffering](wiki/speed/display.md#item-320) | Keep two or three image slots so one can be displayed while another is drawn. Queuing more finished frames can add delay. |
 | #228 | [Draw Call Batching](wiki/speed/rendering.md#item-228) | Groups objects into fewer drawing requests so the main processor can spend less time sending instructions to the graphics chip. |
+| #609 | [Dual contouring](wiki/voxel/surfaces.md#item-609) | Dual contouring estimates the direction of the surface at each edge crossing. A quadratic error function finds a vertex close to all those local planes. |
 | #183 | [Dust / Haze](wiki/world/fog.md#item-183) | Makes air visible by scattering light, softening the view across a dusty road. |
 | #539 | [Dynamic Difficulty Adjustment (DDA)](wiki/play/challenge.md#item-539) | Adjusts the challenge based on how the player is doing, like offering a shield after repeated losses. |
 | #574 | [Dynamic Mixing](wiki/sound/mix.md#item-574) | Adjusts the balance of sounds as the action changes, like quieting the wind near a warning bell. |
@@ -283,6 +304,7 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #310 | [Edge detection / Sobel filter](wiki/art/style.md#item-310) | Finds sudden changes in color, surface angle or depth to draw outlines, including some inside the silhouette. |
 | #538 | [Emergent Gameplay / Systemic Physics](wiki/play/challenge.md#item-538) | Lets simple rules interact to produce unexpected outcomes, like a burning cart setting fire to a bridge support and bringing down the deck. |
 | #27 | [Emissive Lighting](wiki/lighting/direction.md#item-27) | Lets a glowing surface cast light onto nearby objects. A red panel can light the floor and tint a white ball. |
+| #596 | [Empty-space skipping](wiki/voxel/updates.md#item-596) | Empty-space skipping checks a coarse map before examining individual voxels. A completely empty region cannot contain a hit. |
 | #338 | [Entity component system (ECS)](wiki/speed/organizing.md#item-338) | Builds objects from pieces of data like position and health. Shared routines update everything with the relevant pieces. |
 | #382 | [Environment query system (EQS)](wiki/logic/decisions.md#item-382) | Compares possible places to act, like picking cover that’s nearby and out of the enemy’s sight. |
 | #540 | [Environmental Hazards & Interactive Props](wiki/play/challenge.md#item-540) | Give players things to use or avoid, like a hanging load they can drop onto a path. |
@@ -305,6 +327,7 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #343 | [Fixed timestep](wiki/movement/timing.md#item-343) | Each physics update advances the game by the same amount of time. This makes motion and bounces more consistent when the time between displayed frames varies. |
 | #504 | [Flipbook Textures](wiki/art/effects.md#item-504) | Animate an effect by showing pictures from a single sheet in order, like a flash turning into a smoke ring. |
 | #340 | [Floating origin / origin rebasing](wiki/speed/loading.md#item-340) | Recenters coordinates near the player so small movements stay accurate far from the starting point. |
+| #599 | [Flood-fill voxel lighting](wiki/voxel/lighting.md#item-599) | Flood fill spreads light from a source into neighboring cells. An opaque block forces light to take a longer path or stops it entirely. |
 | #373 | [Flow fields](wiki/logic/routes.md#item-373) | Give each patch of ground a direction toward a shared goal so crowds can follow the same route map. |
 | #192 | [Flow Maps](wiki/world/water.md#item-192) | A flow map stores a direction at each point on a surface. The game follows those directions to move water around obstacles. |
 | #506 | [Fluid Simulation](wiki/world/water.md#item-506) | Calculates how a liquid or gas moves, such as how a stream splits around a post and joins again downstream. |
@@ -351,14 +374,18 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #331 | [glTF / GLB](wiki/speed/storage.md#item-331) | A common way to bring models, materials and animation into a game. GLB packs the data into a binary file. |
 | #380 | [Goal-oriented action planning (GOAP)](wiki/logic/decisions.md#item-380) | Works out a sequence of actions to reach a goal, like finding a key before unlocking a door. |
 | #173 | [God Rays / Light Shafts](wiki/world/fog.md#item-173) | Reveal visible beams when light passes through gaps into dusty or misty air. |
+| #614 | [GPU memory suballocation](wiki/voxel/hardware.md#item-614) | Suballocation gives many small meshes their own sections of a larger allocation. Each draw binds just the section that holds its chunk. |
 | #502 | [GPU Particles](wiki/art/effects.md#item-502) | Use the graphics chip to update many particles at once, such as the sparks in a fountain. |
 | #227 | [GPU Profiling](wiki/speed/measure.md#item-227) | Measures how much time the graphics chip spends on each part of a frame, such as drawing the sky, clouds and hills. |
 | #362 | [GPU skinning](wiki/movement/rig.md#item-362) | Lets the graphics chip bend animated models so the main processor has more time for gameplay. |
 | #142 | [GPU-Driven Rendering](wiki/speed/rendering.md#item-142) | Lets the graphics chip choose what to draw, leaving less work for the main processor. |
+| #616 | [GPU timestamp queries](wiki/voxel/hardware.md#item-616) | GPU timestamps mark positions in a graphics command stream. A CPU timer around a draw call can stop while the GPU still has work queued. |
+| #597 | [GPU voxel meshing](wiki/voxel/meshing.md#item-597) | Meshing turns a grid of solid and empty cells into drawable surfaces. A compute shader can test many cells in parallel. |
 | #326 | [Graphics quality presets and scalability](wiki/speed/measure.md#item-326) | Bundle settings like shadows, view distance and effects so players can trade detail for speed on their hardware. |
 | #200 | [Grass Instancing](wiki/world/plants.md#item-200) | Draws a patch of grass as a group of copies of the same blade or clump. Each copy can have its own position, size and angle. |
 | #201 | [Grass Interaction](wiki/world/weather.md#item-201) | Lets blades bend around a passing character or tire and spring back later. |
 | #564 | [Grayboxing / Whiteboxing](wiki/world/layout.md#item-564) | Builds a playable level from simple blocks first so you can test distances and routes before making art. |
+| #606 | [Greedy mesh texture repetition](wiki/voxel/materials.md#item-606) | Greedy meshing joins adjacent faces into larger rectangles. Scaling texture coordinates by each rectangle’s block dimensions keeps the pattern at its original size. |
 | #393 | [Greedy voxel meshing](wiki/world/terrain.md#item-393) | Combines neighboring block faces into larger rectangles so a flat wall needs fewer triangles. |
 | #132 | [Grime / Dirt Masks](wiki/surfaces/age.md#item-132) | Mark where dirt collects so the artist can vary the amount without repainting the object. |
 | #209 | [Ground Cover](wiki/world/plants.md#item-209) | Fills bare ground with small details like twigs, weeds and fallen leaves. |
@@ -383,6 +410,7 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #100 | [Height Maps](wiki/surfaces/depth.md#item-100) | Store high and low spots as shades of gray, like a tiny terrain map for a brick wall. |
 | #109 | [Height-Based Blending](wiki/surfaces/age.md#item-109) | Uses surface height when mixing materials so sand settles into cracks before covering rocks. |
 | #391 | [Heightfield terrain](wiki/world/terrain.md#item-391) | Stores one ground height per map point. Simple for hills, but caves need another method. |
+| #584 | [Hidden face elimination](wiki/voxel/meshing.md#item-584) | Hidden face elimination skips the shared faces between touching solid blocks. |
 | #158 | [Hi-Z Occlusion](wiki/speed/visibility.md#item-158) | Groups nearby pixels and records the farthest visible surface in each group. One check can then show that an entire object lies hidden behind that group. |
 | #67 | [Hi-Z SSR](wiki/lighting/mirrors.md#item-67) | Searches a map of visible surface distances in large steps first. It checks smaller areas where a reflected ray might hit something. |
 | #145 | [Hierarchical Instanced Meshes](wiki/speed/distance.md#item-145) | Organize repeated objects into groups within larger groups so the game can skip a whole hidden section of forest at once. |
@@ -493,6 +521,7 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #436 | [Matchmaking](wiki/logic/network.md#item-436) | Groups players using factors like skill, connection quality, party size and time spent waiting. |
 | #107 | [Material Blending](wiki/surfaces/age.md#item-107) | Mixes two surfaces across a boundary so grass can gradually give way to bare soil. |
 | #38 | [MegaLights-style Stochastic Lighting](wiki/lighting/many.md#item-38) | Spreads shadow checks for many lamps across nearby pixels, then combines their results to reduce speckles. |
+| #622 | [Memory bandwidth profiling](wiki/voxel/storage.md#item-622) | Effective bandwidth divides the data a task reads and writes by elapsed time. A smaller representation can reduce copy time even at similar throughput. |
 | #234 | [Memory Streaming](wiki/speed/loading.md#item-234) | Moves assets in and out of limited memory so nearby scenery has room for its high-detail versions. |
 | #409 | [Menu narration / text-to-speech](wiki/play/access.md#item-409) | Reads the selected option, its value and its purpose aloud as the player moves through menus. |
 | #333 | [Mesh compression and quantization](wiki/speed/storage.md#item-333) | Mesh compression shrinks the data that describes a model. One method, quantization, rounds the positions of points and can leave gaps along a seam. |
@@ -517,6 +546,7 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #487 | [Motion Warping](wiki/movement/feet.md#item-487) | Adjusts an existing move to reach a target, such as changing the length of a vault to land on a farther ledge. |
 | #29 | [Motivated Lighting](wiki/lighting/direction.md#item-29) | Makes added light appear to come from something in the scene, like a desk lamp lighting the nearer cheek. |
 | #218 | [MSAA](wiki/picture/jaggies.md#item-218) | Multisample anti-aliasing checks several spots in each pixel along triangle edges. It does less for shimmering textures. |
+| #612 | [Multi-draw indirect](wiki/voxel/hardware.md#item-612) | Multi-draw indirect lets the GPU read a list of draw commands from a buffer after a single request from the CPU. |
 | #293 | [Multi Frame Generation (MFG)](wiki/speed/display.md#item-293) | Inserts several estimated pictures between game-rendered ones. A low underlying frame rate can still feel sluggish. |
 | #13 | [Multi-Bounce Indirect Light](wiki/lighting/bounce.md#item-13) | Follows light through several bounces so daylight can reach farther down a hallway. |
 | #119 | [Multi-Scatter Energy Compensation](wiki/surfaces/finish.md#item-119) | Estimates the extra light that bounces between tiny bumps before reaching your eye. This keeps rough metal from looking too dark. |
@@ -557,6 +587,8 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 
 | ID | Name | What it does |
 | --- | --- | --- |
+| #589 | [Packed quads and vertex pulling](wiki/voxel/meshing.md#item-589) | Vertex pulling lets the shader look up a face using the vertex number and calculate the position of each corner. |
+| #592 | [Palette-based voxel storage](wiki/voxel/storage.md#item-592) | A palette lists the materials in use. Each voxel stores a small index into that list instead of a full material number. |
 | #308 | [Palette swapping](wiki/art/pixel.md#item-308) | Changes a small color table to turn the same sprite into different teams, outfits or seasons. |
 | #101 | [Parallax Occlusion Mapping (POM)](wiki/surfaces/depth.md#item-101) | Uses a height map to work out which parts of a texture you can see. A raised brick can hide a groove from a side angle even though the wall stays flat. |
 | #304 | [Parallax scrolling](wiki/art/pixel.md#item-304) | Moves distant background layers more slowly than nearby ones to make a flat scene feel deep. |
@@ -569,6 +601,7 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #48 | [PCSS (Percentage-Closer Soft Shadows)](wiki/lighting/shadows.md#item-48) | Estimate the gap between an object and the surface receiving its shadow. The shadow stays sharp where they touch and softens as the gap grows. |
 | #453 | [Per-Object Motion Blur](wiki/picture/motion.md#item-453) | Uses each object’s movement to decide how far and in which direction to blur it. Spinning spokes can blur while the parked car stays sharp. |
 | #385 | [Perlin and simplex noise](wiki/world/generation.md#item-385) | Produce smoothly changing random-looking values for hills, clouds or patches of vegetation. |
+| #613 | [Persistent mapped buffers](wiki/voxel/hardware.md#item-613) | A persistent mapping keeps GPU buffer memory accessible to the CPU. A coherent mapping makes the writes visible to subsequent draw commands. |
 | #242 | [Perspective projection and field of view (FOV)](wiki/picture/framing.md#item-242) | Perspective makes distant objects look smaller. A wider field of view fits more of the scene into the same picture. |
 | #543 | [Photo Mode & Free Cam](wiki/play/interface.md#item-543) | Photo mode lets players compose a shot, often with the action paused. A free camera can move independently of the character. |
 | #476 | [Photogrammetry Realism](wiki/world/terrain.md#item-476) | Reconstructs real objects or terrain from overlapping photos taken from different angles. |
@@ -592,6 +625,7 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #546 | [Procedural Content Generation (PCG)](wiki/world/generation.md#item-546) | Uses rules to create content like hills, towns or loot instead of placing each piece by hand. |
 | #537 | [Procedural Dungeon Generation](wiki/world/generation.md#item-537) | Arranges rooms, passages and encounters by rules so each run can give you a different map. |
 | #137 | [Procedural Materials](wiki/surfaces/coverage.md#item-137) | Build surface patterns from rules so changing one setting can give each marble tile a different pattern of veins. |
+| #602 | [Procedural per-block color variation](wiki/voxel/materials.md#item-602) | A small calculation turns a block position into a repeatable color choice, so the renderer needs no stored color for each block. |
 | #207 | [Procedural Scattering](wiki/world/plants.md#item-207) | Places many objects using rules and a little randomness, saving artists from planting every tree. |
 | #231 | [PSO Precaching](wiki/speed/hardware.md#item-231) | Prepares combinations of graphics programs and drawing settings, called pipeline state objects, to reduce first-use hiccups. |
 
@@ -642,6 +676,7 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #84 | [RT Reflections](wiki/lighting/rays.md#item-84) | Trace reflected rays from a shiny surface into the scene. The curve of a helmet visor can squeeze a wide reflection into a narrow strip. |
 | #85 | [RT Shadows](wiki/lighting/rays.md#item-85) | Trace rays toward a light to find what blocks it. Even a fence behind the camera can cast shadows across the floor. |
 | #86 | [RT Translucency](wiki/lighting/rays.md#item-86) | Traces light through see-through materials so thick glass can bend the view behind it. |
+| #593 | [Run-length encoding](wiki/voxel/storage.md#item-593) | Run-length encoding replaces consecutive identical values with a count and one value. Frequent material changes can make this representation larger. |
 | #162 | [Runtime Virtual Texturing](wiki/speed/storage.md#item-162) | Saves details drawn by the game into reusable texture pages, helping roads and rocks blend into terrain. |
 
 [↑ A–Z](#letters)
@@ -664,7 +699,9 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #424 | [Server authority](wiki/logic/network.md#item-424) | Gives the server the final say on moves, hits and scores. It can reject a move that would take a player too far in one step. |
 | #428 | [Server reconciliation](wiki/logic/lag.md#item-428) | Corrects a prediction using the server’s answer, then reapplies any newer inputs. |
 | #552 | [Set Dressing](wiki/world/building.md#item-552) | Places details that suggest how people use a space, like crates and coiled rope beside a dock post. |
+| #603 | [Shader-based edge bevels](wiki/voxel/materials.md#item-603) | A shader bevel changes how light reflects near a corner while leaving its outline and collision shape square. |
 | #230 | [Shader Caching](wiki/speed/hardware.md#item-230) | Saves prepared graphics programs so the game can reuse them without rebuilding them every time. |
+| #621 | [Shader divergence reduction](wiki/voxel/hardware.md#item-621) | Shader divergence occurs when lanes executing together take different branches. Grouping similar jobs can leave fewer lanes idle. |
 | #55 | [Shadow Bias / Slope Bias](wiki/lighting/shadows.md#item-55) | Shifts the shadow test slightly to prevent speckles. Slope bias increases the shift on surfaces that meet the light at a shallow angle. |
 | #280 | [Shadow map caching](wiki/lighting/shadows.md#item-280) | Reuses a shadow until the light or something casting that shadow moves. |
 | #43 | [Shadow Maps](wiki/lighting/shadows.md#item-43) | Store the distance to the first surface the light can see in each direction. A point farther along the same line falls in shadow. |
@@ -680,6 +717,7 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #311 | [Signed distance field text (SDF / MSDF)](wiki/art/pixel.md#item-311) | Stores distances from letter edges so words stay sharp at many sizes. Multiple channels help preserve corners. |
 | #153 | [Silhouette Detail](wiki/art/shape.md#item-153) | Puts detail on the outer edge of a shape, where even a shadow would show it. |
 | #558 | [Silhouette Readability](wiki/world/layout.md#item-558) | Makes a shape recognizable by its outline alone, even at a distance. |
+| #615 | [SIMD vectorization](wiki/voxel/storage.md#item-615) | Single instruction, multiple data (SIMD) lets one processor instruction apply the same operation to several values at once. |
 | #342 | [Simulation LOD / update throttling](wiki/speed/loading.md#item-342) | Updates distant people or machines less often, leaving more time for nearby action. |
 | #477 | [Skeletal Animation](wiki/movement/rig.md#item-477) | Moves a character by rotating connected bones. Turning the upper arm carries the forearm and hand along with it. |
 | #498 | [Skin Shading](wiki/movement/personality.md#item-498) | Models how light reflects off skin and spreads beneath it. Thin areas like the edge of an ear can glow when lit from behind. |
@@ -697,10 +735,12 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #505 | [Soft Particles](wiki/art/effects.md#item-505) | Fade smoke and other flat effects near solid objects so they don’t form a hard line through the floor. |
 | #580 | [Sound Bridge (Audio Pre-Lap)](wiki/sound/mix.md#item-580) | Starts a sound from the next scene early so the transition feels connected. |
 | #418 | [Sound variations / round robin](wiki/sound/life.md#item-418) | Rotates through several versions of a sound in a set order so each footstep can sound a little different. |
+| #595 | [Sparse voxel octrees](wiki/voxel/storage.md#item-595) | An octree divides a cube into eight smaller cubes at each level. A sparse tree omits empty regions, which helps when most of the world is air. |
 | #566 | [Spatial Audio](wiki/sound/position.md#item-566) | Makes a sound seem to come from a place in the game, like a bell moving from your left to your right. |
 | #339 | [Spatial partitioning (grid, quadtree, octree)](wiki/speed/organizing.md#item-339) | Divides space into neighborhoods so a nearby-object search can skip most of the world. |
 | #531 | [Spatial UI / World-Space Markers](wiki/play/interface.md#item-531) | Keep a prompt or marker attached to a place in the world as the camera moves, like a jump prompt above a ring. |
 | #286 | [Spatial upscaling](wiki/picture/upscaling.md#item-286) | Enlarges just the current frame. It can’t leave trails from older frames but has fewer clues for tiny details. |
+| #594 | [Specialized voxel collision](wiki/voxel/updates.md#item-594) | A grid can locate the blocks that overlap a player directly from the corners of the player’s bounding box. |
 | #78 | [Specular Anti-Aliasing](wiki/lighting/mirrors.md#item-78) | Reduces flicker by combining tiny shiny details that would otherwise flash on and off as the camera moves. |
 | #77 | [Specular Highlights](wiki/lighting/mirrors.md#item-77) | Create bright glints where a light reflects toward your eye. |
 | #63 | [Specular Occlusion](wiki/lighting/contact.md#item-63) | Weakens bright reflections where other objects block incoming light, such as the part of a shiny wheel tucked under a fender. |
@@ -711,6 +751,7 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #301 | [Sprites](wiki/art/pixel.md#item-301) | Use flat pictures for characters, scenery or effects. Swapping pictures creates animation. |
 | #527 | [Squash & Stretch](wiki/art/impact.md#item-527) | Briefly changes a character’s proportions to show force, like stretching during a jump and flattening on landing. |
 | #57 | [SSAO](wiki/lighting/contact.md#item-57) | Screen-space ambient occlusion uses the depth of visible surfaces to estimate where nearby objects block surrounding light. |
+| #618 | [Stabilized shadow cascades](wiki/voxel/lighting.md#item-618) | Shadow cascades split the view by distance. Moving each map in whole shadow pixels keeps the same points on the ground lined up with its samples. |
 | #178 | [Star Field / Night Sky](wiki/world/sky.md#item-178) | Places stars across the night sky so patterns of bright stars can help players find their bearings. |
 | #485 | [State Machines](wiki/movement/feet.md#item-485) | Choose which action plays and when it can change, like switching from jumping to landing on contact. |
 | #426 | [State replication](wiki/logic/network.md#item-426) | Sends important changes like a door opening from one machine to the others. |
@@ -730,6 +771,7 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #114 | [Subsurface Scattering (SSS)](wiki/surfaces/coatings.md#item-114) | Lets light enter a material and come out nearby, giving skin or wax a soft glow. |
 | #406 | [Subtitles and closed captions](wiki/play/access.md#item-406) | Subtitles show spoken words. Players can turn on closed captions to see dialogue, speaker names and sound cues such as a ringing bell. |
 | #285 | [Supersampling (SSAA)](wiki/picture/jaggies.md#item-285) | The game draws a larger picture and averages several samples into each final pixel. This smooths jagged edges but takes extra drawing work. |
+| #608 | [Surface nets](wiki/voxel/surfaces.md#item-608) | A surface net places one vertex in each cell crossed by the surface and connects neighboring vertices around edges that pass from solid to air. |
 | #9 | [Surfel GI](wiki/lighting/indirect.md#item-9) | Puts tiny light collectors on surfaces to track how light bounces between them. |
 | #90 | [SVGF / Temporal Denoiser](wiki/lighting/noise.md#item-90) | Uses past frames and nearby pixels to smooth grainy areas while keeping clear edges sharp. |
 
@@ -741,6 +783,7 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | --- | --- | --- |
 | #213 | [TAA (Temporal Anti-Aliasing)](wiki/picture/jaggies.md#item-213) | Combines information from several frames to calm flickering edges. Moving objects can leave faint trails. |
 | #532 | [Telegraphing & Anticipation Cues](wiki/play/combat.md#item-532) | Warn players about an upcoming action, like outlining the danger area before a gate drops. |
+| #620 | [Temporal occlusion culling](wiki/voxel/hardware.md#item-620) | Temporal occlusion culling draws what was visible last frame first. It uses the new depth image to check whether anything else has come into view. |
 | #221 | [Temporal Reprojection](wiki/picture/ghosting.md#item-221) | Works out where a visible point was in the last picture so its old color or lighting can help now. |
 | #287 | [Temporal upscaling](wiki/picture/upscaling.md#item-287) | The game enlarges a small frame using details from earlier frames. If the details don’t line up as objects move, they can leave trails. |
 | #214 | [Temporal upscaling with FSR 2](wiki/picture/upscaling.md#item-214) | FSR 2 combines smaller frames over time to reconstruct a larger view. |
@@ -763,6 +806,7 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #438 | [Tone Mapping](wiki/picture/brightness.md#item-438) | Fits a scene’s range of brightness onto a display. Compressing the brightest values can keep details such as window stripes visible. |
 | #116 | [Translucency](wiki/surfaces/coatings.md#item-116) | Lets some light pass through while scattering it, like frosted glass. |
 | #118 | [Transmission](wiki/surfaces/coatings.md#item-118) | Describes how much light passes through a material and which colors get through. A thicker piece of tinted glass can cast a dimmer patch of light. |
+| #610 | [Transvoxel](wiki/voxel/surfaces.md#item-610) | Transvoxel uses nine samples on the fine side to choose triangles that connect the terrain to a grid with twice the cell spacing. |
 | #542 | [Traversal & Parkour Flow](wiki/play/challenge.md#item-542) | Connects moves like sprinting, vaulting and climbing so obstacles don’t constantly break momentum. |
 | #202 | [Tree Impostors](wiki/world/plants.md#item-202) | Swap distant trees for pictures to keep a forest affordable to draw. |
 | #351 | [Triggers / sensors](wiki/movement/collision.md#item-351) | Detect entry and exit without physically blocking movement, useful for checkpoints and pickups. |
@@ -794,6 +838,7 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #281 | [Variance shadow maps](wiki/lighting/shadows.md#item-281) | Store the average distance from the light and how much that distance varies nearby. This can soften shadows but may let light leak through. |
 | #511 | [Vehicle Physics](wiki/movement/physics.md#item-511) | Models things like tire grip and suspension so a vehicle turns, slides and bounces. |
 | #363 | [Vertex animation textures (VAT)](wiki/movement/rig.md#item-363) | Store the positions of a model’s points over time in pictures so the graphics chip can replay complex movement. |
+| #598 | [Vertex-based voxel ambient occlusion](wiki/voxel/lighting.md#item-598) | Vertex ambient occlusion estimates how much nearby blocks shade each corner. The renderer blends those corner values across the face. |
 | #334 | [Vertex cache optimization](wiki/speed/storage.md#item-334) | Orders triangles so the graphics chip can reuse corner calculations it just did. |
 | #108 | [Vertex Color Blending](wiki/surfaces/age.md#item-108) | Uses colors painted on points of a model to control a material blend. The game fills in the values between points to spread moss across stone. |
 | #239 | [Vertex shader](wiki/speed/drawing.md#item-239) | A tiny program that moves each corner of a model into place for the camera. |
@@ -813,6 +858,8 @@ Choose the closest symptom or goal to open one example. Its page also gives you 
 | #387 | [Voronoi / cellular noise](wiki/world/generation.md#item-387) | Divides a surface into regions by assigning each spot to the nearest scattered point. A border forms where two points are equally close. |
 | #474 | [Voxel Art](wiki/art/style.md#item-474) | Builds shapes from small blocks of volume, like constructing a world out of cubes. |
 | #10 | [Voxel GI (VXGI)](wiki/lighting/indirect.md#item-10) | Divides the world into little cubes and uses their light to estimate the bounce. |
+| #605 | [Voxel material transitions](wiki/voxel/materials.md#item-605) | A material transition mixes the appearance of neighboring surfaces without changing which blocks occupy the ground. |
+| #607 | [Voxel water surface meshing](wiki/voxel/materials.md#item-607) | Water meshing converts a grid of fill levels into a visible surface. Sharing corner heights lets adjoining cells meet on a slope. |
 
 [↑ A–Z](#letters)
 

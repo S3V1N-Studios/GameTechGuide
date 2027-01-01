@@ -12,6 +12,23 @@ Try [#79 Hardware Ray Tracing](wiki/lighting/rays.md#item-79) for hardware refle
 
 **Windows libraries on Linux** · [HBAO+](wiki/lighting/contact.md#item-58) · [XeSS](wiki/picture/upscaling.md#item-217) · [Setup and credits](game/README.md#windows-sdk-examples)
 
+## Voxel experiments
+
+All [40 voxel comparisons](wiki/voxel/README.md) run native algorithms. The [benchmark program](game/native/voxel/main.cpp) renders each side with OpenGL, records measured intervals and checks the results. [Godot](game/voxel.gd) replays the saved frames with matching numbers. The original 201-model inventory above is unchanged.
+
+| Examples | What the program checks |
+| --- | --- |
+| [584–588 and 591](game/native/voxel/terrain.cpp) | Reconstructs exposed faces with their materials, checks changed chunks against full rebuilds and verifies that the worker actually runs on a different thread. |
+| [589, 597 and 612–614](game/native/voxel/gpu_geometry.cpp) | Compares pixels, checks GPU-generated face records against the CPU and times actual draw, mapping and allocation operations. |
+| [590, 592–596 and 615](game/native/voxel/storage.cpp) | Checks cave visibility, reconstructed cells, box overlaps, first hits and scalar versus SIMD output. |
+| [598–601](game/native/voxel/lighting.cpp) | Tests corner occlusion, light propagation around solid cells, colored channels and sky directions. |
+| [602–607](game/native/voxel/materials.cpp) | Checks wall and trim geometry, texture coverage, variation, material blending and agreement along water edges. |
+| [608–611](game/native/voxel/smooth.cpp) | Measures surface placement error, counts unmatched seam edges and checks the coarse grid and triangle count. |
+| [616–617 and 621–623](game/native/voxel/profiling.cpp) | Reads device timestamps, adjusts shadow sampling, compares reordered shader results, validates copied IDs and isolates static mesh preparation. |
+| [618–620](game/native/voxel/effects.cpp) | Measures shadow movement and foliage coverage. Checks every frame with temporal culling against the same view drawn using only camera bounds. |
+
+The [reusable route](game/README.md#voxel-benchmark) compares unit faces with merged rectangles. The [raw frame log](comparisons/measurements/valley/frames.tsv) records CPU submission, GPU drawing and edit work alongside the total time including the wait for completion. The recorded results apply to the specified workloads and hardware.
+
 ## Remaining teaching models
 
 These limits apply to this game and capture setup. A lookalike can explain the goal, but it cannot establish what a specific product would draw, how fast it would run or what a device would feel like.

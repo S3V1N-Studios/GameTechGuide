@@ -1,0 +1,140 @@
+case	statistic	metric	unit	A	B
+587	median	Main-thread stall	us	674.455	557.609
+587	median	Both jobs done	us	1058.428	945.305
+587	median	Sunlight	us	384.691	377.608
+587	median	Overlapping intervals	us	0	372.102
+587	max	Main-thread stall	us	715.589	686
+587	1	Main-thread stall	us	667.608	599.257
+587	2	Main-thread stall	us	694.113	612.875
+587	3	Main-thread stall	us	675.008	573.487
+587	4	Main-thread stall	us	694.155	548.142
+587	5	Main-thread stall	us	675.801	557.609
+587	6	Main-thread stall	us	692.789	554.271
+587	7	Main-thread stall	us	674.455	629.889
+587	8	Main-thread stall	us	671.643	515.387
+587	9	Main-thread stall	us	671.833	581.247
+587	10	Main-thread stall	us	671.131	541.185
+587	11	Main-thread stall	us	671.996	549.023
+587	12	Main-thread stall	us	701.653	590.165
+587	13	Main-thread stall	us	669.717	565.111
+587	14	Main-thread stall	us	705	531.13
+587	15	Main-thread stall	us	669.894	577.396
+587	16	Main-thread stall	us	686.987	576.797
+587	17	Main-thread stall	us	670.352	591.943
+587	18	Main-thread stall	us	708.121	539.748
+587	19	Main-thread stall	us	666.252	545.27
+587	20	Main-thread stall	us	679.332	577.861
+587	21	Main-thread stall	us	669.226	538.853
+587	22	Main-thread stall	us	697.673	526.683
+587	23	Main-thread stall	us	677.948	612.453
+587	24	Main-thread stall	us	684.831	598.132
+587	25	Main-thread stall	us	672.347	591.385
+587	26	Main-thread stall	us	683.113	552.234
+587	27	Main-thread stall	us	673.747	572.458
+587	28	Main-thread stall	us	668.748	517.283
+587	29	Main-thread stall	us	670.778	686
+587	30	Main-thread stall	us	686.629	550.144
+587	31	Main-thread stall	us	669.533	551.31
+587	32	Main-thread stall	us	715.589	547.526
+587	max	Both jobs done	us	1099.858	1067.486
+587	1	Both jobs done	us	1058.319	976.07
+587	2	Both jobs done	us	1080.497	987.077
+587	3	Both jobs done	us	1059.117	948.637
+587	4	Both jobs done	us	1077.25	922.915
+587	5	Both jobs done	us	1061.359	936.102
+587	6	Both jobs done	us	1075.488	927.275
+587	7	Both jobs done	us	1058.31	1004.873
+587	8	Both jobs done	us	1056.359	927.112
+587	9	Both jobs done	us	1057.776	960.148
+587	10	Both jobs done	us	1054.825	946.71
+587	11	Both jobs done	us	1053.453	929.164
+587	12	Both jobs done	us	1087.312	962.305
+587	13	Both jobs done	us	1051.213	945.305
+587	14	Both jobs done	us	1088.724	908.422
+587	15	Both jobs done	us	1054.415	955.004
+587	16	Both jobs done	us	1070.451	954.797
+587	17	Both jobs done	us	1053.171	974.501
+587	18	Both jobs done	us	1094.786	914.246
+587	19	Both jobs done	us	1052.39	926.059
+587	20	Both jobs done	us	1064.023	952.96
+587	21	Both jobs done	us	1055.753	920.718
+587	22	Both jobs done	us	1083.906	899.956
+587	23	Both jobs done	us	1063.776	989.024
+587	24	Both jobs done	us	1069.072	969.672
+587	25	Both jobs done	us	1054.488	974.327
+587	26	Both jobs done	us	1072.204	929.789
+587	27	Both jobs done	us	1058.428	954.682
+587	28	Both jobs done	us	1054.268	909.109
+587	29	Both jobs done	us	1056.796	1067.486
+587	30	Both jobs done	us	1072.473	925.779
+587	31	Both jobs done	us	1056.009	934.634
+587	32	Both jobs done	us	1099.858	926.805
+587	max	Sunlight	us	390.711	411.725
+587	1	Sunlight	us	390.711	376.813
+587	2	Sunlight	us	386.384	374.202
+587	3	Sunlight	us	384.109	375.15
+587	4	Sunlight	us	383.095	374.773
+587	5	Sunlight	us	385.558	378.493
+587	6	Sunlight	us	382.699	373.004
+587	7	Sunlight	us	383.855	374.984
+587	8	Sunlight	us	384.716	411.725
+587	9	Sunlight	us	385.943	378.901
+587	10	Sunlight	us	383.694	405.525
+587	11	Sunlight	us	381.457	380.141
+587	12	Sunlight	us	385.659	372.14
+587	13	Sunlight	us	381.496	380.194
+587	14	Sunlight	us	383.724	377.292
+587	15	Sunlight	us	384.521	377.608
+587	16	Sunlight	us	383.464	378
+587	17	Sunlight	us	382.819	382.558
+587	18	Sunlight	us	386.665	374.498
+587	19	Sunlight	us	386.138	380.789
+587	20	Sunlight	us	384.691	375.099
+587	21	Sunlight	us	386.527	381.865
+587	22	Sunlight	us	386.233	373.273
+587	23	Sunlight	us	385.828	376.571
+587	24	Sunlight	us	384.241	371.54
+587	25	Sunlight	us	382.141	382.942
+587	26	Sunlight	us	389.091	377.555
+587	27	Sunlight	us	384.681	382.224
+587	28	Sunlight	us	385.52	391.826
+587	29	Sunlight	us	386.018	381.486
+587	30	Sunlight	us	385.844	375.635
+587	31	Sunlight	us	386.476	383.324
+587	32	Sunlight	us	384.269	379.279
+587	max	Overlapping intervals	us	0	408.4
+587	1	Overlapping intervals	us	0	370.691
+587	2	Overlapping intervals	us	0	369.573
+587	3	Overlapping intervals	us	0	370.832
+587	4	Overlapping intervals	us	0	371.793
+587	5	Overlapping intervals	us	0	371.127
+587	6	Overlapping intervals	us	0	369.794
+587	7	Overlapping intervals	us	0	362.462
+587	8	Overlapping intervals	us	0	408.4
+587	9	Overlapping intervals	us	0	373.214
+587	10	Overlapping intervals	us	0	400.454
+587	11	Overlapping intervals	us	0	376.117
+587	12	Overlapping intervals	us	0	366.014
+587	13	Overlapping intervals	us	0	374.171
+587	14	Overlapping intervals	us	0	374.577
+587	15	Overlapping intervals	us	0	372.906
+587	16	Overlapping intervals	us	0	371.358
+587	17	Overlapping intervals	us	0	377.606
+587	18	Overlapping intervals	us	0	371.407
+587	19	Overlapping intervals	us	0	377.392
+587	20	Overlapping intervals	us	0	370.695
+587	21	Overlapping intervals	us	0	376.745
+587	22	Overlapping intervals	us	0	370.335
+587	23	Overlapping intervals	us	0	368.769
+587	24	Overlapping intervals	us	0	366.365
+587	25	Overlapping intervals	us	0	376.952
+587	26	Overlapping intervals	us	0	374.404
+587	27	Overlapping intervals	us	0	377.158
+587	28	Overlapping intervals	us	0	388.766
+587	29	Overlapping intervals	us	0	247.088
+587	30	Overlapping intervals	us	0	372.102
+587	31	Overlapping intervals	us	0	376.468
+587	32	Overlapping intervals	us	0	375.922
+587	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+587	device	GPU	-	NVIDIA GeForce RTX 4060 Ti/PCIe/SSE2	NVIDIA GeForce RTX 4060 Ti/PCIe/SSE2
+587	device	OpenGL	-	4.5.0 NVIDIA 595.112.13	4.5.0 NVIDIA 595.112.13

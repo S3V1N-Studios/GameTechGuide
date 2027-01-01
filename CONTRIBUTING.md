@@ -64,6 +64,12 @@ As a proposed editorial exercise, hide the technical title and show the saved ex
 
 For [presentation and latency](game/README.md#presentation-and-latency) and [DirectStorage](game/README.md#windows-sdk-examples), compare the displayed numbers with the matching file in `.captures/ready/measurements`. Keep the data and recording from the same run. Use the capture command to regenerate them together. Leave downloaded SDKs and local build products in the ignored cache.
 
+### Voxel experiments
+
+For [584–623](wiki/voxel/README.md), keep the native image, measurement table and caption together. Run `./capture --only 585 --force` for a fresh sample, replacing 585 with the affected IDs. The launcher checks paired samples and generates the Markdown numbers from the same TSV as the replay. Keep correctness checks independent of which side wins a timing test.
+
+Changes to the [shared valley](game/native/voxel/valley.cpp) or [tour](game/native/voxel/tour.cpp) can change both paths. Rerun `./capture --benchmark --preview`, inspect the animation and compare the edit frames. Keep the example summary, frame log, preview and [route table](wiki/voxel/README.md#follow-the-benchmark-route) together when updating the recorded run.
+
 ## Credit sources and submit
 
 Link technical claims to relevant documentation, research or reproducible code. Preserve existing attribution. For outside footage, include the creator, source, permission to redistribute, version and test settings. Use the [matched footage importer](game/README.md#import-matched-footage) only for material you can share publicly. Keep private messages, account details and unlicensed assets out of recordings. A link to the original is welcome when redistribution is unavailable.

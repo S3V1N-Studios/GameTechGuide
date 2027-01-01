@@ -27,7 +27,7 @@ class WikiTest(unittest.TestCase):
                 "frames": 2 if suffix == "gif" else 1,
                 "note": c.method,
             }
-            changes[c.id] = c, Path(c.key + "." + suffix), meta
+            changes[c.id] = c, api["MEDIA"] / (c.key + "." + suffix), meta
         return api["documents"](docs, changes)
 
     def test_markdown_replacement(self):
@@ -359,6 +359,61 @@ class WikiTest(unittest.TestCase):
             sizes.add(tiles)
         self.assertEqual(len(sizes), 1)
 
+    def test_voxel_samples_and_checks(self):
+        # Check work and output equivalence. A performance threshold would fail
+        # on otherwise correct runs with a different GPU, driver or clock.
+        reports = api["voxel_reports"]()
+        published = api["MEDIA"] / "measurements"
+        data = {}
+        for n in range(584, 624):
+            c = self.rows[n]
+            self.assertEqual(c.scene, "voxel")
+            data[n] = reports["validate"](published / f"{n}.tsv", n)
+            visual = 598 <= n <= 610 or n in (618, 619)
+            self.assertEqual(api["panels"]()[n].kind, "game" if visual else "meter")
+        self.assertEqual(data[584]["value", "Quads"][1], data[585]["value", "Quads"][0])
+        self.assertEqual(data[586]["value", "Rebuilt chunks"], (32, 2))
+        self.assertEqual(data[588]["value", "Updates to finish"], (1, 4))
+        self.assertEqual(data[610]["value", "Unpaired seam edges"][1], 0)
+        self.assertEqual(data[612]["value", "API draw calls"][1], 1)
+        self.assertEqual(data[622]["value", "Mismatched IDs"], (0, 0))
+        self.assertEqual(data[623]["value", "Mesh uploads"][1], 0)
+        valley = published / "valley"
+        hub = (api["ROOT"] / "wiki/voxel/README.md").read_text()
+        for n in range(1, 5):
+            folder = valley if n == 1 else valley / f"run-{n}"
+            reports["validate_tour"](folder, 73, 4)
+            with (folder / "summary.tsv").open() as stream:
+                rows = {r["side"]: r for r in csv.DictReader(stream, delimiter="\t")}
+            line = next(line for line in hub.splitlines() if f"[Run {n}]" in line)
+            for key, factor, unit in (
+                ("median_gpu_draw_ms", 1000, "µs"),
+                ("median_edit_wall_ms", 1, "ms"),
+            ):
+                a, b = (float(rows[s][key]) * factor for s in ("unit", "greedy"))
+                self.assertIn(f"{a:.3f} → {b:.3f} {unit}", line)
+
+    def test_reject_incomplete_or_changed_voxel_measurements(self):
+        original = (api["MEDIA"] / "measurements/585.tsv").read_text()
+        rows = original.splitlines()
+        median = next(line for line in rows if "\tmedian\t" in line)
+        sample = next(line for line in rows if "\t2\t" in line)
+        validate = api["voxel_reports"]()["validate"]
+        bad = [
+            original.replace(median, median.rsplit("\t", 1)[0] + "\t0"),
+            original.replace(sample + "\n", ""),
+            original.replace(sample, sample.rsplit("\t", 1)[0] + "\tnan"),
+            original.replace("585\t", "584\t", 1),
+            original.replace("\tmax\t", "\tvalue\t", 1),
+            "\n".join(rows[:-1]),
+        ]
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "test.tsv"
+            for text in bad:
+                path.write_text(text)
+                with self.assertRaises(ValueError):
+                    validate(path, 585)
+
     def test_native_capture_inputs(self):
         for case in self.rows.values():
             paths = api["native_sources"](case)
@@ -371,6 +426,28 @@ class WikiTest(unittest.TestCase):
                 )
                 self.assertFalse(
                     any(p.suffix in {".lib", ".dll", ".exe"} for p in paths)
+                )
+            elif case.scene == "voxel":
+                files = {p.name for p in paths}
+                self.assertTrue(
+                    {
+                        "bench.cpp",
+                        "valley.cpp",
+                        "tour.cpp",
+                        "transvoxel_tables.inc",
+                        "report.py",
+                        "gpu_geometry.cpp",
+                        "terrain.cpp",
+                    }
+                    <= files
+                )
+                self.assertIn(
+                    "#version 450 core",
+                    (api["GAME"] / "native/voxel/valley.cpp").read_text(),
+                )
+                self.assertIn(
+                    "glCompileShader",
+                    (api["GAME"] / "native/voxel/bench.cpp").read_text(),
                 )
             else:
                 self.assertTrue(any(p.suffix in {".comp", ".frag"} for p in paths))

@@ -4,6 +4,8 @@
 
 **Try this.** Choose a hill, an overhang and a tunnel. A single height per ground point can describe the hill. A cave needs an extra surface.
 
+**Editing blocks during play?** Compare [a 3D valley before and after merging](../voxel/meshing.md#item-585), [edits across a chunk boundary](../voxel/updates.md#item-586) or [ways to join smooth terrain](../voxel/surfaces.md#item-610).
+
 ## On this page
 
 **Try first** · [Build hills from a height map](#item-391) — Heightfield terrain

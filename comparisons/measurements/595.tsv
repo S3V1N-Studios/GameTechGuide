@@ -1,0 +1,59 @@
+case	statistic	metric	unit	A	B
+595	value	Payload	bytes	262144	20080
+595	median	Restore grid	ms	0.004196	0.010705
+595	value	Cells / tree nodes	entries	262144	5020
+595	max	Restore grid	ms	0.004499	0.013962
+595	1	Restore grid	ms	0.004179	0.012327
+595	2	Restore grid	ms	0.004463	0.010705
+595	3	Restore grid	ms	0.00402	0.010621
+595	4	Restore grid	ms	0.004456	0.010695
+595	5	Restore grid	ms	0.004079	0.011085
+595	6	Restore grid	ms	0.004396	0.010742
+595	7	Restore grid	ms	0.004111	0.010701
+595	8	Restore grid	ms	0.004353	0.010687
+595	9	Restore grid	ms	0.004196	0.012771
+595	10	Restore grid	ms	0.004351	0.010698
+595	11	Restore grid	ms	0.004162	0.012711
+595	12	Restore grid	ms	0.004368	0.01074
+595	13	Restore grid	ms	0.004019	0.011346
+595	14	Restore grid	ms	0.00423	0.010725
+595	15	Restore grid	ms	0.004023	0.01089
+595	16	Restore grid	ms	0.004382	0.010715
+595	17	Restore grid	ms	0.003756	0.013962
+595	18	Restore grid	ms	0.00442	0.012757
+595	19	Restore grid	ms	0.004017	0.01052
+595	20	Restore grid	ms	0.004375	0.010682
+595	21	Restore grid	ms	0.004105	0.012621
+595	22	Restore grid	ms	0.004387	0.010683
+595	23	Restore grid	ms	0.003876	0.01054
+595	24	Restore grid	ms	0.004365	0.01322
+595	25	Restore grid	ms	0.00413	0.011474
+595	26	Restore grid	ms	0.004499	0.010627
+595	27	Restore grid	ms	0.004108	0.011919
+595	28	Restore grid	ms	0.004432	0.010623
+595	29	Restore grid	ms	0.00403	0.012602
+595	30	Restore grid	ms	0.004367	0.010656
+595	31	Restore grid	ms	0.004097	0.012477
+595	32	Restore grid	ms	0.004259	0.010623
+595	33	Restore grid	ms	0.004014	0.012929
+595	34	Restore grid	ms	0.004451	0.010606
+595	35	Restore grid	ms	0.004041	0.010453
+595	36	Restore grid	ms	0.004467	0.010592
+595	37	Restore grid	ms	0.003913	0.010937
+595	38	Restore grid	ms	0.004217	0.01059
+595	39	Restore grid	ms	0.004005	0.010494
+595	40	Restore grid	ms	0.004441	0.010684
+595	41	Restore grid	ms	0.004148	0.011952
+595	42	Restore grid	ms	0.004338	0.010589
+595	43	Restore grid	ms	0.00414	0.012701
+595	44	Restore grid	ms	0.004417	0.010551
+595	45	Restore grid	ms	0.003802	0.012963
+595	46	Restore grid	ms	0.004396	0.010635
+595	47	Restore grid	ms	0.004027	0.012916
+595	48	Restore grid	ms	0.004349	0.010596
+595	49	Restore grid	ms	0.004058	0.012567
+595	50	Restore grid	ms	0.004468	0.010584
+595	51	Restore grid	ms	0.003916	0.010629
+595	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+595	device	GPU	-	NVIDIA GeForce RTX 4060 Ti/PCIe/SSE2	NVIDIA GeForce RTX 4060 Ti/PCIe/SSE2
+595	device	OpenGL	-	4.5.0 NVIDIA 595.112.13	4.5.0 NVIDIA 595.112.13

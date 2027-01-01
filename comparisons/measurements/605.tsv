@@ -1,0 +1,59 @@
+case	statistic	metric	unit	A	B
+605	value	Mixed face corners	corners	0	660
+605	median	Scene draw	ms	0.01024	0.01024
+605	value	Scene triangles	triangles	9120	9120
+605	max	Scene draw	ms	0.021504	0.012288
+605	1	Scene draw	ms	0.021504	0.012288
+605	2	Scene draw	ms	0.012288	0.012288
+605	3	Scene draw	ms	0.01024	0.01024
+605	4	Scene draw	ms	0.01024	0.011264
+605	5	Scene draw	ms	0.009216	0.009216
+605	6	Scene draw	ms	0.01024	0.011264
+605	7	Scene draw	ms	0.011264	0.01024
+605	8	Scene draw	ms	0.01024	0.01024
+605	9	Scene draw	ms	0.01024	0.01024
+605	10	Scene draw	ms	0.01024	0.01024
+605	11	Scene draw	ms	0.009216	0.009216
+605	12	Scene draw	ms	0.009216	0.011264
+605	13	Scene draw	ms	0.009216	0.012288
+605	14	Scene draw	ms	0.01024	0.009216
+605	15	Scene draw	ms	0.009216	0.01024
+605	16	Scene draw	ms	0.009216	0.011264
+605	17	Scene draw	ms	0.008192	0.011264
+605	18	Scene draw	ms	0.01024	0.01024
+605	19	Scene draw	ms	0.01024	0.009216
+605	20	Scene draw	ms	0.01024	0.01024
+605	21	Scene draw	ms	0.01024	0.009216
+605	22	Scene draw	ms	0.01024	0.009216
+605	23	Scene draw	ms	0.009216	0.009216
+605	24	Scene draw	ms	0.011264	0.009216
+605	25	Scene draw	ms	0.009216	0.009216
+605	26	Scene draw	ms	0.009216	0.01024
+605	27	Scene draw	ms	0.011264	0.01024
+605	28	Scene draw	ms	0.011264	0.008192
+605	29	Scene draw	ms	0.01024	0.007168
+605	30	Scene draw	ms	0.01024	0.011264
+605	31	Scene draw	ms	0.01024	0.01024
+605	32	Scene draw	ms	0.009216	0.009216
+605	33	Scene draw	ms	0.01024	0.009216
+605	34	Scene draw	ms	0.01024	0.009216
+605	35	Scene draw	ms	0.01024	0.009216
+605	36	Scene draw	ms	0.008192	0.009216
+605	37	Scene draw	ms	0.008192	0.009216
+605	38	Scene draw	ms	0.009216	0.011264
+605	39	Scene draw	ms	0.01024	0.01024
+605	40	Scene draw	ms	0.01024	0.009216
+605	41	Scene draw	ms	0.01024	0.009216
+605	42	Scene draw	ms	0.009216	0.01024
+605	43	Scene draw	ms	0.01024	0.01024
+605	44	Scene draw	ms	0.009216	0.01024
+605	45	Scene draw	ms	0.009216	0.011264
+605	46	Scene draw	ms	0.01024	0.009216
+605	47	Scene draw	ms	0.009216	0.01024
+605	48	Scene draw	ms	0.01024	0.009216
+605	49	Scene draw	ms	0.009216	0.009216
+605	50	Scene draw	ms	0.007168	0.01024
+605	51	Scene draw	ms	0.006144	0.006144
+605	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+605	device	GPU	-	NVIDIA GeForce RTX 4060 Ti/PCIe/SSE2	NVIDIA GeForce RTX 4060 Ti/PCIe/SSE2
+605	device	OpenGL	-	4.5.0 NVIDIA 595.112.13	4.5.0 NVIDIA 595.112.13

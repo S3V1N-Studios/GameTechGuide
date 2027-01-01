@@ -43,6 +43,8 @@ Read **A on the left** and **B on the right**. Both sides use the same test. The
 
 Use the [replay guide](game/README.md#play-a-comparison) for interactive controls and controller vibration. A browser may offer a download when you open a WAV. The number beside each replay is the same ID used in the [index](INDEX.md).
 
+[Voxel experiments](wiki/voxel/README.md) include the measurements from the same run as each picture. A median is the middle observation after sorting. A microsecond (µs) is one thousandth of a millisecond (ms). The [valley benchmark](game/README.md#voxel-benchmark) also reports frame times for a moving camera and edits.
+
 ## Words you’ll see often
 
 | Word | Everyday meaning |
@@ -71,6 +73,6 @@ For example, “Keep the character and camera unchanged. Let a jump count just a
 
 The starting vocabulary comes from [WorkflowShelf](https://workflowshelf.com/vocab/), using the index dated December 16, 2026. The guide includes all 236 names from [Games & Real-Time 3D](https://workflowshelf.com/vocab/?domain=games), plus 147 selected names from [camera](https://workflowshelf.com/vocab/?domain=film), [art styles](https://workflowshelf.com/vocab/?domain=story), [animation and game feel](https://workflowshelf.com/vocab/?domain=motion) and [audio](https://workflowshelf.com/vocab/?domain=audio). Links below the examples lead to the original cards. Some titles specify the method you can actually replay.
 
-The other 200 entries give separate explanations to topics without a standalone card in that index, including a few concepts mentioned under other names. The count includes aliases, artistic techniques, game design choices and ways of organizing work inside an engine. Some named products have hardware requirements.
+The other 240 entries give separate explanations to topics without a standalone card in that index, including a few concepts mentioned under other names. The count includes aliases, artistic techniques, game design choices and ways of organizing work inside an engine. Some named products have hardware requirements.
 
 The guide uses original explanations and reproducible game scenes. The links below the topic guides lead to engine documentation, research and worked examples. Outside gameplay contributions need permission and a source note.

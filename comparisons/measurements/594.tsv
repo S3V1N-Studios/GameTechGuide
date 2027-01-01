@@ -1,0 +1,39 @@
+case	statistic	metric	unit	A	B
+594	value	Candidates	cells	7931680	1034
+594	median	Box overlaps	ms	6.622369	0.004519
+594	value	Blocked poses	poses	66	66
+594	max	Box overlaps	ms	6.662311	0.004644
+594	1	Box overlaps	ms	6.621658	0.004614
+594	2	Box overlaps	ms	6.600957	0.004342
+594	3	Box overlaps	ms	6.624371	0.004598
+594	4	Box overlaps	ms	6.616894	0.004363
+594	5	Box overlaps	ms	6.618096	0.004561
+594	6	Box overlaps	ms	6.627138	0.004396
+594	7	Box overlaps	ms	6.628711	0.004519
+594	8	Box overlaps	ms	6.623113	0.004413
+594	9	Box overlaps	ms	6.622224	0.004574
+594	10	Box overlaps	ms	6.623479	0.004376
+594	11	Box overlaps	ms	6.628759	0.004555
+594	12	Box overlaps	ms	6.603897	0.004439
+594	13	Box overlaps	ms	6.626525	0.00455
+594	14	Box overlaps	ms	6.609767	0.004434
+594	15	Box overlaps	ms	6.62736	0.004545
+594	16	Box overlaps	ms	6.618613	0.004382
+594	17	Box overlaps	ms	6.623152	0.004534
+594	18	Box overlaps	ms	6.631314	0.004381
+594	19	Box overlaps	ms	6.619543	0.004552
+594	20	Box overlaps	ms	6.606651	0.004418
+594	21	Box overlaps	ms	6.619727	0.004545
+594	22	Box overlaps	ms	6.643605	0.004378
+594	23	Box overlaps	ms	6.662311	0.004644
+594	24	Box overlaps	ms	6.65368	0.004355
+594	25	Box overlaps	ms	6.616975	0.004567
+594	26	Box overlaps	ms	6.622369	0.004399
+594	27	Box overlaps	ms	6.600549	0.00454
+594	28	Box overlaps	ms	6.602972	0.004387
+594	29	Box overlaps	ms	6.615585	0.00452
+594	30	Box overlaps	ms	6.640316	0.004331
+594	31	Box overlaps	ms	6.635139	0.004589
+594	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+594	device	GPU	-	NVIDIA GeForce RTX 4060 Ti/PCIe/SSE2	NVIDIA GeForce RTX 4060 Ti/PCIe/SSE2
+594	device	OpenGL	-	4.5.0 NVIDIA 595.112.13	4.5.0 NVIDIA 595.112.13

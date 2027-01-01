@@ -302,6 +302,11 @@ def check(rows):
                 report = measurement_path(c)
                 if report not in block or not (MEDIA / report).is_file():
                     raise ValueError(f"Missing measurements for {n} in {doc}")
+                if (
+                    c.scene == "voxel"
+                    and voxel_table(MEDIA / report, c.id) not in block
+                ):
+                    raise ValueError(f"Stale published voxel measurements for {n}")
             if panel.kind == "audio":
                 for side in "ab":
                     name = f"audio/{c.key}-{side}.wav"
@@ -620,8 +625,108 @@ def verify_native_output(c, output):
         raise RuntimeError("CPU and GPU decompression returned different tiles.")
 
 
+@lru_cache(maxsize=1)
+def voxel_reports():
+    return runpy.run_path(str(GAME / "native/voxel/report.py"))
+
+
+def voxel_program():
+    """One build for the shared scene, the tour and all forty experiments."""
+    src = GAME / "native/voxel"
+    sources = sorted(p for p in src.iterdir() if p.suffix in {".cpp", ".h", ".inc"})
+    flags = ["-std=c++17", "-O2", "-pthread"]
+    key = hashlib.sha256(
+        repr((flags, [(p.name, digest(p)) for p in sources])).encode()
+    ).hexdigest()
+    directory = CACHE / "native/voxel"
+    directory.mkdir(exist_ok=True, parents=True)
+    binary = directory / key / "demo"
+    if not binary.is_file():
+        if not shutil.which("g++"):
+            raise RuntimeError(
+                "Voxel replays require g++ and the EGL and OpenGL development files."
+            )
+        with tempfile.TemporaryDirectory(dir=directory) as tmp:
+            run(
+                [
+                    "g++",
+                    *flags,
+                    *[p for p in sources if p.suffix == ".cpp"],
+                    "-lGL",
+                    "-lEGL",
+                    "-o",
+                    Path(tmp) / "demo",
+                ],
+                env=isolated_environment(),
+            )
+            try:
+                Path(tmp).rename(binary.parent)
+            except OSError:
+                if not binary.is_file():
+                    raise
+    return binary
+
+
+def voxel_replay(c, output, env):
+    output.mkdir()
+    log = run([voxel_program(), output, str(c.id)], env=isolated_environment())
+    if any(
+        (output / f"side{s}.rgba").stat().st_size != 576 * 324 * 4 * c.frames
+        for s in (0, 1)
+    ):
+        raise RuntimeError(f"Wrong voxel frame count for #{c.id}")
+    try:
+        voxel_reports()["validate"](output / "measurements.tsv", c.id)
+    except ValueError as exc:
+        raise RuntimeError(f"Voxel measurement failure for #{c.id}: {exc}") from exc
+    env["BEACON_NATIVE_" + str(c.id)] = str(output)
+    return log
+
+
+def benchmark(seed, laps, preview):
+    # Store each run separately so a new seed never overwrites an earlier trace.
+    folder = Path(tempfile.mkdtemp(prefix=f"valley-{seed}-", dir=WORK))
+    print(
+        run(
+            [voxel_program(), folder, "tour", str(seed), str(laps), str(int(preview))],
+            timeout=120 + laps * 15,
+            env=isolated_environment(),
+        ).strip()
+    )
+    voxel_reports()["validate_tour"](folder, seed, laps)
+    if preview:
+        raw = folder / "valley.rgb"
+        run(
+            [
+                "ffmpeg",
+                "-nostdin",
+                "-v",
+                "error",
+                "-f",
+                "rawvideo",
+                "-pix_fmt",
+                "rgb24",
+                "-s",
+                "576x324",
+                "-r",
+                "12",
+                "-i",
+                raw,
+                "-filter_complex",
+                "split[a][b];[a]palettegen[p];[b][p]paletteuse=dither=bayer",
+                "-loop",
+                "0",
+                folder / "valley.gif",
+            ]
+        )
+        raw.unlink()
+    print("Verified offscreen benchmark in", folder)
+
+
 def native_result(c, folder, prefix, env):
     """Build and run the actual offscreen GPU experiment, before starting Godot."""
+    if c.scene == "voxel":
+        return voxel_replay(c, folder.resolve() / "native", env)
     sources = native_sources(c)
     if not sources:
         return ""
@@ -1130,6 +1235,11 @@ def measurement_path(c):
 def write_measurements(c, native):
     """Export the exact runs behind the time displays. Remove clock origins."""
 
+    if c.scene == "voxel":
+        path = native / "measurements.tsv"
+        voxel_reports()["validate"](path, c.id)
+        return path
+
     def rows(name):
         with (native / name).open(encoding="ascii") as f:
             return list(csv.reader(f, delimiter="\t"))
@@ -1219,7 +1329,7 @@ def write_measurements(c, native):
     return target
 
 
-MEASURED_NATIVE = {"vklatency", "xpresent", "windstorage"}
+MEASURED_NATIVE = {"vklatency", "xpresent", "windstorage", "voxel"}
 
 
 def extras(c, path, count, stats, imported):
@@ -1362,6 +1472,40 @@ def prepared(c):
     return path, meta
 
 
+def voxel_table(path, case):
+    """Publish numbers from the very same recording as the image."""
+    voxel_reports()["validate"](path, case)
+    with path.open(encoding="utf-8") as stream:
+        rows = list(csv.DictReader(stream, delimiter="\t"))
+    sizes = {}
+    for row in rows:
+        if row["statistic"].isdecimal():
+            sizes[row["metric"]] = int(row["statistic"])
+
+    def number(x):
+        if x.is_integer():
+            return f"{int(x):,}"
+        return f"{x:,.3f}".rstrip("0").rstrip(".")
+
+    result = ["| Measurement | A | B |", "| --- | ---: | ---: |"]
+    for row in rows:
+        if row["statistic"] not in {"value", "median"}:
+            continue
+        label, unit = row["metric"], row["unit"]
+        a, b = float(row["A"]), float(row["B"])
+        if unit == "ms" and min(a, b) < 0.1:
+            unit, a, b = "us", a * 1000, b * 1000
+        unit = {"us": "µs", "B": "bytes", "count": "", "tris": "triangles"}.get(
+            unit, unit
+        )
+        if unit:
+            label += f" ({unit})"
+        if row["statistic"] == "median":
+            label += f" · median of {sizes[row['metric']]}"
+        result.append(f"| {label} | {number(a)} | {number(b)} |")
+    return "\n".join(result)
+
+
 def documents(docs, changes):
     result = {}
     touched = set()
@@ -1409,6 +1553,8 @@ def documents(docs, changes):
                 f"| A · {panel.left} | B · {panel.right} |\n| --- | --- |\n| {panel.a} | {panel.b} |"
             )
             section.append(meta["note"] + " " + panel.context)
+            if source == "voxel":
+                section.append(voxel_table(src.parent / measurement_path(c), n))
             if source != "external" and panel.kind == "model":
                 section.append(
                     f"[What is missing from this test?]({prefix}IMPLEMENTATIONS.md#model-{n})"
@@ -1419,13 +1565,19 @@ def documents(docs, changes):
                 )
                 if native_sources(c):
                     label = (
-                        "Direct3D source"
+                        "Native runner"
+                        if c.scene == "voxel"
+                        else "Direct3D source"
                         if c.scene in WINDOWS_SCENES
                         else "Vulkan source"
                     )
                     section[-1] += (
                         f" · [{label}]({prefix}game/native/{c.scene}/main.cpp)"
                     )
+                    if c.scene == "voxel":
+                        section[-1] += (
+                            f" · [Test setup]({prefix}game/README.md#voxel-benchmark)"
+                        )
                     if c.scene == "winxess":
                         section[-1] += (
                             f" · [Tram inputs]({prefix}game/native/winxess/source.cpp)"
@@ -1623,6 +1775,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     actions = parser.add_mutually_exclusive_group()
     actions.add_argument(
+        "--benchmark", action="store_true", help="time the voxel valley route"
+    )
+    parser.add_argument("--seed", type=int, help="voxel benchmark seed (default 73)")
+    parser.add_argument(
+        "--laps", type=int, help="paired benchmark laps, 1 to 50 (default 4)"
+    )
+    parser.add_argument(
+        "--preview", action="store_true", help="save the untimed benchmark lap as a GIF"
+    )
+    actions.add_argument(
         "--check", action="store_true", help="test logic and wiki links without drawing"
     )
     actions.add_argument(
@@ -1675,6 +1837,17 @@ def main():
         help="recapture even when a verified file is staged",
     )
     args = parser.parse_args()
+    if not args.benchmark and (
+        args.preview or args.laps is not None or args.seed is not None
+    ):
+        parser.error("--seed, --laps and --preview require --benchmark")
+    if args.benchmark:
+        seed = 73 if args.seed is None else args.seed
+        laps = 4 if args.laps is None else args.laps
+        if not 0 <= seed <= 4294967295 or not 1 <= laps <= 50 or args.only:
+            parser.error(
+                "Use a 32-bit unsigned seed and 1 to 50 laps. Omit --only for the route."
+            )
     rows = load_cases()
     if args.probe:
         probe()
@@ -1689,6 +1862,8 @@ def main():
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError as exc:
             raise RuntimeError("Another capture or publication is running.") from exc
+    if args.benchmark:
+        return benchmark(seed, laps, args.preview)
     if args.import_pair:
         n, off, on = args.import_pair
         if panels()[int(n)].kind == "audio":

@@ -1,0 +1,60 @@
+case	statistic	metric	unit	A	B
+614	median	Build, draw + free	ms	6.714054	1.333913
+614	value	GL buffers	buffers	1007	1
+614	value	Storage requested	B	92000	95636
+614	value	Range alignment	B	16	16
+614	max	Build, draw + free	ms	7.648853	1.611405
+614	1	Build, draw + free	ms	6.866838	1.23712
+614	2	Build, draw + free	ms	6.714054	1.389004
+614	3	Build, draw + free	ms	7.648853	1.188015
+614	4	Build, draw + free	ms	6.669257	1.336182
+614	5	Build, draw + free	ms	6.757919	1.225641
+614	6	Build, draw + free	ms	6.706056	1.469856
+614	7	Build, draw + free	ms	6.470947	1.182877
+614	8	Build, draw + free	ms	6.660288	1.332991
+614	9	Build, draw + free	ms	6.469806	1.369757
+614	10	Build, draw + free	ms	6.905911	1.420061
+614	11	Build, draw + free	ms	6.464802	1.180743
+614	12	Build, draw + free	ms	6.66252	1.33514
+614	13	Build, draw + free	ms	6.689961	1.265653
+614	14	Build, draw + free	ms	6.772463	1.436625
+614	15	Build, draw + free	ms	6.479242	1.170533
+614	16	Build, draw + free	ms	6.655325	1.333988
+614	17	Build, draw + free	ms	6.493576	1.175201
+614	18	Build, draw + free	ms	6.886092	1.332097
+614	19	Build, draw + free	ms	6.813095	1.257407
+614	20	Build, draw + free	ms	6.770797	1.43965
+614	21	Build, draw + free	ms	6.474652	1.174875
+614	22	Build, draw + free	ms	7.618031	1.333913
+614	23	Build, draw + free	ms	6.589187	1.099591
+614	24	Build, draw + free	ms	7.014239	1.548228
+614	25	Build, draw + free	ms	6.448814	1.342963
+614	26	Build, draw + free	ms	6.873392	1.49727
+614	27	Build, draw + free	ms	6.424203	1.15811
+614	28	Build, draw + free	ms	6.971343	1.607267
+614	29	Build, draw + free	ms	6.443774	1.148643
+614	30	Build, draw + free	ms	6.996801	1.611405
+614	31	Build, draw + free	ms	6.450271	1.150316
+614	32	Build, draw + free	ms	7.063753	1.411289
+614	33	Build, draw + free	ms	6.553472	1.155205
+614	34	Build, draw + free	ms	7.082649	1.413733
+614	35	Build, draw + free	ms	6.539289	1.150516
+614	36	Build, draw + free	ms	6.928334	1.412997
+614	37	Build, draw + free	ms	6.685743	1.147985
+614	38	Build, draw + free	ms	6.813516	1.353213
+614	39	Build, draw + free	ms	6.83844	1.144572
+614	40	Build, draw + free	ms	6.702179	1.350468
+614	41	Build, draw + free	ms	6.536075	1.16461
+614	42	Build, draw + free	ms	6.962619	1.412351
+614	43	Build, draw + free	ms	6.646473	1.143274
+614	44	Build, draw + free	ms	6.766651	1.412498
+614	45	Build, draw + free	ms	6.916134	1.47088
+614	46	Build, draw + free	ms	7.261864	1.492018
+614	47	Build, draw + free	ms	6.663662	1.140435
+614	48	Build, draw + free	ms	7.028683	1.352537
+614	49	Build, draw + free	ms	6.894444	1.231877
+614	50	Build, draw + free	ms	7.165617	1.391406
+614	51	Build, draw + free	ms	6.642051	1.146564
+614	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+614	device	GPU	-	NVIDIA GeForce RTX 4060 Ti/PCIe/SSE2	NVIDIA GeForce RTX 4060 Ti/PCIe/SSE2
+614	device	OpenGL	-	4.5.0 NVIDIA 595.112.13	4.5.0 NVIDIA 595.112.13

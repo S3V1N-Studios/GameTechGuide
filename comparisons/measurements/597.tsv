@@ -1,0 +1,59 @@
+case	statistic	metric	unit	A	B
+597	median	Rebuild to finish	ms	1.266837	1.274825
+597	value	Upload payload	B	92016	131088
+597	value	Verified faces	faces	23000	23000
+597	max	Rebuild to finish	ms	4.409952	1.470967
+597	1	Rebuild to finish	ms	1.263441	1.273656
+597	2	Rebuild to finish	ms	1.21293	1.303345
+597	3	Rebuild to finish	ms	2.272371	1.246813
+597	4	Rebuild to finish	ms	2.344466	1.274825
+597	5	Rebuild to finish	ms	1.238481	1.470967
+597	6	Rebuild to finish	ms	1.369232	1.337211
+597	7	Rebuild to finish	ms	1.320552	1.253098
+597	8	Rebuild to finish	ms	3.540725	1.223103
+597	9	Rebuild to finish	ms	1.219907	1.303827
+597	10	Rebuild to finish	ms	1.488677	1.251525
+597	11	Rebuild to finish	ms	1.305496	1.355864
+597	12	Rebuild to finish	ms	1.292389	1.377442
+597	13	Rebuild to finish	ms	1.249264	1.306819
+597	14	Rebuild to finish	ms	1.229135	1.231463
+597	15	Rebuild to finish	ms	1.266837	1.255414
+597	16	Rebuild to finish	ms	1.434228	1.2337
+597	17	Rebuild to finish	ms	1.350845	1.36809
+597	18	Rebuild to finish	ms	1.212824	1.364193
+597	19	Rebuild to finish	ms	1.263483	1.225311
+597	20	Rebuild to finish	ms	1.219198	1.237125
+597	21	Rebuild to finish	ms	1.296021	1.22931
+597	22	Rebuild to finish	ms	1.261739	1.260226
+597	23	Rebuild to finish	ms	1.290961	1.233536
+597	24	Rebuild to finish	ms	1.269207	1.243743
+597	25	Rebuild to finish	ms	1.292106	1.228144
+597	26	Rebuild to finish	ms	1.223855	1.305109
+597	27	Rebuild to finish	ms	4.409952	1.2366
+597	28	Rebuild to finish	ms	1.411598	1.245997
+597	29	Rebuild to finish	ms	1.379983	1.333824
+597	30	Rebuild to finish	ms	1.241002	1.395922
+597	31	Rebuild to finish	ms	1.232159	1.281445
+597	32	Rebuild to finish	ms	1.213383	1.307681
+597	33	Rebuild to finish	ms	1.291183	1.225114
+597	34	Rebuild to finish	ms	1.223439	1.253234
+597	35	Rebuild to finish	ms	1.424065	1.366553
+597	36	Rebuild to finish	ms	1.316507	1.333179
+597	37	Rebuild to finish	ms	1.24593	1.305974
+597	38	Rebuild to finish	ms	1.227606	1.225117
+597	39	Rebuild to finish	ms	1.264547	1.303222
+597	40	Rebuild to finish	ms	1.227155	1.22615
+597	41	Rebuild to finish	ms	1.26493	1.439203
+597	42	Rebuild to finish	ms	1.339268	1.362597
+597	43	Rebuild to finish	ms	1.350952	1.281655
+597	44	Rebuild to finish	ms	1.232246	1.274123
+597	45	Rebuild to finish	ms	1.263662	1.301009
+597	46	Rebuild to finish	ms	1.226362	1.227207
+597	47	Rebuild to finish	ms	1.263551	1.440341
+597	48	Rebuild to finish	ms	1.340401	1.363114
+597	49	Rebuild to finish	ms	1.352691	1.284162
+597	50	Rebuild to finish	ms	1.290108	1.274319
+597	51	Rebuild to finish	ms	1.212056	1.237545
+597	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+597	device	GPU	-	NVIDIA GeForce RTX 4060 Ti/PCIe/SSE2	NVIDIA GeForce RTX 4060 Ti/PCIe/SSE2
+597	device	OpenGL	-	4.5.0 NVIDIA 595.112.13	4.5.0 NVIDIA 595.112.13

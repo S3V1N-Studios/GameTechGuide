@@ -1,0 +1,113 @@
+case	statistic	metric	unit	A	B
+602	value	Wall tint levels	levels	1	17
+602	median	Scene draw	ms	0.012288	0.012288
+602	value	Split vs merged wall	quads	170	11
+602	median	Split tint vs shader	ms	0.012288	0.012288
+602	value	Scene triangles	triangles	9490	9490
+602	max	Scene draw	ms	0.024576	0.013312
+602	1	Scene draw	ms	0.024576	0.013312
+602	2	Scene draw	ms	0.013312	0.012288
+602	3	Scene draw	ms	0.012288	0.013312
+602	4	Scene draw	ms	0.012288	0.013312
+602	5	Scene draw	ms	0.013312	0.012288
+602	6	Scene draw	ms	0.013312	0.012288
+602	7	Scene draw	ms	0.012288	0.013312
+602	8	Scene draw	ms	0.012288	0.013312
+602	9	Scene draw	ms	0.013312	0.012288
+602	10	Scene draw	ms	0.012288	0.012288
+602	11	Scene draw	ms	0.013312	0.012288
+602	12	Scene draw	ms	0.011264	0.013312
+602	13	Scene draw	ms	0.013312	0.012288
+602	14	Scene draw	ms	0.011264	0.013312
+602	15	Scene draw	ms	0.012288	0.013312
+602	16	Scene draw	ms	0.013312	0.011264
+602	17	Scene draw	ms	0.011264	0.013312
+602	18	Scene draw	ms	0.012288	0.012288
+602	19	Scene draw	ms	0.012288	0.013312
+602	20	Scene draw	ms	0.012288	0.012288
+602	21	Scene draw	ms	0.012288	0.013312
+602	22	Scene draw	ms	0.011264	0.012288
+602	23	Scene draw	ms	0.012288	0.012288
+602	24	Scene draw	ms	0.012288	0.012288
+602	25	Scene draw	ms	0.011264	0.012288
+602	26	Scene draw	ms	0.012288	0.013312
+602	27	Scene draw	ms	0.013312	0.012288
+602	28	Scene draw	ms	0.013312	0.012288
+602	29	Scene draw	ms	0.012288	0.011264
+602	30	Scene draw	ms	0.011264	0.013312
+602	31	Scene draw	ms	0.012288	0.013312
+602	32	Scene draw	ms	0.012288	0.012288
+602	33	Scene draw	ms	0.012288	0.012288
+602	34	Scene draw	ms	0.012288	0.013312
+602	35	Scene draw	ms	0.013312	0.013312
+602	36	Scene draw	ms	0.011264	0.011264
+602	37	Scene draw	ms	0.012288	0.013312
+602	38	Scene draw	ms	0.012288	0.012288
+602	39	Scene draw	ms	0.012288	0.013312
+602	40	Scene draw	ms	0.013312	0.012288
+602	41	Scene draw	ms	0.011264	0.012288
+602	42	Scene draw	ms	0.012288	0.012288
+602	43	Scene draw	ms	0.012288	0.012288
+602	44	Scene draw	ms	0.011264	0.013312
+602	45	Scene draw	ms	0.012288	0.012288
+602	46	Scene draw	ms	0.012288	0.013312
+602	47	Scene draw	ms	0.012288	0.012288
+602	48	Scene draw	ms	0.012288	0.012288
+602	49	Scene draw	ms	0.012288	0.013312
+602	50	Scene draw	ms	0.012288	0.012288
+602	51	Scene draw	ms	0.009216	0.008192
+602	max	Split tint vs shader	ms	0.024576	0.014336
+602	1	Split tint vs shader	ms	0.024576	0.013312
+602	2	Split tint vs shader	ms	0.012288	0.013312
+602	3	Split tint vs shader	ms	0.013312	0.014336
+602	4	Split tint vs shader	ms	0.013312	0.012288
+602	5	Split tint vs shader	ms	0.013312	0.012288
+602	6	Split tint vs shader	ms	0.013312	0.013312
+602	7	Split tint vs shader	ms	0.013312	0.013312
+602	8	Split tint vs shader	ms	0.012288	0.012288
+602	9	Split tint vs shader	ms	0.012288	0.012288
+602	10	Split tint vs shader	ms	0.012288	0.013312
+602	11	Split tint vs shader	ms	0.012288	0.013312
+602	12	Split tint vs shader	ms	0.012288	0.012288
+602	13	Split tint vs shader	ms	0.013312	0.013312
+602	14	Split tint vs shader	ms	0.012288	0.012288
+602	15	Split tint vs shader	ms	0.013312	0.012288
+602	16	Split tint vs shader	ms	0.013312	0.012288
+602	17	Split tint vs shader	ms	0.012288	0.013312
+602	18	Split tint vs shader	ms	0.012288	0.013312
+602	19	Split tint vs shader	ms	0.012288	0.012288
+602	20	Split tint vs shader	ms	0.012288	0.012288
+602	21	Split tint vs shader	ms	0.012288	0.013312
+602	22	Split tint vs shader	ms	0.012288	0.012288
+602	23	Split tint vs shader	ms	0.014336	0.013312
+602	24	Split tint vs shader	ms	0.013312	0.012288
+602	25	Split tint vs shader	ms	0.012288	0.012288
+602	26	Split tint vs shader	ms	0.011264	0.013312
+602	27	Split tint vs shader	ms	0.014336	0.011264
+602	28	Split tint vs shader	ms	0.013312	0.012288
+602	29	Split tint vs shader	ms	0.012288	0.012288
+602	30	Split tint vs shader	ms	0.013312	0.013312
+602	31	Split tint vs shader	ms	0.011264	0.012288
+602	32	Split tint vs shader	ms	0.012288	0.011264
+602	33	Split tint vs shader	ms	0.012288	0.012288
+602	34	Split tint vs shader	ms	0.011264	0.013312
+602	35	Split tint vs shader	ms	0.013312	0.013312
+602	36	Split tint vs shader	ms	0.011264	0.012288
+602	37	Split tint vs shader	ms	0.013312	0.012288
+602	38	Split tint vs shader	ms	0.012288	0.012288
+602	39	Split tint vs shader	ms	0.013312	0.013312
+602	40	Split tint vs shader	ms	0.012288	0.011264
+602	41	Split tint vs shader	ms	0.014336	0.014336
+602	42	Split tint vs shader	ms	0.011264	0.012288
+602	43	Split tint vs shader	ms	0.013312	0.012288
+602	44	Split tint vs shader	ms	0.011264	0.012288
+602	45	Split tint vs shader	ms	0.012288	0.013312
+602	46	Split tint vs shader	ms	0.011264	0.013312
+602	47	Split tint vs shader	ms	0.013312	0.013312
+602	48	Split tint vs shader	ms	0.012288	0.012288
+602	49	Split tint vs shader	ms	0.012288	0.013312
+602	50	Split tint vs shader	ms	0.013312	0.012288
+602	51	Split tint vs shader	ms	0.01024	0.007168
+602	device	CPU	-	Intel(R) Core(TM) Ultra 5 245KF	Intel(R) Core(TM) Ultra 5 245KF
+602	device	GPU	-	NVIDIA GeForce RTX 4060 Ti/PCIe/SSE2	NVIDIA GeForce RTX 4060 Ti/PCIe/SSE2
+602	device	OpenGL	-	4.5.0 NVIDIA 595.112.13	4.5.0 NVIDIA 595.112.13
