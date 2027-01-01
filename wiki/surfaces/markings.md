@@ -45,13 +45,13 @@ Follow the white ring and lightning bolt across the central seam. A Godot decal 
 [![Deferred Decals. A, left — A sharp reflection slides over the painted emblem. B, right — The reflection spreads out over the rougher emblem.](../../comparisons/previews/128.png)](../../comparisons/128.gif)
 
 <!-- capture 128 -->
-**Teaching model** · [Watch the GIF](../../comparisons/128.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/128.gif)
 
 | A · Color stamp only | B · Color and roughness stamp |
 | --- | --- |
 | A sharp reflection slides over the painted emblem. | The reflection spreads out over the rougher emblem. |
 
-Follow the reflection across the emblem and compare the roughness maps beside the panels. This miniature deferred pass runs inside Godot Forward+ and stores surface data before lighting.
+Follow the reflection across the white bolt and check the seam in the roughness inset. A custom deferred renderer inside Godot Forward+ projects the mark into stored surface data before a separate lighting pass.
 
 `./capture --play 128` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/surfaces.gd)
 <!-- /capture -->

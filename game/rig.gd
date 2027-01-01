@@ -2,6 +2,9 @@ extends "res://base.gd"
 ## Orthographic workbench. The courier faces +X and all contact solves use XY.
 const Drawing = preload("res://rig_drawing.gd")
 const Ribbon = preload("res://rig_ribbon.gd")
+const Hair = preload("res://rig_hair.gd")
+const IRIS_Z = .59
+const REFRACTION = 1. / 1.37
 const UPPER = .395
 const FORE = .37
 const SHOULDER = Vector3(0, 1.03, .33)
@@ -21,6 +24,8 @@ var lower_step
 var ribbon
 var eyes = []
 var iris
+var hair
+var subject
 var soles = []
 
 
@@ -34,19 +39,15 @@ func build(n, side, vp):
 	env.ambient_light_energy = .64
 	sun.rotation_degrees = Vector3(-36, 38, 0)
 	sun.shadow_enabled = false
-	if id == 497:
-		iris = ShaderMaterial.new()
-		iris.shader = preload("res://shaders/rig_eye.gdshader")
-		var frame = ColorRect.new()
-		frame.size = Vector2(576, 324)
-		frame.material = iris
-		add_child(frame)
-		return
-	if id in [359, 477, 478, 493, 494]:
+	if id in [359, 477, 478, 493]:
 		overlay = Drawing.new()
 		add_child(overlay)
-		if id in [493, 494]:
-			return
+	if id in [493, 494]:
+		build_hair()
+		return
+	if id == 497:
+		build_eye()
+		return
 	# Dark slatted wall behind the reach keeps the silhouette and ring legible.
 	for i in range(-6, 7):
 		box(Vector3(i * .54, 1., -1.), Vector3(.527, 4., .1), "142d43" if i % 2 else "173248")
@@ -249,16 +250,78 @@ func tick(f, keys, manual):
 			if enabled and f > 0:
 				ribbon.step(f, input)
 		493, 494:
-			if overlay.bend != stick.x:
-				overlay.bend = stick.x
-				overlay.queue_redraw()
+			if manual:
+				actor.rotation.y = .79 * stick.x
+				sun.rotation_degrees.x = -39. + 58. * stick.y
+				if overlay:
+					overlay.queue_redraw()
 		495:
 			actor.rotation.y = -PI / 2 + (.53 * stick.x if manual else sin(clock * 2.85) * .24)
 			var blink = max(1. - smoothstep(3., 17., abs(f - 45.)), 1. - smoothstep(1., 11., abs(f - 105.)))
 			for eye in eyes:
 				eye.set_shader_parameter("closed", blink if enabled else 0.)
 		497:
-			iris.set_shader_parameter("lamp", stick.x * 2. if manual else -cos(clock * PI * .9))
-			iris.set_shader_parameter("shine", enabled)
+			tick_eye(stick.x * 2. if manual else -cos(clock * PI * .9))
 		_:
 			tick_arm(f, input, manual)
+
+
+func build_hair():
+	hair = Hair.new()
+	actor = joint(Vector3.ZERO)
+	viewport.msaa_3d = Viewport.MSAA_4X
+	sun.rotation_degrees = Vector3(-39, 28, 0)
+	sun.light_energy = 1.25
+	env.ambient_light_energy = .37
+	frame_camera(0., 0., 2.31)
+	if id == 493:
+		ball(Hair.ORIGIN, 1., "753926", actor, 64).scale = Hair.SCALP
+	var fiber = ShaderMaterial.new()
+	fiber.shader = preload("res://shaders/rig_hair.gdshader")
+	subject = mesh(hair.generate(id == 493, enabled), Vector3.ZERO, fiber, actor)
+
+
+func build_eye():
+	cam.size = 2.52
+	iris = ShaderMaterial.new()
+	iris.shader = preload("res://shaders/rig_eye.gdshader")
+	iris.set_shader_parameter("eta", REFRACTION)
+	iris.set_shader_parameter("iris_plane", IRIS_Z)
+	iris.set_shader_parameter("cornea", enabled)
+	subject = ball(Vector3.ZERO, 1., iris, null, 96)
+	var rim = TorusMesh.new()
+	rim.inner_radius = .973
+	rim.outer_radius = 1.077
+	rim.rings = 96
+	mesh(rim, Vector3.ZERO, material("e99831", .38, .34)).rotation.x = PI / 2
+
+
+func tick_eye(sweep):
+	# Matched orbit and light in both views. Orthographic rays are parallel,
+	# so one bisector locates the specular point on the entire corneal dome.
+	aim(Vector3(-.22 * sweep, 0., 1.).normalized() * 3., Vector3.ZERO)
+	sun.look_at(-Vector3(1.65 * sweep, .85, 1.13), Vector3.UP)
+	var source = sun.global_basis.z
+	var observer = cam.global_basis.z
+	iris.set_shader_parameter("observer", observer)
+	iris.set_shader_parameter("lamp_direction", source)
+	iris.set_shader_parameter("glint_normal", (observer + source).normalized())
+
+
+func verify_implementation() -> bool:
+	if id in [493, 494]:
+		return subject.mesh == hair.shape and hair.verify(id == 493, enabled)
+	if id == 497:
+		var n = iris.get_shader_parameter("glint_normal")
+		var source = iris.get_shader_parameter("lamp_direction")
+		var view = iris.get_shader_parameter("observer")
+		if not source.is_equal_approx(sun.global_basis.z) or not view.is_equal_approx(cam.global_basis.z):
+			return false
+		if not (-source).bounce(n).is_equal_approx(view) or n.z <= IRIS_Z:
+			return false
+		return (subject.material_override == iris and subject.mesh is SphereMesh
+			and iris.get_shader_parameter("cornea") == enabled
+			and is_equal_approx(iris.get_shader_parameter("eta"), REFRACTION)
+			and is_equal_approx(iris.get_shader_parameter("iris_plane"), IRIS_Z))
+	# Existing body controls and blink replays use the common courier.
+	return actor != null and cam.transform.is_finite()

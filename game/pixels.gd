@@ -49,7 +49,6 @@ var pressed = false
 var running = false
 var collected = false
 var mapped_key = "Space"
-var use_pad = false
 var strokes = {}
 var timeline = []
 var shift = 0.0
@@ -73,7 +72,7 @@ var pressed_w = false
 var menu = false
 
 
-func decode(pattern, alt = false):
+func pattern_image(pattern, alt = false) -> Image:
 	var pixels = Image.create_empty(pattern[0].length(), pattern.size(), false, Image.FORMAT_RGBA8)
 	for row in pattern.size():
 		for col in pattern[row].length():
@@ -81,7 +80,11 @@ func decode(pattern, alt = false):
 			if key in PALETTE:
 				var tint = BLUE.get(key, PALETTE[key]) if alt else PALETTE[key]
 				pixels.set_pixel(col, row, Color(tint))
-	return ImageTexture.create_from_image(pixels)
+	return pixels
+
+
+func decode(pattern, alt = false):
+	return ImageTexture.create_from_image(pattern_image(pattern, alt))
 
 
 func build(n, side, vp):
@@ -103,6 +106,10 @@ func build(n, side, vp):
 		texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	if id in [312, 404]:
 		build_panel()
+	if id == 305:
+		build_boots()
+	if id == 403:
+		setup_device_input(vp)
 	if id in [406, 407]:
 		if id == 406:
 			voice = Marshalls.base64_to_raw(preload("res://sound_voice.gd").PCM)
@@ -197,6 +204,8 @@ func tick(f, keys, manual):
 		301, 304, 305:
 			shift += move * (2.0 if id == 304 else 1.35)
 			moving = move != 0
+			if id == 305:
+				place_boot()
 		303:
 			if f % 15 == 0 and f / 15 < PATH.size():
 				paint(PATH[f / 15])
@@ -233,9 +242,17 @@ func tick(f, keys, manual):
 			if key and not pressed and absf(x - 310) <= 96:
 				collected = true
 		403:
-			use_pad = not manual and f >= 56
-			key = key if manual else f == 105
-			move = move if manual else 0
+			if not manual and not live_controls:
+				replay_device_input(f)
+			# Allow the device label to settle briefly before replacing the hint.
+			if frame - device_since >= 10:
+				controller_hint = enabled and active_device == Device.CONTROLLER
+			key = jump_pending or key
+			jump_pending = false
+			if not manual:
+				move = keyboard_axis
+			if active_device == Device.CONTROLLER and pad_axis != 0.0:
+				move = pad_axis
 		406, 407:
 			if id == 407:
 				view_angle = clampf(view_angle + move * 0.007, 0, 1.12)
@@ -264,6 +281,8 @@ func tick(f, keys, manual):
 			moving = move != 0
 		if key and not pressed and y == 0 and id not in [401, 402]:
 			vy = -9.2
+			if id == 403 and not live_controls:
+				jump_sources.append(active_device)
 		vy += 0.39
 		y = minf(0, y + vy)
 		if y == 0:
@@ -424,16 +443,155 @@ func platformer():
 			runner(x, FLOOR_Y, 5)
 		403:
 			runner(x, FLOOR_Y + y, 5)
-			box(0, 0, 576, 56, INK)
-			text_at(288, 28, "Replay device     Controller" if use_pad else "Input device     Keyboard", 24, MINT)
-			box(188, 95, 304, 104, INK)
-			if enabled and use_pad and frame >= 70:
-				draw_circle(Vector2(272, 147), 38, MINT)
-				text_at(272, 147, "A", 39, INK)
-			else:
-				box(209, 121, 126, 54, WHITE)
-				text_at(272, 147, "Space", 26, INK)
-			text_at(408, 147, "Jump", 30)
+			device_prompt()
+
+
+# These SubViewports are shown through TextureRects, so the root viewport
+# needs a passive event relay during live play. It never consumes input.
+class DeviceRelay extends Node:
+	signal received(event: InputEvent)
+
+	func _input(event: InputEvent):
+		if event is InputEventKey or event is InputEventJoypadButton or event is InputEventJoypadMotion:
+			received.emit(event)
+
+
+enum Device { NONE, KEYBOARD, CONTROLLER }
+signal device_changed(device: Device)
+var active_device := Device.NONE
+var device_since := 0
+var controller_hint := false
+var live_controls := false
+var routing_event := false
+var accepted_event := false
+var pad_axis := 0.0
+var keyboard_axis := 0.0
+var jump_pending := false
+var jump_held := false
+var jump_sources: Array[Device] = []
+
+
+func setup_device_input(vp: SubViewport):
+	device_changed.connect(_on_device_changed)
+	if DisplayServer.get_name() != "headless" and OS.get_cmdline_user_args().size() < 2:
+		attach_device_relay(vp.get_parent())
+
+
+func attach_device_relay(parent: Node):
+	var relay := DeviceRelay.new()
+	relay.received.connect(_on_live_event)
+	parent.add_child(relay)
+
+
+func _on_live_event(event: InputEvent):
+	if route_event(event):
+		live_controls = true
+		# Stop the driver's automatic replay reset on controller takeover too.
+		var driver = get_tree().current_scene
+		if driver and "take_control" in driver:
+			driver.take_control = true
+
+
+func route_event(event: InputEvent) -> bool:
+	# Each view receives its own events without changing the global Input state.
+	accepted_event = false
+	routing_event = true
+	get_viewport().push_input(event, true)
+	routing_event = false
+	return accepted_event
+
+
+func _input(event: InputEvent):
+	if not routing_event:
+		return
+	var device: Device
+	var jump := false
+	if event is InputEventKey:
+		if event.echo:
+			return
+		device = Device.KEYBOARD
+		jump = event.keycode == KEY_SPACE
+		if event.keycode == KEY_RIGHT:
+			keyboard_axis = 1.0 if event.pressed else 0.0
+	elif event is InputEventJoypadButton:
+		device = Device.CONTROLLER
+		jump = event.button_index == JOY_BUTTON_A
+	elif event is InputEventJoypadMotion:
+		var motion = absf(event.axis_value) > 0.35
+		if event.axis == JOY_AXIS_LEFT_X:
+			pad_axis = event.axis_value if motion else 0.0
+		if not motion:
+			return
+		device = Device.CONTROLLER
+	else:
+		return
+	if not (event is InputEventJoypadMotion) and not event.pressed:
+		if jump and active_device == device:
+			jump_held = false
+		return
+	accepted_event = true
+	if device != active_device:
+		device_changed.emit(device)
+	if jump:
+		jump_held = true
+		jump_pending = true
+
+
+func _on_device_changed(device: Device):
+	active_device = device
+	device_since = frame
+	jump_held = false
+	if device == Device.KEYBOARD:
+		pad_axis = 0.0
+
+
+func replay_device_input(f: int):
+	# Synthetic events follow the exact same viewport handler as live devices.
+	if f in [0, 5, 12, 28]:
+		var event := InputEventKey.new()
+		event.keycode = KEY_RIGHT if f < 12 else KEY_SPACE
+		event.pressed = f == 0 or f == 12
+		route_event(event)
+	elif f in [55, 70]:
+		var event := InputEventJoypadMotion.new()
+		event.axis = JOY_AXIS_LEFT_X
+		event.axis_value = 0.65 if f == 55 else 0.0
+		route_event(event)
+	elif f in [100, 116]:
+		var event := InputEventJoypadButton.new()
+		event.button_index = JOY_BUTTON_A
+		event.pressed = f == 100
+		route_event(event)
+
+
+func device_prompt():
+	var source = "Live input" if live_controls else "Synthetic input"
+	var device = "Controller" if active_device == Device.CONTROLLER else "Keyboard"
+	box(0, 0, 576, 56, INK)
+	text_at(288, 28, "%s     %s" % [source, device], 24, MINT)
+	# Keep the prompt away from the player during manual movement.
+	draw_set_transform(Vector2(-188 if x > 288 else 50, 0), 0)
+	box(202, 95, 304, 104, INK)
+	if controller_hint:
+		draw_circle(Vector2(286, 147), 38, GOLD if jump_held else MINT)
+		text_at(286, 147, "A", 39, INK)
+	else:
+		box(223, 121, 126, 54, GOLD if jump_held and active_device == Device.KEYBOARD else WHITE)
+		text_at(286, 147, "Space", 26, INK)
+	text_at(422, 147, "Jump", 30)
+	draw_set_transform(Vector2.ZERO, 0)
+
+
+func verify_implementation() -> bool:
+	match id:
+		305:
+			return check_boots()
+		403:
+			return (jump_sources == [Device.KEYBOARD, Device.CONTROLLER]
+				and active_device == Device.CONTROLLER and controller_hint == enabled
+				and is_equal_approx(x, 74.0 + (5.0 + 15 * 0.65) * 2.6)
+				and keyboard_axis == 0.0 and pad_axis == 0.0 and not jump_held)
+	return true
 
 
 # Explicit stamps on one side, reusable tile indices on the other.
@@ -533,28 +691,89 @@ func terrain():
 	draw_texture_rect(gem, Rect2(492, 238, 49, 42), false)
 
 
-# Magnify the result of sampling a small raster, so even a one-pixel difference is visible.
-const BOOTS = ["knk..knk.", "kyk..kyk.", "krrk.krrk", "kkkk.kkkk"]
+# The preview enlarges actual image samples eightfold. In the moving row
+# both worlds use the same three-pixel zoom, so one game pixel spans 24 px.
+const BOOTS = ["ktwk..ktwk..", "kyyk..kyyk..", "krrgk.krrgk.", "kkkkk.kkkkk."]
+const PREVIEW = 8
+const BOOT_GRID = 3 * PREVIEW
+var boot_zoom: float
+var boot_raster: Image
+var scaled_boot: Sprite2D
+var moving_boot: Sprite2D
+var boot_world: Node2D
+var off_grid_positions := 0
+
+
+func boot_sprite(image: Image, parent: Node2D) -> Sprite2D:
+	var sprite := Sprite2D.new()
+	sprite.texture = ImageTexture.create_from_image(image)
+	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	sprite.centered = false
+	parent.add_child(sprite)
+	return sprite
+
+
+func build_boots():
+	var source := pattern_image(BOOTS)
+	# Fit an available height of 11 game pixels. Whole zoom uses the largest
+	# integer scale that fits. The raster is enlarged only after resampling.
+	var fit := 11.0 / source.get_height()
+	boot_zoom = floorf(fit) if enabled else fit
+	boot_raster = source.duplicate()
+	boot_raster.resize(roundi(source.get_width() * boot_zoom),
+			roundi(source.get_height() * boot_zoom), Image.INTERPOLATE_NEAREST)
+	scaled_boot = boot_sprite(boot_raster, self)
+	scaled_boot.scale = Vector2.ONE * PREVIEW
+	scaled_boot.position = Vector2(
+		floorf((576.0 / PREVIEW - boot_raster.get_width()) * 0.5) * PREVIEW,
+		149 - boot_raster.get_height() * PREVIEW
+	)
+	boot_world = Node2D.new()
+	boot_world.scale = Vector2.ONE * BOOT_GRID
+	boot_world.position.y = 311 - source.get_height() * BOOT_GRID
+	add_child(boot_world)
+	moving_boot = boot_sprite(source, boot_world)
+
+
+func place_boot():
+	# Keep simulation coordinates continuous even when rendering on the grid.
+	var logical_x := 1.25 + fposmod(shift / 20.0, 10.0)
+	moving_boot.position.x = roundf(logical_x) if enabled else logical_x
+	if not is_equal_approx(moving_boot.position.x, roundf(moving_boot.position.x)):
+		off_grid_positions += 1
 
 
 func boots():
 	for lane in 2:
 		var top = lane * 162
-		var zoom = 3.0 if enabled or lane else 2.5
-		text_at(288, top + 21, ("Zoom    %.1f×" % zoom) if not lane else ("Position    Snapped" if enabled else "Position    Free"), 21)
-		box(0, top + 43, 576, 111, SKY)
-		for i in 26:
-			box(i * 24, top + 43, 2, 111, Color("5ba4bf"))
-		var left = 36 - 4.5 * zoom if not lane else 8 + fposmod(shift * 0.16, 32)
-		if lane and enabled:
-			left = snappedf(left, 3.0)
-		var w = ceili(9 * zoom)
-		var h = ceili(4 * zoom)
-		for row in h:
-			for col in w:
-				var k = BOOTS[int((row + 0.5) / zoom)][mini(8, int((col + 0.5) / zoom))]
-				if k in PALETTE:
-					box(roundf(left * 8) + col * 8, top + 147 - h * 8 + row * 8, 8, 8, Color(PALETTE[k]))
+		var label = "Zoom    %s×" % str(boot_zoom).trim_suffix(".0")
+		if lane:
+			label = "Position    Snapped" if enabled else "Position    Free"
+		text_at(288, top + 21, label, 21)
+		box(0, top + 43, 576, 106, SKY)
+		var step = BOOT_GRID if lane else PREVIEW
+		for i in range(0, 576, step):
+			box(i, top + 43, 2 if lane else 1, 106, Color("5ba4bf") if lane else Color("79bbd0"))
+		box(0, top + 149, 576, 5, MINT)
+
+
+func check_boots() -> bool:
+	# Count the first four color runs in the image uploaded to the upper sprite.
+	var widths: Array[int] = []
+	var cursor := 0
+	for i in 4:
+		var expected := Color(PALETTE[BOOTS[0][i]])
+		var start := cursor
+		while cursor < boot_raster.get_width() and boot_raster.get_pixel(cursor, 0).is_equal_approx(expected):
+			cursor += 1
+		widths.append(cursor - start)
+	if scaled_boot.texture.get_size() != Vector2(boot_raster.get_size()):
+		return false
+	if moving_boot.position.x <= 10 or moving_boot.global_scale.x != BOOT_GRID:
+		return false
+	if enabled:
+		return widths == [2, 2, 2, 2] and off_grid_positions == 0
+	return widths.min() == 2 and widths.max() == 3 and off_grid_positions > 0
 
 
 func aim_step(dx):

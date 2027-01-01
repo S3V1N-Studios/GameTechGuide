@@ -8,9 +8,9 @@ Edges shimmer, the image looks washed out or the camera feels wrong. Pick the cl
 | --- | --- | --- | --- |
 | [Smooth jagged and shimmering edges](jaggies.md) | [Jagged edges while standing still](jaggies.md#item-218) | Still | 6 |
 | [Draw fewer pixels and keep the picture sharp](upscaling.md) | [Lower the drawing resolution](upscaling.md#item-325) | Still | 12 |
-| [Stop trails behind moving objects](ghosting.md) | [Ghost trails follow a moving object](ghosting.md#item-221) | Model | 6 |
+| [Stop trails behind moving objects](ghosting.md) | [Ghost trails follow a moving object](ghosting.md#item-221) | Motion | 6 |
 | [See inside a dark room and out the window](brightness.md) | [Bright stripes turn solid white](brightness.md#item-438) | Still | 9 |
-| [Give the scene a consistent mood](color.md) | [White surfaces look tinted](color.md#item-463) | Model | 8 |
+| [Give the scene a consistent mood](color.md) | [White surfaces look tinted](color.md#item-463) | Still | 8 |
 | [Control glow, focus and lens effects](lens.md) | [Lamps lack a halo](lens.md#item-447) | Still | 7 |
 | [Choose what the player can see](framing.md) | [Near objects look too large](framing.md#item-242) | Still | 7 |
 | [Make a moving camera comfortable](motion.md) | [A following camera feels stiff](motion.md#item-518) | Motion | 8 |

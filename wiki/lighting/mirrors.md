@@ -171,13 +171,13 @@ Find the white stripe in the rear-view inset and follow it across the mirror aft
 [![Hybrid Reflections (SSR + RT Fallback). A, left — The reflection loses its right edge as the lantern leaves the view. B, right — A ray finds the missing portion after it crosses the screen edge.](../../comparisons/previews/073.png)](../../comparisons/073.gif)
 
 <!-- capture 073 -->
-**Teaching model** · [Watch the GIF](../../comparisons/073.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/073.gif)
 
 | A · Screen reflection only | B · Offscreen ray fallback |
 | --- | --- |
 | The reflection loses its right edge as the lantern leaves the view. | A ray finds the missing portion after it crosses the screen edge. |
 
-Watch the handoff as the lower strip marks recovered pixels in mint. This model uses an oblique mirror and an analytic ray against the lantern plane.
+Watch the handoff as the lower strip marks recovered pixels in mint. This shader can recover the lantern beyond the screen edge because its position and shape are available to the second ray.
 
 `./capture --play 73` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/occlusion.gd)
 <!-- /capture -->
@@ -198,13 +198,13 @@ Watch the handoff as the lower strip marks recovered pixels in mint. This model 
 [![Hi-Z SSR. A, left — The ray checks every small step before the gold surface. B, right — The ray checks broad spans first and narrows its search near the hit.](../../comparisons/previews/067.png)](../../comparisons/067.gif)
 
 <!-- capture 067 -->
-**Teaching model** · [Watch the GIF](../../comparisons/067.gif)
+**Measured in this scene** · [Watch the GIF](../../comparisons/067.gif)
 
 | A · One depth at a time | B · Skip empty groups |
 | --- | --- |
 | The ray checks every small step before the gold surface. | The ray checks broad spans first and narrows its search near the hit. |
 
-Follow the green spans to the white circle and compare the depth read counts above. Counts come from traversing one row of 64 depths and exclude building the hierarchy.
+Follow the green spans to the white circle and compare the depth read counts above. The software search counts depth reads in one row of 64 pixels and leaves out the work of building the pyramid.
 
 `./capture --play 67` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/occlusion.gd)
 <!-- /capture -->
@@ -217,16 +217,16 @@ Follow the green spans to the white circle and compare the depth read counts abo
 
 **In short** — Vary reflection directions across pixels or frames, then blend the results to imitate rough surfaces.
 
-[![Stochastic SSR. A, left — The mirror keeps a sharp lighthouse in both crops. B, right — Random directions scatter one sample and soften the 32-sample result.](../../comparisons/previews/074.png)](../../comparisons/074.gif)
+[![Stochastic SSR. A, left — The mirror keeps a sharp lighthouse in both crops. B, right — One jittered ray leaves grain and averaging 32 rays softens the reflection.](../../comparisons/previews/074.png)](../../comparisons/074.gif)
 
 <!-- capture 074 -->
-**Teaching model** · [Watch the GIF](../../comparisons/074.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/074.gif)
 
 | A · One mirror direction | B · Jittered directions |
 | --- | --- |
-| The mirror keeps a sharp lighthouse in both crops. | Random directions scatter one sample and soften the 32-sample result. |
+| The mirror keeps a sharp lighthouse in both crops. | One jittered ray leaves grain and averaging 32 rays softens the reflection. |
 
-Compare the single sample on the left of each panel with the average on its right. The shader averages screen samples within one frame at a fixed roughness setting.
+Compare the single sample on the left of each panel with the average on its right. The shader compares one ray with an average of 32 rays in one frame at the same roughness setting.
 
 `./capture --play 74` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/occlusion.gd)
 <!-- /capture -->
@@ -308,13 +308,13 @@ Follow the small bright dot above the middle of the ball. The lamp and the metal
 [![Specular Anti-Aliasing. A, left — Tiny bright points flicker as the metal scales move. B, right — Blending nearby highlights calms the sparkle during the same pan.](../../comparisons/previews/078.png)](../../comparisons/078.gif)
 
 <!-- capture 078 -->
-**Teaching model** · [Watch the GIF](../../comparisons/078.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/078.gif)
 
 | A · One highlight sample | B · Filtered highlights |
 | --- | --- |
 | Tiny bright points flicker as the metal scales move. | Blending nearby highlights calms the sparkle during the same pan. |
 
-Look inside the gold rims while the metal moves a few pixels. This crop averages 25 subpixel lighting samples and makes no timing comparison.
+Look inside the gold rims while the metal moves a few pixels. This shader averages 25 lighting samples inside each pixel, which adds work to the shading pass.
 
 `./capture --play 78` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/occlusion.gd)
 <!-- /capture -->

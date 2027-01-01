@@ -6,7 +6,7 @@ Sprites look blurry, silhouettes disappear or impacts feel weak. Pick the closes
 
 | I want to… | Try first | Format | Options |
 | --- | --- | --- | --- |
-| [Keep pixel art crisp and build 2D levels](pixel.md) | [Pixel art turns fuzzy](pixel.md#item-305) | Model | 10 |
+| [Keep pixel art crisp and build 2D levels](pixel.md) | [Pixel art turns fuzzy](pixel.md#item-305) | Motion | 10 |
 | [Choose a look for your game](style.md) | [Turn smooth shading into bands](style.md#item-469) | Motion | 8 |
 | [Improve the outlines of 3D models](shape.md) | [A distant object loses its shape](shape.md#item-153) | Still | 5 |
 | [Make sparks, smoke and trails](effects.md) | [Add a burst of particles](effects.md#item-501) | Motion | 10 |

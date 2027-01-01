@@ -108,16 +108,16 @@ Follow the tall trunk as it crosses the mountain peak. The runner stays in the s
 
 **In short** — Enlarge pixels by whole numbers and align art to the grid to prevent uneven pixel widths and crawling edges.
 
-[![Integer scaling and pixel snapping. A, left — The top boot has uneven pixel widths and the bottom boot slides between grid lines. B, right — The top pixels have equal widths and the bottom boot steps along the grid.](../../comparisons/previews/305.png)](../../comparisons/305.gif)
+[![Integer scaling and pixel snapping. A, left — At 2.75× zoom the stripes differ in width and the moving boots slide between grid lines. B, right — At 2× zoom the stripes match and the moving boots step along the grid.](../../comparisons/previews/305.png)](../../comparisons/305.gif)
 
 <!-- capture 305 -->
-**Teaching model** · [Watch the GIF](../../comparisons/305.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/305.gif)
 
 | A · Fractional zoom and motion | B · Whole zoom and snapped motion |
 | --- | --- |
-| The top boot has uneven pixel widths and the bottom boot slides between grid lines. | The top pixels have equal widths and the bottom boot steps along the grid. |
+| At 2.75× zoom the stripes differ in width and the moving boots slide between grid lines. | At 2× zoom the stripes match and the moving boots step along the grid. |
 
-Compare the toe widths above and follow the moving heel below. The top row varies zoom alone and the bottom varies position alone using nearest sampling throughout.
+Compare the mint and white stripes on the upper left boot and then follow the heel below. Godot resizes the top image with nearest sampling while the moving sprites below keep the same 3× zoom.
 
 `./capture --play 305` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/pixels.gd)
 <!-- /capture -->

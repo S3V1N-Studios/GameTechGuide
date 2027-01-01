@@ -116,13 +116,13 @@ Compare the sharp edges of the eyes with the lettering on the right. The focus r
 ![Bokeh. A, left — Distant bulbs spread into round spots. B, right — The same bulbs spread into diamonds.](../../comparisons/451.png)
 
 <!-- capture 451 -->
-**Teaching model**
+**Gameplay**
 
 | A · Round aperture | B · Diamond aperture |
 | --- | --- |
 | Distant bulbs spread into round spots. | The same bulbs spread into diamonds. |
 
-Compare the outlines of the blurred colored lights to the right of the courier. A depth-aware shader samples the image through two simulated aperture shapes.
+Compare the outlines of the blurred colored lights to the right of the courier. The shader tests 400 aperture positions and averages accepted samples with the center pixel. It excludes the nearby courier from the background blur.
 
 `./capture --play 451` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/optics.gd)
 <!-- /capture -->

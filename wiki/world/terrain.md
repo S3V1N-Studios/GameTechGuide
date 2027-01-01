@@ -23,13 +23,13 @@
 [![Landscape Sculpting. A, left — The brush follows the ridge crossing without changing the slope. B, right — The same stroke cuts a low path across the ridge.](../../comparisons/previews/549.png)](../../comparisons/549.gif)
 
 <!-- capture 549 -->
-**Teaching model** · [Watch the GIF](../../comparisons/549.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/549.gif)
 
 | A · Brush preview | B · Carve a pass |
 | --- | --- |
 | The brush follows the ridge crossing without changing the slope. | The same stroke cuts a low path across the ridge. |
 
-Watch the contour lines bend around the brush while the white marker on the left stays put. Arrow keys move the brush and holding Space lowers the ground under it on the right.
+Watch the height at the gold point drop while the white contour marker stays fixed. The brush lowers the mesh and its collision surface together, with less effect near the rim.
 
 `./capture --play 549` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/layout.gd)
 <!-- /capture -->
@@ -45,13 +45,13 @@ Watch the contour lines bend around the brush while the white marker on the left
 ![Heightfield terrain. A, left — All three marked columns start at zero. B, right — The front row rises to one, six and three meters at the marked columns.](../../comparisons/391.png)
 
 <!-- capture 391 -->
-**Teaching model**
+**Gameplay**
 
 | A · Flat sample grid | B · One height per point |
 | --- | --- |
 | All three marked columns start at zero. | The front row rises to one, six and three meters at the marked columns. |
 
-Read the three gold heights along the front edge of the grid. Storing just one height per location leaves no way to draw a cave under that surface.
+Read the three gold heights along the front edge of the grid. The same heights build the visible triangles and the ground that objects can stand on.
 
 `./capture --play 391` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/layout.gd)
 <!-- /capture -->
@@ -111,13 +111,13 @@ Follow the gold strip across the wall and compare the wireframe around the doorw
 [![Geometry clipmaps. A, left — The ground uses one spacing across the whole view. B, right — Closely spaced samples follow the moving camera.](../../comparisons/previews/395.png)](../../comparisons/395.gif)
 
 <!-- capture 395 -->
-**Teaching model** · [Watch the GIF](../../comparisons/395.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/395.gif)
 
 | A · One coarse terrain grid | B · Finer rings near the camera |
 | --- | --- |
 | The ground uses one spacing across the whole view. | Closely spaced samples follow the moving camera. |
 
-Watch the small wireframe around the gold camera marker as the white landmarks slide past. The nested grids snap to the terrain lattice and omit blending between levels.
+Watch the small wireframe around the gold camera marker as the white landmarks slide past. Each grid stores a small patch of terrain and refreshes only the strips exposed by movement.
 
 `./capture --play 395` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/land.gd)
 <!-- /capture -->
@@ -130,16 +130,16 @@ Watch the small wireframe around the gold camera marker as the white landmarks s
 
 **In short** — Simulates water washing soil downhill to carve riverbeds and soften slopes.
 
-[![Hydraulic erosion. A, left — The starting hill keeps its shape under the rain. B, right — Runoff cuts dark channels and leaves pale deposits below.](../../comparisons/previews/390.png)](../../comparisons/390.gif)
+[![Hydraulic erosion. A, left — Water runs down the starting hill without moving soil. B, right — Runoff cuts dark channels and leaves pale deposits below.](../../comparisons/previews/390.png)](../../comparisons/390.gif)
 
 <!-- capture 390 -->
-**Teaching model** · [Watch the GIF](../../comparisons/390.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/390.gif)
 
 | A · Rain on fixed soil | B · Rain moves soil |
 | --- | --- |
-| The starting hill keeps its shape under the rain. | Runoff cuts dark channels and leaves pale deposits below. |
+| Water runs down the starting hill without moving soil. | Runoff cuts dark channels and leaves pale deposits below. |
 
-Watch for pale sediment downhill from the marked channel as the rain stops. Water packets pick a downhill neighbor and release soil as the slope becomes gentler.
+Watch for pale sediment downhill from the marked channel as the rain stops. Each drop carries loose soil downhill and deposits it as its speed and water volume fall.
 
 `./capture --play 390` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/land.gd)
 <!-- /capture -->
@@ -155,13 +155,13 @@ Watch for pale sediment downhill from the marked channel as the rain stops. Wate
 [![3D Gaussian splatting. A, left — The stone jumps to the closest available view. B, right — Soft overlapping samples reveal angles between the three views.](../../comparisons/previews/394.png)](../../comparisons/394.gif)
 
 <!-- capture 394 -->
-**Teaching model** · [Watch the GIF](../../comparisons/394.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/394.gif)
 
 | A · Three fixed source views | B · Orbit through Gaussian splats |
 | --- | --- |
 | The stone jumps to the closest available view. | Soft overlapping samples reveal angles between the three views. |
 
-Watch the pale veins move between 0 and 45 degrees and inspect the soft outer edge. This model projects Gaussian samples from three synthetic color and depth views of an original prop and omits training and collision.
+Watch the pale veins move between 0 and 45 degrees and inspect the soft outer edge. Three synthetic color and depth views supply oriented 3D Gaussians directly, without a training step.
 
 `./capture --play 394` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/land.gd)
 <!-- /capture -->
@@ -174,16 +174,16 @@ Watch the pale veins move between 0 and 45 degrees and inspect the soft outer ed
 
 **In short** — Reconstructs real objects or terrain from overlapping photos taken from different angles.
 
-[![Photogrammetry Realism. A, left — A plain mesh turns beside its wireframe. B, right — A denser shape carries veins sampled from several views.](../../comparisons/previews/476.png)](../../comparisons/476.gif)
+[![Photogrammetry Realism. A, left — A plain mesh turns beside its wireframe. B, right — Overlapping views supply the shape and the pale veins.](../../comparisons/previews/476.png)](../../comparisons/476.gif)
 
 <!-- capture 476 -->
-**Teaching model** · [Watch the GIF](../../comparisons/476.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/476.gif)
 
-| A · Modeled stone | B · Stone from synthetic views |
+| A · Modeled stone | B · Stereo from synthetic views |
 | --- | --- |
-| A plain mesh turns beside its wireframe. | A denser shape carries veins sampled from several views. |
+| A plain mesh turns beside its wireframe. | Overlapping views supply the shape and the pale veins. |
 
-Compare the turning outline and pale veins against the source angles along the bottom. This teaching model combines eight calibrated synthetic silhouettes and their colors, so it omits real photography and camera estimation.
+Compare the turning outline and pale veins against the source angles along the bottom. The solver matches patches across eight calibrated synthetic images and their silhouette masks. It uses the known camera angles to estimate depth.
 
 `./capture --play 476` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/land.gd)
 <!-- /capture -->

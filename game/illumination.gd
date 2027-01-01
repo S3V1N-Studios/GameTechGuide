@@ -14,6 +14,10 @@ var enabled: bool
 var step := 0
 var travel := 0.0
 var maps := {}
+# Keep the CPU buffers that feed the visible textures for headless verification.
+var fields := {}
+var stats := {}
+var probes := []
 var samples := []
 var colors := []
 var weights := []
@@ -71,6 +75,7 @@ func tick(f, keys, manual):
 		5, 6: _blend_probes()
 		7: _door_rays()
 		8: _lookup()
+		12: _mirror_lookup()
 		37:
 			if f % 15 == 0: _reservoirs()
 		38:
@@ -149,6 +154,7 @@ func image(w,h):
 
 
 func store(key, img):
+	fields[key] = img
 	if maps.has(key):
 		maps[key].update(img)
 	else:
@@ -194,19 +200,40 @@ func crate(x, y, s):
 		for j in [7,s-7]: dot(Vector2(x+i,y+j),2,INK)
 
 
-# One offline pass over a sunlit floor patch. The ceiling samples this texture
-# for the rest of the run. There is no per-frame bounce routine on either side.
+# Orthographic floor coordinates in the same units as the 72 by 22 ceiling.
+# The visible patch and bake share a footprint and the two window bars.
+const SUN_PATCH = Rect2(6, 1, 27, 13)
+const CEILING_HEIGHT = 19.
+
+
+func _sun_screen(p: Vector2) -> Vector2:
+	return Vector2(80 + 8*p.x - 5.5*p.y, 230 + 3.6*p.y)
+
+
 func _bake():
+	# One Lambertian radiosity pass before the first tick. Integrate both
+	# cosine terms over the direct sun patch, omitting mullion shadows.
+	var emitters: Array[Vector3] = []
+	var center = SUN_PATCH.get_center()
+	for j in 13:
+		for i in 27:
+			var uv = SUN_PATCH.position + Vector2(i+.5,j+.5)
+			if absf(uv.x-center.x)<.5 or absf(uv.y-center.y)<.5: continue
+			emitters.append(Vector3(uv.x,0,uv.y))
 	var img = image(72,22)
+	var height2 = CEILING_HEIGHT * CEILING_HEIGHT
 	for y in 22:
 		for x in 72:
-			var e = 0.
+			var energy = 0.
 			if enabled:
-				for j in 6:
-					for i in 10:
-						var d2 = Vector3(x-13-i*2., 19, y-7-j*1.5).length_squared()
-						e += 3100. * 19. * 19. / (d2*d2*600.)
-			img.set_pixel(x,y,Color("273447").lerp(Color("ffd28b"),minf(e*1.75,1)))
+				var p = Vector3(x+.5,CEILING_HEIGHT,y+.5)
+				for source in emitters:
+					var r2 = source.distance_squared_to(p)
+					energy += height2 / (PI*r2*r2)
+			var value = minf(1.,energy*5.6)
+			img.set_pixel(x,y,Color("273447").lerp(Color("ffd28b"),value))
+	stats.bake_passes = 1 if enabled else 0
+	stats.lit_patches = emitters.size()
 	store("bake",img)
 
 
@@ -221,9 +248,14 @@ func _alcove():
 		box(x,108,10,122,TILE.darkened(.16))
 	floorboards(230,Color("8b7663"))
 	window(31,97,56,103,GOLD)
-	poly([Vector2(15,268),Vector2(132,233),Vector2(334,233),Vector2(242,286)],Color("ffda88"))
-	line(Vector2(75,250),Vector2(279,258),Color("977553"),5)
-	line(Vector2(120,276),Vector2(236,233),Color("977553"),5)
+	var a = SUN_PATCH.position
+	var b = SUN_PATCH.end
+	var c = SUN_PATCH.get_center()
+	poly([_sun_screen(a),_sun_screen(Vector2(b.x,a.y)),_sun_screen(b),
+		_sun_screen(Vector2(a.x,b.y))],Color("ffda88"))
+	line(_sun_screen(Vector2(a.x,c.y)),_sun_screen(Vector2(b.x,c.y)),Color("977553"),4)
+	line(_sun_screen(Vector2(c.x,a.y)),_sun_screen(Vector2(c.x,b.y)),Color("977553"),5)
+
 	crate(308,165,76)
 	crate(259,190,55)
 	panel(389,203,172,106)
@@ -231,63 +263,128 @@ func _alcove():
 	patch("bake",403,241,144,52)
 
 
-# Orthographic projection from a broad source. The seat and each upright
-# contribute soft occlusion to a single unwrapped floor texture.
+# Ortho projection with a sheared floor. Bench geometry is in lightmap space
+# before the shear. The same seat and four feet define the occluders and art.
+const SEAT = Rect2(69,142,279,82)
+const BENCH_HEIGHT = 104.
+const BENCH_FEET = [Vector2(101,142), Vector2(319,142), Vector2(101,224), Vector2(319,224)]
+
+
+func _floor_uv(p: Vector2) -> Vector2:
+	return Vector2(p.x+(p.y-SEAT.position.y)*.4,p.y)
+
+
+func _floor_point(p: Vector2) -> Vector2:
+	return Vector2(p.x,85.+p.y*239./324.)
+
+
 func _bench_map():
 	var img = image(144,81)
+	var solids: Array[AABB] = [
+		AABB(Vector3(SEAT.position.x,BENCH_HEIGHT-13.,SEAT.position.y),
+			Vector3(SEAT.size.x,13.,SEAT.size.y))
+	]
+	for foot in BENCH_FEET:
+		solids.append(AABB(Vector3(foot.x-10,0,foot.y-10),Vector3(20,BENCH_HEIGHT,20)))
+	var rays: Array[Vector3] = []
+	# Stratified points on the apparent disk of a broad directional source.
+	for i in 32:
+		var v = Vector2.from_angle(i*2.39996323)*sqrt((i+.5)/32.)
+		rays.append(Vector3(-92.+v.x*34.,112.,25.+v.y*34.))
+	stats.occluded = 0
+	stats.penumbra = 0
 	for y in 81:
 		for x in 144:
-			var p = Vector2(x*4,y*4)
-			var shade = 0.
+			var uv = Vector2(x*4+2,y*4+2)
+			var origin = Vector3(uv.x-(uv.y-SEAT.position.y)*.4,.01,uv.y)
+			var blocked = 0
 			if enabled:
-				var edge = (p - Vector2(285,159)).abs() - Vector2(137,44)
-				shade = .57*(1.-smoothstep(-17.,20.,maxf(edge.x,edge.y)))
-				for foot in [Vector2(101,142),Vector2(319,142),Vector2(133,224),Vector2(351,224)]:
-					var q = Geometry2D.get_closest_point_to_segment(p,foot,foot+Vector2(65,-24))
-					shade = maxf(shade,.88*(1.-smoothstep(5.,19.,q.distance_to(p))))
+				for ray in rays:
+					for shape in solids:
+						if shape.intersects_segment(origin,origin+ray)!=null:
+							blocked += 1
+							break
+			stats.occluded += blocked
+			if blocked>0 and blocked<rays.size(): stats.penumbra += 1
+			var shade = .84*blocked/rays.size()
 			img.set_pixel(x,y,Color("e5c89a").lerp(NAVY,shade))
 	store("floor",img)
 
 
 func _bench():
-	# Same affine UV mapping for the floor and all four contact points.
 	patch("floor",0,85,576,239)
 	wash(Rect2(0,0,576,85),NAVY,TILE)
 	box(0,77,576,8,INK)
-	for p in [Vector2(101,142),Vector2(319,142),Vector2(133,224),Vector2(351,224)]:
-		box(p.x-10,p.y*239./324.-8,20,93,Color("4c3934"))
-		box(p.x-10,p.y*239./324.-8,6,93,Color("916142"))
+	for loc in BENCH_FEET:
+		var foot = _floor_point(_floor_uv(loc))
+		box(foot.x-10,foot.y-BENCH_HEIGHT,20,BENCH_HEIGHT,Color("4c3934"))
+		box(foot.x-10,foot.y-BENCH_HEIGHT,6,BENCH_HEIGHT,Color("916142"))
+	var lift = Vector2.UP*BENCH_HEIGHT
 	for i in 3:
-		var p = Vector2(69,86)+i*Vector2(12,21)
-		poly([p,p+Vector2(279,0),p+Vector2(290,19),p+Vector2(11,19)],Color("cd7a3d"))
-		line(p+Vector2(11,19),p+Vector2(290,19),Color("713922"),4)
-	box(104,148,281,13,Color("814531"))
-	for x in [130,350]: dot(Vector2(x,154),3,GOLD)
+		var loc = SEAT.position+Vector2(0,i*SEAT.size.y/3.)
+		var rear = _floor_point(_floor_uv(loc))+lift
+		var front = _floor_point(_floor_uv(loc+Vector2(0,SEAT.size.y/3.)))+lift
+		var width = Vector2(SEAT.size.x,0)
+		poly([rear,rear+width,front+width,front],Color("cd7a3d"))
+		line(front,front+width,Color("713922"),4)
+	var edge = _floor_point(_floor_uv(SEAT.end))+lift
+	box(edge.x-SEAT.size.x,edge.y,SEAT.size.x,13,Color("814531"))
+	for foot in BENCH_FEET.slice(2): dot(Vector2(_floor_uv(foot).x,edge.y+6),3,GOLD)
 	panel(395,12,168,125)
 	text(407,38,"Floor texture",WHITE,17)
 	patch("floor",407,47,144,81)
 
 
+const HALL_CENTERS = [Vector2(75,116),Vector2(214,116),Vector2(353,116),Vector2(492,116)]
+const HALL_WINDOW_SIZE = Vector2(94,114)
+
+
+func _hall_position(t: float, height = .48, depth = .35) -> Vector3:
+	return Vector3(71.+434.*t, 224.-76.*height, 70.+90.*depth)
+
+
+func _hall_light(pos: Vector3) -> Color:
+	# Area lights on z=0. Integrate radiance arriving at a white diffuse coat
+	# facing the windows. Each window is sampled by 24 equally sized patches.
+	var irradiance = Vector3.ZERO
+	var area = HALL_WINDOW_SIZE.x*HALL_WINDOW_SIZE.y/24.
+	for w in HALL_CENTERS.size():
+		var tint = GOLD if w<2 else ICE
+		var intensity = Vector3(tint.r,tint.g,tint.b)
+		for j in 6:
+			for k in 4:
+				var uv = Vector2((k+.5)/4.-.5,(j+.5)/6.-.5)
+				var patch_center = HALL_CENTERS[w] + uv*HALL_WINDOW_SIZE
+				var source = Vector3(patch_center.x,patch_center.y,0)
+				var d2 = source.distance_squared_to(pos)
+				irradiance += intensity * area * pos.z*pos.z/(PI*d2*d2)
+	# Apply one exposure to all probes. Limit only overbright highlights.
+	var rgb = irradiance*4.6+Vector3(.04,.055,.08)
+	rgb /= maxf(1.,maxf(rgb.x,maxf(rgb.y,rgb.z)))
+	return Color(rgb.x,rgb.y,rgb.z)
+
+
 func _probe_array():
-	for i in 8:
-		colors.append(GOLD.lerp(ICE,smoothstep(.25,.75,i/7.)))
+	colors.resize(8)
 	if id == 8: return
-	if id == 5:
-		samples = colors.duplicate()
-		return
-	# Opposite corners vary in height and depth as well as across the corridor.
-	for z in 2:
-		for y in 2:
-			for x in 2:
-				samples.append((GOLD if x == 0 else ICE).lerp(WHITE,.08+y*.22).darkened(z*.16))
+	for i in 8:
+		var pos = _hall_position(i/7.) if id==5 else _hall_position(i&1,(i>>1)&1,i>>2)
+		samples.append(_hall_light(pos))
+	stats.blended_steps = 0
+	stats.stops = 0
 
 
 func _blend_probes():
 	if id == 5:
 		# Line of samples between the two banks of windows.
-		colors[0] = samples[roundi(travel*7)] if enabled else Color("bdc6d0")
+		var nearest = roundi(travel*7)
+		if station!=nearest:
+			stats.stops += 1
+			station = nearest
+		colors[0] = samples[nearest] if enabled else Color("bdc6d0")
 		return
 	var pos = Vector3(travel,.48+.1*sin(travel*PI*3),.35)
+	stats.coat_y = _hall_position(pos.x,pos.y,pos.z).y
 	weights.clear()
 	var tint = Color.BLACK
 	for i in 8:
@@ -299,6 +396,8 @@ func _blend_probes():
 		tint += samples[i]*w
 	tint.a = 1.
 	colors[0] = tint
+	if weights.max()<.99 and is_equal_approx(weights.reduce(func(a,b): return a+b),1.):
+		stats.blended_steps += 1
 
 
 func _lookup():
@@ -312,12 +411,8 @@ func _lookup():
 	else:
 		fresh += 1
 		last_hit = false
-		var tint = Color("223650")
-		for s in 8:
-			var d = (index-s)*1.22
-			var source = GOLD if s < 4 else ICE
-			tint += source * (.28 / (1.+d*d))
-		tint.a = 1.
+		var tint = _hall_light(_hall_position(index/7.))
+
 		colors[index] = tint
 		if enabled: cache[index] = tint
 	station_reused[index] = last_hit
@@ -352,7 +447,7 @@ func _hall():
 	var offset = (travel-.5)*218 if id == 6 else 0.
 	for i in range(-1,5):
 		var x = i*139+28-offset
-		window(x,59,94,114,GOLD if i < 2 else ICE)
+		window(x,59,HALL_WINDOW_SIZE.x,HALL_WINDOW_SIZE.y,GOLD if i < 2 else ICE)
 		box(x-27,0,8,240,Color("263b51"))
 	floorboards(235)
 	for i in 2:
@@ -363,7 +458,7 @@ func _hall():
 	for i in 9:
 		line(Vector2(x-35-i,258+i*.3),Vector2(x+35+i,258+i*.3),Color(INK,.16),6)
 	glow(Vector2(x,194),84,tint,.25)
-	_courier(x,253,tint)
+	_courier(x,253+stats.get("coat_y",187.52)-187.52,tint)
 	if id == 8:
 		panel(14,9,548,40)
 		text(29,36,"Fresh  %d" % fresh,GOLD,19)
@@ -400,14 +495,94 @@ func _hall():
 				draw_arc(Vector2(203+24*roundi(travel*7),55),10,0,TAU,28,WHITE,2,true)
 
 
+# DDGI in a rectangular room. Positions are in the same units as the side
+# view. We need irradiance for a single wall normal (-X) and distance moments
+# toward that wall (+X). Each grid point stores these directional channels.
+const DOOR_X = 158.
+const SOURCE_X = 32.
+const BACK_X = 357.
+const RAY_COUNT = 192
+
+
+func _probe_frame(origin: Vector3, shutter: float) -> Vector3:
+	var irradiance = 0.
+	var distance_sum = 0.
+	var distance_squared = 0.
+	var total = 0.
+	for i in RAY_COUNT:
+		# Equal-area spherical Fibonacci sequence. Rotate between updates.
+		var x = 1. - 2.*(i+.5)/RAY_COUNT
+		var yz = Vector2.from_angle(2.39996323*i+step*.28) * sqrt(1.-x*x)
+		var ray = Vector3(x,yz.x,yz.y)
+		var t = ((SOURCE_X if x<0 else BACK_X)-origin.x)/x
+		if x<0:
+			var hit = origin + t*ray
+			if hit.y<43 or hit.y>225 or hit.z< -62 or hit.z>172: continue
+			var crossing = origin.y + (DOOR_X-origin.x)*ray.y/ray.x
+			if crossing <= shutter: continue
+			# Direct sunlight reflected by the diffuse patch behind the opening.
+			# The cosine response divided by pi cancels pi in the sphere PDF.
+			var incident = 1. - .28*absf(hit.y-134.)/91.
+			irradiance += incident*(-x)*4./RAY_COUNT
+		else:
+			# First intersection in a convex box, projected into a forward lobe.
+			if absf(ray.y)>.00001:
+				t = minf(t, ((230. if ray.y>0. else 20.)-origin.y)/ray.y)
+			if absf(ray.z)>.00001:
+				t = minf(t, ((172. if ray.z>0. else -62.)-origin.z)/ray.z)
+			var w = pow(x,8.)
+			total += w
+			distance_sum += t*w
+			distance_squared += t*t*w
+	return Vector3(irradiance,distance_sum/total,distance_squared/total)
+
+
+func _wall_gather(y: float, z: float) -> float:
+	var v = clampf((y-54.)/79.,0.,2.)
+	var cell = mini(1,int(v))
+	var light = 0.
+	var sum = 0.
+	for i in 8:
+		var xi = i&1
+		var yi = (i>>1)&1
+		var zi = i>>2
+		var probe = probes[xi+2*(cell+yi)+6*zi]
+		var data = probe.data
+		var weight = (.78 if xi else .22)*(z if zi else 1.-z)
+		weight *= (v-cell) if yi else (1.-v+cell)
+		var delta = Vector3(BACK_X,y,106.*z)-probe.origin
+		# Ignore probes occluded by the room. Bound visibility from moments.
+		var excess = maxf(0.,delta.length()-data.y)
+		var variance = maxf(1.,data.z-data.y*data.y)
+		var visible = variance/(variance+excess*excess)
+		weight *= maxf(.002,visible*visible*visible)
+		light += weight*data.x
+		sum += weight
+	return light/maxf(.00001,sum)
+
+
 func _door_rays():
+	if step==0:
+		for z in 2:
+			for y in 3:
+				for x in 2:
+					probes.append({"origin": Vector3(251+x*68,54+y*79,z*106), "data":Vector3.ZERO})
+		stats.updates = 0
 	if not enabled and step>0: return
-	var open_paths = 0.
-	# Rays from the probe to a sunlit wall cross the sliding panel at x=158.
-	for i in 48:
-		var y = lerpf(154.,46.+i*3.7,(251.-158.)/(251.-45.))
-		if y > 44.+travel*181.: open_paths += 1.
-	level = open_paths/48.
+	var shutter = 44.+181.*travel
+	for probe in probes:
+		var next = _probe_frame(probe.origin,shutter)
+		probe.data = next if step==0 else probe.data.lerp(next,.68)
+	stats.updates += 1
+	# The enlarged debug dot is one of the twelve actual probes.
+	level = minf(1.,probes[2].data.x*6.4)
+	if step==0: stats.initial_light = level
+	var img = image(32,30)
+	for j in 30:
+		for k in 32:
+			var e = _wall_gather(38.+188.*(j+.5)/30.,(k+.5)/32.)
+			img.set_pixel(k,j,Color("293d53").lerp(Color("ffd68e"),minf(.98,e*7.)))
+	store("wall",img)
 
 
 func _shutter():
@@ -418,32 +593,47 @@ func _shutter():
 	for i in 11:
 		if i*16 < 181*travel: box(143,44+i*16,29,3,INK)
 	box(139,42+181*travel,37,6,RED)
-	box(345,38,208,188,Color("293d53").lerp(Color("ffd68e"),level*.89))
+	patch("wall",345,38,208,188)
 	for x in [345,413,481,549]: box(x,38,4,188,Color(INK,.18))
 	box(343,224,212,6,INK)
 	floorboards(230)
 	poly([Vector2(0,225),Vector2(145,225),Vector2(309,278),Vector2(0,300)],Color(GOLD,.64*(1.-travel)))
-	glow(Vector2(252,154),74,GOLD,level*.54)
-	dot(Vector2(251,154),22,INK)
-	dot(Vector2(251,154),17,NAVY.lerp(GOLD,level))
-	line(Vector2(272,154),Vector2(343,154),NAVY.lerp(GOLD,level),3)
-	text(218,200,"Probe")
+	for i in 6:
+		var p = Vector2(probes[i].origin.x,probes[i].origin.y)
+		var selected = i==2
+		var amount = minf(1.,probes[i].data.x*6.4)
+		if selected: glow(p,54,GOLD,amount*.54)
+		dot(p,22 if selected else 8,INK)
+		dot(p,17 if selected else 5,NAVY.lerp(GOLD,amount))
+	text(217,184,"Probe")
 	crate(404,191,73)
 
 
+# Unit normal at the red wall is +X. Evaluate the desk lamp at the
+# actual surfels before gathering reflected energy on the desktop (+Y).
 func _surfels():
-	# Lambertian form factor between perpendicular red wall and desk samples.
+	var lamp = Vector3(86,125,46)
+	var albedo = RED.srgb_to_linear()
+	for a in 4:
+		for b in 4:
+			var src = Vector3(0,22+a*37,12+b*24)
+			var incoming = lamp-src
+			var cos_i = maxf(0.,incoming.normalized().x)
+			var energy = 14800.*cos_i/incoming.length_squared()
+			samples.append({"center":src,"outgoing":albedo*energy})
 	for j in 4:
 		for i in 7:
 			var receiver = Vector3(34+i*48,0,12+j*21)
-			var light = 0.
+			var color = Color("4a627c").srgb_to_linear()
 			if enabled:
-				for a in 4:
-					for b in 4:
-						var delta = Vector3(0,22+a*37,b*24)-receiver
-						var dist2 = delta.length_squared()
-						light += 37.*24.*(-delta.x)*delta.y/(PI*dist2*dist2)
-			colors.append(Color("7b8da2").lerp(Color("ff4936"),minf(1.,light*2.6)))
+				for surface in samples:
+					var delta = surface.center-receiver
+					var dist2 = delta.length_squared()
+					# Form factor = area * cos(source) * cos(receiver) / (pi * r²).
+					var form = 37.*24.*(-delta.x)*delta.y/(PI*dist2*dist2)
+					color += surface.outgoing*(2.05*form)
+			color.a = 1.
+			colors.append(color.linear_to_srgb().clamp())
 	var img = image(7,4)
 	for i in 28: img.set_pixel(i%7,i/7,colors[i])
 	store("desk",img)
@@ -462,7 +652,7 @@ func _desk():
 		for i in 4:
 			var p = Vector2(90+20*j,118+21*j-(i+.5)*30)
 			dot(p,5,INK)
-			dot(p,3,Color("ffd1a1"))
+			dot(p,3,RED.lerp(WHITE,minf(1.,samples[4*i+j].outgoing.r*.4)))
 		for i in 7:
 			var p = Vector2(90+20*j+(i+.5)*370/7,116+(j+.5)*85/4)
 			dot(p,6,INK)
@@ -475,56 +665,147 @@ func _desk():
 	text(183,290,"Surface samples",WHITE,20)
 
 
-# Occupied surface voxels in a cutaway, and a separate six-neighbor LPV.
+# The x/y cutaway shows one layer of a 14 x 6 x 8 voxel scene. Y is down.
+const VOLUME_SIZE = Vector3i(14,6,8)
+const PARTITION = AABB(Vector3(5,2,0),Vector3(1,4,8))
+const FACES = [Vector3i.LEFT, Vector3i.RIGHT, Vector3i.UP, Vector3i.DOWN,
+	Vector3i.FORWARD, Vector3i.BACK]
+var voxel_mips := []
+var wave := {}
+
+
 func _inject():
-	for z in 4:
-		for x in 14:
-			for y in 6:
-				var p = Vector3i(x,y,z)
-				if id == 278:
-					grid[p] = 1. if x==0 and y in [1,2,3] else 0.
-				elif y in [0,5] or x==13 or (x==5 and y>=2):
-					grid[p] = (1.-x/10.) if x<6 and y==0 else 0.
-	if id == 10:
-		# Gather radiance from occupied, lit ceiling cells visible over the partition.
-		for p in grid:
-			if p.x <= 5: continue
-			var energy = 0.
-			for q in grid:
-				if q.y!=0 or q.x>5: continue
-				var crossing = p.y*(5.-q.x)/(p.x-q.x)
-				if crossing < 1.5:
-					energy += grid[q]/(1.+Vector3(p-q).length_squared())
-			grid[p] = minf(1.,energy*2.8) if enabled else 0.
-		_ball_light()
+	if id==278:
+		# SH coefficients in the equivalent Cartesian basis (1, x, y, z).
+		# A clamped cosine along +X projects to (1/4, 1/2, 0, 0).
+		for z in VOLUME_SIZE.z:
+			for x in VOLUME_SIZE.x:
+				for y in VOLUME_SIZE.y:
+					var p = Vector3i(x,y,z)
+					var source = 1. if x==0 and y in [1,2,3] else 0.
+					wave[p] = Vector4(.25,.5,0,0)*source
+					grid[p] = wave[p].x
+		return
+	_voxelize()
+	_ball_light()
 
 
 func _propagate():
+	# Transport each wave once and accumulate the arriving flux. The face
+	# quadrature samples the six axis directions. Each arrival projects a
+	# new cosine lobe into its receiving cell for the following sweep.
 	if enabled:
-		var old = grid.duplicate()
-		for p in grid:
-			var total = 0.
-			for delta in [Vector3i.LEFT,Vector3i.RIGHT,Vector3i.UP,Vector3i.DOWN,Vector3i.FORWARD,Vector3i.BACK]:
-				total += old.get(p+delta,0.)
-			grid[p] = maxf(old[p],minf(1.,total*.43))
+		var next = {}
+		for p in wave:
+			var coefficients = Vector4.ZERO
+			for delta in FACES:
+				var source = wave.get(p-delta,Vector4.ZERO)
+				var d = Vector3(delta)
+				var incoming = maxf(0.,source.x+Vector3(source.y,source.z,source.w).dot(d))
+				coefficients += Vector4(1.,2.*d.x,2.*d.y,2.*d.z)*incoming*(.88/6.)
+			next[p] = coefficients
+			grid[p] += coefficients.x
+		wave = next
 	fresh += 1
 
 
+func _window_flux(index: Vector3i) -> float:
+	# Direct irradiance of a voxel face, including the partition shadow.
+	var normal = Vector3.LEFT
+	if index.y == 0: normal = Vector3.UP
+	elif index.y == 5: normal = Vector3.DOWN
+	var receiver = Vector3(index)+Vector3.ONE*.5+normal*.501
+	var e = 0.
+	for i in 4:
+		for j in 4:
+			var source = Vector3(0,i+1.5,j+2.5)
+			var delta = source-receiver
+			var r2 = delta.length_squared()
+			if PARTITION.intersects_segment(receiver,source)!=null: continue
+			e += maxf(0.,delta.dot(normal)) * maxf(0.,-delta.x) / (PI*r2*r2)
+	return e
+
+
+func _voxelize():
+	# Radiance and opacity share each mip texel. Only occupied surfaces
+	# block rays. The dark side of the one-sided partition faces the ball.
+	var fine = {}
+	for z in VOLUME_SIZE.z:
+		for x in VOLUME_SIZE.x:
+			for y in VOLUME_SIZE.y:
+				var cell = Vector3i(x,y,z)
+				if y!=0 and y!=5 and x!=13 and not PARTITION.has_point(Vector3(cell)+Vector3.ONE*.5):
+					continue
+				var flux = _window_flux(cell)
+				grid[cell] = flux/(.025+flux)
+				fine[cell] = Vector2(0. if x==5 and y>=2 else flux,1.)
+	voxel_mips.append(fine)
+	for i in 2:
+		var lower = {}
+		for cell in voxel_mips[i]:
+			var parent = cell/2
+			lower[parent] = lower.get(parent,Vector2.ZERO)+voxel_mips[i][cell]/8.
+		voxel_mips.append(lower)
+	stats.mip_steps = 0
+
+
+func _voxel_lookup(p: Vector3, lod: int) -> Vector2:
+	var q = p/float(1<<lod) - Vector3.ONE*.5
+	var base = Vector3i(q.floor())
+	var f = q-Vector3(base)
+	var result = Vector2.ZERO
+	var mip = voxel_mips[lod]
+	for k in 8:
+		var child = Vector3i(k&1,(k>>1)&1,k>>2)
+		var weight = f.x if child.x else 1.-f.x
+		weight *= f.y if child.y else 1.-f.y
+		weight *= f.z if child.z else 1.-f.z
+		result += mip.get(base+child,Vector2.ZERO)*weight
+	return result
+
+
+func _cone(origin: Vector3, direction: Vector3) -> float:
+	var distance = .37
+	var transmission = 1.
+	var light = 0.
+	while distance<14. and transmission>.02:
+		var p = origin+direction*distance
+		if p.x<0 or p.x>14 or p.y<0 or p.y>6 or p.z<0 or p.z>8: break
+		var diameter = maxf(1.,.86*distance)
+		var lod = minf(2.,log(diameter)/log(2.))
+		var lower = int(lod)
+		var texel = _voxel_lookup(p,lower)
+		if lod>lower:
+			texel = texel.lerp(_voxel_lookup(p,lower+1),lod-lower)
+			stats.mip_steps += 1
+		light += transmission*texel.x
+		transmission *= 1.-texel.y
+		distance += diameter*.72
+	return light
+
+
 func _ball_light():
-	var img = image(112,112)
-	for j in 112:
-		for i in 112:
-			var uv = (Vector2(i,j)-Vector2(55.5,55.5))/56.
+	# Gather a normal cone and five inclined cones at each visible surface
+	# sample. Reconstruct the smooth sphere independently of the voxel grid.
+	var size = 72
+	var img = image(size,size)
+	for j in size:
+		for i in size:
+			var uv = (Vector2(i,j)+Vector2(.5,.5))*(2./size)-Vector2.ONE
 			if uv.length_squared()>1.: continue
-			var normal = Vector3(uv.x,uv.y,sqrt(1.-uv.length_squared()))
-			var pt = Vector3(9,3,1.5)+normal
+			var n = Vector3(uv.x,uv.y,sqrt(1.-uv.length_squared()))
+			var pt = Vector3(9.5,4.,4.)+n
 			var e = 0.
-			for q in grid:
-				if grid[q] == 0. or q.x<=5: continue
-				var d = Vector3(q)-pt
-				e += grid[q]*maxf(0.,normal.dot(d.normalized()))/(1.+d.length_squared())
+			if enabled:
+				var axis = Vector3(-n.z,0,n.x).normalized()
+				var other = n.cross(axis)
+				e = _cone(pt,n)*.25
+				for k in 5:
+					var angle = k*TAU/5.
+					var dir = .55*n+.835*(axis*cos(angle)+other*sin(angle))
+					e += _cone(pt,dir.normalized())*.15
 			var c = Color("455b72").lerp(NAVY,uv.y*.38+.35)
-			img.set_pixel(i,j,c.lerp(Color("ffcd86"),e/(.37+e)))
+			img.set_pixel(i,j,c.lerp(Color("ffcd86"),e/(.0032+e)))
 	store("orb",img)
 
 
@@ -540,13 +821,13 @@ func _cutaway():
 		glow(Vector2(114,132),136,GOLD,.55)
 		for x in range(6,14):
 			var p = Vector2(x*39+24,241)
-			glow(p,52,GOLD,.48*grid[Vector3i(x,5,1)])
+			glow(p,52,GOLD,.48*grid[Vector3i(x,5,4)])
 		for i in 7: line(Vector2(337-i,251+i),Vector2(436+i,251+i),Color(INK,.2),9)
 		patch("orb",330,139,112,112)
 		panel(288,8,274,119)
 		text(302,32,"Occupied cells",WHITE,17)
 		for q in grid:
-			if q.z!=1: continue
+			if q.z!=4: continue
 			var x = 301+q.x*18
 			var y = 41+q.y*13
 			var c = TILE.lerp(GOLD,grid[q])
@@ -555,14 +836,14 @@ func _cutaway():
 	else:
 		for y in 6:
 			for x in 14:
-				var e = grid[Vector3i(x,y,2)]
-				box(79+x*34,46+y*33,32,31,NAVY.lerp(GOLD,sqrt(e)))
+				var e = grid[Vector3i(x,y,4)]
+				box(79+x*34,46+y*33,32,31,NAVY.lerp(GOLD,minf(1.,log(1.+2000.*e)/log(501.))))
 		crate(424,206,67)
 		var caption = "Start" if fresh == 0 else "Step %d" % fresh
 		if fresh==0 or fresh==6 or fresh>=12: text(94,278,caption,WHITE,21)
 
 
-func _mirror():
+func _mirror_lookup():
 	# Mirror z=x-460. An orthographic eye looks along -Z. Reflection sends the
 	# ray down -X. At the reflected lamp center x=460 and z=0.
 	var pan = 25.+travel*216.
@@ -573,7 +854,16 @@ func _mirror():
 	var origin = Vector3(460,136,0)
 	var emitter = Vector3(133,136,0)
 	var nearest = origin+ray*maxf(0.,(emitter-origin).dot(ray))
-	var fallback = enabled and not on_screen and nearest.distance_to(emitter)<30.
+	stats.screen = on_screen
+	stats.fallback = enabled and not on_screen and nearest.distance_to(emitter)<30.
+	stats.pan = pan
+
+
+func _mirror():
+	var pan = stats.pan
+	var lamp_x = 133.-pan
+	var on_screen = stats.screen
+	var fallback = stats.fallback
 	wash(Rect2(0,0,576,324),INK,TILE)
 	floorboards(246)
 	for x in range(0,901,112):
@@ -599,22 +889,41 @@ func _mirror():
 	text(188,294,"Screen hit" if on_screen else ("World ray hit" if fallback else "Screen miss"),MINT if fallback else WHITE,20)
 
 
+const SKY_LIGHT = Color("62afff")
+const FLOOR_LIGHT = Color("ff9358")
+const SH_DC = .2820947918
+const SH_LINEAR = .4886025119
+
+
 func _helmet():
-	# First two bands of real SH in a coordinate frame with Y up.
-	# Broad hemispheres give a constant mean and just one nonzero linear term.
-	var hemi_top = Color("62afff")
-	var hemi_low = Color("ff9358")
-	var c00 = ((hemi_top+hemi_low)*.5)/.282095
-	var cy = ((hemi_top-hemi_low)*.5)/.488603
+	# Project a two-hemisphere environment into the first four real SH bases.
+	# Uniform spacing in y and longitude gives equal solid angles per sample.
+	var zero = Color(0,0,0,0)
+	samples = [zero,zero,zero,zero]
+	var solid_angle = 4.*PI/(24*32)
+	for j in 24:
+		var y = 2.*(j+.5)/24.-1.
+		var source = SKY_LIGHT if y>0 else FLOOR_LIGHT
+		for i in 32:
+			var ring = Vector2.from_angle((i+.5)*TAU/32.)*sqrt(1.-y*y)
+			var direction = Vector3(ring.x,y,ring.y)
+			var radiance = source.srgb_to_linear()*solid_angle
+			samples[0] += radiance*SH_DC
+			for k in 3:
+				samples[k+1] += radiance*(SH_LINEAR*direction[k])
+	# Lambertian convolution divided by pi leaves the DC coefficient alone
+	# and multiplies all first-order terms by two thirds.
 	var img = image(220,220)
 	for y in 220:
 		for x in 220:
-			var n = (Vector2(x,y)-Vector2(109.5,109.5))/110.
-			if n.length_squared()>1.: continue
-			var rgb = c00*.282095
-			if enabled: rgb += cy*(-n.y*.488603)
+			var uv = (Vector2(x,y)-Vector2(109.5,109.5))/110.
+			if uv.length_squared()>1.: continue
+			var normal = Vector3(uv.x,-uv.y,sqrt(1.-uv.length_squared()))
+			var rgb = samples[0]*SH_DC
+			if enabled:
+				for k in 3: rgb += samples[k+1]*(SH_LINEAR*normal[k]*(2./3.))
 			rgb.a = 1.
-			img.set_pixel(x,y,rgb)
+			img.set_pixel(x,y,rgb.linear_to_srgb())
 	store("helmet",img)
 
 
@@ -645,7 +954,7 @@ func _head():
 	var p = Vector2(462,173)
 	for i in 8:
 		var d = Vector2.from_angle(PI/8+i*TAU/8)
-		var col = ICE if d.y<0 else RED
+		var col = SKY_LIGHT if d.y<0 else FLOOR_LIGHT
 		line(p+d*64,p+d*32,col,3)
 		poly([p+d*27,p+d*40+d.orthogonal()*6,p+d*40-d.orthogonal()*6],col)
 	dot(p,21,WHITE)
@@ -663,10 +972,10 @@ const CANDELA = [
 
 func _cd(theta, phi):
 	if not enabled: return level
-	var u = clampf(theta*.1,0.,17.999)
-	var v = clampf(phi/45.,0.,1.999)
-	var i = int(u)
-	var j = int(v)
+	var u = clampf(theta*.1,0.,18.)
+	var v = clampf(phi/45.,0.,2.)
+	var i = mini(17,int(u))
+	var j = mini(1,int(v))
 	var a = lerpf(CANDELA[j][i],CANDELA[j][i+1],u-i)
 	var b = lerpf(CANDELA[j+1][i],CANDELA[j+1][i+1],u-i)
 	return lerpf(a,b,v-j)
@@ -687,7 +996,10 @@ func _fixture():
 			var d = Vector3(i-96,j-81,50)
 			var angle = rad_to_deg(acos(d.normalized().y))
 			var cd = _cd(angle,rad_to_deg(atan2(d.z,absf(d.x))))
-			var e = cd*pow(d.z/d.length(),3.)/level
+			# Normal illuminance from a point source at one metre.
+			var metres = d.length()/50.
+			var lux = cd*(d.z/d.length())/(metres*metres)
+			var e = lux/level
 			img.set_pixel(i,j,NAVY.lerp(Color("fff0b7"),clampf(e,0.,1.)))
 	store("lamp",img)
 
@@ -706,29 +1018,53 @@ func _photometry():
 		var p = center+Vector2(sin(deg_to_rad(i)),cos(deg_to_rad(i)))*_cd(i,90.)*.077
 		line(last,p,GOLD,3)
 		last = p
-	text(404,293,"LTL 10333" if enabled else "Constant cd",MINT,19)
+	text(399,285,"LTL 10333" if enabled else "Uniform",MINT,19)
+	text(399,310,"%.0f cd peak" % (_cd(140,90) if enabled else level),WHITE,17)
+
+
+const PORTAL = Rect2(.04,.15,.2,.32)
+const RAYS_PER_PIXEL = 24
 
 
 func _window_rays():
-	# Same area integral estimated with two different proposal densities.
+	# Two parallel planes 0.767 units apart. Sample either the whole wall or
+	# only its rectangular aperture. The inverse area density corrects both
+	# estimators for their different probabilities of reaching the sky.
+	var domain = PORTAL if enabled else Rect2(0,0,1,1)
+	var inv_pdf = domain.get_area()
 	var img = image(144,64)
+	var total = 0.
+	var corner_sum = 0.
+	var corner_squared = 0.
+	stats.sky_rays = 0
 	for y in 64:
 		for x in 144:
-			var e = 0.
-			for i in 24:
-				var p = Vector2(rng.randf(),rng.randf())
-				if enabled: p = Vector2(.04,.15)+p*Vector2(.2,.32)
-				if p.x>.24 or p.x<.04 or p.y<.15 or p.y>.47: continue
-				var v = Vector2(x/144.,y/64.)-p
-				e += (1. if enabled else 1./.064)/pow(1.+v.length_squared()*1.7,2.)
-			img.set_pixel(x,y,Color("112335").lerp(Color("e9ce90"),clampf(e/44.,0.,1.)))
+			var receiver = Vector3((x+.5)/144.,(y+.5)/64.,.767)
+			var radiance = 0.
+			for i in RAYS_PER_PIXEL:
+				var p = domain.position+Vector2(rng.randf(),rng.randf())*domain.size
+				if not PORTAL.has_point(p): continue
+				var ray = receiver-Vector3(p.x,p.y,0.)
+				var r2 = ray.length_squared()
+				var geometry = ray.z*ray.z/(r2*r2)
+				radiance += geometry*inv_pdf/PI
+				stats.sky_rays += 1
+			var e = radiance*16./RAYS_PER_PIXEL
+			total += e
+			if x>=128 and y>=48:
+				corner_sum += e
+				corner_squared += e*e
+			img.set_pixel(x,y,Color("112335").lerp(Color("e9ce90"),clampf(e,0.,1.)))
+	stats.mean = total/(144*64)
+	stats.corner_variance = corner_squared/256.-pow(corner_sum/256.,2.)
 	store("indoor",img)
 
 
 func _corner():
 	patch("indoor",0,0,576,256)
 	floorboards(256,Color("4b4d4a"))
-	window(23,38,115,82,Color("ffda87"))
+	window(PORTAL.position.x*576,PORTAL.position.y*256,
+		PORTAL.size.x*576,PORTAL.size.y*256,Color("ffda87"))
 	box(0,248,576,8,Color(INK,.55))
 	crate(102,203,78)
 	crate(32,220,67)
@@ -736,7 +1072,18 @@ func _corner():
 	text(352,296,"24 rays per pixel",WHITE,20)
 
 
+var proposals := RandomNumberGenerator.new()
+
+
 func _rig():
+	if id==37:
+		# A reproducible sequence where the marked pair exchanges the on bulb.
+		proposals.seed = 303
+		stats.temporal = 0
+		stats.spatial = 0
+		stats.transfers = 0
+		stats.dropped = 0
+		stats.max_history = 0
 	if id == 35:
 		for y in 3:
 			for x in 6:
@@ -767,12 +1114,14 @@ func _floor_sample(p, i):
 
 
 func _screen_tiles():
+	cost = 0
 	var img = image(144,60)
 	for tx in 8:
 		for ty in 4:
 			var area = Rect2(tx*72,ty*60,72,60)
 			var ids = _nearby(area)
 			if tx==3 and ty==1: samples = ids
+			cost += ids.size()*18*15
 			for j in 15:
 				for k in 18:
 					var p = area.position+Vector2(k*4+2,j*4+2)
@@ -807,6 +1156,9 @@ func _light_screen():
 					var which = i+rng.randi_range(0,stride-1)
 					chosen.append(which)
 					c += _floor_sample(p,which)*stride
+				cost += chosen.size()
+				# Common exposure before quantization preserves sample differences.
+				c = NAVY+(c-NAVY)*.46
 				if k == n/2 and j == m/2: samples = chosen
 			else:
 				# Both policies test two segments per pixel. The fixed policy
@@ -878,37 +1230,61 @@ func _importance(light, p):
 	return power/(1.+bulbs[light].distance_squared_to(p)/18000.)
 
 
+# One reservoir per coarse shading pixel. A light candidate has proposal
+# probability 1/8. Subsequent resampling uses the source's normalization
+# W = sum / (count * target) with the target evaluated at the destination.
+func _merge(target: Dictionary, source: Dictionary, p: Vector2, origin: String):
+	if source.target <= 0.: return
+	var importance = _importance(source.light,p)
+	if importance <= 0.:
+		stats.dropped += 1
+		return
+	var m = mini(8,source.count) if origin=="history" else source.count
+	var multiplier = source.sum/(source.count*source.target)
+	var weight = importance * multiplier * m
+	target.count += m
+	target.sum += weight
+	if rng.randf()*target.sum < weight:
+		target.light = source.light
+		target.target = importance
+		target.origin = origin
+		if origin=="history": stats.temporal += 1
+		else: stats.spatial += 1
+
+
+func _block_center(index: int) -> Vector2:
+	return Vector2(32+64*(index%9),84+35*(index/9))
+
+
 func _reservoirs():
-	# Store the selected light, summed importance weights and candidate count.
-	# Re-evaluate reused candidates at their destination and current lamp state.
 	level = 1. if (step/15)%6 in [1,2,3] else 0.
-	var old = grid.duplicate()
+	var temporal = []
+	for i in 45:
+		var p = _block_center(i)
+		# Use a separate generator for proposals so both sides see the exact
+		# same candidate stream regardless of how many merges succeed.
+		var light = proposals.randi_range(0,7)
+		var value = _importance(light,p)
+		var candidate = {"light":light, "sum":value*8., "target":value,
+			"count":1, "origin":"fresh", "proposal":light}
+		if enabled and grid.has(i):
+			_merge(candidate,grid[i],p,"history")
+		temporal.append(candidate)
+	# Ping-pong buffers prevent spatial reuse from cascading down a row.
 	grid.clear()
-	for j in 5:
-		for k in 9:
-			var i = j*9+k
-			var p = Vector2(32+64*k,86+35*j)
-			var light = (i*5+step/15)%8
-			if k==3 and j==2: light=3
-			var w = _importance(light,p)
-			var pick = {"light":light,"sum":w,"target":w,"count":1,"from":-1}
-			if enabled:
-				for source in [grid.get(i-1) if k>0 else null,old.get(i)]:
-					if source==null or source.target<=0.: continue
-					var next = _importance(source.light,p)
-					if next == 0.: continue
-					var weight = next*source.sum/source.target
-					pick.count += source.count
-					pick.sum += weight
-					if rng.randf()*pick.sum < weight:
-						pick.light = source.light
-						pick.target = next
-						pick.from = source.light
-				# Limit history in the same units as the candidate count.
-				if pick.count>12:
-					pick.sum *= 12./pick.count
-					pick.count = 12
-			grid[i] = pick
+	for i in 45:
+		var result = temporal[i].duplicate()
+		if enabled and i%9>0:
+			_merge(result,temporal[i-1],_block_center(i),"neighbor")
+		var norm = result.sum/(result.count*result.target) if result.target>0 else 0.
+		result.estimate = result.target*norm
+		grid[i] = result
+		stats.max_history = maxi(stats.max_history,result.count)
+	if _marked_transfer(): stats.transfers += 1
+
+
+func _marked_transfer() -> bool:
+	return enabled and level>0 and grid[21].light==3 and grid[22].light==3 and grid[22].origin=="neighbor"
 
 
 func _reuse():
@@ -920,32 +1296,44 @@ func _reuse():
 		dot(bulbs[i],12,c)
 	for i in grid:
 		var r = grid[i]
-		var e = minf(1.,r.sum/r.count*.44)
+		var e = r.estimate/(2.8+r.estimate)
 		var c = GOLD if r.light==3 else ICE
 		box(2+64*(i%9),68+35*(i/9),60,32,NAVY.lerp(c,e))
 	var p = Vector2(224,154)
 	var q = Vector2(288,154)
 	outline(194,138,60,32,WHITE,2)
 	outline(258,138,60,32,WHITE,2)
-	if enabled and level > 0 and grid[22].from == 3:
+	if _marked_transfer():
 		line(p,q,INK,6)
 		line(p,q,MINT,3)
 		poly([q,q-Vector2(11,7),q-Vector2(11,-7)],MINT)
 	var state = "Bulb on" if level else "Bulb off"
 	var status = "Fresh choices"
 	if enabled:
-		status = "Dark sample dropped" if not level else ("Bulb reused" if grid[22].from==3 else "Neighbor checked")
+		if level:
+			status = "Bulb reused" if _marked_transfer() else "Neighbor checked"
+		else:
+			status = "Dark sample dropped" if stats.dropped>0 else "Waiting for light"
 	text(23,289,state,GOLD if level else WHITE,22)
 	text(206,289,status,MINT if enabled else WHITE,21)
 
 
-func _meter():
+func _meter_values():
 	# Uniform emission inside a 60 degree full cone, normal-incidence meter.
 	var lumens = 800.
 	var cone = deg_to_rad(60.)
 	var cd = lumens/(TAU*(1.-cos(cone*.5)))
 	var range_m = 1.+travel
 	var value = cd/(range_m*range_m) if enabled else 1.-travel*.35
+	return [cone,cd,range_m,value]
+
+
+func _meter():
+	var values = _meter_values()
+	var cone = values[0]
+	var cd = values[1]
+	var range_m = values[2]
+	var value = values[3]
 	var x = 69+range_m*174
 	var radius = (x-69)*tan(cone*.5)
 	wash(Rect2(0,0,576,324),INK,TILE)
@@ -975,27 +1363,67 @@ func _meter():
 
 # A tightly cropped camera sees the shadow of the tread. A single coarse map
 # covers the whole 768 x 640 light frustum. Fine pages are generated on demand.
-func _sole(p):
-	var local = Vector2(p.x-(p.y-168)*.68,p.y)
-	var toe = (local-Vector2(246,185))/Vector2(44,19)
-	var sole = toe.length_squared()<1. or Rect2(57,167,190,37).has_point(local)
-	var heel = Rect2(57,195,74,60).has_point(local)
-	var front = Rect2(163,198,98,35).has_point(local)
-	var lug = local.y>=232 and local.y<245 and local.x>=163 and local.x<261 and int(local.x-163)%24<15
-	return .3 if sole or heel or front or lug else 1.
+# Orthographic receiver at depth 1. The side-view boot is built from planar
+# facets at different depths. Project its very same outline into light space.
+const SHADOW_OFFSET = Vector2(84,108)
+const RECEIVER_DEPTH = 1.
+const PAGE_WIDTH = 128
+var boot_faces := []
+var light_triangles := []
 
 
-func _new_page(origin, size, pitch):
+func _boot_face(points, color: Color, depth: float):
+	var vertices = PackedVector2Array(points)
+	boot_faces.append({"points":vertices,"color":color,"depth":depth})
+	var indices = Geometry2D.triangulate_polygon(vertices)
+	for i in range(0,indices.size(),3):
+		var projection = SHADOW_OFFSET*(RECEIVER_DEPTH-depth)
+		var a = vertices[indices[i]] + projection
+		var b = vertices[indices[i+1]] + projection
+		var c = vertices[indices[i+2]] + projection
+		var bounds = Rect2(a,Vector2.ZERO).expand(b).expand(c)
+		light_triangles.append({"a":a,"b":b,"c":c,"depth":depth,"bounds":bounds})
+
+
+func _boot_rect(r: Rect2, color: Color, depth: float):
+	var a = r.position
+	var b = r.end
+	_boot_face([a,Vector2(b.x,a.y),b,Vector2(a.x,b.y)],color,depth)
+
+
+func _boot_geometry():
+	_boot_rect(Rect2(71,0,109,111),TILE,.64)
+	_boot_face([Vector2(58,75),Vector2(183,75),Vector2(195,110),Vector2(256,122),
+		Vector2(283,142),Vector2(283,173),Vector2(56,173)],Color("8d452a"),.42)
+	_boot_rect(Rect2(57,57,131,24),Color("443034"),.36)
+	_boot_rect(Rect2(50,151,240,24),INK,.25)
+	for k in range(58,280,24):
+		_boot_rect(Rect2(k,174,15,9),INK,.25)
+
+
+func _new_page(origin: Vector2, size: Vector2i, pitch: float) -> Image:
 	var page = image(size.x,size.y)
-	for y in size.y:
-		for x in size.x:
-			var depth = _sole(origin+Vector2(x+.5,y+.5)*pitch)
-			page.set_pixel(x,y,Color(depth,depth,depth))
+	page.fill(Color.WHITE)
+	var bounds = Rect2(origin,Vector2(size)*pitch)
+	# Bin projected triangles to a requested page, rasterize in page-local
+	# space and resolve overlapping surfaces with the nearest light depth.
+	for tri in light_triangles:
+		if not tri.bounds.intersects(bounds): continue
+		var clipped = tri.bounds.intersection(bounds)
+		var lo = Vector2i((clipped.position-origin)/pitch)
+		var hi = Vector2i(((clipped.end-origin)/pitch).ceil())
+		for y in range(lo.y,hi.y):
+			for x in range(lo.x,hi.x):
+				var p = origin+Vector2(x+.5,y+.5)*pitch
+				if not Geometry2D.point_is_inside_triangle(p,tri.a,tri.b,tri.c): continue
+				if tri.depth < page.get_pixel(x,y).r:
+					page.set_pixel(x,y,Color(tri.depth,tri.depth,tri.depth))
 	return page
 
 
 func _pages():
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_boot_geometry()
 	if not enabled:
 		cache[0] = _new_page(Vector2.ZERO,Vector2i(48,40),16.)
 		store(0,cache[0])
@@ -1003,32 +1431,29 @@ func _pages():
 	for j in 162:
 		for i in 192:
 			var p = Vector2(i*2+1,j*2+1)
-			var key = Vector2i(p/128.) if enabled else 0
+			var key = Vector2i(p/PAGE_WIDTH) if enabled else 0
 			var uv = Vector2i(p/16.)
 			if enabled:
 				if not cache.has(key):
-					cache[key] = _new_page(Vector2(key)*128.,Vector2i(64,64),2.)
+					cache[key] = _new_page(Vector2(key)*PAGE_WIDTH,Vector2i(64,64),2.)
 					store(key,cache[key])
 				uv = Vector2i(p*.5)%64
 			var depth = cache[key].get_pixelv(uv).r
-			img.set_pixel(i,j,Color("273747") if depth<.9 else Color("cfae81"))
+			var blocked = depth < RECEIVER_DEPTH-.001
+			img.set_pixel(i,j,Color("273747") if blocked else Color("cfae81"))
 	store("ground",img)
 
 
 func _boot():
 	patch("ground",0,0,384,324)
-	for y in [32,131,270]: box(0,y,384,3,Color(INK,.17))
-	box(71,0,109,111,TILE)
+	for y in [32,131,286]: box(0,y,384,3,Color(INK,.17))
+	for facet in boot_faces: poly(facet.points,facet.color)
 	box(71,45,109,9,NAVY)
-	poly([Vector2(58,75),Vector2(183,75),Vector2(195,110),Vector2(256,122),Vector2(283,142),
-		Vector2(283,173),Vector2(56,173)],Color("8d452a"))
 	poly([Vector2(169,114),Vector2(256,122),Vector2(281,143),Vector2(235,150),Vector2(177,138)],Color("d37b38"))
-	box(50,151,240,24,INK)
 	box(50,149,240,6,GOLD)
-	box(57,57,131,24,Color("443034"))
 	for i in 3:
 		line(Vector2(149+i*7,89+13*i),Vector2(183+i*6,86+13*i),WHITE,4)
-	for k in range(58,280,24): box(k,174,15,9,INK)
+
 	box(384,0,192,324,INK)
 	text(397,59,"Shadow map" if not enabled else "Pages in use",WHITE,19)
 	outline(400,83,155,130,TILE)
@@ -1075,40 +1500,57 @@ func _warehouse():
 		box(259+2*i,85,2,21,MINT if shadow_history[i] else GOLD)
 
 
+# Build a float depth map in the light's orthographic view. Both occluders
+# are in front of the receiver, with very different depths at their seam.
+const SHADOW_TEST_DEPTH = .72
+
+
+func _blocker_depth(i: int, j: int) -> float:
+	var q = (Vector2(i,j)-Vector2(48,36)).rotated(-.25)
+	if absf(q.x)>=32 or absf(q.y)>=21: return 1.
+	return .08 if q.x<0 else .69
+
+
 func _moments():
-	# Two overlapping blockers both in front of a receiver at depth .72.
-	# A large depth spread makes the upper bound loose along the interior seam.
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	var depth = image(96,72)
-	for j in 72:
-		for i in 96:
-			var p = Vector2(i,j)-Vector2(48,36)
-			var q = p.rotated(-.25)
-			var z = 1.
-			if absf(q.x)<32 and absf(q.y)<21: z = .08 if q.x<0 else .69
-			depth.set_pixel(i,j,Color(z,z*z,0.))
 	var first = image(96,72)
 	var second = image(96,72)
 	var shadow = image(96,72)
+	var depth = Image.create_empty(96,72,false,Image.FORMAT_RF)
+	# Two summed-area tables share one vector. The extra row and column are
+	# zeros so the same four-corner box sum works along the edges.
+	var sums = PackedVector2Array()
+	sums.resize(97*73)
+	for j in 72:
+		var row = Vector2.ZERO
+		for i in 96:
+			var z = _blocker_depth(i,j)
+			depth.set_pixel(i,j,Color(z,0.,0.))
+			row += Vector2(z,z*z)
+			sums[(j+1)*97+i+1] = sums[j*97+i+1]+row
+	stats.partial = 0
 	for j in 72:
 		for i in 96:
-			var a = 0.
-			var b = 0.
-			for y in range(j-4,j+5):
-				for x in range(i-4,i+5):
-					var m = depth.get_pixel(clampi(x,0,95),clampi(y,0,71))
-					a += m.r/81.
-					b += m.g/81.
-			var variance = maxf(0.,b-a*a)
-			var visibility = 1. if depth.get_pixel(i,j).r>.72 else 0.
+			var visibility = 1. if depth.get_pixel(i,j).r > SHADOW_TEST_DEPTH else 0.
 			if enabled:
-				visibility = 1. if a>=.72 else variance/(variance+pow(.72-a,2))
+				var left = maxi(0,i-4)
+				var right = mini(96,i+5)
+				var top = maxi(0,j-4)
+				var bottom = mini(72,j+5)
+				var pair = sums[bottom*97+right]-sums[top*97+right]
+				pair -= sums[bottom*97+left]-sums[top*97+left]
+				pair /= float((bottom-top)*(right-left))
+				var variance = maxf(0.,pair.y-pair.x*pair.x)
+				var offset = SHADOW_TEST_DEPTH-pair.x
+				visibility = 1. if offset<=0. else variance/(variance+offset*offset)
+				if visibility>.05 and visibility<.95: stats.partial += 1
+				first.set_pixel(i,j,Color(pair.x,pair.x,pair.x))
+				second.set_pixel(i,j,Color(pair.y,pair.y,pair.y))
 			shadow.set_pixel(i,j,NAVY.lerp(Color("e9c688"),visibility))
-			first.set_pixel(i,j,Color(a,a,a))
-			second.set_pixel(i,j,Color(b,b,b))
 	store("mask",shadow)
-	store("m1",first)
-	store("m2",second)
+	if enabled:
+		store("m1",first)
+		store("m2",second)
 
 
 func _shadow_test():
@@ -1127,3 +1569,173 @@ func _shadow_test():
 		text(404,151,"Receiver  0.72",ICE,17)
 		text(404,193,"Left        0.08",WHITE,17)
 		text(404,229,"Right     0.69",WHITE,17)
+
+
+# Compare the actual output texture to a separate full-list light sum.
+# Tiled culling must be lossless. Monte Carlo estimates can be noisy but
+# should agree on mean energy with the exact solution for this seeded run.
+func _verify_light_texture() -> bool:
+	var img: Image = fields.lit
+	var width = img.get_width()
+	var height = img.get_height()
+	var reference = Vector3.ZERO
+	var result = Vector3.ZERO
+	var error = 0.
+	for y in height:
+		for x in width:
+			var p = Vector2(x*4+2,y*4+2+(47 if id==36 else 0))
+			var c = NAVY
+			for i in bulbs.size():
+				c += _floor_sample(p,i)*(.46 if id==36 else 1.)
+			c = c.clamp()
+			var actual = img.get_pixel(x,y)
+			var src = Vector3(c.r,c.g,c.b)
+			var dst = Vector3(actual.r,actual.g,actual.b)
+			var diff = (src-dst).abs()
+			if (id==35 or not enabled) and diff[diff.max_axis_index()]>.004: return false
+			error += diff.length()
+			reference += src
+			result += dst
+	var count = width*height
+	if id==35:
+		return samples.size()==(8 if enabled else 18) and ((cost<count*18)==enabled)
+	if cost != count*(4 if enabled else 12): return false
+	return result.distance_to(reference)/count<.012 and ((error/count>.025)==enabled)
+
+
+func _verify_footprint() -> bool:
+	var ground: Image = fields.ground
+	var transitions = 0
+	var prev = false
+	for x in ground.get_width():
+		# This receiver row spans the projected tread blocks and their gaps.
+		var shadow = ground.get_pixel(x,129).r<.3
+		if shadow != prev: transitions += 1
+		prev = shadow
+	if not enabled:
+		return cache.size()==1 and cache[0].get_size()==Vector2i(48,40) and transitions<16
+	if cache.size()!=9 or transitions<18: return false
+	for y in 3:
+		for x in 3:
+			if not cache.has(Vector2i(x,y)): return false
+	# All ten projected treads must have depth and an unshadowed gap after them.
+	for x in range(58,280,24):
+		var pos = Vector2(x+7,178)+SHADOW_OFFSET*.75
+		if ground.get_pixelv(Vector2i(pos/2.)).r>.3: return false
+		if ground.get_pixelv(Vector2i((pos+Vector2(13,0))/2.)).r<.7: return false
+	return true
+
+
+func _verify_variance() -> bool:
+	var mask: Image = fields.mask
+	if mask.get_pixel(2,2).r < .9 or mask.get_pixel(28,36).r>.1: return false
+	if not enabled: return mask.get_pixel(48,36).r<.1 and stats.partial==0
+	# Recompute the two means without summed-area tables at the seam.
+	var a = 0.
+	var b = 0.
+	for y in range(32,41):
+		for x in range(44,53):
+			var depth = _blocker_depth(x,y)
+			a += depth/81.
+			b += depth*depth/81.
+	if absf(fields.m1.get_pixel(48,36).r-a)>.005: return false
+	if absf(fields.m2.get_pixel(48,36).r-b)>.005: return false
+	var variance = b-a*a
+	var bound = variance/(variance+pow(SHADOW_TEST_DEPTH-a,2))
+	var expected = NAVY.lerp(Color("e9c688"),bound)
+	return absf(mask.get_pixel(48,36).r-expected.r)<.005 and bound>.30 and stats.partial>500
+
+
+func verify_implementation() -> bool:
+	# Called at the last automatic simulation tick. Check numerical results
+	# before any drawing, without requiring a renderer or GPU readback.
+	match id:
+		3:
+			var bright = fields.bake.get_pixel(19,7).r
+			var far = fields.bake.get_pixel(68,7).r
+			return stats.lit_patches==312 and stats.bake_passes==int(enabled) and ((bright-far>.55)==enabled)
+		4:
+			for p in BENCH_FEET:
+				if (fields.floor.get_pixelv(Vector2i(_floor_uv(p)/4.)).r<.3)!=enabled: return false
+			if fields.floor.get_pixel(140,78).r<.8: return false
+			return stats.penumbra>500 and stats.occluded>1000 if enabled else stats.occluded==0
+		5:
+			if stats.stops!=8 or samples[0].r<samples[0].b or samples[7].r>samples[7].b: return false
+			return colors[0].is_equal_approx(samples[7] if enabled else Color("bdc6d0"))
+		6:
+			# The final position lies on the blue face of the probe cell.
+			var expected = samples[1]
+			if enabled:
+				var front = samples[1].lerp(samples[3],.48)
+				var rear = samples[5].lerp(samples[7],.48)
+				expected = front.lerp(rear,.35)
+			return colors[0].is_equal_approx(expected) and ((stats.blended_steps>100)==enabled)
+		7:
+			if probes.size()!=12 or stats.initial_light<.5: return false
+			for p in probes:
+				if p.data.y<=0 or p.data.z+.01<p.data.y*p.data.y: return false
+			var wall = fields.wall.get_pixel(16,15).r
+			if enabled: return stats.updates==step+1 and level<.02 and wall<.2
+			return stats.updates==1 and level>.6 and wall>.6
+		8:
+			if fresh+hits!=15 or cache.size()!=(8 if enabled else 0): return false
+			for i in 8:
+				if not colors[i].is_equal_approx(_hall_light(_hall_position(i/7.))): return false
+			return hits==(7 if enabled else 0)
+		9:
+			if samples.size()!=16 or colors.size()!=28: return false
+			if samples[0].outgoing.is_equal_approx(samples[11].outgoing): return false
+			var drop = fields.desk.get_pixel(0,1).r-fields.desk.get_pixel(6,1).r
+			return drop>.3 if enabled else absf(drop)<.001
+		10:
+			if voxel_mips.size()!=3 or _window_flux(Vector3i(9,5,4))>0: return false
+			if grid[Vector3i(9,5,4)]>0: return false
+			var top = grid[Vector3i(9,0,4)]
+			var center = fields.orb.get_pixel(36,36).r
+			if enabled: return stats.mip_steps>0 and top>.05 and center>.3
+			return stats.mip_steps==0 and top>.05 and center<.25
+		12:
+			# Only a software illustration of the fallback decision.
+			return not stats.screen and stats.fallback==enabled and stats.pan>133
+		18:
+			if absf(samples[1].r)>.001 or absf(samples[3].b)>.001: return false
+			if samples[2].r>=0 or samples[2].b<=0: return false
+			var top = fields.helmet.get_pixel(110,5)
+			var low = fields.helmet.get_pixel(110,214)
+			return (top.b>low.b+.45 and low.r>top.r+.45) if enabled else top==low
+		25:
+			var center = fields.lamp.get_pixel(96,81).r
+			if level<600 or level>630: return false
+			if enabled:
+				return _cd(140,90)==1609 and _cd(90,45)==1 and center<.1 and fields.lamp.get_pixel(96,38).r>.7
+			return _cd(90,45)==_cd(140,90) and center>.99
+		33:
+			if absf(stats.mean-.275)>.006: return false
+			if enabled: return stats.sky_rays==144*64*24 and stats.corner_variance<.0003
+			return stats.sky_rays<16000 and stats.sky_rays>12000 and stats.corner_variance>.002
+		35,36: return _verify_light_texture()
+		37:
+			if grid.size()!=45 or level!=0.: return false
+			for i in grid:
+				if grid[i].light==3 and grid[i].estimate!=0.: return false
+				if grid[i].target!=_importance(grid[i].light,_block_center(i)): return false
+			if not enabled: return stats.max_history==1 and stats.temporal==0 and stats.spatial==0
+			return stats.transfers==3 and stats.temporal>0 and stats.dropped>0 and stats.max_history<=18
+		38:
+			# Match the two software shadow tests per receiver on both sides.
+			return cost==2*96*36 and fields.lit.get_size()==Vector2i(96,36)
+		40:
+			var values = _meter_values()
+			return absf(values[3]-(237.59 if enabled else .65))<.02
+		46: return _verify_footprint()
+		278:
+			if fresh!=12 or grid.size()!=14*6*8: return false
+			var near = grid[Vector3i(1,2,4)]
+			var far = grid[Vector3i(8,2,4)]
+			if grid[Vector3i(13,2,4)]!=0.: return false
+			if enabled: return near>far and far>0 and grid[Vector3i(12,2,4)]>0
+			return near==0 and far==0
+		280:
+			return fresh==(31 if enabled else 121) and shadow_history.count(true)==(90 if enabled else 0)
+		281: return _verify_variance()
+	return false

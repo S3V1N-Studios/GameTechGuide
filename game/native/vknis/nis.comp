@@ -1,0 +1,32 @@
+#version 450
+#extension GL_GOOGLE_include_directive : require
+// NVScaler's Vulkan/GLSL interface. See UPSTREAM.md and licence.txt.
+#define NIS_GLSL 1
+#define NIS_SCALER 1
+#define NIS_BLOCK_WIDTH 32
+#define NIS_BLOCK_HEIGHT 24
+#define NIS_THREAD_GROUP_SIZE 128
+#define NIS_CLAMP_OUTPUT 1
+
+layout(std140, binding=0) uniform Config {
+    float kDetectRatio, kDetectThres, kMinContrastRatio, kRatioNorm;
+    float kContrastBoost, kEps, kSharpStartY, kSharpScaleY;
+    float kSharpStrengthMin, kSharpStrengthScale, kSharpLimitMin, kSharpLimitScale;
+    float kScaleX, kScaleY, kDstNormX, kDstNormY;
+    float kSrcNormX, kSrcNormY;
+    uint kInputViewportOriginX, kInputViewportOriginY, kInputViewportWidth, kInputViewportHeight;
+    uint kOutputViewportOriginX, kOutputViewportOriginY, kOutputViewportWidth, kOutputViewportHeight;
+    float reserved0, reserved1;
+};
+layout(binding=1) uniform sampler samplerLinearClamp;
+layout(binding=2) uniform texture2D in_texture;
+layout(binding=3, rgba8) uniform writeonly image2D out_texture;
+layout(binding=4) uniform texture2D coef_scaler;
+layout(binding=5) uniform texture2D coef_usm;
+
+#include "NIS_Scaler.h"
+
+layout(local_size_x=NIS_THREAD_GROUP_SIZE) in;
+void main() {
+    NVScaler(gl_WorkGroupID.xy, gl_LocalInvocationID.x);
+}

@@ -6,9 +6,9 @@ Everything looks plastic, blurry, repetitive or too clean. Pick the closest matc
 
 | I want to… | Try first | Format | Options |
 | --- | --- | --- | --- |
-| [Make metal, plastic and chalk look different](finish.md) | [Shiny plastic everywhere](finish.md#item-99) | Model | 12 |
+| [Make metal, plastic and chalk look different](finish.md) | [Shiny plastic everywhere](finish.md#item-99) | Still | 12 |
 | [Give flat stone a rough surface](depth.md) | [Flat stone needs bumps](depth.md#item-97) | Still | 8 |
-| [Make paint, cloth, skin and glass believable](coatings.md) | [Car paint needs a top coat](coatings.md#item-110) | Model | 8 |
+| [Make paint, cloth, skin and glass believable](coatings.md) | [Car paint needs a top coat](coatings.md#item-110) | Motion | 8 |
 | [Keep roads sharp and hide texture seams](coverage.md) | [A pattern stretches around corners](coverage.md#item-254) | Still | 13 |
 | [Add age, dirt and weather to surfaces](age.md) | [Edges look factory new](age.md#item-130) | Still | 11 |
 | [Add signs, tracks and painted details](markings.md) | [Place a single mark on a wall](markings.md#item-127) | Still | 7 |

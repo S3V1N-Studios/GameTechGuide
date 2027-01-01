@@ -51,7 +51,9 @@ Follow the left edge of the ball as the camera turns away from the orange wall. 
 | --- | --- |
 | The reflection vanishes when the lamp leaves the screen. | A world ray finds the hidden lamp and keeps the reflection visible. |
 
-Watch the left edge as the gold dot exits the small frame and the mirror moves toward the center. This Lumen-style teaching model tests the lamp center on screen and traces a single 3D mirror ray on a miss.
+Watch the left edge as the gold dot exits the small frame and the mirror moves toward the center. This Godot model tests the lamp center on screen and traces a single mirror ray on a miss.
+
+[What is missing from this test?](../../IMPLEMENTATIONS.md#model-12)
 
 `./capture --play 12` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/illumination.gd)
 <!-- /capture -->
@@ -64,16 +66,16 @@ Watch the left edge as the gold dot exits the small frame and the mirror moves t
 
 **In short** — Uses points around a room to track light bouncing off nearby surfaces. Each point checks many directions as the lighting changes.
 
-[![DDGI (Dynamic Diffuse Global Illumination). A, left — Stored light keeps the wall bright after the shutter closes. B, right — The probe dims as the shutter blocks the opening and the wall follows.](../../comparisons/previews/007.png)](../../comparisons/007.gif)
+[![DDGI (Dynamic Diffuse Global Illumination). A, left — Stored light keeps the wall bright after the shutter closes. B, right — The probes dim as the shutter blocks the opening and the wall follows.](../../comparisons/previews/007.png)](../../comparisons/007.gif)
 
 <!-- capture 007 -->
-**Teaching model** · [Watch the GIF](../../comparisons/007.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/007.gif)
 
 | A · Probe frozen at startup | B · Probe updates as door closes |
 | --- | --- |
-| Stored light keeps the wall bright after the shutter closes. | The probe dims as the shutter blocks the opening and the wall follows. |
+| Stored light keeps the wall bright after the shutter closes. | The probes dim as the shutter blocks the opening and the wall follows. |
 
-Compare the round probe and the wall behind the crate after the last strip of daylight disappears. This DDGI model tests 48 paths from one probe to a lit surface in a room cross section.
+Compare the large round probe with the wall behind the crate when the last strip of daylight disappears. This software DDGI pass traces 192 directions at each of 12 probes and stores the light and distance information needed by one wall.
 
 `./capture --play 7` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/illumination.gd)
 <!-- /capture -->
@@ -89,13 +91,13 @@ Compare the round probe and the wall behind the crate after the last strip of da
 [![Radiance Cache. A, left — The return journey repeats seven lighting calculations. B, right — The return journey retrieves seven saved colors.](../../comparisons/previews/008.png)](../../comparisons/008.gif)
 
 <!-- capture 008 -->
-**Teaching model** · [Watch the GIF](../../comparisons/008.gif)
+**Measured in this scene** · [Watch the GIF](../../comparisons/008.gif)
 
 | A · Calculate every visit | B · Reuse saved light samples |
 | --- | --- |
 | The return journey repeats seven lighting calculations. | The return journey retrieves seven saved colors. |
 
-Watch the stop markers on the return trip as gold means a fresh calculation and mint means reuse. This cache stores one color per stop for a route with fixed lights.
+Watch the stop markers on the return trip as gold means a fresh calculation and mint means reuse. The software stores one diffuse light reading per stop and assumes that the four windows remain unchanged.
 
 `./capture --play 8` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/illumination.gd)
 <!-- /capture -->
@@ -111,13 +113,13 @@ Watch the stop markers on the return trip as gold means a fresh calculation and 
 ![Surfel GI. A, left — The red wall is lit but the desktop stays gray. B, right — Red surface samples pass light to the nearby end of the desk.](../../comparisons/009.png)
 
 <!-- capture 009 -->
-**Teaching model**
+**Gameplay**
 
 | A · Direct light on the wall | B · Wall samples light the desk |
 | --- | --- |
 | The red wall is lit but the desktop stays gray. | Red surface samples pass light to the nearby end of the desk. |
 
-Follow a row of dots along the desktop away from the red wall. The model estimates one diffuse bounce between small patches on two perpendicular surfaces.
+Follow a row of dots along the desktop away from the red wall. The software evaluates the desk lamp on 16 red wall patches and transfers one diffuse bounce to 28 desktop patches.
 
 `./capture --play 9` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/illumination.gd)
 <!-- /capture -->
@@ -133,13 +135,13 @@ Follow a row of dots along the desktop away from the red wall. The model estimat
 ![Voxel GI (VXGI). A, left — The divider keeps direct window light off the ball. B, right — Lit ceiling cells carry warm light across the divider to the ball.](../../comparisons/010.png)
 
 <!-- capture 010 -->
-**Teaching model**
+**Gameplay**
 
 | A · Direct light blocked | B · Voxel bounce over partition |
 | --- | --- |
 | The divider keeps direct window light off the ball. | Lit ceiling cells carry warm light across the divider to the ball. |
 
-Find the lit cells beyond the divider in the inset and compare the smooth ball below. This voxel GI model gathers light from occupied cells in a small 3D grid using a simplified visibility test.
+Check that both ceiling grids receive the same light. Then compare the side of the ball facing the divider. This CPU implementation of voxel cone tracing uses a 14 by 6 by 8 grid and six cones per sphere sample, independent of the NVIDIA SDK.
 
 `./capture --play 10` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/illumination.gd)
 <!-- /capture -->
@@ -155,13 +157,13 @@ Find the lit cells beyond the divider in the inset and compare the smooth ball b
 [![Light propagation volumes (LPV). A, left — Only cells beside the opening receive light. B, right — Successive updates carry the window color across the room.](../../comparisons/previews/278.png)](../../comparisons/278.gif)
 
 <!-- capture 278 -->
-**Teaching model** · [Watch the GIF](../../comparisons/278.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/278.gif)
 
 | A · Light stays at the window | B · Spread light between cells |
 | --- | --- |
 | Only cells beside the opening receive light. | Successive updates carry the window color across the room. |
 
-Compare the advancing front of warm cells at the start and after six and twelve steps. The model shows one slice of a 3D grid that mixes six neighbors per cell and caps the brightness.
+Compare the advancing front of warm cells at the start and after six and twelve steps. The software shows one slice of a 3D grid that passes directional light to six neighbors per cell and loses energy at every step.
 
 `./capture --play 278` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/illumination.gd)
 <!-- /capture -->
@@ -199,13 +201,13 @@ Compare the ball beside the divider and inspect the probe view above it. Godot u
 [![Spherical Harmonics (SH) Lighting. A, left — The rotating helmet has one flat base color. B, right — The top of the helmet stays blue while the underside stays warm.](../../comparisons/previews/018.png)](../../comparisons/018.gif)
 
 <!-- capture 018 -->
-**Teaching model** · [Watch the GIF](../../comparisons/018.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/018.gif)
 
 | A · Mean ambient color | B · Directional SH lighting |
 | --- | --- |
 | The rotating helmet has one flat base color. | The top of the helmet stays blue while the underside stays warm. |
 
-Follow the visor as it turns and compare the shell with the source directions in the inset. The model evaluates the constant and vertical spherical harmonic terms of a smooth two-color light field.
+Follow the visor as it turns and compare the shell with the source directions in the inset. The software projects 768 incoming directions into four spherical harmonic coefficients that preserve broad color changes but lose sharp lighting details.
 
 `./capture --play 18` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/illumination.gd)
 <!-- /capture -->
@@ -221,13 +223,13 @@ Follow the visor as it turns and compare the shell with the source directions in
 ![Bent Normals. A, left — The floor samples light from overhead. B, right — The floor samples blue light from the opening.](../../comparisons/017.png)
 
 <!-- capture 017 -->
-**Teaching model**
+**Gameplay**
 
 | A · Surface normal | B · Bent normal |
 | --- | --- |
 | The floor samples light from overhead. | The floor samples blue light from the opening. |
 
-Look inside the long slot to the right of the blue opening. This model averages unblocked directions and uses the result to sample a blue side light.
+Look inside the long slot to the right of the blue opening. The CPU averages unblocked rays to choose where to sample blue ambient light while keeping the amount of visible sky fixed.
 
 `./capture --play 17` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
 <!-- /capture -->
@@ -243,13 +245,13 @@ Look inside the long slot to the right of the blue opening. This model averages 
 ![Light Portals. A, left — Many rays miss the window and leave speckles in the shadows. B, right — All 24 rays per pixel reach the opening and the corner looks smoother.](../../comparisons/033.png)
 
 <!-- capture 033 -->
-**Teaching model**
+**Gameplay**
 
 | A · Sample the whole wall | B · Sample through the window |
 | --- | --- |
 | Many rays miss the window and leave speckles in the shadows. | All 24 rays per pixel reach the opening and the corner looks smoother. |
 
-Compare the dark right corner at the same exposure and ray count. The model weights each estimate by the area sampled to keep the expected brightness the same.
+Compare the dark right corner at the same exposure and ray count. Both software estimates trace 24 rays per pixel and weight each accepted ray by the sampled area to preserve average brightness.
 
 `./capture --play 33` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/illumination.gd)
 <!-- /capture -->

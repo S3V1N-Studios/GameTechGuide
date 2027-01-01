@@ -157,6 +157,8 @@ Follow the thin line above the main beam in the enlarged patch. Godot demonstrat
 
 Follow the gold arrowhead in the enlarged strip below the sign. This teaching model combines four aligned 128 × 40 samples into 256 × 80 with sharpening and frame generation off, without running DLSS or measuring speed.
 
+[What is missing from this test?](../../IMPLEMENTATIONS.md#model-215)
+
 `./capture --play 215` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/screen.gd)
 <!-- /capture -->
 
@@ -213,6 +215,8 @@ Compare the upper rail crop to the native reference directly below it. FSR 1 wor
 
 Watch the leg of the R and the stem of the 7 in the enlarged strip as the sign moves right. This teaching model uses the same sign and 128 × 40 to 256 × 80 route as the DLSS example, without running XeSS or testing any device.
 
+[What is missing from this test?](../../IMPLEMENTATIONS.md#model-217)
+
 `./capture --play 217` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/screen.gd)
 <!-- /capture -->
 
@@ -230,18 +234,20 @@ Watch the leg of the R and the stem of the 7 in the enlarged strip as the sign m
 
 **In short** — Enlarges and sharpens a single frame without needing a record of how objects moved.
 
-![NVIDIA Image Scaling (NIS). A, left — Enlarging one frame leaves soft edges around the letters. B, right — A sharpening filter increases the contrast around each stroke.](../../comparisons/289.png)
+![NVIDIA Image Scaling (NIS). A, left — Bilinear sampling softens the white letters on the pier sign. B, right — NVIDIA Image Scaling sharpens the same strokes as it enlarges the frame.](../../comparisons/289.png)
 
 <!-- capture 289 -->
-**Teaching model**
+**Gameplay**
 
-| A · Plain enlargement | B · Sharpening model |
+| A · Bilinear enlargement | B · NVIDIA Image Scaling |
 | --- | --- |
-| Enlarging one frame leaves soft edges around the letters. | A sharpening filter increases the contrast around each stroke. |
+| Bilinear sampling softens the white letters on the pier sign. | NVIDIA Image Scaling sharpens the same strokes as it enlarges the frame. |
 
-Compare the enlarged P and I and look for bright or dark outlines along their edges. This teaching model enlarges 96 × 30 to 256 × 80 and adds twice the difference from four nearby pixels, without running NVIDIA Image Scaling or testing speed.
+Compare the curve of the P and the vertical stroke of the I in the 4× close-up. NVIDIA’s NVScaler runs on Vulkan at 75% sharpness using just the current 288 × 144 frame.
 
-`./capture --play 289` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/screen.gd)
+`./capture --play 289` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/vknis.gd) · [Vulkan source](../../game/native/vknis/main.cpp)
+
+[NVIDIA Image Scaling SDK, version and license](../../game/native/vknis/UPSTREAM.md)
 <!-- /capture -->
 
 [↑ All options](#on-this-page)
@@ -262,6 +268,8 @@ Compare the enlarged P and I and look for bright or dark outlines along their ed
 | Blending nearby pixels softens the diagonal stripes on the sign. | A wider filter uses more of the same frame to define the stripes. |
 
 Look at the gold hatching to the left of the P and compare the enlarged edges below. This spatial teaching model uses a Lanczos filter to enlarge 128 × 40 to 256 × 80, without running MetalFX or testing Apple hardware.
+
+[What is missing from this test?](../../IMPLEMENTATIONS.md#model-290)
 
 `./capture --play 290` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/screen.gd)
 <!-- /capture -->
@@ -296,16 +304,16 @@ Follow one diagonal edge as dots and circles trade places every few frames. The 
 
 **In short** — Adjusts sharpening to the nearby detail so soft parts gain definition without pushing every edge equally hard.
 
-![Contrast Adaptive Sharpening (CAS). A, left — The lettering and weave look soft next to the black seam. B, right — Sharpening strengthens the weave and eases off where the seam already has high contrast.](../../comparisons/297.png)
+![Contrast Adaptive Sharpening (CAS). A, left — The lettering and weave look soft next to the black seam. B, right — The weave gains contrast while the sharp black seam keeps its original edges.](../../comparisons/297.png)
 
 <!-- capture 297 -->
-**Teaching model**
+**Gameplay**
 
-| A · Soft woven sign | B · Adaptive sharpening model |
+| A · Soft woven sign | B · CAS on the CPU |
 | --- | --- |
-| The lettering and weave look soft next to the black seam. | Sharpening strengthens the weave and eases off where the seam already has high contrast. |
+| The lettering and weave look soft next to the black seam. | The weave gains contrast while the sharp black seam keeps its original edges. |
 
-Compare the cloth texture beside the hard black seam in the enlarged strip. This teaching model uses four neighbors and local contrast to vary sharpening, without running a vendor CAS implementation.
+Compare the cloth texture beside the hard black seam in the enlarged strip. This software version of CAS sharpens each color channel separately at full strength without resizing the sign.
 
 `./capture --play 297` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/screen.gd)
 <!-- /capture -->

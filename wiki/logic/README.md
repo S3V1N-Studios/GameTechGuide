@@ -8,8 +8,8 @@ Enemies get stuck, crowds bunch up or online players jump around. Pick the close
 | --- | --- | --- | --- |
 | [Help characters find a route](routes.md) | [Enemies cannot find a route](routes.md#item-371) | Motion | 7 |
 | [Give enemies believable decisions](decisions.md) | [A guard forgets the player](decisions.md#item-381) | Motion | 6 |
-| [Keep players in agreement](network.md) | [Players disagree about the result](network.md#item-424) | Model | 7 |
-| [Hide network delay and correct mistakes](lag.md) | [Remote movement jumps around](lag.md#item-429) | Model | 6 |
+| [Keep players in agreement](network.md) | [Players disagree about the result](network.md#item-424) | Motion | 7 |
+| [Hide network delay and correct mistakes](lag.md) | [Remote movement jumps around](lag.md#item-429) | Motion | 6 |
 
 ## How much of the map must the courier search?
 

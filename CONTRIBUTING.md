@@ -25,7 +25,7 @@ For `scene`, use the script filename without its extension, such as `run` for [g
 
 Keep `left` and `right` short enough to fit the title strip. Aim for 33 characters or fewer per side. Give each outcome its own concrete sentence. These two sentences supply both the visible A/B table and the image’s alternative text. Put the setup or caveat in `context`. Keep the plain-language `definition` in sync with the topic and index when you edit it.
 
-Choose the `kind` that matches the evidence.
+Choose the `kind` that matches the evidence. Keep the [implementation list](IMPLEMENTATIONS.md) in sync. For a teaching model, add a matching `model-ID` anchor there and identify the missing step. To replace one, check the result against a separate reference, a measured intermediate value or the named product’s actual output. Explain the inputs and limits of any independent implementation. Include source, licensing and adaptation details for recorded inputs.
 
 | Value | What to show |
 | --- | --- |

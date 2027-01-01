@@ -177,13 +177,13 @@ Compare the small mask with the joints as the grime slider rises. The slider sca
 ![Curvature Maps. A, left — The single-color mask leaves the paint intact. B, right — Gold ridges lose paint and mint grooves collect dirt.](../../comparisons/133.png)
 
 <!-- capture 133 -->
-**Teaching model**
+**Gameplay**
 
 | A · Uniform paint mask | B · Wear follows the curves |
 | --- | --- |
 | The single-color mask leaves the paint intact. | Gold ridges lose paint and mint grooves collect dirt. |
 
-Trace the wheel on the map at left and find its chipped edges and dark grooves on the hatch. The mask estimates curvature from changes in the height of neighboring pixels.
+Trace the wheel on the map at left and find its chipped edges and dark grooves on the hatch. The paint tool measures how the surface normals change across the hatch and uses the sign to separate ridges from grooves.
 
 `./capture --play 133` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/texture.gd)
 <!-- /capture -->

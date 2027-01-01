@@ -23,13 +23,13 @@
 [![Screen-Space Shadows. A, left — The tiles stay bright beside the moving rail. B, right — The visible rail casts a shadow that disappears as it exits.](../../comparisons/previews/050.png)](../../comparisons/050.gif)
 
 <!-- capture 050 -->
-**Teaching model** · [Watch the GIF](../../comparisons/050.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/050.gif)
 
 | A · No rail shadow | B · Visible rail blocks light |
 | --- | --- |
 | The tiles stay bright beside the moving rail. | The visible rail casts a shadow that disappears as it exits. |
 
-Watch the left edge just as the last post slides out of frame. The search samples a screen-sized height map and loses blockers beyond its edge.
+Watch the left edge just as the last post slides out of frame. The shader searches the visible height buffer toward the light, so anything beyond its edges is missing.
 
 `./capture --play 50` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/occlusion.gd)
 <!-- /capture -->
@@ -50,13 +50,13 @@ Watch the left edge just as the last post slides out of frame. The search sample
 [![Distance Field Shadows. A, left — The trees leave the ground fully lit. B, right — Soft shadows sweep across the tiles as the light moves.](../../comparisons/previews/051.png)](../../comparisons/051.gif)
 
 <!-- capture 051 -->
-**Teaching model** · [Watch the GIF](../../comparisons/051.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/051.gif)
 
 | A · Direct light only | B · Distance field shadows |
 | --- | --- |
 | The trees leave the ground fully lit. | Soft shadows sweep across the tiles as the light moves. |
 
-Compare the crowns and narrow trunks with their shadows and the field slice. The shader estimates soft shadows by stepping toward the light through a field of simple 3D shapes.
+Compare the crowns and narrow trunks with their shadows and the field slice. The shader steps through a 3D distance field and estimates soft edges from the clearance along each ray.
 
 `./capture --play 51` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/occlusion.gd)
 <!-- /capture -->
@@ -72,13 +72,13 @@ Compare the crowns and narrow trunks with their shadows and the field slice. The
 [![Capsule Shadows. A, left — The elbow drops toward a bright patch of ground. B, right — A soft patch follows the elbow as the courier crouches.](../../comparisons/previews/052.png)](../../comparisons/052.gif)
 
 <!-- capture 052 -->
-**Teaching model** · [Watch the GIF](../../comparisons/052.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/052.gif)
 
 | A · Foot shadows only | B · Limb capsules |
 | --- | --- |
 | The elbow drops toward a bright patch of ground. | A soft patch follows the elbow as the courier crouches. |
 
-Watch the rounded limb shapes flash on and follow the right elbow down. Projected capsules approximate each limb and spread more shade at greater heights.
+Watch the rounded limb shapes flash on and follow the right elbow down. Seven moving capsules cast soft shadows by blocking different parts of a broad light.
 
 `./capture --play 52` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/occlusion.gd)
 <!-- /capture -->
@@ -147,13 +147,13 @@ Track the cloud above the shoreline and the dark patch sweeping across the plank
 [![Cloud Shadow Projection. A, left — The shore and water stay evenly lit. B, right — The same cloud pattern shades the trees, pier and water.](../../comparisons/previews/176.png)](../../comparisons/176.gif)
 
 <!-- capture 176 -->
-**Teaching model** · [Watch the GIF](../../comparisons/176.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/176.gif)
 
 | A · Steady sunlight | B · Moving cloud projection |
 | --- | --- |
 | The shore and water stay evenly lit. | The same cloud pattern shades the trees, pier and water. |
 
-Follow the edge of the shade as it crosses from land onto the water. Each surface samples a moving overhead mask along the sunlight direction.
+Follow the edge of the shade as it crosses from land onto the water. The moving layer filters direct sunlight while keeping the softer ambient light unchanged.
 
 `./capture --play 176` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
 <!-- /capture -->

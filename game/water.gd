@@ -14,6 +14,308 @@ var lamp: Node3D
 var track := PackedVector2Array()
 var stands = []
 
+# One-dimensional nonlinear shallow water. The two runs receive the same
+# wavemaker. Only B uses the scene's rising sand as its underwater bed.
+const GRAVITY := 9.81
+const SAND_EDGE := 2.5
+const SAND_SLOPE := .32
+const OFFSHORE := .95
+const SHORE_ORIGIN := -8.
+const SHORE_DX := .04
+const SHORE_COUNT := 351
+const SUBSTEPS := 4
+const SHORE_DT := 1. / (60. * SUBSTEPS)
+var bed_height := PackedFloat64Array()
+var water_depth := PackedFloat64Array()
+var discharge := PackedFloat64Array()
+var froth := PackedFloat64Array()
+var shore_texels := PackedFloat32Array()
+var shore_profile: ImageTexture
+var wave_time := 0.
+var largest_cfl := 0.
+var still_water_error := 0.
+var longest_runup := -INF
+var shortest_runup := INF
+var strongest_bore := 0.
+
+
+func _start_shore():
+	bed_height.resize(SHORE_COUNT)
+	water_depth.resize(SHORE_COUNT)
+	discharge.resize(SHORE_COUNT)
+	froth.resize(SHORE_COUNT)
+	shore_texels.resize(SHORE_COUNT * 4)
+	for i in SHORE_COUNT:
+		var x := SHORE_ORIGIN + i * SHORE_DX
+		bed_height[i] = maxf(-OFFSHORE, (x-SAND_EDGE)*SAND_SLOPE) if enabled else -OFFSHORE
+		water_depth[i] = maxf(0., -bed_height[i])
+	# A motionless free surface must remain level over a slope.
+	_advance_shore(0.)
+	for i in SHORE_COUNT:
+		still_water_error = maxf(still_water_error, absf(discharge[i]) + absf(water_depth[i] - maxf(0.,-bed_height[i])))
+	# Start both views after the wave train has reached the beach.
+	for i in 5 * 60:
+		_shore_tick(false)
+	surface.set_shader_parameter("profile_origin",SHORE_ORIGIN)
+	surface.set_shader_parameter("cell_size",SHORE_DX)
+
+
+func _advance_shore(displacement: float):
+	var left_depth := OFFSHORE + displacement
+	var left_velocity := 2. * (sqrt(GRAVITY * left_depth) - sqrt(GRAVITY * OFFSHORE))
+	var left_bed := -OFFSHORE
+	var inflow := 0.
+	var incoming_momentum := 0.
+	# Visit each face once. After evaluating the right face of cell i-1,
+	# both fluxes are known and that cell can safely be updated in place.
+	for i in SHORE_COUNT + 1:
+		var right := mini(i,SHORE_COUNT - 1)
+		var right_depth := water_depth[right]
+		var right_velocity := discharge[right] / right_depth if right_depth > .001 else 0.
+		var right_bed := bed_height[right]
+		# Hydrostatic reconstruction at the higher side of each bed step.
+		var sill := maxf(left_bed,right_bed)
+		var hl := maxf(0., left_depth + left_bed - sill)
+		var hr := maxf(0., right_depth + right_bed - sill)
+		var ql := left_velocity * hl
+		var qr := right_velocity * hr
+		var speed := maxf(absf(left_velocity)+sqrt(GRAVITY*hl),absf(right_velocity)+sqrt(GRAVITY*hr))
+		var ratio := SHORE_DT / SHORE_DX
+		largest_cfl = maxf(largest_cfl, speed * ratio)
+		# Rusanov flux for depth and horizontal momentum. Supply gravity's
+		# bed-slope source as a pressure correction on each side.
+		var mass_flux := .5 * (ql + qr - speed * (hr-hl))
+		var momentum := .5 * (ql*left_velocity + qr*right_velocity + .5*GRAVITY*(hl*hl+hr*hr) - speed*(qr-ql))
+		if i > 0:
+			var outgoing := momentum + .5*GRAVITY*(left_depth*left_depth - hl*hl)
+			var h := maxf(0., left_depth + ratio*(inflow - mass_flux))
+			water_depth[i-1] = h
+			discharge[i-1] = left_velocity * left_depth + ratio*(incoming_momentum - outgoing) if h > .001 else 0.
+			# Concentrated compression across a wet front creates a bore.
+			# Whitewater is a renderer for that front, with a short decay.
+			var compression := (left_velocity - right_velocity) / SHORE_DX
+			var bore := smoothstep(2.8,5.2,compression) * smoothstep(.015,.09,h)
+			froth[i-1] = maxf(bore, froth[i-1] * exp(-SHORE_DT * 5.))
+		inflow = mass_flux
+		incoming_momentum = momentum + .5*GRAVITY*(right_depth*right_depth - hr*hr)
+		left_depth = right_depth
+		left_velocity = right_velocity
+		left_bed = right_bed
+
+
+func _shore_tick(upload: bool = true):
+	for substep in SUBSTEPS:
+		wave_time += SHORE_DT
+		_advance_shore(.145 * sin(5.45 * wave_time))
+	if not upload:
+		return
+	var waterline := SHORE_ORIGIN
+	for i in SHORE_COUNT:
+		var h := water_depth[i]
+		# Hide dry samples just beneath the matching ramp geometry.
+		shore_texels[4*i] = bed_height[i] + (h if h > .002 else -.032)
+		shore_texels[4*i+2] = froth[i]
+		if h > .01:
+			waterline = SHORE_ORIGIN + SHORE_DX*i
+		if SHORE_ORIGIN + i*SHORE_DX > 0.:
+			strongest_bore = maxf(strongest_bore,froth[i])
+	longest_runup = maxf(longest_runup,waterline)
+	shortest_runup = minf(shortest_runup,waterline)
+	for i in SHORE_COUNT:
+		var lo := maxi(i-1,0)
+		var hi := mini(i+1,SHORE_COUNT-1)
+		shore_texels[4*i+1] = (shore_texels[4*hi] - shore_texels[4*lo]) / ((hi-lo)*SHORE_DX)
+	var data := Image.create_from_data(SHORE_COUNT,1,false,Image.FORMAT_RGBAF,shore_texels.to_byte_array())
+	if not shore_profile:
+		shore_profile = ImageTexture.create_from_image(data)
+		surface.set_shader_parameter("wave_profile",shore_profile)
+	else:
+		shore_profile.update(data)
+
+
+# Water caustics. Each source sample carries incident flux through one
+# patch of a periodic height field into four neighboring pool-floor texels.
+const POOL_DEPTH := 2.15
+const WATER_IOR := 1.333
+const PERIOD := 4.8
+const LIGHT_SIZE := 80
+const RAYS := 2 * LIGHT_SIZE
+var light_density := PackedFloat32Array()
+var initial_density := PackedFloat32Array()
+var floor_light: ImageTexture
+
+
+func _bend_ray(incident: Vector3, normal: Vector3) -> Vector3:
+	var cosine := -incident.dot(normal)
+	var ratio := 1. / WATER_IOR
+	var transmitted := sqrt(1. - ratio * ratio * (1. - cosine * cosine))
+	return ratio * incident + (ratio * cosine - transmitted) * normal
+
+
+func _wave_table(kx: int, kz: int, amplitude: float, phase: float) -> PackedVector3Array:
+	# Integral wavelengths close the tile. Each entry stores height and
+	# its two spatial derivatives. The phase advances at sqrt(g * |k|).
+	var k := Vector2(kx,kz) * (TAU / PERIOD)
+	var table := PackedVector3Array()
+	for i in RAYS:
+		var a := TAU * (i + .5 * (kx+kz)) / RAYS + phase - clock * sqrt(GRAVITY * k.length())
+		table.append(Vector3(sin(a), k.x * cos(a), k.y * cos(a)) * amplitude)
+	return table
+
+
+func _pool_light():
+	var incoming := -sun.global_basis.z.normalized()
+	var w1 := _wave_table(3, 1, .078, 0.)
+	var w2 := _wave_table(-2, 4, .052, 1.4)
+	var w3 := _wave_table(2, 3, .034, .7)
+	var w4 := _wave_table(-4, -2, .031, 2.3)
+	light_density.resize(LIGHT_SIZE * LIGHT_SIZE)
+	light_density.fill(0.)
+	for j in RAYS:
+		for i in RAYS:
+			var wave := Vector3.ZERO
+			if enabled:
+				wave = w1[(3*i+j) % RAYS] + w2[posmod(-2*i+4*j,RAYS)] + w3[(2*i+3*j) % RAYS] + w4[posmod(-4*i-2*j,RAYS)]
+			var area_normal := Vector3(-wave.y, 1., -wave.z)
+			var ray := _bend_ray(incoming, area_normal.normalized())
+			var flight := -(POOL_DEPTH + wave.x) / ray.y
+			var x := (i+.5)*.5 - .5 + flight * ray.x * LIGHT_SIZE / PERIOD
+			var z := (j+.5)*.5 - .5 + flight * ray.z * LIGHT_SIZE / PERIOD
+			var ix := posmod(floori(x), LIGHT_SIZE)
+			var iz := posmod(floori(z), LIGHT_SIZE)
+			var right := (ix + 1) % LIGHT_SIZE
+			var down := ((iz + 1) % LIGHT_SIZE) * LIGHT_SIZE
+			var fx := x - floorf(x)
+			var fz := z - floorf(z)
+			# Account for tilted surface area and incidence angle. Four
+			# samples per texel give unit irradiance through level water.
+			var flux := .25 * maxf(0., incoming.dot(area_normal) / incoming.y)
+			light_density[iz*LIGHT_SIZE + ix] += flux * (1.-fx) * (1.-fz)
+			light_density[iz*LIGHT_SIZE + right] += flux * fx * (1.-fz)
+			light_density[down + ix] += flux * (1.-fx) * fz
+			light_density[down + right] += flux * fx * fz
+	var data := Image.create_from_data(LIGHT_SIZE,LIGHT_SIZE,false,Image.FORMAT_RF,light_density.to_byte_array())
+	if not floor_light:
+		initial_density = light_density.duplicate()
+		floor_light = ImageTexture.create_from_image(data)
+		floor_mat.set_shader_parameter("irradiance",floor_light)
+		floor_mat.set_shader_parameter("pool_period",PERIOD)
+	else:
+		floor_light.update(data)
+
+
+# Foliage transmission. Precompute Beer-Lambert attenuation as a function
+# of path length in mm. Coefficients are artistic material parameters.
+const ABSORPTION := Vector3(6.8, 1.65, 9.3)
+const OPTICAL_SAMPLES := 513
+const MAX_PATH_MM := 3.
+const DISK_RADIUS := 1.36
+const DISK_SAMPLES := 12
+var transmission: Image
+var disk_samples := PackedVector3Array()
+
+
+func _leaf_optics(source: StandardMaterial3D):
+	transmission = Image.create_empty(OPTICAL_SAMPLES,1,false,Image.FORMAT_RGBAF)
+	for i in OPTICAL_SAMPLES:
+		var distance := i * MAX_PATH_MM / (OPTICAL_SAMPLES - 1)
+		var exponent := -ABSORPTION * distance
+		transmission.set_pixel(i,0,Color(exp(exponent.x),exp(exponent.y),exp(exponent.z)))
+	foliage.set_shader_parameter("transmission",ImageTexture.create_from_image(transmission))
+	foliage.set_shader_parameter("max_path_mm",MAX_PATH_MM)
+	# Equal-area spiral quadrature over the same disk that appears on screen.
+	for i in DISK_SAMPLES:
+		var radius := DISK_RADIUS * sqrt((i+.5) / DISK_SAMPLES)
+		var a := i * PI * (3. - sqrt(5.))
+		disk_samples.append(Vector3(radius*cos(a), radius*sin(a), 0.))
+	foliage.set_shader_parameter("disk_samples",disk_samples)
+	var radiance := source.albedo_color.srgb_to_linear() * (1. + source.emission_energy_multiplier)
+	# Lambertian 1/pi cancels pi in the area of the disk.
+	foliage.set_shader_parameter("light_weight",Vector3(radiance.r,radiance.g,radiance.b) * (DISK_RADIUS*DISK_RADIUS/DISK_SAMPLES))
+
+
+# Archimedes lift and moment about a ballasted float's center of mass.
+# Each row describes one sealed frustum in the visible hull, from base to cap.
+const HULL := [[-.1325,.49,.33,.465,"b23326"], [.18,.48,.49,.16,"fffbd5"], [.43,.25,.48,.34,"f04b20"]]
+const BALLAST_Y := -.27
+const MASS := 126.0
+const INERTIA := 19.8
+const DENSITY := 1000.
+const DRAG_COEFFICIENT := 1.21
+const ROLL_DAMPING := 74.
+var hull_elements := PackedVector4Array()
+var roll_rate := 0.
+var displacement := 0.
+var max_lift := 0.
+var max_roll := 0.
+var max_immersed := 0.
+
+
+func _slice_hull():
+	# Integrate each horizontal disk in vertical strips. Normalize strip
+	# weights to the exact volume of that slice of the tapered cylinder.
+	const STRIPS := 17
+	for section in HULL:
+		var slices := ceili(section[3] / .047)
+		var dh: float = section[3] / slices
+		for row in slices:
+			var lo := lerpf(section[2], section[1], float(row)/slices)
+			var hi := lerpf(section[2], section[1], float(row+1)/slices)
+			var volume := PI * dh * (lo*lo + lo*hi + hi*hi) / 3.
+			var y: float = section[0] - BALLAST_Y + (row + .5) * dh - section[3] * .5
+			var area := 0.
+			for j in STRIPS:
+				var x := 2. * (j+.5)/STRIPS - 1.
+				area += sqrt(1. - x*x)
+			for j in STRIPS:
+				var x := 2. * (j+.5)/STRIPS - 1.
+				hull_elements.append(Vector4(x*(lo+hi)*.5, y, volume * sqrt(1. - x*x)/area, dh))
+
+
+func _gerstner_at(x: float) -> Vector2:
+	# Invert the horizontal displacement to sample the wave at the requested x.
+	var u := x
+	for i in 5:
+		var angle := u * 1.55 - 3.55 * clock
+		u -= (u + .34 * cos(angle) - x) / (1. - .527 * sin(angle))
+	var phase := u * 1.55 - 3.55 * clock
+	return Vector2(.43 * sin(phase), -.43 * 3.55 * cos(phase))
+
+
+func _float_step():
+	var position_xy := Vector2(float_body.position.x,float_body.position.y)
+	var angle := float_body.rotation.z
+	var torque := 0.
+	var force := -MASS * GRAVITY
+	var total_lift := 0.
+	displacement = 0.
+	for e in hull_elements:
+		var lever := Vector2(e.x,e.y).rotated(angle)
+		var sample_pos := position_xy + lever
+		var wave := _gerstner_at(sample_pos.x)
+		var wet_volume := e.z * clampf(.5 + (wave.x - sample_pos.y) / e.w, 0., 1.)
+		if wet_volume == 0.:
+			continue
+		displacement += wet_volume
+		var lift := DENSITY * GRAVITY * wet_volume if enabled else 0.
+		# Same quadratic drag in both worlds. Approximate projected area
+		# from the wetted volume and a half-metre reference draft.
+		var relative := velocity + roll_rate * lever.x - wave.y * exp(-1.55 * maxf(0., wave.x - sample_pos.y))
+		var drag := -.5 * DENSITY * DRAG_COEFFICIENT * (wet_volume/.5) * relative * absf(relative)
+		force += lift + drag
+		total_lift += lift
+		torque += (lift + drag) * lever.x
+	# Viscous roll damping only acts while the hull is wet.
+	torque -= ROLL_DAMPING * roll_rate * minf(1.,displacement * DENSITY / MASS)
+	max_immersed = maxf(max_immersed, displacement)
+	max_lift = maxf(max_lift,total_lift)
+	velocity += force / (60. * MASS)
+	roll_rate += torque / (60. * INERTIA)
+	float_body.position.y += velocity / 60.
+	float_body.rotation.z += roll_rate / 60.
+	max_roll = maxf(max_roll,absf(float_body.rotation.z))
+
+
 
 func build(n: int, side: bool, vp: SubViewport):
 	super.build(n, side, vp)
@@ -65,18 +367,31 @@ func ocean():
 	surface.shader = preload("res://shaders/water_surface.gdshader")
 	surface.set_shader_parameter("lesson", id)
 	surface.set_shader_parameter("effect", enabled)
-	var node = plane_at(Vector3(0,0,-4), Vector2(32,27), surface, 512 if id in [186,191,367] else 0)
+	var node: MeshInstance3D
+	if id == 191:
+		var span := SHORE_DX * (SHORE_COUNT-1)
+		node = plane_at(Vector3(SHORE_ORIGIN + span*.5,0,-4),Vector2(span,27),surface,SHORE_COUNT-2)
+	else:
+		node = plane_at(Vector3(0,0,-4), Vector2(32,27), surface, 512 if id in [186,367] else 0)
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	node.extra_cull_margin = 1.
 
 
 func marker(p):
 	float_body = joint(p)
-	pipe(Vector3(0,-.12,0), .49, .33, .49, "b23326", float_body, 24)
-	pipe(Vector3(0,.18,0), .48, .49, .16, "fffbd5", float_body, 24)
-	pipe(Vector3(0,.43,0), .25, .48, .34, "f04b20", float_body, 24)
-	pipe(Vector3(0,.69,0), .087, .15, .18, "253d53", float_body)
-	ball(Vector3(0,.85,0), .124, material("ffb83e", .51, 0., .9), float_body)
+	var hull := float_body
+	if id == 367:
+		float_body.position.y += BALLAST_Y
+		hull = joint(Vector3.UP * -BALLAST_Y,float_body)
+		_slice_hull()
+	else:
+		# The decorative marker used outside the physics trial overlaps its stripe.
+		pipe(Vector3(0,-.12,0), .49, .33, .49, "b23326", hull, 24)
+	for index in range(0 if id == 367 else 1,HULL.size()):
+		var section = HULL[index]
+		pipe(Vector3(0,section[0],0), section[1], section[2], section[3], section[4], hull, 24)
+	pipe(Vector3(0,.69,0), .087, .15, .18, "253d53", hull)
+	ball(Vector3(0,.85,0), .124, material("ffb83e", .51, 0., .9), hull)
 
 
 func waves():
@@ -95,25 +410,14 @@ func waves():
 
 func move_float(f):
 	# Match the displaced vertices in water_surface. In 186 a single orbit
-	# carries the marker. In 367 it can only move up and down.
+	# carries the marker. In 367 the same sea drives heave and roll.
 	if id == 186:
 		if enabled:
 			var angle = 1.55 * .76 - 3.55 * clock
 			float_body.position = Vector3(.76 + .34 * cos(angle), .43 * sin(angle), 0.)
 		return
-	if f == 0:
-		return
-	# Invert the horizontal Gerstner displacement at the float's fixed x.
-	var x = float_body.position.x
-	var u = x
-	for i in 5:
-		var a = u * 1.55 - 3.55 * clock
-		u -= (u + .34 * cos(a) - x) / (1. - .527 * sin(a))
-	var level = .43 * sin(u * 1.55 - 3.55 * clock)
-	var immersion = maxf(0., level + .23 - float_body.position.y)
-	var force = maxf(0., immersion * 55. - velocity * 7.5) if enabled and immersion > 0. else 0.
-	velocity += (force - 7.5) / 60.
-	float_body.position.y = maxf(-4., float_body.position.y + velocity / 60.)
+	if f > 0:
+		_float_step()
 
 
 func stone(pos, size, c):
@@ -138,8 +442,8 @@ func pool():
 		return
 	floor_mat = ShaderMaterial.new()
 	floor_mat.shader = preload("res://shaders/water_floor.gdshader")
-	floor_mat.set_shader_parameter("caustics", active([187]))
-	plane_at(Vector3(0, -2.15, 0), Vector2(46,46), floor_mat)
+	floor_mat.set_shader_parameter("caustics", id == 187)
+	plane_at(Vector3(0, -POOL_DEPTH, 0), Vector2(46,46), floor_mat)
 	if id == 187:
 		# Camera and patterned receiver are both under the water.
 		stone(Vector3(.81,-1.92,-.38), Vector3(.75,.72,.66), "3f5360")
@@ -190,11 +494,12 @@ func outcrop():
 
 func shore():
 	ocean()
-	var dune = plane_at(Vector3(2.5,0,0), Vector2(28,28), "d79c56")
-	dune.rotation.z = atan(.32)
+	_start_shore()
+	var dune = plane_at(Vector3(SAND_EDGE,0,0), Vector2(28,28), "d79c56")
+	dune.rotation.z = atan(SAND_SLOPE)
 	for i in 22:
 		var x = rng.randf_range(3.23, 5.)
-		var p = Vector3(x, .32 * (x - 2.5), rng.randf_range(-4., 3.))
+		var p = Vector3(x, SAND_SLOPE * (x - SAND_EDGE), rng.randf_range(-4., 3.))
 		stone(p, Vector3(.11,.088,.13) * rng.randf_range(.6,1.7), "96573f" if i % 3 else "ffedc4")
 	aim(Vector3(-2., 4.35, 5.62), Vector3(.7, 0, 0))
 
@@ -322,7 +627,9 @@ func leaf_study():
 		lamp = joint(Vector3.ZERO)
 		var disk = material("ffdb68", .6, 0., 1.9)
 		disk.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		ball(Vector3.ZERO,1.36,disk,lamp,56).scale.z = .04
+		if id == 203:
+			_leaf_optics(disk)
+		ball(Vector3.ZERO,DISK_RADIUS,disk,lamp,56).scale.z = .04
 		for i in 4:
 			var glow = material("ffb83e")
 			glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -348,6 +655,8 @@ func turn_leaf():
 		lamp.position = p
 		lamp.visible = p.z < 0.
 		foliage.set_shader_parameter("light_direction", p.normalized())
+		if id == 203:
+			foliage.set_shader_parameter("disk_center", lamp.global_position)
 		if id == 204:
 			hud.text = "Light from front" if p.z > .65 else ("Light from behind" if p.z < -.65 else "Light from side")
 
@@ -612,8 +921,8 @@ func tick(f,keys,manual):
 	clock = f / 60.
 	if surface:
 		surface.set_shader_parameter("clock",clock)
-	if floor_mat:
-		floor_mat.set_shader_parameter("clock",clock)
+	if id == 187 and (enabled or not floor_light):
+		_pool_light()
 	if foliage and id in [197,198,201]:
 		foliage.set_shader_parameter("clock",clock)
 		for dot_mat in dots:
@@ -623,6 +932,8 @@ func tick(f,keys,manual):
 			turn_leaf()
 		186,367:
 			move_float(f)
+		191:
+			_shore_tick()
 		192:
 			drift()
 		196:
@@ -639,3 +950,73 @@ func tick(f,keys,manual):
 			if manual:
 				update_player(f,keys,true,Vector3.ZERO,Vector3.ZERO)
 				aim(actor.position + Vector3(1.63,2.05,2.86),actor.position + Vector3.UP * .45)
+
+
+# CPU invariants use the same state and material inputs as the displayed frame.
+func verify_implementation() -> bool:
+	match id:
+		187:
+			if not floor_light or floor_mat.get_shader_parameter("irradiance") != floor_light:
+				return false
+			var incoming := -sun.global_basis.z.normalized()
+			var transmitted := _bend_ray(incoming,Vector3.UP)
+			var snell := incoming.cross(Vector3.UP).length() - WATER_IOR * transmitted.cross(Vector3.UP).length()
+			if absf(snell) > .00001 or transmitted.y >= 0.:
+				return false
+			var total := 0.
+			var variation := 0.
+			var peak := 0.
+			for i in light_density.size():
+				total += light_density[i]
+				peak = maxf(peak,light_density[i])
+				variation += absf(initial_density[i] - light_density[i])
+			# Periodic boundary splats conserve total incident energy.
+			if absf(total / light_density.size() - 1.) > .0001:
+				return false
+			return (peak > 2. and variation > 1.) if enabled else absf(peak-1.) < .0001
+		191:
+			if not shore_profile or surface.get_shader_parameter("wave_profile") != shore_profile:
+				return false
+			if still_water_error > 1.e-8 or largest_cfl >= 1. or largest_cfl <= 0.:
+				return false
+			for i in SHORE_COUNT:
+				var h := water_depth[i]
+				if not is_finite(h) or h < 0. or not is_finite(discharge[i]):
+					return false
+				if h > .002 and absf(shore_texels[4*i] - (bed_height[i]+h)) > .00001:
+					return false
+			if enabled:
+				return shortest_runup < SAND_EDGE and longest_runup > SAND_EDGE and strongest_bore > .5
+			return water_depth[-1] > .5 and longest_runup == shortest_runup and strongest_bore < .01
+		203:
+			if foliage.get_shader_parameter("effect") != enabled or not foliage.get_shader_parameter("transmission"):
+				return false
+			if foliage.get_shader_parameter("disk_center") != lamp.global_position or lamp.position.z >= 0.:
+				return false
+			var samples: PackedVector3Array = foliage.get_shader_parameter("disk_samples")
+			if samples.size() != DISK_SAMPLES or transmission.get_pixel(0,0) != Color.WHITE:
+				return false
+			for p in samples:
+				if p.length() >= DISK_RADIUS or p.z != 0.:
+					return false
+			# Twice the thickness multiplies the transmission by itself.
+			var thin := transmission.get_pixel(32,0)
+			var twice := transmission.get_pixel(64,0)
+			return twice.is_equal_approx(thin*thin) and thin.g > thin.r and thin.r > thin.b and thin.g > twice.g
+		367:
+			var exact := 0.
+			for s in HULL:
+				exact += PI*s[3]*(s[1]*s[1]+s[1]*s[2]+s[2]*s[2])/3.
+			var integrated := 0.
+			for e in hull_elements:
+				integrated += e.z
+			if absf(exact-integrated) > .000001 or max_immersed > exact+.000001:
+				return false
+			if enabled:
+				return (
+					absf(max_lift - DENSITY*GRAVITY*max_immersed) < .001
+					and max_lift > MASS*GRAVITY and max_roll > .05 and max_roll < PI*.5
+					and absf(float_body.position.y) < 1.
+				)
+			return max_lift == 0. and absf(max_immersed-exact) < .000001 and float_body.position.y < -2.
+	return true

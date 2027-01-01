@@ -1,36 +1,82 @@
 extends "res://maze_art.gd"
-## Local fixed-step models. Every transport queue uses simulation ticks.
+## Independent game endpoints on serialized, in-process links. Positions cross
+## the wire as signed hundredths of a pixel. A replay tick is 1/60 second.
+const Wire = preload("res://maze_wire.gd")
+const Peer = preload("res://maze_peer.gd")
+const Kind = Wire.Kind
 const DELAY = 14
 const ORIGIN = 54.
 const PLAYER = 106
 const REMOTE = 222
-var server = ORIGIN
-var inputs = {}
-var snapshots = []
-var received = []
+const BARRIER = 248.
+const SPEED = 2.74
+const SAMPLE_TICKS = 10
+
+
+class Host:
+	var x = ORIGIN
+	var axis = 0
+	var steps = 0
+	var open_tick = -1
+	var positions = {}
+	var ack = -1
+	var fields = PackedInt32Array()
+
+
+class Client:
+	var x = ORIGIN
+	var latest = ORIGIN
+	var ack = -1
+	var ceiling = 522.
+	var pending = []
+	var door_tick = -1
+	var samples = []
+	var fields = PackedInt32Array()
+
+
+var host = Host.new()
+var view = Client.new()
+var uplink = Wire.new()
+var downlink = Wire.new()
+var driver = Peer.new()
+var partner = Peer.new()
+
+# Keep the public scene readings tied to the actual endpoint states.
+var server:
+	get: return host.x
+var server_steps:
+	get: return host.steps
+var local_open:
+	get: return host.open_tick >= 0
+var remote_open:
+	get: return view.door_tick >= 0
+var received:
+	get: return view.samples
+var peers:
+	get: return [driver.position, partner.position]
+var ticks:
+	get: return [driver.tick, partner.tick]
+var baseline:
+	get: return host.fields
+var replica:
+	get: return view.fields
+var total:
+	get: return downlink.data_bytes
+
 var request = 0.
+var requested_from = 0.
 var approved = false
-var open_tick = -1
-var local_open = false
-var remote_open = false
-var server_steps = 0
-var shown = ORIGIN
-var pending = []
-var limit_known = false
 var sample_clock = 0
-var history = {}
 var landed = false
 var fire_x = 0.
+var fired = -1
+var arrival = -1
 var checked = 0.
+var checked_tick = -1
 var replayed = 0
-var commands = [{}, {}]
-var peers = [Vector2i.ZERO, Vector2i.ZERO]
-var ticks = [0, 0]
-var baseline = PackedInt32Array()
-var replica = PackedInt32Array()
 var payload = 0
-var total = 0
 var changed = []
+var observed = {}
 
 
 func advance(x, delta):
@@ -43,189 +89,253 @@ func simulate_net(keys, manual):
 	if f == 0:
 		actor.position = Vector2(ORIGIN, PLAYER)
 		ghost.position = Vector2(ORIGIN, REMOTE)
-	if id == 424:
-		var move = 2.9 * axis if manual or f <= 45 else 0.
-		var proposal = advance(server, move)
-		if f == 45:
-			request = advance(server, 226.)
-			proposal = request
-		var accept = not enabled or absf(proposal - server) <= 3.
-		if f == 45:
-			approved = accept
-		if accept:
-			server = proposal
-		actor.position.x = server
-	elif id == 425:
-		# Same constant velocity and 20 sends per second. Only the physics step changes.
-		var dt = 3 if enabled else 15
-		if f and f % dt == 0:
-			server = advance(server, 2.74 * axis * dt)
-			server_steps += 1
-		if f % 3 == 0:
-			ghost.position.x = server
-		if f:
-			actor.position.x = advance(actor.position.x, 2.74 * axis)
-	elif id == 426:
-		actor.position.x = advance(actor.position.x, 3. * axis)
-		if not local_open and actor.position.x >= 204.:
-			local_open = true
-			open_tick = f
-			if enabled:
-				snapshots.append([f + DELAY, local_open])
-		if snapshots and snapshots.front()[0] <= f:
-			remote_open = snapshots.pop_front()[1]
-	elif id in [427, 428]:
-		if not manual:
-			if id == 427 and f < 20:
-				axis = 0
-			if id == 428 and f in range(82, 113):
-				axis = -1
-		var delta = axis * (2.84 if id == 427 else 3.1)
-		server = advance(server, delta)
-		if id == 428:
-			server = minf(server, 248.)
-		snapshots.append([f + DELAY, f, server, id == 428 and server == 248.])
-		pending.append([f, delta])
-		shown = advance(shown, delta)
-		if snapshots.front()[0] <= f:
-			var packet = snapshots.pop_front()
-			ghost.position.x = packet[2]
-			while pending and pending.front()[0] <= packet[1]:
-				pending.pop_front()
-			if id == 428 and enabled:
-				limit_known = limit_known or packet[3]
-				shown = packet[2]
-				for move in pending:
-					shown = advance(shown, move[1])
-					if limit_known:
-						shown = minf(248., shown)
-				replayed = pending.size()
-		actor.position.x = ghost.position.x if id == 427 and not enabled else shown
-	elif id in [429, 430]:
-		# Pause replay on the extrapolation error before the next sample arrives.
-		if id == 430 and not manual:
-			if f > 85 and f <= 105:
-				return
-			if f > 105:
-				f -= 20
-		sample_clock = f
-		var interval = 20 if id == 429 else 30
-		if id == 430 and f > 64 and not manual:
-			axis = 0
-		if f:
-			server = advance(server, 2.75 * axis if id == 429 else 4.3 * axis)
-		if f % interval == 0:
-			received.append([f, server])
+	match id:
+		424:
+			position_request(f, axis if manual or f <= 45 else 0)
+		425:
+			fixed_step(f, axis)
+		426:
+			door_step(f, axis)
+		427, 428:
+			if not manual:
+				if id == 427 and f < 20:
+					axis = 0
+				if id == 428 and f >= 82 and f < 113:
+					axis = -1
+			move_step(f, axis)
+		429, 430:
+			# Pause the playback clock on the error, without stepping either endpoint.
+			if id == 430 and not manual:
+				if f > 85 and f <= 105:
+					return
+				if f > 105:
+					f -= 20
+				if f > 64:
+					axis = 0
+			sample_step(f, axis)
+		431:
+			shot_step(f, axis)
+		432:
+			var turn = keys.z if manual else (1 if f == 45 else (-1 if f == 102 else 0))
+			rollback_step(f, Vector2i(axis, turn))
+		433:
+			command_step(f, axis)
+		434:
+			if f:
+				host.x = advance(host.x, 2.95 * axis)
+			if f % SAMPLE_TICKS == 0:
+				state_step(f)
+	if f in [20, 34, 60, 75, 80, 85, 90]:
+		observed[f] = {"player": actor.position, "remote": ghost.position, "authority": server}
+
+
+func position_request(f, axis):
+	var proposed = advance(view.x, 2.9 * axis)
+	if f == 45:
+		requested_from = view.x
+		request = advance(view.x, 226.)
+		proposed = request
+	uplink.send_numbers(f, Kind.REQUEST, [roundi(100. * proposed)])
+	for msg in uplink.receive(f):
+		var x = msg.number() / 100.
+		var allowed = not enabled or absf(x - host.x) <= 3.
+		if allowed:
+			host.x = x
+		downlink.send_numbers(f, Kind.STATUS, [roundi(host.x * 100.), int(allowed)])
+	for reply in downlink.receive(f):
+		view.x = reply.number() / 100.
+		if reply.tick == 45:
+			approved = bool(reply.number(1))
+	actor.position.x = view.x
+
+
+func fixed_step(f, axis):
+	# One input stream and one publication interval. Physics runs on its own clock.
+	uplink.send_numbers(f, Kind.INPUT, [axis])
+	for msg in uplink.receive(f):
+		host.axis = msg.number()
+	var dt = 3 if enabled else 15
+	if f > 0 and f % dt == 0:
+		host.x = advance(host.x, SPEED * host.axis * dt)
+		host.steps += 1
+	if f % 3 == 0:
+		downlink.send_numbers(f, Kind.POSITION, [roundi(host.x * 100.)])
+	for reply in downlink.receive(f):
+		view.latest = reply.number() / 100.
+	if f:
+		view.x = advance(view.x, SPEED * axis)
+	actor.position.x = view.x
+	ghost.position.x = view.latest
+
+
+func door_step(f, axis):
+	# The lower world starts with its own closed gate and no access to the switch.
+	host.x = advance(host.x, 3. * axis)
+	if not local_open and host.x >= 204.:
+		host.open_tick = f
+		if enabled:
+			downlink.send_numbers(f, Kind.DOOR, [1], DELAY)
+	for msg in downlink.receive(f):
+		if msg.kind == Kind.DOOR:
+			view.door_tick = f if msg.number() else -1
+	actor.position.x = host.x
+
+
+func move_step(f, axis):
+	var speed = 2.84 if id == 427 else 3.1
+	var predictive = id == 428 or enabled
+	view.pending.append(Vector2i(f, axis))
+	uplink.send_numbers(f, Kind.INPUT, [axis])
+	if predictive:
+		view.x = minf(view.ceiling, advance(view.x, axis * speed))
+	for msg in uplink.receive(f):
+		if msg.tick <= host.ack:
+			continue
+		host.ack = msg.tick
+		var next = advance(host.x, msg.number() * speed)
+		var blocked = id == 428 and next >= BARRIER
+		host.x = BARRIER if blocked else next
+		# Report a newly discovered collision plane with the confirmed position.
+		downlink.send_numbers(f, Kind.POSITION, [host.ack, roundi(host.x * 100.), int(blocked)], DELAY)
+	for reply in downlink.receive(f):
+		var ack = reply.number()
+		if ack <= view.ack:
+			continue
+		view.ack = ack
+		view.latest = reply.number(1) / 100.
+		while view.pending and view.pending.front().x <= view.ack:
+			view.pending.pop_front()
+		if not predictive:
+			view.x = view.latest
+		elif id == 428 and enabled:
+			if reply.number(2):
+				view.ceiling = view.latest
+			view.x = view.latest
+			replayed = 0
+			for cmd in view.pending:
+				view.x = minf(view.ceiling, advance(view.x, cmd.y * speed))
+				replayed += 1
+	ghost.position.x = view.latest
+	actor.position.x = view.x
+
+
+func sample_step(f, axis):
+	sample_clock = f
+	var interval = 20 if id == 429 else 30
+	if f:
+		host.x = advance(host.x, axis * (2.75 if id == 429 else 4.3))
+	if f % interval == 0:
+		downlink.send_numbers(f, Kind.POSITION, [roundi(host.x * 100.)])
+	for msg in downlink.receive(f):
+		if msg.tick > view.ack:
+			view.ack = msg.tick
+			received.append([msg.tick, msg.number() / 100.])
 			if received.size() > 12:
 				received.pop_front()
-		var last = received.back()
-		var out = last[1]
-		if enabled and received.size() >= 2:
-			var old = received[-2]
-			var t = float(f - last[0]) / (last[0] - old[0])
-			if id == 429:
-				out = lerpf(old[1], last[1], t)
-			else:
-				out = advance(last[1], (last[1] - old[1]) * t)
-		actor.position.x = server
-		ghost.position.x = out
-	elif id == 431:
-		if f <= 74 or manual:
-			server = advance(server, 5.3 * axis)
-			history[f] = server
-		if f == 60:
-			fire_x = server
-		if f == 74:
-			checked = history[60 if enabled else 74]
-			landed = absf(fire_x - checked) < 16.
-	elif id == 432:
-		rollback_step(f, axis, manual)
-	elif id == 433:
-		command_step(f, axis)
-	elif id == 434:
-		if f:
-			server = advance(server, 2.95 * axis)
-		if f % 10 == 0:
-			encode_state(f)
+	var last = received.back()
+	view.x = last[1]
+	if enabled and received.size() >= 2:
+		var old = received[-2]
+		var duration = last[0] - old[0]
+		var age = f - last[0]
+		if id == 429:
+			# The playhead is one packet behind the server clock.
+			view.x = lerpf(old[1], last[1], clampf(float(age) / duration, 0., 1.))
+		else:
+			var velocity_x = (last[1] - old[1]) / duration
+			view.x = advance(last[1], velocity_x * age)
+	actor.position.x = host.x
+	ghost.position.x = view.x
 
 
-func rollback_step(f, axis, _manual):
-	# A single steering command arrives late. Later commands are already in the log.
-	# State includes the current heading, so the lost turn affects subsequent positions.
-	var steer = 1 if f == 45 else (-1 if f == 102 else 0)
-	var cmd = Vector2i(axis, steer)
-	inputs[f] = Vector2i(axis, 0) if f == 45 else cmd
-	if f == 0:
-		history[-1] = Vector3i(0, 0, 0)
-		peers[0] = Vector3i(0, 0, 0)
-	peers[0] = replay_move(peers[0], cmd)
-	history[f] = replay_move(history[f - 1], inputs[f])
-	if f == 80:
-		inputs[45].y = 1
-		if enabled:
-			for k in range(45, f + 1):
-				history[k] = replay_move(history[k - 1], inputs[k])
-				replayed += 1
-	var state = history[f]
-	actor.position = Vector2(ORIGIN + state.x, 100 + state.y)
-	ghost.position = Vector2(ORIGIN + peers[0].x, 100 + peers[0].y)
-	if f > 240:
-		history.erase(f - 241)
-		inputs.erase(f - 241)
+func shot_step(f, axis):
+	if arrival >= 0:
+		return
+	host.x = advance(host.x, 5.3 * axis)
+	host.positions[f] = host.x
+	downlink.send_numbers(f, Kind.POSITION, [roundi(host.x * 100.)])
+	for msg in downlink.receive(f):
+		view.latest = msg.number() / 100.
+		view.ack = msg.tick
+	if f == 60:
+		fired = f
+		fire_x = view.latest
+		uplink.send_numbers(f, Kind.SHOT, [view.ack, roundi(fire_x * 100.)], DELAY)
+	for shot in uplink.receive(f):
+		var when = shot.number() if enabled else f
+		if not host.positions.has(when):
+			continue
+		var position_x = host.positions[when]
+		var hit = absf(shot.number(1) / 100. - position_x) < 16.
+		downlink.send_numbers(f, Kind.VERDICT, [when, roundi(position_x * 100.), int(hit)])
+	for result in downlink.receive(f):
+		arrival = result.tick
+		checked_tick = result.number()
+		checked = result.number(1) / 100.
+		landed = bool(result.number(2))
 
 
-func replay_move(state, cmd):
-	state.z = clampi(state.z + cmd.y, 0, 1)
-	state.x = clampi(state.x + cmd.x * 3, 0, 466)
-	state.y = clampi(state.y + state.z * 2, -44, 148)
-	return state
+func rollback_step(f, cmd):
+	# Only the transport knows about the delayed packet. Correction is driven
+	# by differences between predicted and decoded commands, at any input tick.
+	driver.drive_owner(f, cmd, 35 if f == 45 else 0)
+	partner.drive_replica(f, driver.outbound.receive(f), enabled)
+	replayed = partner.replayed
+	actor.position = driving_point(partner.turn_state)
+	ghost.position = driving_point(driver.turn_state)
+
+
+func driving_point(state):
+	return Vector2(ORIGIN + state.x, 100 + state.y)
 
 
 func command_step(f, axis):
-	# Peer two lacks command 40 until frame 75. Both queues keep later commands.
-	var move = Vector2i(axis * 3, 1 if f < 60 else -1)
-	commands[0][f] = move
-	if f == 40:
-		snapshots.append([75, f, move])
-	else:
-		commands[1][f] = move
-	if snapshots and snapshots.front()[0] == f:
-		var msg = snapshots.pop_front()
-		commands[1][msg[1]] = msg[2]
-	if enabled and (not commands[0].has(ticks[0]) or not commands[1].has(ticks[1])):
-		return
-	for i in 2:
-		var t = ticks[i]
-		if commands[i].has(t):
-			peers[i] += commands[i][t]
-			peers[i].x = clampi(peers[i].x, 0, 466)
-			commands[i].erase(t)
-			ticks[i] += 1
-	actor.position.x = ORIGIN + peers[0].x
-	ghost.position.x = ORIGIN + peers[1].x
+	# Two independent command sources. Each endpoint takes one simulation
+	# step at most, after exchanging both the inputs and delivery receipts.
+	driver.submit(f, Vector2i(axis * 3, 0), 35 if f == 40 else 0)
+	partner.submit(f, Vector2i(0, 1 if f < 60 else -1), 0)
+	for phase in 2:
+		var at_owner = partner.outbound.receive(f)
+		var at_partner = driver.outbound.receive(f)
+		driver.take_commands(f, at_owner)
+		partner.take_commands(f, at_partner)
+	driver.integrate(enabled)
+	partner.integrate(enabled)
+	actor.position.x = ORIGIN + driver.position.x
+	ghost.position.x = ORIGIN + partner.position.x
 
 
-func encode_state(f):
-	var state = PackedInt32Array([roundi(server), 80 + roundi(18 * sin(f * .078)), 4, 2, 12, 1, 100, 0])
-	var full = baseline.is_empty() or not enabled
-	var packet = PackedByteArray()
+func state_step(f):
+	var state = PackedInt32Array([roundi(host.x), 80 + roundi(18 * sin(f * .078)), 4, 2, 12, 1, 100, 0])
+	var full = not enabled or host.fields.is_empty() or host.ack != f - SAMPLE_TICKS
+	var bytes = PackedByteArray()
 	changed.clear()
 	for i in state.size():
-		var dirty = baseline.is_empty() or baseline[i] != state[i]
+		var dirty = host.fields.is_empty() or host.fields[i] != state[i]
 		if dirty:
 			changed.append(i)
 		if full or dirty:
 			if not full:
-				packet.append(i)
-			packet.append_array(PackedInt32Array([state[i]]).to_byte_array())
-	payload = packet.size()
-	total += payload
-	if full:
-		replica = packet.to_int32_array()
-	else:
-		for i in range(0, payload, 5):
-			replica[packet[i]] = packet.decode_s32(i + 1)
-	baseline = state
+				bytes.append(i)
+			bytes.resize(bytes.size() + 4)
+			bytes.encode_s32(bytes.size() - 4, state[i])
+	host.fields = state
+	downlink.send(f, Kind.FULL if full else Kind.DELTA, bytes)
+	for msg in downlink.receive(f):
+		payload = msg.body.size()
+		if msg.kind == Kind.FULL:
+			view.fields.resize(8)
+			for i in view.fields.size():
+				view.fields[i] = msg.number(i)
+		elif msg.kind == Kind.DELTA and view.ack == msg.tick - SAMPLE_TICKS:
+			for i in range(0, payload, 5):
+				view.fields[msg.body[i]] = msg.body.decode_s32(i + 1)
+		else:
+			continue
+		view.ack = msg.tick
+		uplink.send_numbers(f, Kind.ACK, [msg.tick])
+	for ack in uplink.receive(f):
+		host.ack = ack.number()
 
 
 func track(y, name_tag, c):
@@ -270,34 +380,39 @@ func gate(y, raised):
 
 func draw_net():
 	var f = frame
-	var title = "Local simulation"
+	var title = "Local packets"
 	if id == 424:
-		strip(title, "Move limit   3 px per tick")
+		strip("Local server", "Limit   3 px per tick" if enabled else "No distance check")
 		track(164, "Server position", BLUE)
 		if f >= 45:
-			var start = request - 226
+			var start = requested_from
 			draw_dashed_line(Vector2(start, 164), Vector2(request, 164), GOLD, 4, 9)
 			hoop(Vector2(start, 164), 13, MUTED)
 			hoop(Vector2(request, 164), 26, GOLD, 4)
 			arrow(Vector2(request, 72), Vector2(request, 132), GOLD, 3, 12)
 			words("Requested", request, 58, GOLD)
-			words("226 px jump", (request + start) / 2., 235, GOLD, 20)
+			words("%d px jump" % roundi(request - start), (request + start) / 2., 235, GOLD, 20)
 		bot(Vector2(server, 164), BLUE, Vector2.RIGHT, 1.55)
 		if f < 45:
 			note("Walking")
 		else:
 			note("Tick 45    ·    ACCEPTED" if approved else "Tick 45    ·    REJECTED", MINT if approved else RED)
 	elif id == 425:
-		strip(title, "Both send 20 times per second")
+		strip("Local link    ·    %d updates" % downlink.delivered[Kind.POSITION], "20 sends per second")
 		tracks("Continuous input", "Latest server position")
 		pair()
 		note("%d simulation %s    ·    %d per second" % [server_steps, "step" if server_steps == 1 else "steps", 20 if enabled else 4])
 	elif id == 426:
-		strip(title, "Door state")
+		strip("Local link", "Door update received" if remote_open else "Waiting for door update")
 		tracks("Player", "Observer")
 		for y in [PLAYER, REMOTE]:
-			ink_rect(186, y + 12, 36, 9, MINT if local_open else GOLD)
-			gate(y, local_open if y == PLAYER else remote_open)
+			var opened = local_open if y == PLAYER else remote_open
+			ink_rect(186, y + 12, 36, 9, MINT if opened else GOLD)
+			gate(y, opened)
+		if local_open and enabled and not remote_open:
+			arrow(Vector2(123, 143), Vector2(123, 190), MINT)
+			var travel = (f - host.open_tick) / float(DELAY)
+			diamond(Vector2(123, lerpf(144, 188, travel)), 8, GOLD)
 		bot(actor.position, GOLD, Vector2.RIGHT, 1.45)
 		bot(Vector2(475, REMOTE), BLUE, Vector2.LEFT, 1.45)
 		if not local_open:
@@ -314,6 +429,7 @@ func draw_net():
 		if 20 <= f and f < 40:
 			hoop(actor.position, 25 + (f - 20) * .55, GOLD, 3)
 		pair()
+		draw_pending()
 		if f < 20:
 			note("Ready")
 		elif f < 34:
@@ -327,9 +443,10 @@ func draw_net():
 			for dy in [-22, 0, 22]:
 				block(Vector2(278, y + dy), 22, RED)
 		pair()
+		draw_pending()
 		note("%d newer inputs replayed" % replayed if enabled else "Local moves only", MINT if enabled else GOLD)
 	elif id in [429, 430]:
-		strip(title, "Sample every %d ticks" % (20 if id == 429 else 30))
+		strip("Local link    ·    %d samples" % received.size(), "Sample every %d ticks" % (20 if id == 429 else 30))
 		tracks("Actual position", "Remote view")
 		pair()
 		for s in received:
@@ -339,6 +456,9 @@ func draw_net():
 		draw_dashed_line(Vector2(latest, PLAYER + 31), Vector2(latest, 158), MINT, 2, 6)
 		draw_dashed_line(Vector2(latest, 186), Vector2(latest, REMOTE - 29), MINT, 2, 6)
 		var x = ghost.position.x
+		if absf(latest - x) > 3:
+			draw_line(Vector2(latest, 267), Vector2(x, 267), MINT if id == 429 else GOLD, 3)
+			draw_line(Vector2(latest, 259), Vector2(latest, 275), MINT, 3)
 		arrow(Vector2(x, 283), Vector2(x, 260), PAPER, 3, 10)
 		if id == 429:
 			note("Playing 20 ticks behind" if enabled else "Holding the newest sample")
@@ -355,75 +475,96 @@ func draw_net():
 	elif id == 432:
 		draw_rollback()
 	elif id == 433:
-		strip(title, "Same state" if peers[0] == peers[1] else "States differ", MINT if peers[0] == peers[1] else RED)
+		strip("Local peers", "Same state" if peers[0] == peers[1] else "States differ", MINT if peers[0] == peers[1] else RED)
 		tracks("Peer 1    ·    tick %d" % ticks[0], "Peer 2    ·    tick %d" % ticks[1])
 		pair()
-		if f < 40:
+		if partner.waited == 0:
 			note("Commands arriving in order")
-		elif f < 75:
-			note("Peer 2 missing command 40", RED)
+		elif partner.own.has(partner.tick) and not partner.remote.has(partner.tick):
+			draw_pause(ghost.position)
+			if driver.waited:
+				draw_pause(actor.position)
+			note("Peer 2 missing command %d" % partner.tick, RED)
 		else:
-			note("Command 40 arrived    ·    both running", MINT)
+			note("Command arrived    ·    %d ticks waited" % partner.waited, MINT)
 	elif id == 434:
 		draw_packet()
 
 
+func draw_pending():
+	words("Pending", 91, 272, MUTED, 16)
+	for i in view.pending.size():
+		var x = 157 + 20 * i
+		var axis = view.pending[i].y
+		if axis:
+			arrow(Vector2(x - 7 * axis, 272), Vector2(x + 7 * axis, 272), GOLD if axis > 0 else MINT, 2, 7)
+		else:
+			draw_circle(Vector2(x, 272), 3, LINE)
+	words("Newest", 482, 272, MUTED, 16)
+
+
+func draw_pause(p):
+	for offset in [30, 41]:
+		ink_rect(p.x + offset, p.y - 12, 6, 24, RED)
+
+
 func draw_shot():
-	strip("Local simulation", "14 ticks in transit")
+	strip("Local server", "%d ticks in transit" % DELAY)
 	track(123, "Moving target", BLUE)
-	var x = server if frame < 60 else fire_x
+	var x = view.latest if fired < 0 else fire_x
 	draw_dashed_line(Vector2(x, 242), Vector2(x, 124), GOLD, 3, 6)
 	bot(Vector2(x, 248), GOLD, Vector2.UP, 1.4)
-	if frame >= 60:
+	if fired >= 0:
 		hoop(Vector2(fire_x, 123), 22, GOLD)
-		diamond(Vector2(fire_x, lerpf(222, 123, clampf((frame - 60) / 14., 0, 1))), 8, GOLD)
-		words("Shot 60", fire_x - 48, 189, GOLD)
-	if frame >= 74:
-		draw_rect(Rect2(history[74] - 24, 99, 48, 48), RED, false, 3)
-		words("Arrival 74", history[74] + 33, 188, RED)
+		var progress = clampf(float(frame - fired) / DELAY, 0., 1.)
+		diamond(Vector2(fire_x, lerpf(222, 123, progress)), 8, GOLD)
+		words("Shot %d" % fired, fire_x - 48, 189, GOLD)
+	if arrival >= 0:
+		var at = host.positions[arrival]
+		draw_rect(Rect2(at - 24, 99, 48, 48), RED, false, 3)
+		words("Arrival %d" % arrival, at + 33, 188, RED)
 		arrow(Vector2(checked, 52), Vector2(checked, 93), MINT, 4, 12)
-		note("Checked tick 60    ·    HIT" if landed else "Checked tick 74    ·    MISS", MINT if landed else RED)
+		note("Checked tick %d    ·    %s" % [checked_tick, "HIT" if landed else "MISS"], MINT if landed else RED)
 	else:
-		note("Tracking" if frame < 60 else "Shot in transit")
+		note("Tracking" if fired < 0 else "Shot in transit")
 	bot(Vector2(server, 123), BLUE, Vector2.RIGHT, 1.32)
 
 
 func draw_rollback():
-	strip("Local rollback model", "Actual turn    DOWN")
+	strip("Local peers", "Actual turn    DOWN" if driver.turn_state.z else "Heading right")
 	for x in range(22, 568, 32):
 		for y in range(52, 279, 32):
 			draw_circle(Vector2(x, y), 2, LINE)
-	var turn = Vector2(ORIGIN + 45 * 3, 100)
-	draw_line(Vector2(ORIGIN, 100), turn, LINE, 5)
-	if frame >= 45:
-		draw_dashed_line(turn, Vector2(ORIGIN + 81 * 3, 100), RED, 4, 7)
+	var first = maxi(0, frame - 239)
+	for peer in [driver, partner]:
+		var trace = PackedVector2Array()
+		for i in range(first - 1, frame + 1):
+			trace.append(driving_point(peer.history[i]))
+		draw_polyline(trace, BLUE if peer == driver else GOLD, 9 if peer == driver else 4, true)
+	var late = not partner.predicted_ticks.is_empty()
+	if late or partner.wrong_path:
+		var start = partner.predicted_ticks.keys()[0] - 1 if late else -1
+		var turn = driving_point(partner.history[start] if late else partner.wrong_path[0])
+		var end = actor.position if late else driving_point(partner.wrong_path.back())
+		if turn != end:
+			draw_dashed_line(turn, end, RED, 4, 7)
 		words("Guessed straight", 260, 60, RED)
 		hoop(turn, 8, MINT)
-	var a = Vector2(ORIGIN, 100)
-	var first = maxi(0, frame - 240)
-	if first>0:
-		a = Vector2(ORIGIN + history[first].x, 100 + history[first].y)
-	for i in range(first, frame + 1):
-		var s = history[i]
-		var b = Vector2(ORIGIN + s.x, 100 + s.y)
-		if a != b:
-			draw_line(a, b, GOLD, 5)
-		a = b
 	hoop(ghost.position, 24, BLUE, 5)
 	bot(actor.position, GOLD, Vector2.RIGHT, 1.3)
 	words("Blue ring    ·    actual", 121, 259, BLUE)
-	if frame < 45:
-		note("Inputs agree")
-	elif frame < 80:
-		note("Turn on tick 45 still in transit", RED)
+	if late:
+		note("Turn on tick %d still in transit" % partner.predicted_ticks.keys()[0], RED)
 	elif replayed:
-		note("Restored 44    ·    replayed 45–80", MINT)
-	else:
+		note("Restored %d    ·    replayed %d–%d" % [partner.restored, partner.restored + 1, partner.corrected_at], MINT)
+	elif partner.corrected_at >= 0:
 		note("Turn arrived    ·    old guess kept", RED)
+	else:
+		note("Inputs agree")
 
 
 func draw_packet():
-	strip("Local simulation", "Receiver matches" if baseline == replica else "Mismatch")
+	strip("Local link    ·    %d updates" % uplink.delivered.get(Kind.ACK, 0), "Receiver matches" if baseline == replica else "Mismatch")
 	ink_rect(20, 50, 536, 86, SLATE)
 	draw_dashed_line(Vector2(26, 95), Vector2(547, 95), LINE, 3, 9)
 	bot(Vector2(replica[0], replica[1] + 13), GOLD, Vector2.RIGHT, 1.25)
@@ -436,5 +577,95 @@ func draw_packet():
 		words(str(replica[i]), x, 193, PAPER, 21)
 		if i in changed or not enabled:
 			ink_rect(x - 31, 209, 61, 4, MINT)
-	words("Latest update    %d bytes" % payload, 288, 249, MINT, 22)
+	words("Latest payload    %d bytes" % payload, 288, 249, MINT, 22)
 	note("Total    %d bytes including 32 at start" % total)
+
+
+# Validate the state read by the drawing code, before any live input changes it.
+# Counts here concern the datagrams actually decoded, including tick zero.
+func verify_network() -> bool:
+	var samples = downlink.delivered.get(Kind.POSITION, 0)
+	match id:
+		424:
+			var expected = requested_from if enabled else request
+			return (
+				uplink.delivered.get(Kind.REQUEST, 0) == frame + 1
+				and downlink.delivered.get(Kind.STATUS, 0) == frame + 1
+				and is_equal_approx(request - requested_from, 226.)
+				and approved != enabled and server == expected and view.x == server
+			)
+		425:
+			return (
+				samples == frame / 3 + 1 and host.steps == frame / (3 if enabled else 15)
+				and is_equal_approx(ghost.position.x, ORIGIN + frame * SPEED)
+				and is_equal_approx(actor.position.x, ghost.position.x)
+			)
+		426:
+			return (
+				local_open and downlink.delivered.get(Kind.DOOR, 0) == int(enabled)
+				and view.door_tick == (host.open_tick + DELAY if enabled else -1)
+			)
+		427:
+			return (
+				view.ack == frame - DELAY and view.pending.size() == DELAY
+				and observed[20].remote.x == ORIGIN and (observed[20].player.x > ORIGIN) == enabled
+				and observed[34].remote.x > ORIGIN
+				and is_equal_approx(actor.position.x - ghost.position.x, 2.84 * DELAY if enabled else 0.)
+			)
+		428:
+			return (
+				observed[75].player.x > BARRIER and observed[75].authority == BARRIER
+				and (observed[90].player.x < BARRIER) == enabled
+				and (is_equal_approx(observed[90].player.x, observed[90].authority) == enabled)
+				and replayed == (DELAY if enabled else 0)
+				and view.pending.front().x == view.ack + 1 and view.pending.back().x == frame
+			)
+		429:
+			if samples < 2 or samples != frame / 20 + 1:
+				return false
+			var newest = received[-1]
+			var older = received[-2]
+			var blend = float(frame - newest[0]) / (newest[0] - older[0])
+			var expected = lerpf(older[1], newest[1], blend) if enabled else newest[1]
+			return (
+				newest[0] - older[0] == 20 and is_equal_approx(ghost.position.x, expected)
+				and (ghost.position.x < newest[1]) == enabled
+			)
+		430:
+			return (
+				samples == sample_clock / 30 + 1
+				and (observed[85].remote.x > observed[85].authority) == enabled
+				and is_equal_approx(ghost.position.x, server)
+			)
+		431:
+			return (
+				uplink.delivered.get(Kind.SHOT, 0) == 1 and downlink.delivered.get(Kind.VERDICT, 0) == 1
+				and arrival - fired == DELAY and checked_tick == (fired if enabled else arrival)
+				and is_equal_approx(checked, host.positions[checked_tick]) and landed == enabled
+			)
+		432:
+			return (
+				driver.outbound.delivered.get(Kind.DRIVE, 0) == frame + 1
+				and partner.predicted_ticks.is_empty() and partner.wrong_path.size() == 37
+				and observed[75].player != observed[75].remote
+				and (observed[80].player == observed[80].remote) == enabled
+				and partner.restored == (44 if enabled else -1) and replayed == (36 if enabled else 0)
+				and (driver.history == partner.history) == enabled
+			)
+		433:
+			return (
+				driver.outbound.delivered.get(Kind.COMMAND, 0) == frame + 1
+				and partner.outbound.delivered.get(Kind.ACK, 0) == frame + 1
+				and partner.waited == 35 and driver.waited == (35 if enabled else 0)
+				and partner.tick == frame + 1 - partner.waited
+				and (driver.position == partner.position) == enabled
+			)
+		434:
+			var updates = frame / SAMPLE_TICKS
+			return (
+				baseline.size() == 8 and baseline == replica and host.ack == view.ack
+				and uplink.delivered.get(Kind.ACK, 0) == updates + 1
+				and downlink.delivered.get(Kind.DELTA, 0) == (updates if enabled else 0)
+				and total == 32 + updates * (10 if enabled else 32)
+			)
+	return false

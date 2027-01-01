@@ -23,13 +23,13 @@
 [![Client-side prediction. A, left — The player waits 14 ticks for the first move. B, right — The player moves on the key press.](../../comparisons/previews/427.png)](../../comparisons/427.gif)
 
 <!-- capture 427 -->
-**Teaching model** · [Watch the GIF](../../comparisons/427.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/427.gif)
 
 | A · Wait for the server | B · Predict the local move |
 | --- | --- |
 | The player waits 14 ticks for the first move. | The player moves on the key press. |
 
-Watch the gold flash and compare the player with the mint line marking the latest server reply. The local model delays each reply by 14 ticks and applies the same movement rule on both ends.
+Watch the gold flash and compare the player with the mint line marking the latest server reply. The client and server use the same movement rule. The local link holds each reply for 14 ticks.
 
 `./capture --play 427` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/maze.gd)
 <!-- /capture -->
@@ -51,13 +51,13 @@ Watch the gold flash and compare the player with the mint line marking the lates
 [![Server reconciliation. A, left — The prediction passes through the red barrier. B, right — The player snaps back and stays on the near side.](../../comparisons/previews/428.png)](../../comparisons/428.gif)
 
 <!-- capture 428 -->
-**Teaching model** · [Watch the GIF](../../comparisons/428.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/428.gif)
 
 | A · Keep the local prediction | B · Correct and replay inputs |
 | --- | --- |
 | The prediction passes through the red barrier. | The player snaps back and stays on the near side. |
 
-Watch the first wall correction and the brief reversal that follows. The local server reports the collision limit and the client can replay the 14 newer inputs in order.
+Watch the gold arrows turn mint as the player reverses after the first wall correction. Each local reply includes the last processed input. A collision also tells the client where the barrier is.
 
 `./capture --play 428` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/maze.gd)
 <!-- /capture -->
@@ -73,13 +73,13 @@ Watch the first wall correction and the brief reversal that follows. The local s
 [![Snapshot interpolation. A, left — The remote courier jumps from dot to dot. B, right — The courier glides one sample interval behind.](../../comparisons/previews/429.png)](../../comparisons/429.gif)
 
 <!-- capture 429 -->
-**Teaching model** · [Watch the GIF](../../comparisons/429.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/429.gif)
 
 | A · Hold the newest sample | B · Interpolate between samples |
 | --- | --- |
 | The remote courier jumps from dot to dot. | The courier glides one sample interval behind. |
 
-Follow the white pointer beneath the blue courier between mint sample dots. This local model buffers 20 ticks to interpolate between known positions.
+Follow the white pointer beneath the blue courier between mint sample dots. The local client displays the remote courier 20 ticks behind so it can blend two known positions.
 
 `./capture --play 429` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/maze.gd)
 <!-- /capture -->
@@ -95,13 +95,13 @@ Follow the white pointer beneath the blue courier between mint sample dots. This
 [![Extrapolation. A, left — The blue courier waits near the stop. B, right — The blue courier overshoots before the next update.](../../comparisons/previews/430.png)](../../comparisons/430.gif)
 
 <!-- capture 430 -->
-**Teaching model** · [Watch the GIF](../../comparisons/430.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/430.gif)
 
 | A · Hold the last position | B · Guess from recent motion |
 | --- | --- |
 | The blue courier waits near the stop. | The blue courier overshoots before the next update. |
 
-Compare the blue courier with the red stop line during the pause. The local model projects the speed measured between the two latest samples until another arrives.
+Compare the blue courier with the red stop line during the pause. The client estimates speed from the two latest local messages and projects the position until another arrives.
 
 `./capture --play 430` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/maze.gd)
 <!-- /capture -->
@@ -117,13 +117,13 @@ Compare the blue courier with the red stop line during the pause. The local mode
 [![Lag compensation / server rewind. A, left — The moving target has left the shot line and the shot misses. B, right — The stored position lies on the shot line and the shot hits.](../../comparisons/previews/431.png)](../../comparisons/431.gif)
 
 <!-- capture 431 -->
-**Teaching model** · [Watch the GIF](../../comparisons/431.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/431.gif)
 
 | A · Check on arrival | B · Rewind to the shot |
 | --- | --- |
 | The moving target has left the shot line and the shot misses. | The stored position lies on the shot line and the shot hits. |
 
-Compare the gold shot circle with the red arrival square and see where the mint arrow points. The local server checks one target on tick 74 or retrieves its position on tick 60.
+Compare the gold shot circle with the red arrival square and see where the mint arrow points. The local server keeps past target positions so it can check a delayed shot against the position the shooter saw.
 
 `./capture --play 431` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/maze.gd)
 <!-- /capture -->
@@ -139,13 +139,13 @@ Compare the gold shot circle with the red arrival square and see where the mint 
 [![Rollback netcode (GGPO). A, left — The guessed straight path separates from the blue ring. B, right — Restoring tick 44 and replaying the turn brings the paths together.](../../comparisons/previews/432.png)](../../comparisons/432.gif)
 
 <!-- capture 432 -->
-**Teaching model** · [Watch the GIF](../../comparisons/432.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/432.gif)
 
-| A · Keep the wrong guess | B · Rollback and replay model |
+| A · Keep the wrong guess | B · Rollback and replay |
 | --- | --- |
 | The guessed straight path separates from the blue ring. | Restoring tick 44 and replaying the turn brings the paths together. |
 
-Watch the gold courier rejoin the blue ring when the late turn arrives. This local rollback model replays ticks 45 through 80 with corrected commands and uses no GGPO middleware.
+Watch the gold courier rejoin the blue ring when the late turn arrives. This independent rollback implementation runs two local peers and uses no GGPO library.
 
 `./capture --play 432` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/maze.gd)
 <!-- /capture -->

@@ -23,13 +23,13 @@
 [![Forward rendering. A, left — The renderer saves each orb’s surface data and lights the visible pixels at the end. B, right — Each orb receives its highlight as soon as it appears.](../../comparisons/previews/250.png)](../../comparisons/250.gif)
 
 <!-- capture 250 -->
-**Teaching model** · [Watch the GIF](../../comparisons/250.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/250.gif)
 
 | A · Deferred rendering | B · Forward rendering |
 | --- | --- |
 | The renderer saves each orb’s surface data and lights the visible pixels at the end. | Each orb receives its highlight as soon as it appears. |
 
-Watch the middle orb during the second draw and compare the final frames. This software renderer pauses between draws to show work normally completed inside one frame.
+Watch the middle orb during the second draw and compare the lighting counts in the final frame. This software renderer counts each lighting calculation including any lit pixels covered by a later draw.
 
 `./capture --play 250` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/pipeline.gd)
 <!-- /capture -->
@@ -45,13 +45,13 @@ Watch the middle orb during the second draw and compare the final frames. This s
 ![Deferred shading and G-buffer. A, left — Each preview adds another lit object to the scene. B, right — The renderer reads base color, surface direction and depth together to light the scene.](../../comparisons/251.png)
 
 <!-- capture 251 -->
-**Teaching model**
+**Gameplay**
 
 | A · Forward lighting | B · Deferred shading and G-buffer |
 | --- | --- |
 | Each preview adds another lit object to the scene. | The renderer reads base color, surface direction and depth together to light the scene. |
 
-Compare the three small images under the matching final views. The miniature renderer maps surface directions to colors and shows nearer depths as brighter gray.
+Compare the three small images under the matching final views. The software renderer displays its actual color and normal buffers and shows nearer depths as brighter gray.
 
 `./capture --play 251` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/pipeline.gd)
 <!-- /capture -->
@@ -64,16 +64,16 @@ Compare the three small images under the matching final views. The miniature ren
 
 **In short** — Builds a list of lights that could reach each part of the screen. When drawing an object, the game checks just the relevant lights.
 
-![Forward+. A, left — The center tile tests every lamp. B, right — A short list preserves the same light at the center.](../../comparisons/252.png)
+![Forward+. A, left — Each surface point tests all fifteen lamps. B, right — The center needs only four lamp checks for the same brightness.](../../comparisons/252.png)
 
 <!-- capture 252 -->
-**Teaching model**
+**Gameplay**
 
 | A · All 15 lamps checked | B · 4 nearby lamps checked |
 | --- | --- |
-| The center tile tests every lamp. | A short list preserves the same light at the center. |
+| Each surface point tests all fifteen lamps. | The center needs only four lamp checks for the same brightness. |
 
-Count the lamps marked with gold squares, then compare the brightness of the center tile. This model filters light spheres against one tile to illustrate Forward+ candidate lists.
+Count the lamps marked with gold squares, then compare the brightness of the center tile. The CPU finds lamps that reach each cell and the shader uses that list for each surface point in the cell.
 
 `./capture --play 252` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/optics.gd)
 <!-- /capture -->
@@ -89,13 +89,13 @@ Count the lamps marked with gold squares, then compare the brightness of the cen
 ![Visibility buffer. A, left — The selected pixel stores two four-byte values for color and surface direction. B, right — The pixel stores a two-byte number that points back to the highlighted face.](../../comparisons/253.png)
 
 <!-- capture 253 -->
-**Teaching model**
+**Gameplay**
 
 | A · Store color and normal | B · Store a triangle ID |
 | --- | --- |
 | The selected pixel stores two four-byte values for color and surface direction. | The pixel stores a two-byte number that points back to the highlighted face. |
 
-Trace the white dot to its stored data and compare the bytes per pixel. These counts cover only the surface records for this flat-shaded gem and exclude geometry and final color output.
+Trace the white dot to its stored data and compare the bytes per pixel. The software rasterizer counts only the surface record and both layouts share the same mesh and depth buffer.
 
 `./capture --play 253` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/pipeline.gd)
 <!-- /capture -->
@@ -130,16 +130,16 @@ Watch the list change at the frame edges and find Build list on the CPU or GPU r
 
 **In short** — Lets the graphics chip read drawing instructions from memory, including how many birds to draw in a flock. The chip can also prepare those instructions itself.
 
-[![Indirect Draw. A, left — The CPU supplies the number of birds directly. B, right — The draw loop reads the number of birds from a four-field buffer.](../../comparisons/previews/143.png)](../../comparisons/143.gif)
+[![Indirect Draw. A, left — The CPU passes the number of birds directly to the draw call. B, right — The GPU reads the number of birds from a four-field command in memory.](../../comparisons/previews/143.png)](../../comparisons/143.gif)
 
 <!-- capture 143 -->
-**Teaching model** · [Watch the GIF](../../comparisons/143.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/143.gif)
 
 | A · Direct draw count | B · Count from an argument buffer |
 | --- | --- |
-| The CPU supplies the number of birds directly. | The draw loop reads the number of birds from a four-field buffer. |
+| The CPU passes the number of birds directly to the draw call. | The GPU reads the number of birds from a four-field command in memory. |
 
-Watch the Birds field as the flock enters and leaves the frame. This model decodes a real argument buffer in script and issues no hardware indirect draws.
+Watch the Birds field as the flock enters and leaves the frame. The CPU prepares the count in both views and the right side reads back the indirect command for inspection.
 
 `./capture --play 143` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/pipeline.gd)
 <!-- /capture -->
@@ -178,16 +178,16 @@ Check the top of the fence, then read the number of drawing requests below it. T
 
 **In short** — Lets the graphics chip pick from a large list of textures without asking the main processor to switch each one.
 
-[![Bindless Rendering. A, left — Each change of coat adds a binding mark under the next draw. B, right — One binding supplies all four fabrics and the shader selects a layer for each coat.](../../comparisons/previews/235.png)](../../comparisons/235.gif)
+[![Bindless Rendering. A, left — The renderer binds a different texture for each coat. B, right — The shader picks each fabric by number from four textures bound together.](../../comparisons/previews/235.png)](../../comparisons/235.gif)
 
 <!-- capture 235 -->
-**Teaching model** · [Watch the GIF](../../comparisons/235.gif)
+**Measured in this scene** · [Watch the GIF](../../comparisons/235.gif)
 
-| A · Bind each coat texture | B · Index one texture array |
+| A · Bind each coat texture | B · Index one descriptor table |
 | --- | --- |
-| Each change of coat adds a binding mark under the next draw. | One binding supplies all four fabrics and the shader selects a layer for each coat. |
+| The renderer binds a different texture for each coat. | The shader picks each fabric by number from four textures bound together. |
 
-Follow the white outline across eight couriers and count the marks below the swatches. This model uses a texture array to teach bindless indexing and counts bindings in the example before engine batching.
+Follow the white outline across eight couriers and count the marks below the swatches. The four textures have separate sizes and share one descriptor table in B while both sides still draw eight coats.
 
 `./capture --play 235` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/pipeline.gd)
 <!-- /capture -->
@@ -203,13 +203,13 @@ Follow the white outline across eight couriers and count the marks below the swa
 ![Render Graph. A, left — The hills wait for the sky and all three images keep separate storage. B, right — The hills can start alongside the sky and the clouds overwrite the sky image in place.](../../comparisons/236.png)
 
 <!-- capture 236 -->
-**Teaching model**
+**Gameplay**
 
 | A · Hills wait for the sky | B · Independent passes can overlap |
 | --- | --- |
 | The hills wait for the sky and all three images keep separate storage. | The hills can start alongside the sky and the clouds overwrite the sky image in place. |
 
-Compare the Hills start point and the image number next to Clouds. The model schedules independent passes together and executes them in sequence on the CPU.
+Compare the Hills start point and the image number next to Clouds. The CPU runs independent passes on separate threads and the rows show dependency order without measuring time.
 
 `./capture --play 236` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/pipeline.gd)
 <!-- /capture -->

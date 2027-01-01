@@ -223,16 +223,16 @@ Follow the tip past the instant the leaf turns edge-on. One thin sheet rotates i
 
 **In short** — Lets light filter through thin leaves, tinting the light you see from underneath.
 
-![Foliage Translucency. A, left — The leaf blocks the bright disk. B, right — The thin green areas light up while the thicker veins stay dark.](../../comparisons/203.png)
+![Foliage Translucency. A, left — The leaf blocks the bright disk. B, right — Thin tissue transmits more green light than the thicker veins.](../../comparisons/203.png)
 
 <!-- capture 203 -->
-**Teaching model**
+**Gameplay**
 
 | A · Opaque leaf | B · Light through thin tissue |
 | --- | --- |
-| The leaf blocks the bright disk. | The thin green areas light up while the thicker veins stay dark. |
+| The leaf blocks the bright disk. | Thin tissue transmits more green light than the thicker veins. |
 
-Compare the light beside the middle vein with the light through the vein itself. A generated thickness pattern controls how much light passes through each part of the leaf.
+Compare the light beside the middle vein with the light through the vein itself. The shader samples the bright disk at twelve points and uses separate absorption rates for red, green and blue light.
 
 `./capture --play 203` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/water.gd)
 <!-- /capture -->

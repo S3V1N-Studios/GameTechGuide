@@ -64,16 +64,16 @@ Compare the matching fountains and the CPU time per tick above them. The running
 
 **In short** — Let artists combine rules for visual effects, such as starting a puff of smoke when a spark slows down.
 
-[![Niagara-style VFX. A, left — Every spark dims on a timer. B, right — Slower sparks turn into rising puffs.](../../comparisons/previews/503.png)](../../comparisons/503.gif)
+[![Niagara-style VFX. A, left — Each spark fades when its timer runs out. B, right — A slowing spark triggers a puff at its own position.](../../comparisons/previews/503.png)](../../comparisons/503.gif)
 
 <!-- capture 503 -->
-**Teaching model** · [Watch the GIF](../../comparisons/503.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/503.gif)
 
-| A · Sparks fade on a timer | B · Slow sparks become smoke |
+| A · Sparks fade on a timer | B · Slow sparks emit smoke |
 | --- | --- |
-| Every spark dims on a timer. | Slower sparks turn into rising puffs. |
+| Each spark fades when its timer runs out. | A slowing spark triggers a puff at its own position. |
 
-When the speed check lights up, find the first wisps above the anvil. This Godot particle script models a Niagara-style rule without running Unreal Engine.
+Watch the speed limit light up above the first puffs, then use Left and Right in play mode to change the limit. This Niagara-style effect connects two particle emitters in Godot without using Unreal Engine’s Niagara editor.
 
 `./capture --play 503` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/artlab.gd)
 <!-- /capture -->
@@ -130,16 +130,16 @@ As the puff stops halfway into the step, compare the lower edge and then the top
 
 **In short** — Moves heat, smoke and swirling air together so a plume curls as it rises.
 
-[![Smoke / Fire Simulation. A, left — The flame repeats even during the gust. B, right — The plume bends downwind and curls around the beam.](../../comparisons/previews/507.png)](../../comparisons/507.gif)
+[![Smoke / Fire Simulation. A, left — The flame repeats even during the gust. B, right — The gust carries smoke around the beam as fresh fuel burns below.](../../comparisons/previews/507.png)](../../comparisons/507.gif)
 
 <!-- capture 507 -->
-**Teaching model** · [Watch the GIF](../../comparisons/507.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/507.gif)
 
-| A · Repeating flame and smoke | B · Heat and wind move the plume |
+| A · Repeating flame and smoke | B · Wind moves the live plume |
 | --- | --- |
-| The flame repeats even during the gust. | The plume bends downwind and curls around the beam. |
+| The flame repeats even during the gust. | The gust carries smoke around the beam as fresh fuel burns below. |
 
-When the green arrows appear, watch the smoke above the flame and at the beam ends. This particle model combines buoyancy, wind and local swirls around one obstacle.
+Follow the smoke near the beam when the green arrows appear, then hold Space in play mode to apply wind. A repeats one calm second while B carries fuel, heat and soot on a two-dimensional grid with a constant oxygen supply.
 
 `./capture --play 507` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/artlab.gd)
 <!-- /capture -->

@@ -138,13 +138,13 @@ Which object belongs in front? Look at the edge of the teal plank. The sphere dr
 [![Reversed Z. A, left — Parts of the red rear sign win depth ties as the camera moves. B, right — The green front sign stays visible across all columns.](../../comparisons/previews/244.png)](../../comparisons/244.gif)
 
 <!-- capture 244 -->
-**Teaching model** · [Watch the GIF](../../comparisons/244.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/244.gif)
 
 | A · Standard floating-point depth | B · Reversed floating-point depth |
 | --- | --- |
 | Parts of the red rear sign win depth ties as the camera moves. | The green front sign stays visible across all columns. |
 
-Watch the enlarged arrow while the distance changes near 1,000 meters. This software test rounds both projections to 32-bit floats with a 0.1 m near plane and signs 0.3 m apart.
+Watch the enlarged arrow while the distance changes near 1,000 meters. Both GPU draws use 32-bit floating-point depth with a 0.1 m near plane and signs 0.3 m apart.
 
 `./capture --play 244` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/pipeline.gd)
 <!-- /capture -->
@@ -160,13 +160,13 @@ Watch the enlarged arrow while the distance changes near 1,000 meters. This soft
 [![Stencil buffer. A, left — The seascape paints over the wall surrounding the arch. B, right — The seascape replaces only the white part of the stencil.](../../comparisons/previews/245.png)](../../comparisons/245.gif)
 
 <!-- capture 245 -->
-**Teaching model** · [Watch the GIF](../../comparisons/245.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/245.gif)
 
 | A · Stencil test off | B · Stencil test on |
 | --- | --- |
 | The seascape paints over the wall surrounding the arch. | The seascape replaces only the white part of the stencil. |
 
-Follow the sailboat as it reaches the right edge of the doorway. A shader tests a single-channel mask to model the stencil comparison.
+Follow the sailboat as it reaches the right edge of the doorway. The arch writes a one into the GPU stencil buffer and a white test draw shows which pixels pass.
 
 `./capture --play 245` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/pipeline.gd)
 <!-- /capture -->
@@ -204,13 +204,13 @@ Compare the helmet against the mint and red doorposts in both views. The second 
 [![Signed distance field (SDF). A, left — The probe reports which side of the outline it occupies. B, right — The probe measures the nearest edge and turns negative inside.](../../comparisons/previews/276.png)](../../comparisons/276.gif)
 
 <!-- capture 276 -->
-**Teaching model** · [Watch the GIF](../../comparisons/276.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/276.gif)
 
 | A · Inside or outside | B · Signed distance to the edge |
 | --- | --- |
 | The probe reports which side of the outline it occupies. | The probe measures the nearest edge and turns negative inside. |
 
-Follow the dot across the white zero line and compare each 20-pixel contour. This 2D example evaluates the distance to one rounded rectangle in pixels.
+Follow the dot across the white zero line and compare each 20-pixel contour. The CPU reads the distance from a grid and uses differences between nearby samples to find the direction of the nearest edge.
 
 `./capture --play 276` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/trace.gd)
 <!-- /capture -->
@@ -223,16 +223,16 @@ Follow the dot across the white zero line and compare each 20-pixel contour. Thi
 
 **In short** — Moves along a ray in safe steps based on the distance to the nearest surface, slowing near a hit.
 
-[![Sphere tracing / distance-field ray marching. A, left — Equal steps skip the thin gold gate and hit the large disk. B, right — Shorter steps near the gate find its front edge.](../../comparisons/previews/277.png)](../../comparisons/277.gif)
+[![Sphere tracing / distance-field ray marching. A, left — Equal steps skip the thin gold gate and hit the large blue sphere. B, right — Shorter steps near the gate find its front edge.](../../comparisons/previews/277.png)](../../comparisons/277.gif)
 
 <!-- capture 277 -->
-**Teaching model** · [Watch the GIF](../../comparisons/277.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/277.gif)
 
 | A · Fixed 59-pixel steps | B · Steps from nearest distance |
 | --- | --- |
-| Equal steps skip the thin gold gate and hit the large disk. | Shorter steps near the gate find its front edge. |
+| Equal steps skip the thin gold gate and hit the large blue sphere. | Shorter steps near the gate find its front edge. |
 
-Compare the last circle before the first hit in each panel. Each circle shows one step radius in a 2D slice, and the guided ray stops within half a pixel of a surface.
+Match the center of the upper-right view to the first hit marked in the larger slice. The CPU traces each inset pixel against three spheres and a capsule, and the circles show the center ray’s step sizes.
 
 `./capture --play 277` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/trace.gd)
 <!-- /capture -->

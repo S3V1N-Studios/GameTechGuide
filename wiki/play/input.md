@@ -189,18 +189,20 @@ Track the crosshair and the dot on the curve as the stick goes from partial to f
 
 **In short** — Lets players fine-tune their aim by tilting the controller or device.
 
-[![Gyro aiming. A, left — The stick leaves the sight 48 pixels short. B, right — Eight degrees of tilt close the remaining gap.](../../comparisons/previews/399.png)](../../comparisons/399.gif)
+[![Gyro aiming. A, left — The stick leaves the sight 48 pixels short of center. B, right — The phone turn carries the sight past center and back to within one pixel.](../../comparisons/previews/399.png)](../../comparisons/399.gif)
 
 <!-- capture 399 -->
-**Teaching model** · [Watch the GIF](../../comparisons/399.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/399.gif)
 
-| A · Stick input only | B · Stick plus simulated tilt |
+| A · Stick input only | B · Stick plus recorded gyro |
 | --- | --- |
-| The stick leaves the sight 48 pixels short. | Eight degrees of tilt close the remaining gap. |
+| The stick leaves the sight 48 pixels short of center. | The phone turn carries the sight past center and back to within one pixel. |
 
-Compare the controller angle with the distance to the target after the stick stops. Both runs use a simulated angular rate with aim assist off, and the second applies six pixels per degree.
+Watch the angle trace and the gap to the bullseye after the stick stops. This replay uses one axis from a recorded phone turn in a walking study, with six pixels per degree and aim assist off.
 
 `./capture --play 399` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/strategy.gd)
+
+Adapted from [Accelerometer Gyro Mobile Phone](https://archive.ics.uci.edu/dataset/755/accelerometer+gyro+mobile+phone+dataset) by Abdullah AlSahly (2022), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The game uses [1.1 seconds of phone rotation](../../game/gyro_data.gd) from an activity study as input. The study did not measure aiming skill.
 <!-- /capture -->
 
 [↑ All options](#on-this-page)

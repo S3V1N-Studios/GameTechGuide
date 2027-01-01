@@ -116,13 +116,13 @@ Follow the arrows down to the opening and then back up the far side. A reverse s
 [![Local avoidance / RVO. A, left — Two couriers overlap as they pass. B, right — Both step aside and continue to their rings.](../../comparisons/previews/374.png)](../../comparisons/374.gif)
 
 <!-- capture 374 -->
-**Teaching model** · [Watch the GIF](../../comparisons/374.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/374.gif)
 
-| A · No local avoidance | B · Simple neighbor avoidance |
+| A · No local avoidance | B · Reciprocal avoidance (RVO) |
 | --- | --- |
 | Two couriers overlap as they pass. | Both step aside and continue to their rings. |
 
-Compare the trails where the couriers meet in the middle. This simple rule turns each courier aside when a neighbor approaches and omits the full RVO velocity calculation.
+Compare the heading arrows where the couriers meet, then check their closest distance. Each courier samples possible speeds and directions and takes half the responsibility for avoiding a collision over the next 32 ticks.
 
 `./capture --play 374` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/maze.gd)
 <!-- /capture -->

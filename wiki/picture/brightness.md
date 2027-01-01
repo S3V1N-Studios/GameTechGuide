@@ -144,13 +144,13 @@ Follow each row of colored bulbs from left to right. All three rows use the same
 [![Auto-Exposure / Eye Adaptation. A, left — Bright light pushes the gray card above its original level. B, right — Exposure falls until the card returns close to its starting level.](../../comparisons/previews/444.png)](../../comparisons/444.gif)
 
 <!-- capture 444 -->
-**Teaching model** · [Watch the GIF](../../comparisons/444.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/444.gif)
 
 | A · Fixed exposure | B · Automatic exposure |
 | --- | --- |
 | Bright light pushes the gray card above its original level. | Exposure falls until the card returns close to its starting level. |
 
-Watch the chart jump at the light switch and follow its return toward the baseline. This spot meter adjusts exposure from the gray card alone after an eightfold light increase.
+Watch the chart jump at the light switch and follow its return toward the baseline. The meter reads the lit gray card alone and adjusts the whole scene gradually after an eightfold light increase.
 
 `./capture --play 444` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/optics.gd)
 <!-- /capture -->
@@ -166,13 +166,13 @@ Watch the chart jump at the light switch and follow its return toward the baseli
 ![EV100 Exposure. A, left — The gray card receives the reference exposure. B, right — One stop more doubles the card’s linear light level.](../../comparisons/445.png)
 
 <!-- capture 445 -->
-**Teaching model**
+**Gameplay**
 
 | A · EV10 at ISO 100 | B · EV9 at ISO 100 |
 | --- | --- |
 | The gray card receives the reference exposure. | One stop more doubles the card’s linear light level. |
 
-Compare the card as the shutter time changes from 1/64 to 1/32 second. This demonstration converts the labeled f/4 shutter settings to relative exposure multipliers.
+Compare the card as the shutter time changes from 1/64 to 1/32 second. The camera uses f/4 and ISO 100 with brightness measured relative to EV10.
 
 `./capture --play 445` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/optics.gd)
 <!-- /capture -->
@@ -185,16 +185,16 @@ Compare the card as the shutter time changes from 1/64 to 1/32 second. This demo
 
 **In short** — Adjusts brightness in different parts of the picture so you can see both a dark room and a bright window.
 
-![Local Exposure. A, left — The bright window leaves the courier’s face deep in shadow. B, right — A separate adjustment lifts the face and keeps the same bright window.](../../comparisons/446.png)
+![Local Exposure. A, left — The bright window leaves the courier’s face deep in shadow. B, right — The dark area around the face gets more exposure while the window stays bright.](../../comparisons/446.png)
 
 <!-- capture 446 -->
-**Teaching model**
+**Gameplay**
 
 | A · One exposure for the room | B · Shadows lifted locally |
 | --- | --- |
-| The bright window leaves the courier’s face deep in shadow. | A separate adjustment lifts the face and keeps the same bright window. |
+| The bright window leaves the courier’s face deep in shadow. | The dark area around the face gets more exposure while the window stays bright. |
 
-Look for the eyes under the helmet, then compare the sun and water on both sides. This two-region model uses separate light levels for the room and window with a gradual change near the frame.
+Look for the eyes under the helmet, then compare the sun and water on both sides. The software filter measures light in nine-by-nine pixel blocks and gives less weight to neighbors with very different brightness.
 
 `./capture --play 446` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/screen.gd)
 <!-- /capture -->
@@ -217,6 +217,8 @@ Look for the eyes under the helmet, then compare the sun and water on both sides
 | Bright clouds and the sun merge into a white patch. | Compressing high values preserves the sun and cloud outlines in the same picture. |
 
 Compare the cloud just below the sun and the reflections in the water. Both panels are SDR simulations, so they cannot show native HDR10 or scRGB output or measure display brightness.
+
+[What is missing from this test?](../../IMPLEMENTATIONS.md#model-298)
 
 `./capture --play 298` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/screen.gd)
 <!-- /capture -->

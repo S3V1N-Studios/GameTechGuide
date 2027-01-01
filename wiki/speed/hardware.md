@@ -42,18 +42,18 @@ Compare the matching dust trails and the total time for all 512 paths. The GPU t
 
 **In short** — Runs calculations alongside drawing when the graphics chip has room and neither job needs the other’s results.
 
-[![Async Compute. A, left — Dust waits eight ticks for the hills to finish. B, right — Dust runs alongside the hills and both feed the final pass.](../../comparisons/previews/229.png)](../../comparisons/229.gif)
+![Async Compute. A, left — Dust waits for the hills before it starts. B, right — Dust and hills can run independently before the combine pass.](../../comparisons/229.png)
 
 <!-- capture 229 -->
-**Teaching model** · [Watch the GIF](../../comparisons/229.gif)
+**Measured in this scene**
 
-| A · Compute waits | B · Independent jobs overlap |
+| A · One queue in sequence | B · Separate Vulkan queues |
 | --- | --- |
-| Dust waits eight ticks for the hills to finish. | Dust runs alongside the hills and both feed the final pass. |
+| Dust waits for the hills before it starts. | Dust and hills can run independently before the combine pass. |
 
-Watch when the green combine step can start on the shared time scale. This queue model assumes spare compute capacity and counts ticks through the final dependency.
+Look for horizontal overlap between the gold and mint bars and compare the total GPU time. Each panel shows the run with the median total of 31 trials on the same scale. Overlapping queue intervals do not guarantee a speedup.
 
-`./capture --play 229` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/budget.gd)
+`./capture --play 229` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/vkqueue.gd) · [Vulkan source](../../game/native/vkqueue/main.cpp)
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#async-compute) · [↑ All options](#on-this-page)
@@ -86,16 +86,16 @@ Read the lookup time under each copy of the sunset. The timer covers an in-memor
 
 **In short** — Prepares combinations of graphics programs and drawing settings, called pipeline state objects, to reduce first-use hiccups.
 
-![PSO Precaching. A, left — Creating the pipeline adds work to the first sunset frame. B, right — The same creation cost moves to loading.](../../comparisons/231.png)
+![PSO Precaching. A, left — Creating the pipeline adds work to the first sunset frame. B, right — The pipeline is already in the cache when the sunset first appears.](../../comparisons/231.png)
 
 <!-- capture 231 -->
-**Teaching model**
+**Measured in this scene**
 
 | A · Create pipeline on first use | B · Prepare during loading |
 | --- | --- |
-| Creating the pipeline adds work to the first sunset frame. | The same creation cost moves to loading. |
+| Creating the pipeline adds work to the first sunset frame. | The pipeline is already in the cache when the sunset first appears. |
 
-Track the gold section between the two bars and compare first-use times. This scheduling model uses one measured compute pipeline and its three passes with the same compiled shader in both panels.
+Track the gold section between the two bars and compare first-use times. Both runs use the same compiled shader. Host timings include GPU waits during first use and can vary with driver caching.
 
 `./capture --play 231` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/budget.gd)
 <!-- /capture -->
@@ -108,18 +108,18 @@ Track the gold section between the two bars and compare first-use times. This sc
 
 **In short** — Shares a shading calculation across several pixels where the eye is less likely to notice.
 
-![Variable Rate Shading. A, left — The pier uses a separate color calculation at every pixel. B, right — The gold regions reuse one color across each four-by-four block.](../../comparisons/232.png)
+![Variable Rate Shading. A, left — The GPU shades each pixel of the harbor separately. B, right — The center stays sharp while each four by four block at the sides shares one color.](../../comparisons/232.png)
 
 <!-- capture 232 -->
-**Teaching model**
+**Gameplay**
 
-| A · One sample per pixel | B · Share samples at the edges |
+| A · One color per pixel | B · Coarser shading at the sides |
 | --- | --- |
-| The pier uses a separate color calculation at every pixel. | The gold regions reuse one color across each four-by-four block. |
+| The GPU shades each pixel of the harbor separately. | The center stays sharp while each four by four block at the sides shares one color. |
 
-Compare the plank grain in the enlarged crop with the colored mask below the pier. A software shader samples a 192 by 84 scene to demonstrate a rate mask without hardware variable rate shading.
+Compare the enlarged plank grain with the gold areas of the rate map and the fragment shader count. Vulkan measures how many times the fragment shader runs for the harbor draw. This count alone cannot tell you the frame rate.
 
-`./capture --play 232` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/budget.gd)
+`./capture --play 232` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/vkrate.gd) · [Vulkan source](../../game/native/vkrate/main.cpp)
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#variable-rate-shading) · [↑ All options](#on-this-page)
@@ -130,18 +130,18 @@ Compare the plank grain in the enlarged crop with the colored mask below the pie
 
 **In short** — Spends more drawing effort near the center of vision and less around the edges, especially in a headset.
 
-[![Foveated rendering. A, left — All planks and ripples keep their detail. B, right — The high-detail region moves with the white marker.](../../comparisons/previews/299.png)](../../comparisons/299.gif)
+[![Foveated rendering. A, left — All planks and ripples keep their detail. B, right — The GPU shades more finely around the moving white marker.](../../comparisons/previews/299.png)](../../comparisons/299.gif)
 
 <!-- capture 299 -->
-**Teaching model** · [Watch the GIF](../../comparisons/299.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/299.gif)
 
-| A · Fine shading across the view | B · Fine shading follows gaze |
+| A · Full detail across the view | B · Detail follows the focus point |
 | --- | --- |
-| All planks and ripples keep their detail. | The high-detail region moves with the white marker. |
+| All planks and ripples keep their detail. | The GPU shades more finely around the moving white marker. |
 
-Watch the water and boards regain texture as the circle passes over them. This software model moves a simulated gaze point with the replay or arrow keys and uses no eye tracker.
+Watch the planks in the magnified corner regain their grain as the white circle reaches them. A scripted focus point moves the fine shading region on the GPU. The demo uses no eye tracker.
 
-`./capture --play 299` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/budget.gd)
+`./capture --play 299` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/vkrate.gd) · [Vulkan source](../../game/native/vkrate/main.cpp)
 <!-- /capture -->
 
 [↑ All options](#on-this-page)
@@ -152,16 +152,16 @@ Watch the water and boards regain texture as the circle passes over them. This s
 
 **In short** — Draw slightly different views for each eye. Multiview lets them share some drawing work.
 
-![Stereo rendering and multiview. A, left — The object loop runs once for each eye. B, right — One loop projects every object to both eyes.](../../comparisons/300.png)
+![Stereo rendering and multiview. A, left — Rendering the two viewpoints takes two GPU draws. B, right — One GPU draw fills both layers of a stereo image.](../../comparisons/300.png)
 
 <!-- capture 300 -->
-**Teaching model**
+**Measured in this scene**
 
-| A · Two scene passes | B · One shared scene pass |
+| A · Draw each eye separately | B · One multiview draw |
 | --- | --- |
-| The object loop runs once for each eye. | One loop projects every object to both eyes. |
+| Rendering the two viewpoints takes two GPU draws. | One GPU draw fills both layers of a stereo image. |
 
-Check the drone against the crates in each eye and compare the object visit counts. These counts come from a CPU stereo projection model and describe scene traversal without hardware multiview.
+Compare the drone against the crates in each eye, then check how many draws produced the pair. The same projected objects feed both eyes. The counter measures scene draws and excludes the interface and readback.
 
 `./capture --play 300` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/budget.gd)
 <!-- /capture -->

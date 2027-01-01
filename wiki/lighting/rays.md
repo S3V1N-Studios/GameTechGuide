@@ -20,18 +20,20 @@
 
 **In short** — Uses specialized graphics hardware to speed up finding what a ray hits.
 
-[![Hardware Ray Tracing. A, left — The model routes the ray to a shader for the intersection test. B, right — The model routes the same test to a dedicated ray unit.](../../comparisons/previews/079.png)](../../comparisons/079.gif)
+![Hardware Ray Tracing. A, left — The water reflects the color of the sky. B, right — The lighthouse and trees appear upside down in the ripples.](../../comparisons/079.png)
 
 <!-- capture 079 -->
-**Teaching model** · [Watch the GIF](../../comparisons/079.gif)
+**Gameplay**
 
-| A · Shader path model | B · Ray unit path model |
+| A · Sky color alone | B · Trace water reflections |
 | --- | --- |
-| The model routes the ray to a shader for the intersection test. | The model routes the same test to a dedicated ray unit. |
+| The water reflects the color of the sky. | The lighthouse and trees appear upside down in the ripples. |
 
-Follow the gold dot through the middle stage and compare the identical tree hits. Both panels trace the same 2D ray on the CPU and provide no hardware speed measurement.
+Look below the red lighthouse for a second striped tower. The water sends a ray into a hardware acceleration structure for each reflection sample. The number counts rays that met the island.
 
-`./capture --play 79` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/occlusion.gd)
+`./capture --play 79` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/vkrays.gd) · [Vulkan source](../../game/native/vkrays/main.cpp)
+
+[How Vulkan ray queries work](https://docs.vulkan.org/guide/latest/extensions/ray_tracing.html)
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#hardware-ray-tracing) · [↑ All options](#on-this-page)
@@ -42,18 +44,20 @@ Follow the gold dot through the middle stage and compare the identical tree hits
 
 **In short** — Let a graphics program check what a ray hits while drawing a surface. It can ask whether anything blocks the path to a lamp.
 
-[![Ray Queries / Inline Ray Tracing. A, left — A pass checks many directions and stores their visibility. B, right — A direct query returns the first blocker for the highlighted direction.](../../comparisons/previews/080.png)](../../comparisons/080.gif)
+![Ray Queries / Inline Ray Tracing. A, left — Every sun-facing surface gets direct light. B, right — Trees and buildings block sunlight on the ground.](../../comparisons/080.png)
 
 <!-- capture 080 -->
-**Teaching model** · [Watch the GIF](../../comparisons/080.gif)
+**Gameplay**
 
-| A · Separate visibility pass | B · Inline query model |
+| A · Unblocked sunlight | B · Inline visibility query |
 | --- | --- |
-| A pass checks many directions and stores their visibility. | A direct query returns the first blocker for the highlighted direction. |
+| Every sun-facing surface gets direct light. | Trees and buildings block sunlight on the ground. |
 
-Match the white marker in the buffer with the reported hit on the gold ray. This CPU model uses 2D triangle tests and a real inline query can still traverse a hierarchy.
+Follow the dark shapes from the feet of the trees across the grass. The shading program asks whether anything lies between a surface and the sun. Each visible point needs at most one extra query.
 
-`./capture --play 80` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/occlusion.gd)
+`./capture --play 80` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/vkrays.gd) · [Vulkan source](../../game/native/vkrays/main.cpp)
+
+[How Vulkan ray queries work](https://docs.vulkan.org/guide/latest/extensions/ray_tracing.html)
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#ray-queries-inline-ray-tracing) · [↑ All options](#on-this-page)
@@ -67,7 +71,7 @@ Match the white marker in the buffer with the reported hit on the gold ray. This
 [![BVH (Bounding Volume Hierarchy). A, left — The ray checks all 32 tree triangles. B, right — A missed parent box skips both trees inside it.](../../comparisons/previews/081.png)](../../comparisons/081.gif)
 
 <!-- capture 081 -->
-**Teaching model** · [Watch the GIF](../../comparisons/081.gif)
+**Measured in this scene** · [Watch the GIF](../../comparisons/081.gif)
 
 | A · Check every triangle | B · Reject missed bounds |
 | --- | --- |
@@ -89,13 +93,13 @@ Compare the gray branches and triangle counts while the white hit ring moves. Co
 [![TLAS / BLAS. A, left — The moving tree changes all eight of its world triangles. B, right — One placement moves while the shared tree stays the same.](../../comparisons/previews/082.png)](../../comparisons/082.gif)
 
 <!-- capture 082 -->
-**Teaching model** · [Watch the GIF](../../comparisons/082.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/082.gif)
 
 | A · World-space triangles | B · One tree and its placements |
 | --- | --- |
 | The moving tree changes all eight of its world triangles. | One placement moves while the shared tree stays the same. |
 
-Watch the gold box around the third tree and the fixed tree at lower right. This 2D model shares one triangle mesh and tracks one bounding box per placement.
+Watch the third tree pass the ray and compare where the white hit ring lands. The software tracer refits the moving instance and its parent boxes while keeping the shared triangle hierarchy unchanged.
 
 `./capture --play 82` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/occlusion.gd)
 <!-- /capture -->
@@ -214,13 +218,13 @@ Follow a tile edge across the glass rim as the camera moves. Both views keep the
 [![RT Caustics. A, left — The submerged tiles keep their usual colors. B, right — Waves overhead focus bright moving bands onto the tiles.](../../comparisons/previews/087.png)](../../comparisons/087.gif)
 
 <!-- capture 087 -->
-**Teaching model** · [Watch the GIF](../../comparisons/087.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/087.gif)
 
 | A · Even pool lighting | B · Refracted sunlight |
 | --- | --- |
 | The submerged tiles keep their usual colors. | Waves overhead focus bright moving bands onto the tiles. |
 
-Watch the light cross the dark lane marking on the pool floor. The shader refracts rays through a changing wave surface and estimates brightness from their spacing.
+Watch the light cross the dark lane marking on the pool floor. The shader estimates brightness from the spacing of nearby refracted rays, so it can miss overlapping beams.
 
 `./capture --play 87` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/occlusion.gd)
 <!-- /capture -->

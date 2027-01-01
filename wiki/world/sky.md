@@ -23,13 +23,13 @@
 [![Physical Sky Atmosphere. A, left — The sky keeps the same colors throughout the climb. B, right — The upper sky darkens as the camera climbs above more of the air.](../../comparisons/previews/165.png)](../../comparisons/165.gif)
 
 <!-- capture 165 -->
-**Teaching model** · [Watch the GIF](../../comparisons/165.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/165.gif)
 
 | A · Fixed sky gradient | B · Thinner air at altitude |
 | --- | --- |
 | The sky keeps the same colors throughout the climb. | The upper sky darkens as the camera climbs above more of the air. |
 
-Follow the altitude readout and compare the blue above the horizon at 18 kilometres. A simplified model thins air and haze exponentially with altitude while exposure stays fixed.
+Follow the altitude readout and compare the blue above the horizon at 18 kilometres. The sky shader follows light through a curved layer of air as the camera climbs with fixed exposure.
 
 `./capture --play 165` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
 <!-- /capture -->
@@ -45,13 +45,13 @@ Follow the altitude readout and compare the blue above the horizon at 18 kilomet
 [![Rayleigh Scattering. A, left — The sky stays dark and the sun stays white. B, right — The upper sky turns blue and low sunlight turns warm.](../../comparisons/previews/166.png)](../../comparisons/166.gif)
 
 <!-- capture 166 -->
-**Teaching model** · [Watch the GIF](../../comparisons/166.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/166.gif)
 
 | A · No molecular scattering | B · Molecules scatter sunlight |
 | --- | --- |
 | The sky stays dark and the sun stays white. | The upper sky turns blue and low sunlight turns warm. |
 
-Compare the sky at the same sun angles at the start and end of the descent. The model uses three color bands and leaves out dust and mist.
+Compare the sky at the same sun angles at the start and end of the descent. The sky shader calculates scattering in three color bands and leaves out dust and mist.
 
 `./capture --play 166` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
 <!-- /capture -->
@@ -67,13 +67,13 @@ Compare the sky at the same sun angles at the start and end of the descent. The 
 ![Mie Scattering. A, left — The bright disc has a tight edge. B, right — A pale halo spreads outward from the disc.](../../comparisons/167.png)
 
 <!-- capture 167 -->
-**Teaching model**
+**Gameplay**
 
 | A · Clear air | B · Haze around the sun |
 | --- | --- |
 | The bright disc has a tight edge. | A pale halo spreads outward from the disc. |
 
-Look just outside the sun and compare that patch with the corners of the sky. A simplified scattering calculation concentrates light near the sun while its angle and exposure stay fixed.
+Look just outside the sun and compare that patch with the corners of the sky. The shader uses one wavelength of visible light to calculate how droplets of seven sizes scatter sunlight.
 
 `./capture --play 167` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
 <!-- /capture -->
@@ -89,13 +89,13 @@ Look just outside the sun and compare that patch with the corners of the sky. A 
 ![Aerial Perspective. A, left — The three hill layers retain similar contrast. B, right — More distant hills fade toward the sky color.](../../comparisons/168.png)
 
 <!-- capture 168 -->
-**Teaching model**
+**Gameplay**
 
 | A · Clear view across the bay | B · Distant hills fade |
 | --- | --- |
 | The three hill layers retain similar contrast. | More distant hills fade toward the sky color. |
 
-Compare the dark foreground rail with the farthest ridge above it. The shader mixes in more sky color as the distance to each surface increases.
+Compare the dark foreground rail with the farthest ridge above it. Godot uses distance and the surrounding sky to color the air between the viewpoint and the hills.
 
 `./capture --play 168` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
 <!-- /capture -->

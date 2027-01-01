@@ -1,0 +1,41 @@
+#version 450
+layout(local_size_x=16,local_size_y=16) in;
+layout(std430,binding=1) writeonly buffer Dust { uint dust[]; };
+shared vec4 motes[256];
+const uvec2 size = uvec2(576,168);
+
+float random(inout uint s) {
+    s = s * 1664525u + 1013904223u;
+    return float(s >> 8u) / 16777216.;
+}
+
+void main() {
+    // Reconstruct the same swarm for each tile. Every invocation advects one
+    // particle. Then every pixel in the tile gathers light from the swarm.
+    uint i = gl_LocalInvocationIndex;
+    uint state = (i + 7u) * 2654435761u;
+    vec2 origin;
+    origin.x = random(state)*576.;
+    origin.y = 29.+random(state)*151.;
+    vec2 p = origin;
+    for (int k=0; k<18; ++k) {
+        vec2 flow = vec2(.48+.69*sin(.04*p.y),-.33+.52*cos(.036*p.x+float(k)*.1));
+        p += flow;
+    }
+    float radius = .73 + 1.6 * pow(random(state),3.);
+    motes[i] = vec4(p,radius,random(state));
+    barrier();
+
+    uvec2 pixel = gl_GlobalInvocationID.xy;
+    if (any(greaterThanEqual(pixel,size))) return;
+    vec3 radiance = vec3(0.);
+    for (int k=0; k<256; ++k) {
+        vec4 m = motes[k];
+        vec2 delta = vec2(pixel)+.5-m.xy;
+        float r2 = dot(delta,delta)/(m.z*m.z);
+        float glow = .36*exp(-r2*.094) + .9*exp(-r2*1.2);
+        vec3 tint = m.w > .79 ? vec3(.25,1.,.84) : vec3(1.,.7,.22);
+        radiance += glow * tint * smoothstep(36.,102.,m.y);
+    }
+    dust[pixel.y*size.x+pixel.x] = packUnorm4x8(vec4(radiance,1.));
+}

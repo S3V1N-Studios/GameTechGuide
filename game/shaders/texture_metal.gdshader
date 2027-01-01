@@ -6,7 +6,9 @@ render_mode unshaded;
 uniform float roughness;
 uniform float angle;
 uniform bool enabled;
-const int SAMPLES = 192;
+uniform sampler2D albedo_lut : filter_nearest, repeat_disable;
+uniform float mean_albedo;
+const int SAMPLES = 384;
 
 float smith(float c, float a2) {
 	return 2.0*c/(c+sqrt(c*c*(1.0-a2)+a2));
@@ -43,7 +45,26 @@ void fragment() {
 				energy += w;
 			}
 		}
-		radiance /= enabled ? max(0.001,energy) : float(SAMPLES);
+		radiance /= float(SAMPLES);
+		if (enabled) {
+			// Ideal-conductor Kulla–Conty lobe. The complement of the GGX
+			// albedo in BOTH directions sets the strength of repeated scatter.
+			// Integrate the studio again over the incident hemisphere with
+			// solid angle 2*pi/bins. The GGX radiance above stays untouched.
+			float missed = 1.0 - clamp(energy / float(SAMPLES), 0.0, 1.0);
+			int bins = textureSize(albedo_lut,0).x;
+			vec3 extra = vec3(0.0);
+			turn = vec2(1.0,0.0);
+			for (int j=0; j<bins; j++) {
+				float nl = (float(j)+0.5)/float(bins);
+				vec3 l = n*nl + (turn.x*t + turn.y*b)*sqrt(1.0-nl*nl);
+				turn = mat2(vec2(-0.7373689,0.6754903),vec2(-0.6754903,-0.7373689))*turn;
+				float incoming = texelFetch(albedo_lut,ivec2(j,0),0).r;
+				float brdf = (1.0-incoming)*missed/(PI*max(1.0-mean_albedo,0.000001));
+				extra += studio(l)*nl*brdf;
+			}
+			radiance += extra*(2.0*PI/float(bins));
+		}
 	}
 	// Encode the linear studio values for this non-HDR 2D canvas.
 	vec3 rgb = mix(12.92*radiance,1.055*pow(radiance,vec3(1.0/2.4))-0.055,

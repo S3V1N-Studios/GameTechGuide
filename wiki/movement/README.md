@@ -11,7 +11,7 @@ Feet slide, bodies look stiff or objects pass through walls. Pick the closest ma
 | [Make objects fall, bounce and break](physics.md) | [Objects slide too far](physics.md#item-354) | Motion | 9 |
 | [Bring a character model to life](rig.md) | [Pose a character over time](rig.md#item-359) | Motion | 9 |
 | [Plant feet and connect movements](feet.md) | [Foot sliding on uneven ground](feet.md#item-481) | Motion | 13 |
-| [Make faces, hair and clothing react](personality.md) | [Eyes look lifeless](personality.md#item-497) | Model | 10 |
+| [Make faces, hair and clothing react](personality.md) | [Eyes look lifeless](personality.md#item-497) | Motion | 10 |
 
 ## Can the glove stay on the moving ring?
 

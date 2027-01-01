@@ -23,13 +23,13 @@
 [![Streaming. A, left — All three zones occupy memory throughout the trip. B, right — Each zone replaces the previous one as the courier enters.](../../comparisons/previews/160.png)](../../comparisons/160.gif)
 
 <!-- capture 160 -->
-**Teaching model** · [Watch the GIF](../../comparisons/160.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/160.gif)
 
 | A · Keep all three zones | B · Keep the current zone |
 | --- | --- |
 | All three zones occupy memory throughout the trip. | Each zone replaces the previous one as the courier enters. |
 
-Check the occupied slots and byte total when the courier reaches Copper. Each zone owns a 32 KiB scenery buffer and the total counts only those buffers.
+Check the occupied slots and byte total when the courier reaches Copper. Only the active scenery strips count toward the total and unloaded zones use simple fallback trees.
 
 `./capture --play 160` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/streaming.gd)
 <!-- /capture -->
@@ -45,13 +45,13 @@ Check the occupied slots and byte total when the courier reaches Copper. Each zo
 [![World Partition / Streaming. A, left — All sixty cells stay loaded. B, right — A neighborhood follows the player and releases distant cells.](../../comparisons/previews/544.png)](../../comparisons/544.gif)
 
 <!-- capture 544 -->
-**Teaching model** · [Watch the GIF](../../comparisons/544.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/544.gif)
 
 | A · Keep the full grid | B · Load cells near the player |
 | --- | --- |
 | All sixty cells stay loaded. | A neighborhood follows the player and releases distant cells. |
 
-Match the player inset while gold cells enter and red outlines show departures. This world partition model uses a three-by-three neighborhood clipped to the map edges.
+Match the player inset while gold cells enter and red outlines show departures. The grid loads a three-by-three neighborhood around the player and clips that area at the map edges.
 
 `./capture --play 544` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/streaming.gd)
 <!-- /capture -->
@@ -64,16 +64,16 @@ Match the player inset while gold cells enter and red outlines show departures. 
 
 **In short** — Loads nearby areas as the player travels so they can enter the next area with less waiting.
 
-[![Open World Streaming. A, left — The courier waits at the line for the area to decode. B, right — The area is ready before the courier crosses.](../../comparisons/previews/545.png)](../../comparisons/545.gif)
+[![Open World Streaming. A, left — The courier waits at the line for the area to decode. B, right — The worker gets a head start before the courier reaches the line.](../../comparisons/previews/545.png)](../../comparisons/545.gif)
 
 <!-- capture 545 -->
-**Teaching model** · [Watch the GIF](../../comparisons/545.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/545.gif)
 
 | A · Read at the boundary | B · Read before crossing |
 | --- | --- |
-| The courier waits at the line for the area to decode. | The area is ready before the courier crosses. |
+| The courier waits at the line for the area to decode. | The worker gets a head start before the courier reaches the line. |
 
-Compare the shared tick marks and longest stop beneath the route. Each run starts with an empty area cache and decodes 45 compressed rows at one row per simulation tick.
+Check when the worker is asked to load the area and how long the courier waits at the line. An empty area cache and a placement budget of five rows every five ticks make the wait depend on both the worker and the time available before crossing.
 
 `./capture --play 545` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/streaming.gd)
 <!-- /capture -->
@@ -86,16 +86,16 @@ Compare the shared tick marks and longest stop beneath the route. Each run start
 
 **In short** — Reads assets in the background so opening a door doesn’t have to freeze the game.
 
-[![Asynchronous loading. A, left — The courier stops while the next room decodes. B, right — The courier moves during the same read request.](../../comparisons/previews/327.png)](../../comparisons/327.gif)
+[![Asynchronous loading. A, left — The main thread reads and decompresses every row before continuing. B, right — A worker reads the rows while the main thread keeps handling movement.](../../comparisons/previews/327.png)](../../comparisons/327.gif)
 
 <!-- capture 327 -->
-**Teaching model** · [Watch the GIF](../../comparisons/327.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/327.gif)
 
-| A · Loading pauses walking | B · Walking continues |
+| A · Read on the main thread | B · Read on a worker thread |
 | --- | --- |
-| The courier stops while the next room decodes. | The courier moves during the same read request. |
+| The main thread reads and decompresses every row before continuing. | A worker reads the rows while the main thread keeps handling movement. |
 
-Compare the scarf and spinner between the request and ready ticks. Both sides decode one compressed row per simulation tick to model scheduling without timing a disk.
+Follow the Main and Worker counters above the courier, then compare the room placement below. The main thread can stall during a read, and both paths place five rows every five ticks once ready, so a late read can delay entry.
 
 `./capture --play 327` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/streaming.gd)
 <!-- /capture -->
@@ -108,16 +108,16 @@ Compare the scarf and spinner between the request and ready ticks. Both sides de
 
 **In short** — Starts loading something before the player needs it, such as the next room while the player approaches the door.
 
-[![Prefetching. A, left — The room starts loading after the courier arrives. B, right — The same room finishes before the courier reaches the door.](../../comparisons/previews/328.png)](../../comparisons/328.gif)
+[![Prefetching. A, left — The room starts loading after the courier arrives. B, right — The room can finish loading before the courier reaches the door.](../../comparisons/previews/328.png)](../../comparisons/328.gif)
 
 <!-- capture 328 -->
-**Teaching model** · [Watch the GIF](../../comparisons/328.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/328.gif)
 
 | A · Request at the door | B · Request on approach |
 | --- | --- |
-| The room starts loading after the courier arrives. | The same room finishes before the courier reaches the door. |
+| The room starts loading after the courier arrives. | The room can finish loading before the courier reaches the door. |
 
-Compare the request and ready markers against the arrival marker. Both routes begin with an empty cache and decode one row per simulation tick.
+Compare the request and ready markers against the arrival marker. Both runs start with an empty room cache and place five decoded rows every five ticks, so a slow read can still delay entry.
 
 `./capture --play 328` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/streaming.gd)
 <!-- /capture -->
@@ -141,6 +141,8 @@ Compare the request and ready markers against the arrival marker. Both routes be
 
 Follow the highlighted path from the read queue and compare the packed and unpacked byte counts. Both sides decode real Zstd data on the CPU in Godot and illustrate DirectStorage routing without running the Windows API.
 
+[What is missing from this test?](../../IMPLEMENTATIONS.md#model-329)
+
 `./capture --play 329` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/streaming.gd)
 <!-- /capture -->
 
@@ -155,13 +157,13 @@ Follow the highlighted path from the read queue and compare the packed and unpac
 [![Floating origin / origin rebasing. A, left — The faraway railing jumps as camera positions round off. B, right — Smaller local coordinates preserve the slow pan.](../../comparisons/previews/340.png)](../../comparisons/340.gif)
 
 <!-- capture 340 -->
-**Teaching model** · [Watch the GIF](../../comparisons/340.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/340.gif)
 
 | A · Large world coordinates | B · Rebase near the player |
 | --- | --- |
 | The faraway railing jumps as camera positions round off. | Smaller local coordinates preserve the slow pan. |
 
-Compare the moving flag and local readings under the same world position. Both views round camera and post coordinates to 32-bit floats before subtracting them.
+Compare the moving flag and local readings under the same world position. Both cameras use the same world path and round their local positions to 32-bit floats before subtracting them.
 
 `./capture --play 340` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/streaming.gd)
 <!-- /capture -->
@@ -199,13 +201,13 @@ Compare the pulses above the two ringed boats with the near and far update count
 [![Memory Streaming. A, left — The first two areas fill the budget and block Frost. B, right — Frost replaces Pines while the total stays within the cap.](../../comparisons/previews/234.png)](../../comparisons/234.gif)
 
 <!-- capture 234 -->
-**Teaching model** · [Watch the GIF](../../comparisons/234.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/234.gif)
 
 | A · Hold old allocations | B · Evict the oldest zone |
 | --- | --- |
 | The first two areas fill the budget and block Frost. | Frost replaces Pines while the total stays within the cap. |
 
-Watch the colored bands and the list of zones at the last crossing. The model limits scenery to two 32 KiB buffers and uses simple fallback trees when allocation fails.
+Watch the colored bands and the list of zones at the last crossing. Two 32 KiB strips fit the budget and simple trees cover any region whose detailed strip cannot load.
 
 `./capture --play 234` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/streaming.gd)
 <!-- /capture -->

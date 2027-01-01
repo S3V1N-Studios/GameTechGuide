@@ -1,0 +1,3 @@
+# Keep the upstream SDK bytes and original comment spacing for the hashes in UPSTREAM.md.
+game/native/vknis/NIS_*.h -text whitespace=-blank-at-eol
+game/native/vknis/licence.txt -text whitespace=-blank-at-eol

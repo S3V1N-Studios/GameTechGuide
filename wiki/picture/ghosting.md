@@ -20,16 +20,16 @@
 
 **In short** — Works out where a visible point was in the last picture so its old color or lighting can help now.
 
-[![Temporal Reprojection. A, left — The gold pixel leaves a second mark in the blend. B, right — The arrow follows its previous position and the colors line up.](../../comparisons/previews/221.png)](../../comparisons/221.gif)
+[![Temporal Reprojection. A, left — Old colors trail behind the boat when the blend reads the same screen position. B, right — The renderer looks up each point’s previous position, keeping the hull and windows sharp.](../../comparisons/previews/221.png)](../../comparisons/221.gif)
 
 <!-- capture 221 -->
-**Teaching model** · [Watch the GIF](../../comparisons/221.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/221.gif)
 
-| A · Reuse the same pixel | B · Follow the moving pixel |
+| A · Reuse the same pixel | B · Reproject the previous frame |
 | --- | --- |
-| The gold pixel leaves a second mark in the blend. | The arrow follows its previous position and the colors line up. |
+| Old colors trail behind the boat when the blend reads the same screen position. | The renderer looks up each point’s previous position, keeping the hull and windows sharp. |
 
-Trace the arrow from the outlined history sample to the current gold pixel. This one-row model uses known motion and blends 58% history with 42% current color.
+Compare the white sample boxes above and the moving boat in the blend below. A software renderer blends 58% history with 42% current color and discards hidden samples when reprojecting.
 
 `./capture --play 221` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/lens.gd)
 <!-- /capture -->
@@ -64,16 +64,16 @@ Watch the gold dots move inside the grid as the rail edge changes coverage. The 
 
 **In short** — Give pixels little arrows showing how far and which way things moved between frames.
 
-[![Motion Vectors. A, left — The courier runs past a fixed crate. B, right — Arrows track projected movement at the head, torso and boot.](../../comparisons/previews/223.png)](../../comparisons/223.gif)
+[![Motion Vectors. A, left — The courier runs past a fixed crate. B, right — Mint marks motion to the right and pink marks motion to the left.](../../comparisons/previews/223.png)](../../comparisons/223.gif)
 
 <!-- capture 223 -->
-**Teaching model** · [Watch the GIF](../../comparisons/223.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/223.gif)
 
-| A · Courier crossing the workshop | B · Motion arrows |
+| A · Courier crossing the workshop | B · Pixel motion and arrows |
 | --- | --- |
-| The courier runs past a fixed crate. | Arrows track projected movement at the head, torso and boot. |
+| The courier runs past a fixed crate. | Mint marks motion to the right and pink marks motion to the left. |
 
-Watch the boot arrow change length and direction while the head arrow stays steady. These sample arrows magnify one tick of movement twenty times and use the static camera as a reference.
+Watch the boot arrow change length and direction while the head arrow stays steady. Color shows which way each visible part moves and the arrows magnify one tick of movement twenty times.
 
 `./capture --play 223` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/optics.gd)
 <!-- /capture -->

@@ -140,16 +140,16 @@ Follow the background trace through “Watch the gate!” and the pause after th
 
 **In short** — Changes musical layers or sections in response to play, like adding tension when danger approaches.
 
-[![Adaptive Music. A, left — The base track stays active through the danger zone. B, right — The tension track enters and leaves on the next beat after each change in danger.](../../comparisons/previews/573.png)](../../comparisons/573.gif)
+[![Adaptive Music. A, left — The bass loop continues unchanged as the courier crosses the light. B, right — Quick plucked notes join the same bass loop on the next beat and stop on the beat after the courier leaves.](../../comparisons/previews/573.png)](../../comparisons/573.gif)
 
 <!-- capture 573 -->
-**Teaching model** · [Watch the GIF](../../comparisons/573.gif)
+**Listening test** · [Watch the GIF](../../comparisons/573.gif) · [Hear A · WAV](../../comparisons/audio/573-a.wav) · [Hear B · WAV](../../comparisons/audio/573-b.wav)
 
-| A · Keep one layer | B · Change layers on the beat |
+| A · Steady bass loop | B · Add plucks on the beat |
 | --- | --- |
-| The base track stays active through the danger zone. | The tension track enters and leaves on the next beat after each change in danger. |
+| The bass loop continues unchanged as the courier crosses the light. | Quick plucked notes join the same bass loop on the next beat and stop on the beat after the courier leaves. |
 
-Compare the edges of the red danger bar with the green track below it. This silent transport model shows track scheduling at half-second intervals and contains no music.
+Listen for the green plucks from 1 to 2.5 seconds and compare their timing with the red danger bar. The game synthesizes both parts at 120 beats per minute, so a change can wait up to half a second for the next beat.
 
 `./capture --play 573` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/ears.gd)
 <!-- /capture -->

@@ -470,10 +470,141 @@ func bay_constant_light():
 	env.tonemap_exposure = 1.
 
 
+# Spherical atmosphere in kilometres. The two extinction profiles share a
+# table of ray integrals. Sunlight and light scattered toward the viewer both
+# read this table, including the long slant paths near the horizon.
+const BAY_RADIUS = 6371.
+const BAY_CEILING = 90.
+const BAY_SCALE = Vector2(8., 1.2)
+const BAY_MOLECULAR = Vector3(.0058, .0135, .0331)
+const BAY_AEROSOL = .018
+const BAY_COLS = 160
+const BAY_ROWS = 72
+static var bay_columns: Image
+
+
+# Lorenz–Mie scattering by spherical, nonabsorbing droplets. Solve the two
+# electromagnetic polarizations at one visible wavelength. The angle table
+# combines equal counts of each particle size, weighted by scattered power.
+const BAY_ANGLES = 1025
+static var bay_phase: Image
+
+
+func bay_mie_coefficients(x, index):
+	# Riccati-Bessel functions psi and chi at x, and psi at the internal
+	# size parameter m*x. Their three-term recurrences start at orders 0, 1.
+	var inner = index*x
+	var p0 = sin(x)
+	var p = p0/x - cos(x)
+	var c0 = cos(x)
+	var c = c0/x + sin(x)
+	var q0 = sin(inner)
+	var q = q0/inner - cos(inner)
+	var terms = []
+	var orders = ceili(x + 4.*pow(x,1./3.) + 2.)
+	for n in range(1,orders+1):
+		var dp = p0 - n*p/x
+		var dc = c0 - n*c/x
+		var dq = q0 - n*q/inner
+		# Complex coefficients for a real refractive index. Dividing a
+		# real numerator by (real - i*imaginary) gives these two components.
+		var a = Vector2(index*q*dp - p*dq, index*q*dc - c*dq)
+		var b = Vector2(q*dp - index*p*dq, q*dc - index*c*dq)
+		terms.append([a * (a.x/a.length_squared()), b * (b.x/b.length_squared())])
+		var last_p = p
+		var last_c = c
+		var last_q = q
+		p = (2.*n+1.)*p/x - p0
+		c = (2.*n+1.)*c/x - c0
+		q = (2.*n+1.)*q/inner - q0
+		p0 = last_p
+		c0 = last_c
+		q0 = last_q
+	return terms
+
+
+func bay_mie_table():
+	if bay_phase:
+		return
+	bay_phase = Image.create_empty(BAY_ANGLES,1,false,Image.FORMAT_RF)
+	var power = 0.
+	var sizes = []
+	for radius_um in [.30,.43,.55,.68,.80,.92,1.09]:
+		var terms = bay_mie_coefficients(TAU*radius_um/.55,1.33)
+		for k in terms.size():
+			power += (2.*k+3.) * (terms[k][0].length_squared()+terms[k][1].length_squared())
+		sizes.append(terms)
+	for i in BAY_ANGLES:
+		var mu = 2.*i/(BAY_ANGLES-1) - 1.
+		var intensity = 0.
+		for terms in sizes:
+			var s1 = Vector2.ZERO
+			var s2 = Vector2.ZERO
+			var prior = 0.
+			var angular = 1.
+			for k in terms.size():
+				var n = k+1.
+				var tau = n*mu*angular - (n+1.)*prior
+				var factor = (2.*n+1.)/(n*(n+1.))
+				s1 += (terms[k][0]*angular + terms[k][1]*tau)*factor
+				s2 += (terms[k][1]*angular + terms[k][0]*tau)*factor
+				var next = ((2.*n+1.)*mu*angular - (n+1.)*prior)/n
+				prior = angular
+				angular = next
+			intensity += s1.length_squared() + s2.length_squared()
+		bay_phase.set_pixel(i,0,Color(intensity/(4.*PI*power),0.,0.))
+
+
+func bay_atmosphere_table():
+	if bay_columns:
+		return
+	bay_columns = Image.create_empty(BAY_COLS, BAY_ROWS, false, Image.FORMAT_RGF)
+	for row in BAY_ROWS:
+		var h = BAY_CEILING * pow(float(row) / (BAY_ROWS - 1), 2.)
+		var r = BAY_RADIUS + h
+		var upper = (BAY_CEILING - h) * (BAY_CEILING + h + 2. * BAY_RADIUS)
+		for col in BAY_COLS:
+			var b = r * col / (BAY_COLS - 1)
+			var ray_length = sqrt(b * b + upper) - b
+			var gas = 0.
+			var dust = 0.
+			var start = 0.
+			for i in range(1, 49):
+				var stop = ray_length * i * i / (48. * 48.)
+				var s = (stop + start) * .5
+				var altitude = sqrt(r * r + s * (s + 2. * b)) - BAY_RADIUS
+				gas += exp(-altitude / BAY_SCALE.x) * (stop - start)
+				dust += exp(-altitude / BAY_SCALE.y) * (stop - start)
+				start = stop
+			bay_columns.set_pixel(col, row, Color(gas, dust, 0.))
+
+
+func bay_direct_beam(cosine):
+	# Interpolate neighbouring columns at the dock, just as the sky texture does.
+	var x = clampf(cosine, 0., 1.) * (BAY_COLS - 1)
+	var left = mini(floori(x), BAY_COLS - 2)
+	var depth = bay_columns.get_pixel(left, 0).lerp(
+		bay_columns.get_pixel(left + 1, 0), x - left)
+	var optical = BAY_MOLECULAR * depth.r + Vector3.ONE * bay_air.get_shader_parameter("aerosol") * depth.g
+	return Vector3(exp(-optical.x), exp(-optical.y), exp(-optical.z))
+
+
 func bay_set_air():
 	bay_constant_light()
 	bay_air = ShaderMaterial.new()
-	bay_air.shader = preload("res://shaders/harbor_air.gdshader")
+	if id == 42:
+		bay_air.shader = preload("res://shaders/harbor_air.gdshader")
+	else:
+		bay_atmosphere_table()
+		bay_mie_table()
+		bay_air.shader = preload("res://shaders/harbor_atmosphere.gdshader")
+		bay_air.set_shader_parameter("phase_curve", ImageTexture.create_from_image(bay_phase))
+		bay_air.set_shader_parameter("columns", ImageTexture.create_from_image(bay_columns))
+		bay_air.set_shader_parameter("radius", BAY_RADIUS)
+		bay_air.set_shader_parameter("ceiling", BAY_CEILING)
+		bay_air.set_shader_parameter("scale_height", BAY_SCALE)
+		bay_air.set_shader_parameter("molecular", Vector3.ZERO if id == 166 and not enabled else BAY_MOLECULAR)
+		bay_air.set_shader_parameter("aerosol", 0. if id in [21, 166] or (id == 167 and not enabled) else BAY_AEROSOL)
 	env.sky.sky_material = bay_air
 	env.sky.radiance_size = Sky.RADIANCE_SIZE_32
 	if id in [42, 165, 166]:
@@ -486,46 +617,44 @@ func bay_day(t):
 	var toward = Vector3(-.53, 0., -1.).normalized()
 	var to_sun = toward * cos(deg_to_rad(height)) + Vector3.UP * sin(deg_to_rad(height))
 	sun.look_at(-to_sun, Vector3.UP)
-	sun.light_color = Color("ffedcf").lerp(Color("ff8134"), 1. - smoothstep(5.,29.,height))
-	sun.light_energy = 1.1 + smoothstep(5., 30., height)
-	bay_air.set_shader_parameter("to_sun", to_sun)
-	var fixed = toward * cos(deg_to_rad(28.)) + Vector3.UP * sin(deg_to_rad(28.))
-	bay_air.set_shader_parameter("sky_sun", fixed if id == 21 and not enabled else to_sun)
-	# The painted control contains no baked halo at the old disc position.
-	bay_air.set_shader_parameter("particles", .0 if id == 21 else .28)
-	if id == 42:
+	if id == 21:
+		var beam = bay_direct_beam(sun.basis.z.y)
+		sun.light_color = Color(beam.x, beam.y, beam.z).linear_to_srgb()
+		sun.light_energy = 2.8
+		var noon = toward * cos(deg_to_rad(28.)) + Vector3.UP * sin(deg_to_rad(28.))
+		bay_air.set_shader_parameter("sun_axis", sun.basis.z)
+		bay_air.set_shader_parameter("lighting_axis", sun.basis.z if enabled else noon)
+	else:
+		sun.light_color = Color("ffedcf").lerp(Color("ff8134"), 1. - smoothstep(5.,29.,height))
+		sun.light_energy = 1.1 + smoothstep(5., 30., height)
+		bay_air.set_shader_parameter("to_sun", to_sun)
+		bay_air.set_shader_parameter("sky_sun", to_sun)
+		bay_air.set_shader_parameter("particles", .28)
 		var minutes = roundi(t * 360.)
 		bay_overlay.text = "%02d:%02d" % [12 + minutes / 60, minutes % 60]
 
 
 func bay_atmosphere(t):
-	var elevation = 24.
+	var elevation = 20.
 	var altitude = 0.
-	var tilt = .0
+	var tilt = deg_to_rad(elevation)
 	if id == 165:
-		altitude = 18. * smoothstep(.0,1.,t)
-		tilt = -sqrt(2. * altitude / 6371.)
+		altitude = 18. * smoothstep(0., 1., t)
+		tilt = -acos(BAY_RADIUS / (BAY_RADIUS + altitude))
 		bay_overlay.text = "%.1f km" % altitude
-		bay_air.set_shader_parameter("show_ocean", true)
-		bay_air.set_shader_parameter("altitude", altitude if enabled else 0.)
-		# Both views track the same curved horizon even when the gradient is frozen.
-		bay_air.set_shader_parameter("horizon_shift", -tilt)
+		bay_air.set_shader_parameter("sea_dip", -tilt)
+		bay_air.set_shader_parameter("air_dip", -tilt if enabled else 0.)
 		elevation = 11.
 	elif id == 166:
 		elevation = lerpf(43., 2., t)
 		tilt = .391
 		bay_overlay.text = "Sun   %d°" % roundi(elevation)
-		bay_air.set_shader_parameter("molecules", 1. if enabled else 0.)
-		bay_air.set_shader_parameter("particles", 0.)
-	elif id == 167:
-		elevation = 20.
-		tilt = deg_to_rad(elevation)
-		bay_air.set_shader_parameter("particles", 1.6 if enabled else 0.)
-	var to_sun = Vector3(0, sin(deg_to_rad(elevation)), -cos(deg_to_rad(elevation)))
-	bay_air.set_shader_parameter("to_sun", to_sun)
-	bay_air.set_shader_parameter("sky_sun", to_sun)
 	var eye = Vector3(0, altitude * 1000., 0)
 	aim(eye, eye + Vector3(0., sin(tilt), -cos(tilt)) * 10.)
+	sun.look_at(Vector3(0, -sin(deg_to_rad(elevation)), cos(deg_to_rad(elevation))), Vector3.UP)
+	bay_air.set_shader_parameter("altitude", cam.position.y / 1000. if enabled else 0.)
+	bay_air.set_shader_parameter("sun_axis", sun.basis.z)
+	bay_air.set_shader_parameter("lighting_axis", sun.basis.z)
 
 
 func bay_dome():
@@ -652,7 +781,8 @@ func bay_tick(t):
 			bay_atmosphere(t)
 		176:
 			for m in bay_swatch.values():
-				m.set_shader_parameter("cloud_x", -12. + t*21.)
+				m.set_shader_parameter("layer_center", Vector3(-12. + t*21., 10., -1.))
+				m.set_shader_parameter("to_sun", sun.basis.z)
 		181:
 			var snow = clock >= 1.65
 			bay_overlay.text = "Snow" if snow else "Rain"
@@ -663,66 +793,77 @@ func bay_tick(t):
 			bay_mask.set_shader_parameter("clock",clock)
 
 
-# Orthographic shadow maps specialized for a flat receiver. Each texel traces
-# back toward the sun to the rail plane. Store whether the ray hits wood.
-func bay_shadow_map(corner, width, res):
-	var image = Image.create_empty(res,res,false,Image.FORMAT_L8)
-	for j in res:
-		for i in res:
-			var p = corner + Vector2(i+.5,j+.5) * width / res
-			var dx = p.x + 1.52
-			var y = dx * .5
-			var z = -p.y - dx * .46
-			var upright = absf(fposmod(z + .52, .95) - .475) < .103
-			if y > .0 and y < 1.19 and (upright or absf(y-1.11)<.055 or absf(y-.47)<.05):
-				image.set_pixel(i,j,Color.WHITE)
-	return ImageTexture.create_from_image(image)
+const BAY_SHADOW_RANGE = 190.
+const BAY_NEAR_SPLIT = 3.
+const BAY_BLEND_SPLIT = 2.4
 
 
 func bay_shadows():
-	bay_slat = ShaderMaterial.new()
-	bay_slat.shader = preload("res://shaders/harbor_slats.gdshader")
-	bay_slat.set_shader_parameter("fine",bay_shadow_map(Vector2(-2,-1),4.,128))
-	bay_slat.set_shader_parameter("middle",bay_shadow_map(Vector2(-4,-2),8.,32 if id == 45 else 128))
-	bay_slat.set_shader_parameter("coarse",bay_shadow_map(Vector2(-12,-4),24.,128))
-	bay_slat.set_shader_parameter("cascaded",id == 45 or enabled)
-	bay_slat.set_shader_parameter("blend_edge",active([45]))
-	box(Vector3(0,-.14,-7.),Vector3(3.8,.28,19.),bay_slat)
-	box(Vector3(0,-.58,-7.),Vector3(68,.12,52),"2b8590")
-	sun.shadow_enabled = false
+	# A long view range gives the last cascade coarse texels. The near maps
+	# cover smaller frustum slices with the same directional shadow atlas.
+	var near_cut = BAY_NEAR_SPLIT if id == 44 else BAY_BLEND_SPLIT
+	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
+	if id == 44 and not enabled:
+		sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
+	elif id == 45:
+		sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+	sun.directional_shadow_max_distance = BAY_SHADOW_RANGE
+	sun.directional_shadow_split_1 = inverse_lerp(cam.near, BAY_SHADOW_RANGE, near_cut)
+	sun.directional_shadow_split_2 = inverse_lerp(cam.near, BAY_SHADOW_RANGE, 6.)
+	sun.directional_shadow_split_3 = inverse_lerp(cam.near, BAY_SHADOW_RANGE, 14.)
+	sun.directional_shadow_blend_splits = active([45])
+	sun.shadow_enabled = true
+	sun.shadow_blur = .0
+	sun.shadow_normal_bias = .18
+	sun.shadow_bias = .04
 	sun.rotation_degrees = Vector3(-25,-115,0)
+	sun.light_energy = 3.5
+	env.ambient_light_energy = .21
+	var deck_material = ShaderMaterial.new()
+	deck_material.shader = preload("res://shaders/harbor_slats.gdshader")
+	bay_slat = box(Vector3(0,-.14,-7.),Vector3(3.8,.28,19.),deck_material)
+	bay_slat.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	box(Vector3(0,-.58,-7.),Vector3(68,.12,52),"2b8590")
 	for i in range(-16,3):
 		var p = Vector3(-1.52,.59,i*.95-.045)
-		box(p,Vector3(.12,1.18,.206),"793f2f")
+		var post_mesh = box(p,Vector3(.12,1.18,.206),"793f2f")
+		if i == -2:
+			bay_target = post_mesh
 		box(p+Vector3.UP*.57,Vector3(.145,.12,.22),"ffd58c")
 	for y in [.47,1.11]:
 		box(Vector3(-1.52,y,-7),Vector3(.125,.11,18.),"b7693f")
-	for d in [2.4,5.3] if id == 44 else [2.4]:
-		bay_bands.append([d,label("%.1f m" % d,Vector2.ZERO,18,Color("ffcf80"))])
-	if id == 44:
-		bay_lens = ShaderMaterial.new()
-		bay_lens.shader = preload("res://shaders/harbor_detail.gdshader")
-		var window = ColorRect.new()
-		window.position = Vector2(411,13)
-		window.size = Vector2(150,92)
-		window.material = bay_lens
-		add_child(window)
-		label("3×",Vector2(421,16),18)
-		bay_marker = label("+",Vector2.ZERO,29,Color("ffcf80"))
+	pipe(Vector3(0,.65,-11.),.115,.15,1.3,"d94028")
+	pipe(Vector3(0,1.,-11.),.147,.147,.31,"ffe5ad")
+	for d in [near_cut,6.] if id == 44 else [near_cut]:
+		bay_bands.append([d,label("%.1f m  —" % d,Vector2.ZERO,18,Color("ffcf80"))])
+	bay_lens = ShaderMaterial.new()
+	bay_lens.shader = preload("res://shaders/harbor_detail.gdshader")
+	var window = ColorRect.new()
+	window.position = Vector2(411,13)
+	window.size = Vector2(150,92)
+	window.material = bay_lens
+	add_child(window)
+	label("3×",Vector2(421,16),18)
+	bay_marker = label("+",Vector2.ZERO,29,Color("ffcf80"))
 
 
 func bay_track_slat(t):
 	var eye_z = lerpf(1.4,.84,t) if id == 44 else lerpf(2.64,.84,smoothstep(0.,.76,t))
 	var eye = Vector3(0,1.23,eye_z)
 	aim(eye,eye + Vector3(0,-1.23,-2.6))
-	bay_slat.set_shader_parameter("eye_z",eye_z)
+	# Split distances are measured along the camera axis, not along the pier.
+	var front = -cam.basis.z
 	for band in bay_bands:
-		var pos = cam.unproject_position(Vector3(0,0,eye_z-band[0]))
-		band[1].position = Vector2(16,pos.y-13.)
-	if id == 44:
-		var spot = cam.unproject_position(Vector3(.08,.0,-1.945+.46*1.6))
-		bay_lens.set_shader_parameter("sample_at",spot/Vector2(576,324))
-		bay_marker.position = spot - Vector2(12,21)
+		var z = eye_z + (band[0] + eye.y * front.y) / front.z
+		var pos = cam.unproject_position(Vector3(0,0,z))
+		band[1].position = Vector2(14,pos.y-13.)
+	var axis = sun.basis.z
+	var slat = bay_target.position + Vector3.UP * .18
+	var spot = cam.unproject_position(slat - axis * slat.y / axis.y)
+	if id == 45:
+		spot = Vector2(286.,bay_bands[0][1].position.y + 17.)
+	bay_lens.set_shader_parameter("sample_at",spot/Vector2(576,324))
+	bay_marker.position = spot - Vector2(12,21)
 
 
 func bay_forest():
@@ -785,23 +926,71 @@ func bay_banner():
 	face.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
-func bay_color(c, effect):
+const BAY_VERTICAL_SPAN = Vector2(-12., 28.)
+const BAY_FOG_SAMPLES = 1025
+var bay_fog_table: Image
+var bay_fog_texture: ImageTexture
+var bay_fog_volume: FogVolume
+var bay_canopy = []
+var bay_cloud_depth: Image
+
+
+func bay_density(y):
+	if id == 169:
+		return .54 * (1. - smoothstep(.4, 5.3, y)) if enabled else .043
+	var h = maxf(0., y - .42)
+	return .22 * (exp(-h / 2.4) if enabled else maxf(0., 1. - h / 9.))
+
+
+func bay_fog_column():
+	# Integrate the vertical density profile once. Subtracting two entries
+	# gives the column between any two heights in this stratified volume.
+	bay_fog_table = Image.create_empty(BAY_FOG_SAMPLES, 1, false, Image.FORMAT_RGF)
+	var dy = (BAY_VERTICAL_SPAN.y - BAY_VERTICAL_SPAN.x) / (BAY_FOG_SAMPLES - 1)
+	var before = bay_density(BAY_VERTICAL_SPAN.x)
+	var integral = 0.
+	for i in BAY_FOG_SAMPLES:
+		var current = bay_density(BAY_VERTICAL_SPAN.x + dy * i)
+		if i:
+			integral += .5 * (before + current) * dy
+		bay_fog_table.set_pixel(i, 0, Color(current, integral, .0))
+		before = current
+	bay_fog_texture = ImageTexture.create_from_image(bay_fog_table)
+
+
+func bay_color(c):
+	if id == 168:
+		return mat(c)
 	if not bay_swatch.has(c):
 		var m = ShaderMaterial.new()
-		m.shader = preload("res://shaders/harbor_ground.gdshader")
+		m.set_shader(preload("res://shaders/harbor_projection.gdshader") if id == 176
+			else preload("res://shaders/harbor_ground.gdshader"))
 		m.set_shader_parameter("paint",Color(c))
-		m.set_shader_parameter("effect",effect)
-		if bay_cloud_texture:
+		if id == 176:
 			m.set_shader_parameter("cloud_pattern",bay_cloud_texture)
+			m.set_shader_parameter("project_cloud",enabled)
+			m.set_shader_parameter("layer_size",Vector2(15.,21.))
+		else:
+			m.set_shader_parameter("density_column",bay_fog_texture)
+			m.set_shader_parameter("height_range",BAY_VERTICAL_SPAN)
+			m.set_shader_parameter("mist",sky_mat.sky_horizon_color)
 		bay_swatch[c] = m
 	return bay_swatch[c]
 
 
 func bay_valley():
-	var effect = {168:1 if enabled else 0,169:3 if enabled else 2,170:5 if enabled else 4}[id]
-	var hills = bay_color("205764",effect)
-	var forest = bay_color("13423c",effect)
-	box(Vector3(0,-.34,-33.),Vector3(110,.6,95),bay_color("307985",effect))
+	sky_mat.sky_horizon_color = Color("c4deec")
+	if id == 168:
+		env.fog_enabled = enabled
+		env.fog_light_color = sky_mat.sky_horizon_color
+		env.fog_density = .026
+		env.fog_aerial_perspective = .83
+		env.fog_sky_affect = .0
+	else:
+		bay_fog_column()
+	var hills = bay_color("205764")
+	var forest = bay_color("13423c")
+	box(Vector3(0,-.34,-33.),Vector3(110,.6,95),bay_color("307985"))
 	for j in range(2,-1,-1):
 		var dist = [12.,25.,46.][j] + (15. if id == 170 else 0.)
 		var r = [6.5,12.,21.][j]
@@ -821,7 +1010,7 @@ func bay_valley():
 		var tower = beacon()
 		tower.position = Vector3(0,.42,-8.95)
 		for part in tower.get_children():
-			part.material_override = bay_color(part.material_override.albedo_color.to_html(false),effect)
+			part.material_override = bay_color(part.material_override.albedo_color.to_html(false))
 		aim(Vector3(0,5.,4.),Vector3(0,5.,-9.))
 		for h in [0,2,4,6,8]:
 			var where = cam.unproject_position(Vector3(1.55,h+.42,-8.95))
@@ -845,37 +1034,70 @@ func bay_rays():
 	var tower = beacon()
 	tower.position.x = -6.
 	aim(Vector3(0,2.4,7.),Vector3(0,3.9,-7.))
-	var fog = ShaderMaterial.new()
-	fog.shader = preload("res://shaders/harbor_shafts.gdshader")
-	fog.set_shader_parameter("beam_strength",1. if enabled else 0.)
-	var q = QuadMesh.new()
-	q.size = Vector2(2,2)
-	var glass = mesh(q, Vector3.ZERO, fog)
-	glass.extra_cull_margin = 60.
-	glass.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	bay_canopy_light()
+
+
+func bay_canopy_light():
+	# The canopy itself lies above the camera. Its five strips leave four
+	# openings in the shadow reaching the local fog volume below them.
+	for edge in [Vector2(-18.,1.86),Vector2(2.74,3.25),Vector2(3.85,5.21),
+		Vector2(6.59,7.05),Vector2(7.65,18.)]:
+		var roof = box(Vector3((edge.x + edge.y) * .5,9.,-4.3),
+			Vector3(edge.y-edge.x,.09,11.8),"344133")
+		roof.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+		bay_canopy.append(roof)
+	sun.look_at(Vector3(-.62,-1.,.16),Vector3.UP)
+	sun.light_color = Color("ffdda3")
+	sun.light_energy = 2.8
+	sun.shadow_enabled = true
+	sun.directional_shadow_max_distance = 38.
+	sun.light_volumetric_fog_energy = 1.55 if enabled else 0.
+	env.volumetric_fog_enabled = true
+	env.volumetric_fog_density = .0
+	env.volumetric_fog_anisotropy = .08
+	env.volumetric_fog_length = 23.
+	env.volumetric_fog_temporal_reprojection_enabled = false
+	env.volumetric_fog_ambient_inject = .24
+	bay_fog_volume = FogVolume.new()
+	add_child(bay_fog_volume)
+	bay_fog_volume.position = Vector3(0,3.6,-3.55)
+	bay_fog_volume.size = Vector3(26.,9.,4.1)
+	bay_fog_volume.shape = RenderingServer.FOG_VOLUME_SHAPE_BOX
+	var mist = ShaderMaterial.new()
+	mist.shader = preload("res://shaders/harbor_shafts.gdshader")
+	mist.set_shader_parameter("density",.096)
+	bay_fog_volume.material = mist
 
 
 func bay_projection():
-	var img = Image.create_empty(128,128,false,Image.FORMAT_L8)
-	for j in 128:
-		for i in 128:
+	# Integrate four overlapping ellipsoids vertically into an overhead
+	# optical depth texture. Density falls to zero at each cloud boundary.
+	const SIDE = 128
+	bay_cloud_depth = Image.create_empty(SIDE,SIDE,false,Image.FORMAT_RF)
+	var noise = FastNoiseLite.new()
+	noise.seed = 1604
+	noise.frequency = .086
+	for j in SIDE:
+		for i in SIDE:
 			var d = Vector2(i-64,j-64)
-			var mass = .0
+			var optical = .0
 			for center in [Vector2(-16,-23),Vector2(-25,16),Vector2(5,28),Vector2(22,-8)]:
-				mass = maxf(mass,1.-smoothstep(13.,34.,d.distance_to(center)))
-			img.set_pixel(i,j,Color(mass,mass,mass))
-	bay_cloud_texture = ImageTexture.create_from_image(img)
-	var effect = 6 if enabled else 0
-	box(Vector3(0,-.3,0),Vector3(72,.25,50),bay_color("2ca8b4",effect))
+				var extent = maxf(0.,1.-d.distance_squared_to(center)/(34.*34.))
+				optical += 3.5 * pow(extent,1.5)
+			optical *= 1. + .58 * noise.get_noise_2d(i,j)
+			bay_cloud_depth.set_pixel(i,j,Color(optical,0.,0.))
+	bay_cloud_texture = ImageTexture.create_from_image(bay_cloud_depth)
+	env.ambient_light_energy = .29
+	box(Vector3(0,-.3,0),Vector3(72,.25,50),bay_color("2ca8b4"))
 	for i in range(-6,7):
 		var p = Vector3(i*2.,-.1,-4.7+cos(i*.84))
-		ball(p,4.1,bay_color("e6ba73",effect),null,14).scale.y=.23
-		ball(p+Vector3(0,.22,-1.15),3.75,bay_color("9eb84c",effect),null,14).scale.y=.27
-		pipe(p+Vector3(0,2.3,-2.),0.,1.,3.2,bay_color("286355",effect),null,7)
+		ball(p,4.1,bay_color("e6ba73"),null,14).scale.y=.23
+		ball(p+Vector3(0,.22,-1.15),3.75,bay_color("9eb84c"),null,14).scale.y=.27
+		pipe(p+Vector3(0,2.3,-2.),0.,1.,3.2,bay_color("286355"),null,7)
 		for j in 3:
-			box(Vector3(i*1.23,.0,1.5+j*1.8+sin(i)),Vector3(.43,.02,.06),bay_color("a2e1de",effect))
+			box(Vector3(i*1.23,.0,1.5+j*1.8+sin(i)),Vector3(.43,.02,.06),bay_color("a2e1de"))
 	for i in range(-5,5):
-		box(Vector3(.4,.59,i),Vector3(2.4,.24,.95),bay_color("b17440" if i%2 else "d49b5e",effect))
+		box(Vector3(.4,.59,i),Vector3(2.4,.24,.95),bay_color("b17440" if i%2 else "d49b5e"))
 	aim(Vector3(0,12.,10.),Vector3(0,0,-.56))
 	sun.rotation_degrees = Vector3(-74,-56,0)
 
@@ -915,37 +1137,89 @@ func bay_door():
 	aim(Vector3(0,2.26,6.3),Vector3(0,1.74,-3.))
 
 
+const BAY_WIND_DT = 1. / 60.
+const BAY_VENT = Vector3(1.,1.67,-1.45)
+var bay_wind_frame = -49
+var bay_wind_vector = Vector3.ZERO
+var bay_cloth = []
+var bay_puffs = []
+
+
 func bay_wind():
 	box(Vector3(0,-.16,0),Vector3(24,.3,25),"62953e")
 	for i in 180:
 		var base = joint(Vector3(rng.randf_range(-6.,6.),0,rng.randf_range(-1.3,2.1)))
 		var h = rng.randf_range(.44,1.18)
 		pipe(Vector3(0,h*.5,0),.0,.081,h,"b3df4a" if i%2 else "88c538",base,4)
-		bay_gust.append([base,rng.randf_range(.0,TAU)])
+		bay_gust.append([base, rng.randf_range(.0,TAU), .0, h])
 	pipe(Vector3(-2.65,1.95,-1.),.066,.1,3.9,"4a3846")
 	bay_flag = joint(Vector3(-2.65,3.78,-1.))
-	box(Vector3(0,-.87,0),Vector3(.66,1.74,.11),"f24c2f",bay_flag)
-	box(Vector3(0,-1.3,0),Vector3(.67,.3,.12),"ffe597",bay_flag)
+	for i in 6:
+		var link = joint(Vector3.ZERO,bay_flag)
+		box(Vector3(0,-.15,0),Vector3(.51,.323,.10),"ffe597" if i == 4 else "f24c2f",link)
+		bay_cloth.append([link,.0])
 	pipe(Vector3(1.,.78,-1.45),.38,.48,1.56,"654450")
 	pipe(Vector3(1.,1.42,-1.45),.46,.46,.28,"e7ae63")
-	for k in 9:
-		bay_smoke.append(ball(Vector3.ZERO,.29,"fff3db",null,8))
+	for i in 11:
+		bay_smoke.append(ball(BAY_VENT,.27,"fff3db",null,8))
+		bay_puffs.append([Vector3.ZERO, float(i)/11.])
 	aim(Vector3(0,2.45,6.7),Vector3(0,2.,0))
 	bay_overlay = label("",Vector2(204,10),21,Color("ffcf80"))
 
 
+# World-space air speed in metres per second. Small local eddies vary with
+# position. The control gives each moving part a separate gust phase.
+func bay_flow(p, time, phase):
+	var pulse = sin(3.12*time + (.0 if enabled else phase))
+	var eddy = sin(p.x*1.35+p.z*.83-time*4.3)
+	return Vector3(4.9*pulse + .49*eddy, .22*eddy, .14*eddy)
+
+
+func bay_wind_step(time):
+	var dt = BAY_WIND_DT
+	bay_wind_vector = bay_flow(Vector3.ZERO,time,0.)
+	for blade in bay_gust:
+		var root = blade[0]
+		var flow = bay_flow(root.position,time,blade[1])
+		# Bend about the fixed root and restore the blade toward upright.
+		var desired = -atan(flow.x*.23*blade[3])
+		blade[2] += ((desired-root.rotation.z)*350. - blade[2]*28.)*dt
+		root.rotation.z += blade[2]*dt
+	var pin = Vector3.ZERO
+	var parent_angle = 0.
+	for i in bay_cloth.size():
+		var link = bay_cloth[i][0]
+		link.position = pin
+		var speed = bay_flow(link.global_position,time,1.6).x
+		var angle = link.rotation.z
+		var torque = 44.*speed*cos(angle) - 81.*sin(angle)
+		if i:
+			torque += (parent_angle-angle)*80.
+		bay_cloth[i][1] += (torque - 17.*bay_cloth[i][1])*dt
+		link.rotation.z += bay_cloth[i][1]*dt
+		pin += link.basis * Vector3(0,-.3,0)
+		parent_angle = link.rotation.z
+	for i in bay_smoke.size():
+		var puff = bay_smoke[i]
+		var state = bay_puffs[i]
+		state[1] += dt / .78
+		if state[1] >= 1.:
+			state[1] -= 1.
+			state[0] = Vector3.ZERO
+			puff.position = BAY_VENT
+		var air = bay_flow(puff.position,time,-2.2) + Vector3.UP*3.65
+		state[0] = state[0].lerp(air,1.-exp(-15.*dt))
+		puff.position += state[0]*dt
+		puff.scale = Vector3.ONE*(.73+state[1]*.85)*(1.-smoothstep(.78,1.,state[1]))
+
+
 func bay_breeze():
-	var push = sin(clock*3.45)
-	bay_overlay.text = "Gust    %s" % ("→" if push>0 else "←")
-	for item in bay_gust:
-		var local = sin(3.3*clock + item[1])
-		item[0].rotation.z = -.74*(push+.12*local if enabled else local)
-	bay_flag.rotation.z = 1.22*(push if enabled else sin(2.7*clock + 1.6))
-	for k in bay_smoke.size():
-		var u = fposmod(k/9. + clock*.56,1.)
-		var drift = push if enabled else sin(clock*2.2-2.2)
-		bay_smoke[k].position = Vector3(1.+u*2.25*drift,1.67+u*2.31,-1.45)
-		bay_smoke[k].scale = Vector3.ONE*(.73+u*.85)*(1.-smoothstep(.78,1.,u))
+	# Spin up the plume for one lifetime and advance each simulation tick once.
+	var frame = roundi(clock*60.)
+	while bay_wind_frame < frame:
+		bay_wind_frame += 1
+		bay_wind_step(bay_wind_frame*BAY_WIND_DT)
+	bay_overlay.text = "Gust    %s" % ("→" if bay_wind_vector.x>0 else "←")
 
 
 func bay_heater():
@@ -971,3 +1245,162 @@ func bay_heater():
 	quad.material = bay_mask
 	quad.visible = enabled
 	add_child(quad)
+
+
+func bay_check_atmosphere() -> bool:
+	# Looking straight up gives one scale height of integrated density.
+	var zenith = bay_columns.get_pixel(BAY_COLS-1,0)
+	var horizon = bay_columns.get_pixel(0,0)
+	if (absf(zenith.r-BAY_SCALE.x) > .03 or absf(zenith.g-BAY_SCALE.y) > .03
+			or horizon.r < 20.*zenith.r or horizon.g < 40.*zenith.g):
+		return false
+	if (env.sky.sky_material != bay_air
+			or not bay_air.get_shader_parameter("sun_axis").is_equal_approx(sun.basis.z)
+			or bay_air.get_shader_parameter("columns").get_width() != BAY_COLS):
+		return false
+	match id:
+		21:
+			var noon = bay_direct_beam(.9)
+			var low = bay_direct_beam(sun.basis.z.y)
+			var linked = bay_air.get_shader_parameter("lighting_axis").is_equal_approx(sun.basis.z)
+			return (linked == enabled and sun.shadow_enabled and low.z < noon.z * .25
+				and absf(low.x-sun.light_color.srgb_to_linear().r) < .001)
+		165:
+			var above = bay_columns.get_pixel(BAY_COLS-1, roundi((BAY_ROWS-1)*sqrt(18./BAY_CEILING)))
+			return (above.r < .13 * zenith.r and above.g < .001
+				and is_equal_approx(cam.position.y,18000.)
+				and is_equal_approx(bay_air.get_shader_parameter("altitude"),18. if enabled else 0.))
+		166:
+			var gas = bay_air.get_shader_parameter("molecular")
+			return ((gas == BAY_MOLECULAR if enabled else gas == Vector3.ZERO)
+				and bay_air.get_shader_parameter("aerosol") == 0.)
+		167:
+			# Integrate the phase function over the sphere. A nonabsorbing
+			# distribution must conserve incident power in every direction.
+			var integral = .0
+			for i in range(1,BAY_ANGLES):
+				integral += (bay_phase.get_pixel(i-1,0).r + bay_phase.get_pixel(i,0).r)*.5
+			integral *= 4.*PI/(BAY_ANGLES-1)
+			return (absf(integral-1.) < .01
+				and bay_phase.get_pixel(BAY_ANGLES-1,0).r > 20.*bay_phase.get_pixel(512,0).r
+				and bay_air.get_shader_parameter("molecular") == BAY_MOLECULAR
+				and (bay_air.get_shader_parameter("aerosol") > 0.) == enabled)
+	return false
+
+
+func bay_check_maps() -> bool:
+	var split = lerpf(cam.near,sun.directional_shadow_max_distance,sun.directional_shadow_split_1)
+	var source = bay_target.position + Vector3.UP * .18
+	var hit = source - sun.basis.z * source.y / sun.basis.z.y
+	var bounds = bay_slat.global_transform * bay_slat.get_aabb()
+	if (not sun.shadow_enabled or bay_target.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			or not bounds.grow(.01).has_point(hit) or not cam.is_position_in_frustum(hit)
+			or absf(split-bay_bands[0][0]) > .001):
+		return false
+	if id == 44:
+		var expected = (DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS if enabled
+			else DirectionalLight3D.SHADOW_ORTHOGONAL)
+		return (sun.directional_shadow_mode == expected and not sun.directional_shadow_blend_splits
+			and sun.directional_shadow_split_1 < sun.directional_shadow_split_2
+			and sun.directional_shadow_split_2 < sun.directional_shadow_split_3)
+	var depth = -(cam.global_transform.affine_inverse() * hit).z
+	return (absf(split-depth) < .12 and sun.directional_shadow_blend_splits == enabled
+		and sun.directional_shadow_mode == DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS)
+
+
+func bay_check_fog() -> bool:
+	if id == 168:
+		var contrast = exp(-env.fog_density*(46.-12.))
+		return (env.fog_enabled == enabled and env.fog_aerial_perspective > .8
+			and contrast > .35 and contrast < .5 and mats.has("205764"))
+	for m in bay_swatch.values():
+		if m.get_shader_parameter("density_column") != bay_fog_texture:
+			return false
+	# Compare the column difference with independent midpoint samples along
+	# two camera rays, one to the valley floor and one to a high surface.
+	var start = roundi(inverse_lerp(BAY_VERTICAL_SPAN.x,BAY_VERTICAL_SPAN.y,cam.position.y)
+		* (BAY_FOG_SAMPLES-1))
+	var h0 = lerpf(BAY_VERTICAL_SPAN.x,BAY_VERTICAL_SPAN.y,start/float(BAY_FOG_SAMPLES-1))
+	for stop in [320,560]:
+		var h1 = lerpf(BAY_VERTICAL_SPAN.x,BAY_VERTICAL_SPAN.y,stop/float(BAY_FOG_SAMPLES-1))
+		var column = bay_fog_table.get_pixel(stop,0).g - bay_fog_table.get_pixel(start,0).g
+		var reference = 0.
+		for j in 128:
+			reference += bay_density(lerpf(h0,h1,(j+.5)/128.))/128.
+		if absf(reference - column/(h1-h0)) > .0001:
+			return false
+	if id == 169:
+		return (bay_density(.4) > 10. * bay_density(7.)) == enabled
+	var midpoint = bay_density(.42+4.5) / bay_density(.42)
+	return absf(midpoint - (exp(-4.5/2.4) if enabled else .5)) < .0001
+
+
+func bay_check_shafts() -> bool:
+	# Intersect rays through the centre of the same fog box with the actual
+	# shadow-casting panels, counting contiguous openings toward the sun.
+	var runs = 0
+	var previous = false
+	for i in 240:
+		var point = bay_fog_volume.position + Vector3(i*.05-6.,0.,0.)
+		var open = true
+		for roof in bay_canopy:
+			var bounds = roof.global_transform * roof.get_aabb()
+			if (roof.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+					and bounds.intersects_ray(point,sun.basis.z) != null):
+				open = false
+				break
+		if open and not previous:
+			runs += 1
+		previous = open
+	return (runs == 4 and env.volumetric_fog_enabled and sun.shadow_enabled
+		and bay_fog_volume.material.get_shader_parameter("density") > 0.
+		and (sun.light_volumetric_fog_energy > 0.) == enabled)
+
+
+func bay_check_cloud() -> bool:
+	for m in bay_swatch.values():
+		var center = m.get_shader_parameter("layer_center")
+		if (m.get_shader_parameter("cloud_pattern") != bay_cloud_texture
+				or m.get_shader_parameter("project_cloud") != enabled
+				or not m.get_shader_parameter("to_sun").is_equal_approx(sun.basis.z)
+				or not center.is_equal_approx(Vector3(9.,10.,-1.))):
+			return false
+	var depth = bay_cloud_depth.get_pixel(64,64).r
+	return (bay_swatch.size() >= 6 and bay_cloud_depth.get_pixel(0,0).r == .0
+		and exp(-depth/sun.basis.z.y) < .2)
+
+
+func bay_check_wind() -> bool:
+	var grass_lean = 0.
+	var plume_shift = 0.
+	for blade in bay_gust:
+		grass_lean += blade[0].rotation.z / bay_gust.size()
+	for particle in bay_smoke:
+		plume_shift += (particle.position.x - BAY_VENT.x) / bay_smoke.size()
+	var pin = Vector3.ZERO
+	for link in bay_cloth:
+		if not link[0].position.is_equal_approx(pin):
+			return false
+		pin += link[0].basis * Vector3(0,-.3,0)
+	# On the last tick the shared gust blows to the right. The independent
+	# blades point both ways and the independent plume travels left.
+	return (bay_wind_vector.x > 4. and pin.length() > 1.5
+		and ((grass_lean < -.5 and pin.x > 1. and plume_shift > .5) if enabled
+			else (absf(grass_lean) < .1 and plume_shift < -.5)))
+
+
+func verify_implementation() -> bool:
+	match id:
+		21,165,166,167:
+			return bay_check_atmosphere()
+		44,45:
+			return bay_check_maps()
+		168,169,170:
+			return bay_check_fog()
+		174:
+			return bay_check_shafts()
+		176:
+			return bay_check_cloud()
+		182:
+			return bay_check_wind()
+	return is_instance_valid(cam) and cam.transform.is_finite()

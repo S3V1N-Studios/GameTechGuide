@@ -116,13 +116,13 @@ Look at the right half of the ball beneath the skylight. The sky supplies ambien
 [![Physical Sun & Sky. A, left — The sky keeps its initial colors as the sun moves. B, right — The sky warms as the sun sinks over the same pier.](../../comparisons/previews/021.png)](../../comparisons/021.gif)
 
 <!-- capture 021 -->
-**Teaching model** · [Watch the GIF](../../comparisons/021.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/021.gif)
 
 | A · Fixed sky color | B · Sky follows the sun |
 | --- | --- |
 | The sky keeps its initial colors as the sun moves. | The sky warms as the sun sinks over the same pier. |
 
-Follow the same shadows in both views and compare the color above the roofs at the end. A simplified scattering model uses the same sun path and fixed camera exposure for both views.
+Follow the same shadows in both views and compare the color above the roofs at the end. The sky shader follows sunlight through air of varying density and keeps the same exposure on both sides.
 
 `./capture --play 21` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
 <!-- /capture -->
@@ -182,13 +182,13 @@ Compare the readings as the meter doubles its distance inside the same 60° cone
 ![Inverse-square falloff. A, left — Doubling the distance leaves most of the light. B, right — Doubling the distance leaves one quarter of the light.](../../comparisons/274.png)
 
 <!-- capture 274 -->
-**Teaching model**
+**Gameplay**
 
 | A · Shallow falloff | B · Inverse-square falloff |
 | --- | --- |
 | Doubling the distance leaves most of the light. | Doubling the distance leaves one quarter of the light. |
 
-Read the linear values under the two equal gray cards. The model calculates each card’s illumination before tone mapping with a distance exponent of 0.25 or 2.
+Read the relative light at the center of each gray card before the picture is tone mapped. Two Godot point lights illuminate separate cards and the readouts use the lamp settings relative to one meter.
 
 `./capture --play 274` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
 <!-- /capture -->

@@ -10,12 +10,12 @@ Rooms look flat, objects float or mirrors lose reflections. Pick the closest mat
 | [Draw attention to a character](direction.md) | [A character blends into the background](direction.md#item-31) | Still | 9 |
 | [Brighten dark rooms naturally](bounce.md) | [Shadows are pitch black](bounce.md#item-1) | Still | 10 |
 | [Compare ways to bounce light](indirect.md) | [Bounced light vanishes at the edge](indirect.md#item-11) | Motion | 11 |
-| [Keep many lamps running smoothly](many.md) | [Too many lamps affect one spot](many.md#item-34) | Model | 6 |
+| [Keep many lamps running smoothly](many.md) | [Too many lamps affect one spot](many.md#item-34) | Still | 6 |
 | [Make objects feel grounded](contact.md) | [Feet look like they float](contact.md#item-282) | Motion | 13 |
 | [Fix stair-stepped or floating shadows](shadows.md) | [Missing cast shadows](shadows.md#item-43) | Still | 9 |
-| [Decide what can cast a shadow](blockers.md) | [Ground a moving character](blockers.md#item-52) | Model | 6 |
+| [Decide what can cast a shadow](blockers.md) | [Ground a moving character](blockers.md#item-52) | Motion | 6 |
 | [Make water, glass and metal reflect the world](mirrors.md) | [Reflections disappear near the edge](mirrors.md#item-66) | Motion | 13 |
-| [See what tracing rays can add](rays.md) | [Follow a ray to its first hit](rays.md#item-80) | Model | 10 |
+| [See what tracing rays can add](rays.md) | [Follow a ray to its first hit](rays.md#item-80) | Still | 10 |
 | [Clean up speckles in traced light](noise.md) | [Speckles cover the image](noise.md#item-89) | Still | 6 |
 
 ## Which way does sunlight fall?

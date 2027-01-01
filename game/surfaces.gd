@@ -14,6 +14,14 @@ var target: Node3D
 var pointer: Line2D
 var angle_text: Label
 var card: StandardMaterial3D
+var softbox: AreaLight3D
+var lamp_axis: Vector3
+var mask_image: Image
+var distribution: Image
+var badge_material: Image
+var geometry: Image
+var transmission: Image
+var taps := PackedVector3Array()
 
 
 func build(n, side, vp):
@@ -104,7 +112,51 @@ func _surface(color, rough = 0.46, metal = 0.0):
 	m.set_shader_parameter("tint", Color(color))
 	m.set_shader_parameter("roughness", rough)
 	m.set_shader_parameter("metalness", metal)
+	match id:
+		111:
+			var aspect = 3.6 if enabled else 1.0
+			m.set_shader_parameter("slope", Vector2(aspect, 1.0/aspect)*rough*rough)
+			m.set_shader_parameter("diffuse_gain", 0.0)
+		120:
+			m.set_shader_parameter("data_map", _microfacets(rough))
+			m.set_shader_parameter("diffuse_gain", 0.0)
+		271:
+			m.set_shader_parameter("diffuse_gain", float(enabled))
+			m.set_shader_parameter("specular_gain", float(rough < 0.7))
 	return m
+
+
+func _direct_light(axis: Vector3, power: float):
+	sun.look_at(sun.position-axis, Vector3.UP)
+	sun.light_energy = power
+	for m in finishes:
+		m.set_shader_parameter("light_direction", sun.global_basis.z)
+		var c = sun.light_color.srgb_to_linear()
+		m.set_shader_parameter("radiance", Vector3(c.r,c.g,c.b)*sun.light_energy)
+
+
+func _setup_softbox(center: Vector3, color: Color):
+	lamp_axis = center
+	softbox = AreaLight3D.new()
+	add_child(softbox)
+	softbox.area_size = Vector2(0.55,6.0)
+	softbox.area_normalize_energy = false
+	softbox.light_color = color
+	softbox.light_energy = 85.0
+	# The material integrates the emitter itself. Avoid also lighting the
+	# workshop props with Godot's built-in area light approximation.
+	softbox.light_cull_mask = 0
+
+
+func _move_softbox(angle: float):
+	softbox.position = lamp_axis + Vector3(sin(angle),0,cos(angle))*5.5
+	softbox.look_at(lamp_axis,Vector3.UP)
+	var m = finishes[0]
+	var c = softbox.light_color.srgb_to_linear()
+	m.set_shader_parameter("radiance",Vector3(c.r,c.g,c.b)*softbox.light_energy)
+	m.set_shader_parameter("light_center",softbox.global_position)
+	m.set_shader_parameter("light_width",softbox.global_basis.x*softbox.area_size.x)
+	m.set_shader_parameter("light_height",softbox.global_basis.y*softbox.area_size.y)
 
 
 func _display(x, y, radius, finish):
@@ -221,14 +273,27 @@ func _normal_tiles():
 	return ImageTexture.create_from_image(im)
 
 
+func _microfacets(rough: float) -> ImageTexture:
+	# Normalize both NDFs with respect to projected solid angle.
+	distribution = Image.create_empty(2049,1,false,Image.FORMAT_RF)
+	var a2 = pow(rough,4)
+	for i in distribution.get_width():
+		var nh = i/2048.0
+		var d = a2/(PI*pow(1.0+(a2-1.0)*nh*nh,2))
+		if not enabled:
+			d = pow(nh,2.0/a2-2.0)/(PI*a2)
+		distribution.set_pixel(i,0,Color(d,0,0))
+	return ImageTexture.create_from_image(distribution)
+
+
 func _profile():
 	_text("Mirror tilts",464,61,17)
 	_line([Vector2(393,100),Vector2(393,224),Vector2(536,224)],Color("597891"),2)
 	var path = []
-	var a = pow(0.57,4.0)
+	var peak = distribution.get_pixel(2048,0).r
 	for i in 141:
 		var c = cos(i*0.008)
-		var d = pow(a/(1.0+(a-1.0)*c*c),2) if enabled else pow(c,2.0/a-2.0)
+		var d = distribution.get_pixel(roundi(c*2048.0),0).r/peak
 		path.append(Vector2(394+i,222-119*d))
 	_line(path,MINT)
 	_text("0°                 64°",466,229,15)
@@ -278,9 +343,10 @@ func _fingerprint():
 			var r = Vector2(p.x*1.20,p.y).length()
 			var ridge = smoothstep(-0.42,0.3,cos(60*r+1.8*sin(p.y*4.7)))
 			var cover = 1.0-smoothstep(0.86,1.04,r)
-			var rough = 0.13 + float(enabled)*cover*(0.16+0.55*ridge)
+			var rough = 0.19 + float(enabled)*cover*(0.09+0.53*ridge)
 			im.set_pixel(x,y,Color(rough,rough,rough))
 	im.generate_mipmaps()
+	mask_image = im
 	return ImageTexture.create_from_image(im)
 
 
@@ -305,6 +371,7 @@ func _badge():
 func _bodywork():
 	match id:
 		99:
+			_setup_softbox(Vector3(-0.81,0,0),Color("b7e6ff"))
 			var m = _surface("060d17")
 			var rough = _fingerprint()
 			m.set_shader_parameter("data_map",rough)
@@ -323,11 +390,14 @@ func _bodywork():
 			for i in 6:
 				var angle = i*TAU/6.0
 				ball(Vector3(cos(angle)*0.37,-1.23+sin(angle)*0.37,0.48),0.07,"e4dca2")
-			_skin(_surface("871425"),6.72,1.74,3.1,Vector3(0,0.38,-0.76))
+			_setup_softbox(Vector3(0,0.38,2.435),Color.WHITE)
+			var m = _surface("750c1c",0.54)
+			m.set_shader_parameter("coat_roughness",0.19 if enabled else 0.0)
+			_skin(m,6.72,1.74,3.1,Vector3(0,0.38,-0.76))
 
 		112:
 			beam(Vector3(-2.58,1.37,0),Vector3(2.58,1.37,0),0.07,"d79545")
-			_skin(_surface("91123e"),4.58,2.58,0.0,Vector3(0,0,0.22))
+			_skin(_surface("91123e",0.52),4.58,2.58,0.0,Vector3(0,0,0.22))
 		127:
 			for j in [-1,1]:
 				box(Vector3(j*1.193,0,0),Vector3(2.35,2.56,0.2),material("4ea7bc",0.43))
@@ -362,36 +432,47 @@ func _bodywork():
 
 
 func _deferred_badge():
-	# Geometry pass. Each pixel stores the front intersection of an
-	# orthographic ray with the cylinder and its material.
-	var surface = Image.create_empty(300,276,false,Image.FORMAT_RGBA8)
-	var normals = Image.create_empty(300,276,false,Image.FORMAT_RGB8)
-	var base = Color("358096")
-	base.a = 0.17
-	surface.fill(base)
+	# Raycast the visible face of two curved plates. Store camera depth and
+	# the world normal separately from the mutable albedo/roughness record.
+	# The camera and plates are static, so only the lighting draw repeats.
+	badge_material = Image.create_empty(300,276,false,Image.FORMAT_RGBA8)
+	geometry = Image.create_empty(300,276,false,Image.FORMAT_RGBAF)
+	var scale_px = viewport.size.y/cam.size
 	for x in 300:
-		var nx = (x-149.5)/264.0
+		var nx = (x-149.5)/(2.64*scale_px)
 		var nz = sqrt(1.0-nx*nx)
-		normals.fill_rect(Rect2i(x,0,1,276),Color(0.5+nx*0.5,0.5,0.5+nz*0.5))
-	# Decal pass. Project the bolt into the visible surface records.
+		var seam = absf(x-149.5)<2.0
+		var depth = cam.position.z + (0.65 if seam else 2.64*(1.0-nz))
+		var base = Color("122539") if seam else Color("358096")
+		base.a = 0.90 if seam else 0.21
+		var column = Rect2i(x,0,1,276)
+		badge_material.fill_rect(column,base)
+		geometry.fill_rect(column,Color(nx,0,nz,depth))
+
+	# Reconstruct each visible point, then clip it to the 3D projector.
+	# The recessed seam is behind its volume and cannot receive a stamp.
 	var emblem = _badge()
-	emblem.resize(246,246,Image.INTERPOLATE_NEAREST)
-	for y in 246:
-		for x in 246:
-			var c = emblem.get_pixel(x,y)
-			if c.a > 0.5:
-				c.a = 0.8 if enabled else base.a
-				surface.set_pixel(x+27,y+15,c)
-	# Lighting pass and diagnostic view consume the same roughness channel.
+	var projector = AABB(Vector3(-1.23,-1.23,-0.33),Vector3(2.46,2.46,0.36))
 	var rough = Image.create_empty(300,276,false,Image.FORMAT_RGB8)
 	for y in 276:
 		for x in 300:
-			var r = surface.get_pixel(x,y).a
+			var hit = geometry.get_pixel(x,y)
+			var p = Vector3((x-149.5)/scale_px,(137.5-y)/scale_px,cam.position.z-hit.a)
+			if projector.has_point(p):
+				var uvw = (p-projector.position)/projector.size
+				var decal = emblem.get_pixel(int(uvw.x*192),int((1.0-uvw.y)*192))
+				if decal.a > 0.5:
+					decal.a = 0.80 if enabled else badge_material.get_pixel(x,y).a
+					badge_material.set_pixel(x,y,decal)
+			var r = badge_material.get_pixel(x,y).a
 			rough.set_pixel(x,y,Color(r,r,r))
+
 	var m = ShaderMaterial.new()
 	m.shader = preload("res://shaders/surfaces_buffer.gdshader")
-	m.set_shader_parameter("surfaces",ImageTexture.create_from_image(surface))
-	m.set_shader_parameter("normals",ImageTexture.create_from_image(normals))
+	m.set_shader_parameter("surfaces",ImageTexture.create_from_image(badge_material))
+	m.set_shader_parameter("geometry",ImageTexture.create_from_image(geometry))
+	m.set_shader_parameter("camera_z",cam.position.z)
+	m.set_shader_parameter("pixels_per_unit",scale_px)
 	finishes.append(m)
 	_rect(62,24,300,276,Color.WHITE).material = m
 	_image(ImageTexture.create_from_image(rough),410,85,140,129)
@@ -420,7 +501,44 @@ func _hand_mask():
 				d = minf(d,near.distance_to(p)-f[2])
 			var coverage = 1.0-smoothstep(-0.8,0.8,d)
 			im.set_pixel(x,y,Color(coverage,coverage,coverage))
+	mask_image = im
 	return ImageTexture.create_from_image(im)
+
+
+func _skin_filter(mask: Texture2D):
+	# Separable RGB diffusion profile in screen pixels. Keep the zeroth
+	# sample only once when normalizing each symmetric half kernel.
+	var sigma = Vector3(16.0,9.0,5.0)
+	var total = Vector3.ZERO
+	for i in 37:
+		var q = -0.5*i*i
+		var w = Vector3(exp(q/(sigma.x*sigma.x)),exp(q/(sigma.y*sigma.y)),exp(q/(sigma.z*sigma.z)))
+		total += w*(1.0 if i==0 else 2.0)
+		taps.append(w)
+	for i in taps.size():
+		taps[i] /= total
+	for axis in [Vector2.RIGHT,Vector2.DOWN]:
+		# Force the second draw to read the horizontal pass, not another
+		# copy of the sharp source. No readbacks or previous frame history.
+		var copy = BackBufferCopy.new()
+		copy.copy_mode = BackBufferCopy.COPY_MODE_VIEWPORT
+		add_child(copy)
+		var blur = _program(FILTER)
+		blur.set_shader_parameter("data_map",mask)
+		blur.set_shader_parameter("weights",taps)
+		blur.set_shader_parameter("axis",axis)
+		_rect(0,0,576,324,Color.WHITE).material = blur
+
+
+func _absorption():
+	# 34 screen pixels per unit of optical travel. Store the throughput,
+	# not a painted beam, so the cross section and card share the result.
+	var sigma = Vector3(1.63,0.18,0.38)
+	transmission = Image.create_empty(103,1,false,Image.FORMAT_RGBAF)
+	for x in 103:
+		var tau = (x/34.0)*sigma
+		transmission.set_pixel(x,0,Color(exp(-tau.x),exp(-tau.y),exp(-tau.z)))
+	return ImageTexture.create_from_image(transmission)
 
 
 func _scattering():
@@ -428,6 +546,16 @@ func _scattering():
 	_rect(0,0,576,324,Color.WHITE).material = m
 	match id:
 		114:
+			var directions := PackedVector3Array()
+			for i in 32:
+				var z = (i+0.5)/32.0
+				var xy = Vector2.RIGHT.rotated(i*2.39996323)*sqrt(1.0-z*z)
+				directions.append(Vector3(xy.x,xy.y,z))
+			m.set_shader_parameter("inward",directions)
+			m.set_shader_parameter("extinction",Vector3(6.8,10.4,15.2))
+			m.set_shader_parameter("scattering",Vector3(6.1,3.8,2.1) if enabled else Vector3.ZERO)
+			m.set_shader_parameter("radiance",Vector3(4.5,3.0,2.0))
+			m.set_shader_parameter("radius",0.53)
 			_text("Thin tip",100,44,18,GOLD)
 			_line([Vector2(144,56),Vector2(191,56),Vector2(208,71)],GOLD,2)
 			_text("Thick base",458,266,18,MINT)
@@ -435,16 +563,20 @@ func _scattering():
 		115:
 			var mask = _hand_mask()
 			m.set_shader_parameter("data_map",mask)
-			var blur = _program(FILTER)
-			blur.set_shader_parameter("data_map",mask)
-			_rect(0,0,576,324,Color.WHITE).material = blur
-			var crop = mask.get_image().get_region(Rect2i(80, 0, 324, 324))
+			_skin_filter(mask)
+			var crop = mask_image.get_region(Rect2i(80, 0, 324, 324))
 			_image(ImageTexture.create_from_image(crop),405,66,148,148)
 			_text("Skin mask",479,224,18)
 		116:
+			m.set_shader_parameter("radius",24.0)
+			m.set_shader_parameter("radiance",Vector3(19.0,10.0,3.0))
+			m.set_shader_parameter("transmission",0.85 if enabled else 0.0)
 			_rect(94,286,388,7,Color("5d7993"))
 			_rect(84,293,408,10,Color("34516d"))
 		118:
+			m.set_shader_parameter("slab_width",Vector2(34,102))
+			m.set_shader_parameter("radiance",Vector3.ONE*4.0)
+			m.set_shader_parameter("data_map",_absorption())
 			_text("Thin",237,4,17,MINT)
 			_text("Thick",258,157,17,MINT)
 			_text("White card",462,4,17)
@@ -518,7 +650,14 @@ func _window():
 
 func _lambert():
 	env.tonemap_mode = Environment.TONE_MAPPER_LINEAR
-	card = _flat("ffb83e")
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_DISABLED
+	sun.rotation = Vector3.ZERO
+	sun.light_energy = 1.0
+	card = material(GOLD,1.0)
+	card.specular_mode = BaseMaterial3D.SPECULAR_DISABLED
+	card.diffuse_mode = BaseMaterial3D.DIFFUSE_LAMBERT
+	if not enabled:
+		card.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	target = box(Vector3(-1.00,0.02,0),Vector3(2.68,1.88,0.045),card)
 	# Top view. The lamp and camera face the card along +Z.
 	_text("Top view",445,17,18)
@@ -537,21 +676,33 @@ func tick(frame, keys, manual):
 	else:
 		drive = -cos(PI*clampf(frame/120.0,0.0,1.0))
 	for m in finishes:
-		m.set_shader_parameter("sweep",drive)
+		if m.shader != FILTER:
+			m.set_shader_parameter("sweep",drive)
 	match id:
 		94:
 			pointer.position = Vector2(288+219*drive,36)
+			_direct_light(Vector3(1.5*drive,0.42,0.75),2.1)
 		99:
-			if not manual:
-				finishes[0].set_shader_parameter("sweep",0.0)
+			_move_softbox(0.82*drive if manual else 0.0)
+		110:
+			_move_softbox(1.24*drive)
 		111:
+			_direct_light(Vector3(-0.21,0.24,0.97),0.94)
 			var axis = 0.5+0.5*drive
 			finishes[0].set_shader_parameter("sweep",axis)
 			pointer.rotation = -axis*PI*0.5
+		112:
+			_direct_light(Vector3(1.6*drive,0.28,0.83),PI)
+		120:
+			_direct_light(Vector3(0.84*drive if manual else -0.54,0.48,0.9),0.94)
+		114:
+			finishes[0].set_shader_parameter("aperture",Vector3(0.63*drive,-0.59,0.0))
 		116:
-			if not manual:
-				finishes[0].set_shader_parameter("sweep",0.75*drive-0.25)
+			var slide = drive if manual else 0.75*drive-0.25
+			finishes[0].set_shader_parameter("aperture",Vector3(237.0*slide,-7.0,-85.0))
 		129,271:
+			if id == 271:
+				_direct_light(Vector3(-0.54,0.48,0.90),2.1)
 			var angle = (0.60+drive*0.56) if id==129 else drive*0.51
 			aim(Vector3(8*sin(angle),1.73 if id==129 else 0.0,8*cos(angle)),Vector3.ZERO)
 		205:
@@ -566,10 +717,9 @@ func tick(frame, keys, manual):
 					t += smoothstep(15+j*40,34+j*40,frame)/3.0
 			var angle = deg_to_rad(75.0*t)
 			target.rotation.y = angle
-			var factor = cos(angle) if enabled else 1.0
-			var pigment = GOLD.srgb_to_linear()*factor
-			pigment.a = 1.0
-			card.albedo_color = pigment.linear_to_srgb()
+			# The material computes Lambert lighting in the engine. This
+			# independent normal/light measurement drives only the caption.
+			var factor = maxf(target.global_basis.z.dot(sun.global_basis.z),0.0) if enabled else 1.0
 			angle_text.text = "%d°    ·    %d%% light" % [roundi(rad_to_deg(angle)),roundi(factor*100)]
 			var n = Vector2.DOWN.rotated(-angle)
 			var tangent = Vector2.RIGHT.rotated(-angle)
@@ -578,3 +728,201 @@ func tick(frame, keys, manual):
 		_:
 			if manual:
 				sun.rotation_degrees.y = -35.0+drive*53.0
+
+
+# Run on the final replay tick with viewport updates disabled. These inspect
+# the actual buffers, optical coefficients and light transforms supplied to
+# draws. Pixel verification is a separate step in the GPU capture.
+func verify_implementation() -> bool:
+	match id:
+		94, 111, 112, 120, 271:
+			return _verify_bench()
+		99, 110:
+			return _verify_softbox()
+		114, 115, 116, 118:
+			return _verify_transport()
+		128:
+			return _verify_decal()
+		272:
+			var cosine = target.global_basis.z.dot(sun.global_basis.z)
+			return (
+				is_equal_approx(cosine,cos(deg_to_rad(75.0)))
+				and card.albedo_color.is_equal_approx(GOLD)
+				and card.diffuse_mode == BaseMaterial3D.DIFFUSE_LAMBERT
+				and card.specular_mode == BaseMaterial3D.SPECULAR_DISABLED
+				and (card.shading_mode == BaseMaterial3D.SHADING_MODE_PER_PIXEL) == enabled
+				and env.ambient_light_source == Environment.AMBIENT_SOURCE_DISABLED
+			)
+	# Other entries in this scene are independent native material comparisons.
+	return true
+
+
+func _verify_bench() -> bool:
+	var key = sun.global_basis.z
+	for m in finishes:
+		var radiance = m.get_shader_parameter("radiance")
+		if (
+			m.shader != BENCH or m.get_shader_parameter("feature") != enabled
+			or not m.get_shader_parameter("light_direction").is_equal_approx(key)
+			or not radiance.is_equal_approx(Vector3.ONE*sun.light_energy)
+		):
+			return false
+	var first = finishes[0]
+	match id:
+		94:
+			# Only copper has colored metallic reflection. The other two
+			# samples vary roughness under exactly the same incident light.
+			return (
+				finishes.size() == 3 and key.x > 0.8
+				and first.get_shader_parameter("roughness") > 0.9
+				and finishes[1].get_shader_parameter("roughness") < 0.3
+				and first.get_shader_parameter("metalness") == 0.0
+				and finishes[1].get_shader_parameter("metalness") == 0.0
+				and finishes[2].get_shader_parameter("metalness") == 1.0
+			)
+		111:
+			var axes = first.get_shader_parameter("slope")
+			# Stretching one slope axis compresses the other by the same
+			# factor, preserving the peak of the distribution.
+			return (
+				is_equal_approx(axes.x*axes.y,pow(first.get_shader_parameter("roughness"),4))
+				and is_equal_approx(axes.x/axes.y,12.96 if enabled else 1.0)
+				and is_equal_approx(pointer.rotation,-PI*0.5)
+				and is_equal_approx(first.get_shader_parameter("sweep"),1.0)
+			)
+		112:
+			var cloth = get_child(-1)
+			if not cloth is MeshInstance3D or cloth.material_override != first:
+				return false
+			var normals = cloth.mesh.surface_get_arrays(0)[Mesh.ARRAY_NORMAL]
+			var grazing = 0
+			var facing = 0
+			for n in normals:
+				if n.dot(key)>0.0 and n.z<0.55:
+					grazing += 1
+				if n.dot(key)>0.0 and n.z>0.90:
+					facing += 1
+			return grazing>80 and facing>80 and first.get_shader_parameter("roughness")>0.0
+		120:
+			# Integral of D(N.H) times N.H over the hemisphere must equal 1.
+			var integral = 0.0
+			for i in 2049:
+				var weight = 0.5 if i==2048 else 1.0
+				integral += weight*distribution.get_pixel(i,0).r*(i/2048.0)
+			var tail = distribution.get_pixel(1024,0).r
+			return (
+				absf(integral*TAU/2048.0-1.0)<0.0001
+				and (tail>0.01)==enabled
+				and first.get_shader_parameter("data_map").get_width()==2049
+			)
+		271:
+			return (
+				finishes.size()==2 and cam.global_basis.z.x>0.4 and key.x<0.0
+				and first.get_shader_parameter("specular_gain")==0.0
+				and finishes[1].get_shader_parameter("specular_gain")==1.0
+				and first.get_shader_parameter("diffuse_gain")==float(enabled)
+				and finishes[1].get_shader_parameter("diffuse_gain")==float(enabled)
+			)
+	return false
+
+
+func _verify_softbox() -> bool:
+	var m = finishes[0]
+	var width = m.get_shader_parameter("light_width")
+	var height = m.get_shader_parameter("light_height")
+	var normal = width.cross(height).normalized()
+	if (
+		not is_equal_approx(width.cross(height).length(),softbox.area_size.x*softbox.area_size.y)
+		or normal.dot((softbox.position-lamp_axis).normalized())<0.999
+		or not m.get_shader_parameter("light_center").is_equal_approx(softbox.global_position)
+	):
+		return false
+	if id==110:
+		var coat = m.get_shader_parameter("coat_roughness")
+		return (coat>0.0)==enabled and coat<m.get_shader_parameter("roughness")
+	# The same linear channel drives reflection widths and the visible inset.
+	var edge = mask_image.get_pixel(0,0).r
+	var peak = 0.0
+	for x in range(70,186):
+		peak = maxf(peak,mask_image.get_pixel(x,96).r)
+	return (
+		absf(edge-0.19)<0.005 and (peak-edge>0.5)==enabled
+		and m.get_shader_parameter("data_map").get_width()==mask_image.get_width()
+	)
+
+
+func _verify_transport() -> bool:
+	var m = finishes[0]
+	if m.get_shader_parameter("feature") != enabled:
+		return false
+	match id:
+		114:
+			var incoming = m.get_shader_parameter("inward")
+			var sigma = m.get_shader_parameter("extinction")
+			var scatter = m.get_shader_parameter("scattering")
+			var mean = Vector3.ZERO
+			for ray in incoming:
+				if not ray.is_normalized() or ray.z<=0.0:
+					return false
+				mean += ray
+			mean /= 32.0
+			return (
+				incoming.size()==32 and absf(mean.z-0.5)<0.0001
+				and sigma.x>=scatter.x and sigma.y>=scatter.y and sigma.z>=scatter.z
+				and (scatter.x>scatter.y and scatter.y>scatter.z)==enabled
+				and (scatter==Vector3.ZERO)!=enabled
+			)
+		115:
+			var copies = []
+			var filters = []
+			for child in get_children():
+				if child is BackBufferCopy and child.copy_mode==BackBufferCopy.COPY_MODE_VIEWPORT:
+					copies.append(child.get_index())
+				if child is ColorRect and child.material is ShaderMaterial and child.material.shader==FILTER:
+					filters.append(child.get_index())
+			var total = taps[0]
+			for i in range(1,taps.size()):
+				total += 2.0*taps[i]
+			return (
+				copies.size()==2 and filters.size()==2
+				and copies[0]<filters[0] and filters[0]<copies[1] and copies[1]<filters[1]
+				and finishes[1].get_shader_parameter("axis")==Vector2.RIGHT
+				and finishes[2].get_shader_parameter("axis")==Vector2.DOWN
+				and finishes[1].get_shader_parameter("data_map")==m.get_shader_parameter("data_map")
+				and finishes[2].get_shader_parameter("data_map")==m.get_shader_parameter("data_map")
+				and mask_image.get_pixel(212,205).r>0.99 and mask_image.get_pixel(156,61).r<0.01
+				and total.is_equal_approx(Vector3.ONE) and taps[20].x>taps[20].z
+			)
+		116:
+			var aperture = m.get_shader_parameter("aperture")
+			var radius = m.get_shader_parameter("radius")
+			var gain = m.get_shader_parameter("transmission")
+			# Closed form of the parallel disk irradiance on the emitter axis.
+			var fraction = gain*radius*radius/(radius*radius+aperture.z*aperture.z)
+			return aperture.z<0.0 and absf(aperture.x)<172.0 and (fraction>0.06)==enabled
+		118:
+			var widths = m.get_shader_parameter("slab_width")
+			var thin = transmission.get_pixel(int(widths.x),0)
+			var thick = transmission.get_pixel(int(widths.y),0)
+			return (
+				transmission.get_pixel(0,0).is_equal_approx(Color.WHITE)
+				and (thin*thin*thin).is_equal_approx(thick)
+				and thick.g>thick.b and thick.b>thick.r and thick.g<thin.g
+				and widths.y==3.0*widths.x
+			)
+	return false
+
+
+func _verify_decal() -> bool:
+	var seam = badge_material.get_pixel(150,138)
+	var stamp = badge_material.get_pixel(156,138)
+	var base = badge_material.get_pixel(4,4)
+	var normal = geometry.get_pixel(4,4)
+	return (
+		geometry.get_pixel(150,138).a>cam.position.z+0.33
+		and geometry.get_pixel(156,138).a<cam.position.z+0.33
+		and seam.r<0.15 and stamp.r>0.90 and base.r<0.30
+		and (stamp.a-base.a>0.5)==enabled and seam.a>0.85
+		and is_equal_approx(normal.r*normal.r+normal.b*normal.b,1.0)
+		and finishes[0].get_shader_parameter("geometry").get_width()==geometry.get_width()
+	)

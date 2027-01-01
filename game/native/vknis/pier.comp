@@ -1,0 +1,167 @@
+#version 450
+// Render the original pier scene directly into the shared 288 x 144 SDR image.
+// All colors below are display-referred. Each shape has a one-pixel AA ramp.
+layout(local_size_x=8, local_size_y=8) in;
+layout(binding=6, rgba8) uniform writeonly image2D frame;
+const vec3 navy = vec3(.052,.126,.205);
+const vec3 gold = vec3(1.,.695,.21);
+const vec3 paper = vec3(.99,.98,.866);
+const vec3 mint = vec3(.18,.9,.78);
+const vec3 wood_color = vec3(.284,.129,.11);
+vec2 p;
+vec3 c;
+
+void coat(float d, vec3 tint) {
+    c = mix(c, tint, 1. - smoothstep(-.58,.58,d));
+}
+void disk(vec2 pos, float r, vec3 tint) {
+    coat(length(p-pos)-r, tint);
+}
+void box(vec2 pos, vec2 radius, float bevel, vec3 tint) {
+    vec2 d = abs(p-pos) - radius + bevel;
+    coat(min(max(d.x,d.y),0.) + length(max(d,0.)) - bevel, tint);
+}
+void stroke(vec2 a, vec2 b, float r, vec3 color) {
+    vec2 v = b-a;
+    float t = clamp(dot(p-a,v)/dot(v,v),0.,1.);
+    disk(a + v*t, r, color);
+}
+
+void horizon() {
+    float y = p.y;
+    c = mix(vec3(.123,.434,.617),vec3(.98,.741,.513), smoothstep(-14.,82.,y));
+    disk(vec2(78.,46.),22.,vec3(1.,.87,.574));
+    box(vec2(26.,19.),vec2(17.,1.4),1.4,paper*.91);
+    box(vec2(41.,15.),vec2(8.,1.2),1.2,paper*.91);
+    box(vec2(89.,39.),vec2(20.,.85),.85,paper*.92);
+    box(vec2(73.,43.),vec2(13.,.77),.77,paper*.92);
+    for (int i=0; i<4; ++i) {
+        vec2 q = vec2(89.+7.*float(i),16.+4.*sin(float(i)*1.85));
+        stroke(q, q+vec2(-2.,-1.7), .48, navy);
+        stroke(q, q+vec2(2.,-1.1), .48, navy);
+    }
+    float hills = 68.+7.*cos(.097*p.x)+2.*sin(.25*p.x);
+    coat(hills-y,vec3(.29,.427,.532));
+    coat(76.-y, mix(vec3(.084,.59,.652),vec3(.045,.205,.321),smoothstep(70.,118.,y)));
+    // Short wave crests across the sun's reflection.
+    for (int i=0; i<13; ++i) {
+        float f = float(i);
+        vec2 q = vec2(83.+16.*sin(f*3.47),78.+2.64*f);
+        stroke(q-vec2(8.+4.*sin(f*5.),0.), q+vec2(9.,0.),.55,mix(paper,gold,.63));
+        stroke(q+vec2(-69.,1.3),q+vec2(-58.,1.3),.45,mint);
+    }
+    // Lighthouse on a rocky headland.
+    coat(67.+.19*abs(p.x-31.)+.019*pow(abs(p.x-31.),2.)-y,vec3(.089,.231,.292));
+    if (p.y>31. && p.y<71.) {
+        float x = abs(p.x-31.) - (4.+.131*(p.y-31.));
+        coat(x, (y>43. && y<54.) ? vec3(.91,.246,.12) : paper);
+        if (p.x<30.) coat(x, c*.77);
+    }
+    box(vec2(31.,32.),vec2(8.,1.3),.36,navy);
+    box(vec2(31.,26.4),vec2(5.,4.9),.36,navy);
+    box(vec2(31.,26.),vec2(3.8,2.8),.36,gold);
+    stroke(vec2(31.,23.),vec2(31.,29.),.6,navy);
+    stroke(vec2(25.,21.),vec2(31.,17.),1.35,navy);
+    stroke(vec2(31.,17.),vec2(37.,21.),1.35,navy);
+    stroke(vec2(25.,21.),vec2(37.,21.),1.25,navy);
+    stroke(vec2(31.,17.),vec2(31.,12.),.62,navy);
+    box(vec2(32.,60.),vec2(1.7,3.2),1.,navy);
+}
+
+void pier() {
+    vec3 wood = vec3(.44,.228,.145);
+    for (int i=0;i<8;i++) {
+        float x = 7.+41.*float(i);
+        stroke(vec2(x,90.),vec2(x,119.),3.7,navy);
+        stroke(vec2(x,90.),vec2(x,97.),2.7,wood);
+        stroke(vec2(x-2.3,89.),vec2(x+2.3,89.),1.2,gold);
+        vec2 rail = vec2(x,93.);
+        for (int j=0;j<5;j++) {
+            float t = float(j+1)*.2;
+            vec2 next = vec2(x+41.*t, 93.+22.*t*(1.-t));
+            stroke(rail,next,.8,navy);
+            rail = next;
+        }
+    }
+    box(vec2(144.,129.),vec2(144.,14.),0.,wood);
+    for (int i=0;i<17;i++) {
+        float x = 21.*float(i) - 16.;
+        stroke(vec2(x,115.), vec2(x+(x-136.)*.18,133.),.86, navy);
+    }
+    box(vec2(144.,115.),vec2(144.,.71),0.,vec3(.962,.624,.285));
+    box(vec2(144.,138.),vec2(145.,9.),0.,navy);
+    stroke(vec2(0.,133.),vec2(288.,133.),1.31,wood);
+}
+
+void courier() {
+    // A running silhouette with brass helmet, visor, scarf and delivery pack.
+    box(vec2(85.,119.),vec2(26.,1.93),1.9,navy);
+    stroke(vec2(83.,95.),vec2(71.,106.),4.2,navy);
+    stroke(vec2(71.,106.),vec2(58.,101.),3.6,navy);
+    stroke(vec2(60.,99.),vec2(56.,105.),3.7,wood_color);
+    stroke(vec2(85.,96.),vec2(96.,101.),4.2,navy);
+    stroke(vec2(96.,101.),vec2(99.,114.),3.4,navy);
+    stroke(vec2(98.,114.),vec2(107.,114.),3.4,wood_color);
+    box(vec2(72.,84.),vec2(7.,10.),2.,navy);
+    box(vec2(72.,84.),vec2(5.7,8.9),1.3,vec3(.718,.36,.163));
+    stroke(vec2(71.,75.),vec2(71.,92.),.9,gold);
+    stroke(vec2(87.,80.),vec2(83.,94.),8.5,navy);
+    stroke(vec2(87.,80.),vec2(83.,93.),7.3,vec3(.97,.279,.133));
+    stroke(vec2(88.,81.),vec2(100.,91.),3.9,vec3(.88,.173,.07));
+    stroke(vec2(100.,91.),vec2(110.,83.),3.7,navy);
+    stroke(vec2(86.,78.),vec2(68.,69.),2.7,mint);
+    stroke(vec2(68.,69.),vec2(58.,72.),2.6,mint);
+    disk(vec2(91.,62.),15.,navy);
+    disk(vec2(91.,62.),13.7,gold);
+    disk(vec2(97.,64.),10.9,navy);
+    stroke(vec2(97.,60.),vec2(97.,65.),1.34,mint);
+    stroke(vec2(103.,60.),vec2(103.,64.),1.27,mint);
+    stroke(vec2(79.,56.),vec2(107.,54.),1.9,paper);
+    stroke(vec2(82.,76.),vec2(94.,78.),2.75,mint);
+}
+
+// Custom sign lettering. The P and R bowls include curved joins, narrow gaps
+// and half-covered texels, useful for comparing the edge reconstruction.
+void bowl(vec2 a, bool leg) {
+    stroke(a,a+vec2(0.,21.),2.48,paper);
+    stroke(a,a+vec2(8.,0.),2.48,paper);
+    stroke(a+vec2(0.,11.),a+vec2(8.,11.),2.48,paper);
+    vec2 r = p-a-vec2(8.,5.5);
+    coat(max(abs(length(r)-5.5)-2.48,-r.x),paper);
+    if (leg) stroke(a+vec2(7.,11.),a+vec2(14.,21.),2.48,paper);
+}
+void signboard() {
+    for (int i=0;i<2;i++) {
+        float x = 138.+118.*float(i);
+        box(vec2(x,82.),vec2(5.,32.),.5,navy);
+        box(vec2(x,82.),vec2(3.,32.),.5,wood_color);
+    }
+    box(vec2(197.,35.),vec2(79.,24.),5.,navy);
+    box(vec2(197.,34.),vec2(78.,23.),4.,gold);
+    box(vec2(197.,34.),vec2(76.,21.),2.5,navy);
+    for (int i=0;i<2;i++) {
+        for (int j=0;j<2;j++) disk(vec2(125.+144.*i,17.+34.*j),1.,gold);
+    }
+    bowl(vec2(132.,23.),false);
+    stroke(vec2(154.,23.),vec2(165.,23.),2.45,paper);
+    stroke(vec2(159.5,23.),vec2(159.5,44.),2.45,paper);
+    stroke(vec2(154.,44.),vec2(165.,44.),2.45,paper);
+    stroke(vec2(175.,23.),vec2(175.,44.),2.45,paper);
+    stroke(vec2(175.,23.),vec2(187.,23.),2.45,paper);
+    stroke(vec2(175.,33.5),vec2(184.,33.5),2.45,paper);
+    stroke(vec2(175.,44.),vec2(187.,44.),2.45,paper);
+    bowl(vec2(196.,23.),true);
+    stroke(vec2(220.,23.),vec2(234.,23.),2.5,gold);
+    stroke(vec2(234.,23.),vec2(224.,44.),2.5,gold);
+    stroke(vec2(245.,34.),vec2(262.,34.),2.,mint);
+    stroke(vec2(255.,27.),vec2(262.,34.),2.,mint);
+    stroke(vec2(255.,41.),vec2(262.,34.),2.,mint);
+}
+void main() {
+    p = vec2(gl_GlobalInvocationID.xy)+.5;
+    horizon();
+    pier();
+    courier();
+    signboard();
+    imageStore(frame,ivec2(gl_GlobalInvocationID.xy),vec4(c,1.));
+}

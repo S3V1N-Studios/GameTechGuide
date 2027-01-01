@@ -1,6 +1,6 @@
 extends Node2D
-## Small, deterministic image experiments. All vendor entries demonstrate principles
-## using our own sample grids and filters. No vendor SDK or device measurements.
+## Small deterministic image experiments. Vendor SDK examples stay labeled as
+## models. CAS and local exposure process actual image data on the CPU.
 const Arm = preload("res://screen_arm.gd")
 const NAVY = Color("122539")
 const MINT = Color("39dfc6")
@@ -8,6 +8,9 @@ const GOLD = Color("ffb83e")
 const INK = Color("0a162a")
 const PAPER = Color("fffbdf")
 const WHITE = Color.WHITE
+const SHARPNESS = 1.0
+const TILE = 9
+const METER_RADIUS = 5
 const GLYPHS = {
 	"P": ["11110","10001","10001","11110","10000","10000","10000"],
 	"I": ["11111","00100","00100","00100","00100","00100","11111"],
@@ -23,6 +26,8 @@ var travel := 0.
 var phase := 0
 var source: Image
 var picture: ImageTexture
+var output_image: Image
+var exposure_map: Image
 var samples: Array[Image] = []
 var history: Array = []
 var motion := 0.
@@ -193,7 +198,7 @@ func prepare_sign():
 				col = MINT
 			if id == 297:
 				# A soft cloth placard with a black seam outside the weave.
-				var tone = .51 + .025 * sin(x * 1.6 + y * .75) + .05 * sin(y * 1.1)
+				var tone = .50 + .060 * sin(x * 1.6 + y * .75) + .075 * sin(y * 1.1)
 				if col != Color("0c394a"):
 					tone += .22
 				col = Color(tone * .68, tone, tone * .93)
@@ -209,13 +214,19 @@ func prepare_sign():
 		small.resize(256, 80, Image.INTERPOLATE_BILINEAR)
 		if id == 297:
 			small.fill_rect(Rect2i(23, 0, 7, 80), Color.BLACK)
-		picture = ImageTexture.create_from_image(sharpen(small, id == 297) if enabled else small)
+			source = small
+			output_image = contrast_adaptive_sharpen(source) if enabled else source
+			picture = ImageTexture.create_from_image(output_image)
+		else:
+			output_image = unsharp(small) if enabled else small
+			picture = ImageTexture.create_from_image(output_image)
 		return
 	if id == 290:
 		var scaled = source.duplicate()
 		scaled.resize(128, 40, Image.INTERPOLATE_BILINEAR)
 		scaled.resize(256, 80, Image.INTERPOLATE_LANCZOS if enabled else Image.INTERPOLATE_BILINEAR)
-		picture = ImageTexture.create_from_image(scaled)
+		output_image = scaled
+		picture = ImageTexture.create_from_image(output_image)
 		return
 	for k in [0, 3, 1, 2]:
 		var sample = Image.create_empty(128, 40, false, Image.FORMAT_RGB8)
@@ -249,24 +260,72 @@ func resolve_samples() -> ImageTexture:
 	return ImageTexture.create_from_image(assembled)
 
 
-func sharpen(img: Image, adaptive: bool) -> Image:
+# The single-frame enlargement for #289 deliberately stays a plain unsharp
+# filter. Only the woven placard in #297 goes through the CAS operator.
+func unsharp(img: Image) -> Image:
 	var out = img.duplicate()
 	for y in range(1, img.get_height() - 1):
 		for x in range(1, img.get_width() - 1):
 			var center = img.get_pixel(x, y)
 			var sum = Color(0, 0, 0, 0)
-			var low = center.g
-			var high = low
 			for step in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
-				var tap = img.get_pixel(x + step.x, y + step.y)
-				sum += tap
-				low = minf(low, tap.g)
-				high = maxf(high, tap.g)
-			var strength = 2.
-			if adaptive:
-				var weight = -.215 * sqrt(clampf(minf(low, 1. - high) / maxf(high, .001), 0., 1.))
-				strength = -4. * weight / (1. + 4. * weight)
-			out.set_pixel(x, y, (center + (center - sum * .25) * strength).clamp())
+				sum += img.get_pixel(x + step.x, y + step.y)
+			out.set_pixel(x, y, (center + (center - sum * .25) * 2.).clamp())
+	return out
+
+
+# Independent CPU implementation of the CAS sharpen-only filter, with full
+# precision, separate channel weights and the optional diagonal extrema.
+# Math reference: https://github.com/GPUOpen-Effects/FidelityFX-CAS/blob/master/ffx-cas/ffx_cas.h
+func cas_sample(rgb: PackedVector3Array, i: int, stride: int) -> Vector3:
+	var c = rgb[i]
+	var north = rgb[i - stride]
+	var south = rgb[i + stride]
+	var east = rgb[i + 1]
+	var west = rgb[i - 1]
+	var low = c.min(north).min(south).min(east).min(west)
+	var high = c.max(north).max(south).max(east).max(west)
+	# Average the extrema on the cross and the enclosing square. The corners
+	# influence the contrast estimate but never enter the sharpening stencil.
+	var lo = low
+	var hi = high
+	for offset in [-stride - 1, -stride + 1, stride - 1, stride + 1]:
+		lo = lo.min(rgb[i + offset])
+		hi = hi.max(rgb[i + offset])
+	lo = (low + lo) * .5
+	hi = (high + hi) * .5
+	var detail = 4. * c - north - south - east - west
+	var divisor = lerpf(8., 5., SHARPNESS)
+	var result = c
+	for channel in 3:
+		if hi[channel] <= 0.:
+			continue
+		var room = minf(lo[channel], 1. - hi[channel])
+		var strength = sqrt(clampf(room / hi[channel], 0., 1.))
+		# Normalizing the five signed weights gives unity gain on flat colors.
+		var gain = strength / (divisor - 4. * strength)
+		result[channel] = clampf(c[channel] + gain * detail[channel], 0., 1.)
+	return result
+
+
+func contrast_adaptive_sharpen(img: Image) -> Image:
+	var w = img.get_width()
+	var h = img.get_height()
+	var stride = w + 2
+	var linear := PackedVector3Array()
+	linear.resize(stride * (h + 2))
+	# Clamp at the boundary, linearize before filtering and round only once.
+	for y in range(-1, h + 1):
+		for x in range(-1, w + 1):
+			var c = img.get_pixel(clampi(x, 0, w - 1), clampi(y, 0, h - 1)).srgb_to_linear()
+			linear[(y + 1) * stride + x + 1] = Vector3(c.r, c.g, c.b)
+	var out = Image.create_empty(w, h, false, Image.FORMAT_RGB8)
+	for y in h:
+		for x in w:
+			var v = cas_sample(linear, (y + 1) * stride + x + 1, stride)
+			var color = Color(v.x, v.y, v.z).linear_to_srgb()
+			out.set_pixel(x, y, Color.from_rgba8(roundi(color.r * 255.), roundi(color.g * 255.),
+				roundi(color.b * 255.)))
 	return out
 
 
@@ -295,7 +354,7 @@ func draw_sign():
 			note = "Spatial model     128 × 40 to 256 × 80"
 		297:
 			region.position = Vector2(15, 32)
-			note = "Adaptive sharpening model" if enabled else "Unsharpened source"
+			note = "CPU CAS     256 × 80     Sharpness 1.0" if enabled else "Soft input     256 × 80"
 	text_at(14, 21, note, 17, MINT)
 	draw_rect(Rect2(Vector2(x, y) + region.position * 2., region.size * 2.), WHITE, false, 2.)
 	block(0, 221, 576, 103, INK)
@@ -316,7 +375,8 @@ func prepare_sky():
 			var level = floorf(value * 7. + threshold) / 7.
 			var dusk = Color("222450").lerp(Color("bd7097"), level)
 			sky.set_pixel(x, y, dusk.lerp(Color("ffb765"), level * level))
-	picture = ImageTexture.create_from_image(sky)
+	output_image = sky
+	picture = ImageTexture.create_from_image(output_image)
 
 
 func draw_sky():
@@ -367,6 +427,7 @@ func update_checker():
 					var c = grid.get_pixel(x - 1, y) + grid.get_pixel(x + 1, y)
 					c += grid.get_pixel(x, y - 1) + grid.get_pixel(x, y + 1)
 					grid.set_pixel(x, y, c * .25)
+	output_image = grid
 	if picture:
 		picture.update(grid)
 	else:
@@ -597,7 +658,7 @@ func draw_sparks():
 # The window scene contains values above paper white. Both versions finish on
 # SDR. One clips, the other maps the upper range into a highlight shoulder.
 func prepare_window():
-	var sky = Image.create_empty(310, 217, false, Image.FORMAT_RGB8)
+	var sky = Image.create_empty(310, 217, false, Image.FORMAT_RGBF if id == 446 else Image.FORMAT_RGB8)
 	for y in 217:
 		for x in 310:
 			var p = Vector2(x, y)
@@ -614,65 +675,174 @@ func prepare_window():
 				light = Color("177186").lerp(Color("2ca4bd"), sin(y * 3.2) * .5 + .5)
 				if absf(x - 209. + sin(y * 3.) * 23.) < 21 + (y % 7):
 					light = Color(2.2, 1.55, .73)
-			if enabled or id == 446:
+			if id == 446:
+				sky.set_pixel(x, y, light)
+				continue
+			if enabled:
 				for channel in 3:
 					var v = light[channel]
 					if v > .65:
 						light[channel] = .65 + .35 * (1. - exp(-.72 * (v - .65)))
 			sky.set_pixel(x, y, light.clamp())
-	picture = ImageTexture.create_from_image(sky)
+	if id == 446:
+		prepare_exposure(sky)
+	else:
+		output_image = sky
+		picture = ImageTexture.create_from_image(output_image)
 
 
-# Use a coarse luminance field for the two regions. Keep the sky unchanged
-# while lifting the shadowed wall and the courier standing in front of it.
-func indoor(color: Color, x = 110.) -> Color:
-	var exposure = .105 if id == 446 else .82
-	if enabled and id == 446:
-		var local_light = lerpf(.105, 1., smoothstep(180., 233., x))
-		exposure *= clampf(1. / local_light, 1., 8.)
-	return Color(color.r * exposure, color.g * exposure, color.b * exposure)
+# CPU target for the same cabin drawing commands as #298. Keep the room
+# materials under dim illumination and the unclipped view outside in one
+# linear image. The exposure pass below only receives the finished pixels.
+class Cabin:
+	var image = Image.create_empty(576, 324, false, Image.FORMAT_RGBF)
+
+	func block(x, y, w, h, color: Color):
+		image.fill_rect(Rect2i(x, y, w, h), color.srgb_to_linear() * .025)
+
+	func disc(x, y, radius, color: Color, upper_half = false):
+		var paint = color.srgb_to_linear() * .025
+		var last = 0 if upper_half else radius
+		for row in range(-radius, last + 1):
+			if y + row < 0 or y + row >= image.get_height():
+				continue
+			var span = sqrt(float(radius * radius - row * row))
+			var dx = floori(span)
+			image.fill_rect(Rect2i(x - dx, y + row, 2 * dx + 1, 1), paint)
+			for edge in [x - dx - 1, x + dx + 1]:
+				var behind = image.get_pixel(edge, y + row)
+				image.set_pixel(edge, y + row, behind.lerp(paint, span - dx))
+
+	func line(a: Vector2, b: Vector2, color: Color, width: float):
+		var steps = ceili(a.distance_to(b))
+		for n in range(steps + 1):
+			var p = a.lerp(b, n / float(steps))
+			disc(roundi(p.x), roundi(p.y), int(width / 2.), color)
+
+	func draw_arc(p, radius, start, end, count, color, width, _aa):
+		for n in range(count * 2 + 1):
+			var point = p + Vector2.from_angle(lerpf(start, end, n / (2. * count))) * radius
+			disc(roundi(point.x), roundi(point.y), int(width / 2.), color)
+
+	func draw_texture(sky: Image, corner: Vector2):
+		image.blit_rect(sky, Rect2i(Vector2i.ZERO, sky.get_size()), Vector2i(corner))
+
+
+# Estimate incident brightness from the image itself. A bilateral filter on
+# log luminance spreads the exposure across similar neighbors and gives much
+# less weight to the bright sky when metering the dark side of the frame.
+func local_exposure_map(scene: Image) -> Image:
+	var w = ceili(scene.get_width() / float(TILE))
+	var h = ceili(scene.get_height() / float(TILE))
+	var light = PackedFloat32Array()
+	light.resize(w * h)
+	for ty in h:
+		for tx in w:
+			var total = 0.
+			var count = 0
+			for y in range(ty * TILE, mini((ty + 1) * TILE, scene.get_height())):
+				for x in range(tx * TILE, mini((tx + 1) * TILE, scene.get_width())):
+					total += scene.get_pixel(x, y).get_luminance()
+					count += 1
+			light[ty * w + tx] = log(maxf(total / count, .00001))
+	var field = Image.create_empty(w, h, false, Image.FORMAT_RF)
+	for y in h:
+		for x in w:
+			var reference = light[y * w + x]
+			var log_sum = 0.
+			var mass = 0.
+			for v in range(maxi(0, y - METER_RADIUS), mini(h, y + METER_RADIUS + 1)):
+				for u in range(maxi(0, x - METER_RADIUS), mini(w, x + METER_RADIUS + 1)):
+					var value = light[v * w + u]
+					var d2 = (u - x) * (u - x) + (v - y) * (v - y)
+					var diff = value - reference
+					var weight = exp(-d2 / 18. - diff * diff / 4.5)
+					log_sum += value * weight
+					mass += weight
+			# Meter dark neighborhoods toward middle gray with a five-stop cap.
+			var gain = clampf(.18 / exp(log_sum / mass), 1., 32.)
+			field.set_pixel(x, y, Color(gain, 0., 0.))
+	field.resize(scene.get_width(), scene.get_height(), Image.INTERPOLATE_BILINEAR)
+	return field
+
+
+func exposed_pixel(light: Color, gain: float) -> Color:
+	# Protect high values where the downsampled map straddles an edge.
+	var scale = lerpf(gain, 1., smoothstep(.055, .20, light.get_luminance()))
+	var c = light * scale
+	# The same highlight curve and display conversion are used in both views.
+	return Color(c.r / (1. + c.r), c.g / (1. + c.g), c.b / (1. + c.b)).linear_to_srgb()
+
+
+func prepare_exposure(sky: Image):
+	var cabin = Cabin.new()
+	paint_room(cabin, sky)
+	source = cabin.image
+	if enabled:
+		exposure_map = local_exposure_map(source)
+	output_image = Image.create_empty(source.get_width(), source.get_height(), false, Image.FORMAT_RGB8)
+	for y in source.get_height():
+		for x in source.get_width():
+			var gain = exposure_map.get_pixel(x, y).r if enabled else 1.
+			output_image.set_pixel(x, y, exposed_pixel(source.get_pixel(x, y), gain))
+	picture = ImageTexture.create_from_image(output_image)
+
+
+func indoor(color: Color) -> Color:
+	if id == 446:
+		return color
+	return Color(color.r * .82, color.g * .82, color.b * .82)
 
 
 func draw_room():
-	for x in range(0, 576, 6):
-		block(x, 0, 6, 324, indoor(Color("435268"), x))
-		if x % 30 == 0:
-			block(x, 0, 3, 324, indoor(Color("344257"), x))
-	block(214, 23, 350, 258, indoor(Color("8b5542"), 218.))
-	block(223, 32, 332, 239, INK)
-	draw_texture(picture, Vector2(234, 43))
-	block(303, 37, 9, 230, NAVY)
-	block(230, 177, 321, 9, NAVY)
-	block(197, 267, 379, 15, Color("805448"))
-	block(197, 266, 379, 4, Color("cf9060"))
-	# Helmet and skin remain the same material on both sides.
-	disc(113, 265, 84, indoor(Color("db4d27")))
-	block(29, 261, 168, 63, indoor(Color("db4d27")))
-	block(60, 254, 106, 70, indoor(Color("852f2d")))
-	for x in [54, 156]:
-		block(x, 246, 13, 78, indoor(Color("f6aa41")))
-	disc(112, 138, 81, indoor(Color("542f30")))
-	disc(134, 152, 65, indoor(Color("dd8356")))
-	disc(144, 149, 54, indoor(Color("f7ba7b")))
-	disc(87, 152, 16, indoor(Color("d88051")))
-	disc(142, 147, 9, indoor(INK))
-	disc(180, 147, 8, indoor(INK))
-	disc(144, 144, 3, indoor(WHITE))
-	disc(182, 144, 3, indoor(WHITE))
-	draw_arc(Vector2(157, 168), 17, .3, 2.7, 16, indoor(Color("732a2f")), 4., true)
-	line(Vector2(126, 128), Vector2(150, 124), indoor(Color("47283a")), 5.)
-	line(Vector2(173, 124), Vector2(185, 128), indoor(Color("47283a")), 5.)
-	var cap = []
-	for i in range(21):
-		cap.append(Vector2(112, 97) + Vector2.from_angle(PI + i * PI / 20.) * 70)
-	poly(cap, indoor(GOLD))
-	block(39, 93, 172, 19, indoor(Color("ffdd6c")))
-	block(104, 28, 15, 65, indoor(Color("ffdf6d")))
-	block(64, 209, 116, 24, indoor(MINT))
-	block(70, 233, 33, 50, indoor(Color("18a29f")))
-	if id == 298:
+	if id == 446:
+		draw_texture(picture, Vector2.ZERO)
+	else:
+		paint_room(self, picture)
 		block(245, 289, 306, 31, INK)
 		text_at(300, 311, "SDR simulation", 18, GOLD)
+
+
+func paint_room(canvas, sky):
+	for x in range(0, 576, 6):
+		canvas.block(x, 0, 6, 324, indoor(Color("435268")))
+		if x % 30 == 0:
+			canvas.block(x, 0, 3, 324, indoor(Color("344257")))
+	canvas.block(214, 23, 350, 258, indoor(Color("8b5542")))
+	canvas.block(223, 32, 332, 239, INK)
+	canvas.draw_texture(sky, Vector2(234, 43))
+	canvas.block(303, 37, 9, 230, NAVY)
+	canvas.block(230, 177, 321, 9, NAVY)
+	canvas.block(197, 267, 379, 15, Color("805448"))
+	canvas.block(197, 266, 379, 4, Color("cf9060"))
+	# Helmet and skin remain the same material on both sides.
+	canvas.disc(113, 265, 84, indoor(Color("db4d27")))
+	canvas.block(29, 261, 168, 63, indoor(Color("db4d27")))
+	canvas.block(60, 254, 106, 70, indoor(Color("852f2d")))
+	for x in [54, 156]:
+		canvas.block(x, 246, 13, 78, indoor(Color("f6aa41")))
+	canvas.disc(112, 138, 81, indoor(Color("542f30")))
+	canvas.disc(134, 152, 65, indoor(Color("dd8356")))
+	canvas.disc(144, 149, 54, indoor(Color("f7ba7b")))
+	canvas.disc(87, 152, 16, indoor(Color("d88051")))
+	canvas.disc(142, 147, 9, indoor(INK))
+	canvas.disc(180, 147, 8, indoor(INK))
+	canvas.disc(144, 144, 3, indoor(WHITE))
+	canvas.disc(182, 144, 3, indoor(WHITE))
+	canvas.draw_arc(Vector2(157, 168), 17, .3, 2.7, 16, indoor(Color("732a2f")), 4., true)
+	canvas.line(Vector2(126, 128), Vector2(150, 124), indoor(Color("47283a")), 5.)
+	canvas.line(Vector2(173, 124), Vector2(185, 128), indoor(Color("47283a")), 5.)
+	if id == 446:
+		canvas.disc(112, 97, 70, GOLD, true)
+	else:
+		var cap = []
+		for i in range(21):
+			cap.append(Vector2(112, 97) + Vector2.from_angle(PI + i * PI / 20.) * 70)
+		poly(cap, indoor(GOLD))
+	canvas.block(39, 93, 172, 19, indoor(Color("ffdd6c")))
+	canvas.block(104, 28, 15, 65, indoor(Color("ffdf6d")))
+	canvas.block(64, 209, 116, 24, indoor(MINT))
+	canvas.block(70, 233, 33, 50, indoor(Color("18a29f")))
 
 
 # Integrate a periodic spoke pattern over the angle swept during the shutter
@@ -734,3 +904,117 @@ func draw_garage():
 	text_at(387, 27, "Frozen detail", 17, MINT)
 	wheel(Vector2(470, 144), 99, frozen, frozen_speed, true)
 	draw_rect(Rect2(367, 3, 206, 146), MINT, false, 2.)
+
+
+# Validate the actual CPU pixels uploaded to the sign, including the edge of
+# the seam. A synthetic RGB neighborhood separately checks the CAS equation.
+func verify_cas() -> bool:
+	var patch := PackedVector3Array()
+	patch.resize(9)
+	patch.fill(Vector3(.125, .17, .35))
+	patch[4] = Vector3(.5, 1., .35)
+	# With red extrema 1/8 and 1/2, the normalized response is exactly 3/4.
+	# The green channel has no headroom and blue is flat.
+	if not cas_sample(patch, 4, 3).is_equal_approx(Vector3(.75, 1., .35)):
+		return false
+	patch[0] = Vector3(0., .17, .35)
+	if absf(cas_sample(patch, 4, 3).x - .647898) > .00001:
+		return false
+	if not enabled:
+		return output_image.get_data() == source.get_data()
+	var before = 0.
+	var after = 0.
+	for y in range(32, 42):
+		for x in range(22, 31):
+			if output_image.get_pixel(x, y) != source.get_pixel(x, y):
+				return false
+		for x in range(31, 73):
+			before += absf(source.get_pixel(x, y).g - source.get_pixel(x, y + 1).g)
+			after += absf(output_image.get_pixel(x, y).g - output_image.get_pixel(x, y + 1).g)
+	return before > 0. and after > before * 1.2
+
+
+func verify_exposure() -> bool:
+	if source.get_pixel(443, 122).r <= 1.:
+		return false
+	# Both the sun and the sea must match the unchanged global exposure.
+	for point in [Vector2i(443, 122), Vector2i(410, 239)]:
+		var expected = exposed_pixel(source.get_pixelv(point), 1.)
+		var shown = output_image.get_pixelv(point)
+		for component in 3:
+			if absf(shown[component] - expected[component]) > 1. / 255.:
+				return false
+	var cheek = output_image.get_pixel(158, 157).g
+	var pupil = output_image.get_pixel(141, 147).g
+	if not enabled:
+		return exposure_map == null and cheek < .15 and cheek > pupil
+	if exposure_map == null or cheek - pupil < .3:
+		return false
+	if exposure_map.get_pixel(158, 157).r < 5. or exposure_map.get_pixel(443, 122).r != 1.:
+		return false
+	# Equal test pixels get different gains from their surroundings. Mirroring
+	# the input must also mirror the gain, ruling out a fixed room mask.
+	var test = Image.create_empty(108, 45, false, Image.FORMAT_RGBF)
+	test.fill(Color(.003, .003, .003))
+	test.fill_rect(Rect2i(54, 0, 54, 45), Color(.5, .5, .5))
+	for x in [31, 76]:
+		test.set_pixel(x, 22, Color(.04, .04, .04))
+	var first = local_exposure_map(test)
+	test.flip_x()
+	var second = local_exposure_map(test)
+	var dark = first.get_pixel(31, 22).r
+	var bright = first.get_pixel(76, 22).r
+	return (dark > 5. * bright and is_equal_approx(dark, second.get_pixel(76, 22).r)
+		and is_equal_approx(bright, second.get_pixel(31, 22).r))
+
+
+func verify_implementation() -> bool:
+	match id:
+		297:
+			return verify_cas()
+		446:
+			return verify_exposure()
+		# Sanity checks for the other replays in this scene. Vendor examples
+		# verify only their illustrative sample grids and SDR pipeline.
+		215, 217, 291:
+			return history.size() == 4 and (picture == resolved) == enabled
+		269:
+			var changes = 0
+			for x in range(96, 188):
+				if output_image.get_pixel(x, 77) != output_image.get_pixel(x - 1, 77):
+					changes += 1
+			return (changes > 3) == enabled
+		288:
+			var interpolated = false
+			for x in range(1, 49):
+				var c = output_image.get_pixel(x, 10)
+				if c != GOLD and c != PAPER and c != Color("234467"):
+					interpolated = true
+			return interpolated == enabled
+		289, 290:
+			var reference = source.duplicate()
+			var size = Vector2i(96, 30) if id == 289 else Vector2i(128, 40)
+			reference.resize(size.x, size.y, Image.INTERPOLATE_BILINEAR)
+			reference.resize(256, 80, Image.INTERPOLATE_BILINEAR)
+			return (output_image.get_data() != reference.get_data()) == enabled
+		294:
+			return overlay != null and history.size() == 10 and history.back() > history.front()
+		295:
+			var stale = false
+			for x in range(1, 127):
+				if fresh_strip[x - 1] == fresh_strip[x] and fresh_strip[x + 1] == fresh_strip[x]:
+					stale = stale or not history[x].is_equal_approx(fresh_strip[x])
+			return stale != enabled
+		296:
+			return (trails.size() == past_particles.size()) == enabled
+		298:
+			var sun = output_image.get_pixel(209, 79)
+			var cloud = output_image.get_pixel(144, 110)
+			return output_image.get_format() == Image.FORMAT_RGB8 and (sun != cloud) == enabled
+		357:
+			var reach = arm.cam.position.distance_to(arm.pivot)
+			return arm.cam.transform.is_finite() and reach <= Arm.ARM.length() + .001
+		453:
+			var area = spoke_integral(.5, .8, .2) - spoke_integral(.1, .8, .2)
+			return motion > frozen and is_equal_approx(area, .1)
+	return false

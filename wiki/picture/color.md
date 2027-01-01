@@ -20,16 +20,16 @@
 
 **In short** — Adjusts colors so a white object can still look white under a yellow lamp.
 
-![White Balance. A, left — A simulated warm lamp makes the white card look orange. B, right — Channel gains from the card return its color to neutral.](../../comparisons/463.png)
+![White Balance. A, left — The warm harbor light tints a white card and the tower. B, right — Measured channel gains bring the card back to neutral and correct the whole image.](../../comparisons/463.png)
 
 <!-- capture 463 -->
-**Teaching model**
+**Gameplay**
 
 | A · White card under amber light | B · White balance from the card |
 | --- | --- |
-| A simulated warm lamp makes the white card look orange. | Channel gains from the card return its color to neutral. |
+| The warm harbor light tints a white card and the tower. | Measured channel gains bring the card back to neutral and correct the whole image. |
 
-Check the card in the lower left and the same correction on the tower. The shader applies a uniform warm cast and measures the reference patch to correct all three channels.
+Compare the white card and pale tower stripes, then check the RGB gains below. The game meters a patch of the lit card once and scales each color in linear light.
 
 `./capture --play 463` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/lens.gd)
 <!-- /capture -->

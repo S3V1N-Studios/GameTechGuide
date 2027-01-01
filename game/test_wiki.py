@@ -1,5 +1,6 @@
 """Exercise every Markdown substitution in memory. No image encoding or game startup."""
 
+import re
 import runpy
 import unittest
 from pathlib import Path
@@ -173,6 +174,44 @@ class WikiTest(unittest.TestCase):
                     f"| #{n} | [{self.rows[n].name}]({ref}#item-{n}) | {answer} |",
                     index,
                 )
+
+    def test_teaching_model_inventory(self):
+        panels = api["panels"]()
+        inventory = (api["ROOT"] / "IMPLEMENTATIONS.md").read_text(encoding="utf-8")
+        anchors = list(map(int, re.findall(r'<a name="model-(\d+)"></a>', inventory)))
+        self.assertCountEqual(
+            anchors, [n for n, p in panels.items() if p.kind == "model"]
+        )
+        for doc, body in self.original.items():
+            links = re.findall(r"IMPLEMENTATIONS.md#model-(\d+)\)", body)
+            for key in links:
+                self.assertIn(int(key), anchors)
+            for block in body.split('<a name="item-')[1:]:
+                n = int(block.split('"', 1)[0])
+                self.assertEqual(
+                    f"IMPLEMENTATIONS.md#model-{n})" in block, n in anchors
+                )
+                if panels[n].kind == "model":
+                    self.assertIn(
+                        f"({doc.relative_to(api['ROOT']).as_posix()}#item-{n})",
+                        inventory,
+                    )
+
+    def test_native_capture_inputs(self):
+        for case in self.rows.values():
+            paths = api["native_sources"](case)
+            if not paths:
+                continue
+            self.assertIn("main.cpp", [p.name for p in paths])
+            self.assertTrue(any(p.suffix in {".comp", ".frag"} for p in paths))
+            self.assertIn(
+                "BEACON_NATIVE_", (api["GAME"] / (case.scene + ".gd")).read_text()
+            )
+        self.assertIn(
+            "inspect_frame.py", [p.name for p in api["native_sources"](self.rows[324])]
+        )
+        for key, frame in api["PREVIEW_FRAME"].items():
+            self.assertTrue(0 <= frame < self.rows[key].frames)
 
 
 if __name__ == "__main__":

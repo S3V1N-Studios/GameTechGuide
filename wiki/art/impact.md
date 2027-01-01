@@ -96,18 +96,20 @@ Watch the courier at collection and check that each counter ends on one. This co
 
 **In short** — Let players feel a game event through the controller, such as a pulse when a heavy object lands.
 
-[![Haptics / Rumble. A, left — The weight lands and the trace stays flat. B, right — A firm pulse and a light pulse follow impact.](../../comparisons/previews/524.png)](../../comparisons/524.gif)
+[![Haptics / Rumble. A, left — Both motor commands stay at zero when the weight lands. B, right — The motors get a firm pulse, a pause and a lighter pulse.](../../comparisons/previews/524.png)](../../comparisons/524.gif)
 
 <!-- capture 524 -->
-**Teaching model** · [Watch the GIF](../../comparisons/524.gif)
+**Measured in this scene** · [Watch the GIF](../../comparisons/524.gif)
 
-| A · Impact without rumble | B · Two rumble pulses |
+| A · No rumble | B · Two rumble pulses |
 | --- | --- |
-| The weight lands and the trace stays flat. | A firm pulse and a light pulse follow impact. |
+| Both motor commands stay at zero when the weight lands. | The motors get a firm pulse, a pause and a lighter pulse. |
 
-Follow the motor request after impact, then try Up to enable rumble, Space to drop and Down to stop in play mode. The trace shows requested strength and actual vibration requires a supported controller with rumble enabled.
+Watch both lines jump at impact, then rise half as high on the second pulse. The chart reads back Godot’s motor commands. A recording cannot show how a controller feels. In local play, press Up to enable a rumble pad, Space to drop and Down to stop.
 
 `./capture --play 524` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/artlab.gd)
+
+[Try the controller](../../game/README.md#try-controller-rumble) · [Virtual controller check](../../game/native/rumble/check.cpp)
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=motion#haptics-rumble) · [↑ All options](#on-this-page)

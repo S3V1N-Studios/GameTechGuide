@@ -133,13 +133,13 @@ Follow the mint marker until the countdown reaches zero. This guard remembers on
 [![Environment query system (EQS). A, left — The courier picks nearby spot 2 in plain sight. B, right — The courier picks spot 1 behind the crate.](../../comparisons/previews/382.png)](../../comparisons/382.gif)
 
 <!-- capture 382 -->
-**Teaching model** · [Watch the GIF](../../comparisons/382.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/382.gif)
 
 | A · Choose the nearest spot | B · Add the cost of exposure |
 | --- | --- |
 | The courier picks nearby spot 2 in plain sight. | The courier picks spot 1 behind the crate. |
 
-Trace the enemy’s red sight lines and compare the travel and risk columns. This miniature query adds 10 cost units for a clear sight line and picks the lowest total.
+Trace the red sight lines to the gold impact ring and compare each spot’s travel cost and risk. This 2D environment query rejects blocked paths and adds 10 to a spot’s cost if the enemy can see it.
 
 `./capture --play 382` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/strategy.gd)
 <!-- /capture -->

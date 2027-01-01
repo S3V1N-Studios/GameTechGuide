@@ -23,13 +23,13 @@
 [![Emergent Gameplay / Systemic Physics. A, left — The cart burns without damaging the bridge. B, right — Heat ignites a support and the deck drops.](../../comparisons/previews/538.png)](../../comparisons/538.gif)
 
 <!-- capture 538 -->
-**Teaching model** · [Watch the GIF](../../comparisons/538.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/538.gif)
 
 | A · Fire stays on the cart | B · Heat can spread downwind |
 | --- | --- |
 | The cart burns without damaging the bridge. | Heat ignites a support and the deck drops. |
 
-Watch heat rise before support strength falls, then compare the second roll that stops farther away. This model heats wood within a fixed downwind range, and the arrow keys let you change the cart position in play.
+Watch the heat bar pass the gold ignition mark, then compare the second roll that stops farther away. Wind carries heat through a row of cells, and the deck pivots under gravity when the burning support fails.
 
 `./capture --play 538` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/strategy.gd)
 <!-- /capture -->
@@ -89,13 +89,13 @@ Wait for the runner to pull the lever and compare the red pursuer’s route afte
 [![Traversal & Parkour Flow. A, left — The runner stops at the low wall. B, right — The runner plants a hand and exits at 216 pixels per second.](../../comparisons/previews/542.png)](../../comparisons/542.gif)
 
 <!-- capture 542 -->
-**Teaching model** · [Watch the GIF](../../comparisons/542.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/542.gif)
 
 | A · Stop at the wall | B · Vault without losing speed |
 | --- | --- |
 | The runner stops at the low wall. | The runner plants a hand and exits at 216 pixels per second. |
 
-Look for the mint ring around the planted hand and compare the speed before and after contact. This traversal model blends a hand contact and tucked legs over one fixed wall while preserving horizontal speed.
+Look for the mint ring around the planted hand and compare the speed before and after contact. The runner checks clearance and landing space before lifting off, then bends the arm to keep the hand on the wall.
 
 `./capture --play 542` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/strategy.gd)
 <!-- /capture -->

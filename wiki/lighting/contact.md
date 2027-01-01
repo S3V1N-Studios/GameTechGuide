@@ -49,13 +49,13 @@ Follow the mark beneath both feet at the top of the jump. A textured plane follo
 [![Contact Shadows. A, left — The sole meets the floor without a dark edge. B, right — A dark seam grows from heel to toe as the boot lands.](../../comparisons/previews/049.png)](../../comparisons/049.gif)
 
 <!-- capture 049 -->
-**Teaching model** · [Watch the GIF](../../comparisons/049.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/049.gif)
 
 | A · Broad shadow only | B · Contact at the sole |
 | --- | --- |
 | The sole meets the floor without a dark edge. | A dark seam grows from heel to toe as the boot lands. |
 
-Follow the tread as the heel lands and the toe rolls down. The seam uses the height of each tread above the ground.
+Follow the tread as the heel lands and the toe rolls down. The software pass clips each tread to a short distance above the floor before projecting its shadow.
 
 `./capture --play 49` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/occlusion.gd)
 <!-- /capture -->
@@ -134,6 +134,8 @@ Match the dark areas in the inset to the moving view of the crates. The inset sh
 
 Compare the bottoms of the channels around the center. This teaching model checks 12 directions on a height map and does not run NVIDIA HBAO+.
 
+[What is missing from this test?](../../IMPLEMENTATIONS.md#model-58)
+
 `./capture --play 58` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/occlusion.gd)
 <!-- /capture -->
 
@@ -148,13 +150,13 @@ Compare the bottoms of the channels around the center. This teaching model check
 ![GTAO. A, left — The five slot floors receive the same light. B, right — Deeper slots lose more sky light toward the right.](../../comparisons/059.png)
 
 <!-- capture 059 -->
-**Teaching model**
+**Gameplay**
 
 | A · Even light in each slot | B · Blocked sky angles |
 | --- | --- |
 | The five slot floors receive the same light. | Deeper slots lose more sky light toward the right. |
 
-Compare the middle of the first recess with the middle of the last. This GTAO model integrates 12 sky sectors above a flat receiver without a reference render.
+Compare the middle of the first recess with the middle of the last. This shader integrates the visible sky over twelve directions in the depth buffer, so fine ridges can fall between samples.
 
 `./capture --play 59` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/occlusion.gd)
 <!-- /capture -->
@@ -192,13 +194,13 @@ Look under the red ball cut off by the left edge. The shader tests 48 short rays
 [![Distance Field AO. A, left — The wall stays bright as the crate approaches. B, right — The wall darkens near the crate and the gap closes in the slice.](../../comparisons/previews/061.png)](../../comparisons/061.gif)
 
 <!-- capture 061 -->
-**Teaching model** · [Watch the GIF](../../comparisons/061.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/061.gif)
 
 | A · No nearby shading | B · Distance field AO |
 | --- | --- |
 | The wall stays bright as the crate approaches. | The wall darkens near the crate and the gap closes in the slice. |
 
-Follow the patch of wall immediately behind the approaching crate. The model samples distances to a box along the wall and floor normals.
+Follow the patch of wall immediately behind the approaching crate. Each wall and floor pixel traces twenty cones through a distance field to estimate how much sky the crate hides.
 
 `./capture --play 61` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/occlusion.gd)
 <!-- /capture -->
@@ -214,13 +216,13 @@ Follow the patch of wall immediately behind the approaching crate. The model sam
 [![Baked AO. A, left — The light panel has plain raised strips. B, right — Dark seams remain fixed to the panel as the crate moves away.](../../comparisons/previews/062.png)](../../comparisons/062.gif)
 
 <!-- capture 062 -->
-**Teaching model** · [Watch the GIF](../../comparisons/062.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/062.gif)
 
 | A · Plain fluted panel | B · Stored crevice shading |
 | --- | --- |
 | The light panel has plain raised strips. | Dark seams remain fixed to the panel as the crate moves away. |
 
-Watch the newly uncovered grooves and compare them with the exposed ones. The groove shading is baked into a texture before the replay and ignores the crate.
+Watch the newly uncovered grooves and compare them with the exposed ones. The software bake stores sky visibility in a texture once before play and leaves moving objects out.
 
 `./capture --play 62` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/occlusion.gd)
 <!-- /capture -->
@@ -258,13 +260,13 @@ Check the upper half of the hub in the isolated reflection view. A painted occlu
 [![Micro-Shadowing. A, left — Direct light reaches the flat bottoms of the tiny grooves. B, right — The rims shade their grooves when light arrives at a low angle.](../../comparisons/previews/064.png)](../../comparisons/064.gif)
 
 <!-- capture 064 -->
-**Teaching model** · [Watch the GIF](../../comparisons/064.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/064.gif)
 
 | A · Normal shading only | B · Grooves block the light |
 | --- | --- |
 | Direct light reaches the flat bottoms of the tiny grooves. | The rims shade their grooves when light arrives at a low angle. |
 
-Follow the bright spot overhead and compare the enlarged grooves below. Both panels use the same surface slopes while one also tests the height profile toward the light.
+Follow the bright spot overhead and compare the enlarged grooves below. The shader uses one height texture for both panels and adds a short ray toward the light for each groove in B.
 
 `./capture --play 64` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/occlusion.gd)
 <!-- /capture -->
@@ -280,13 +282,13 @@ Follow the bright spot overhead and compare the enlarged grooves below. Both pan
 [![Horizon-Based Occlusion. A, left — The strip under the white point stays bright as the ridge rises. B, right — The strip dims as the visible angle of sky narrows.](../../comparisons/previews/065.png)](../../comparisons/065.gif)
 
 <!-- capture 065 -->
-**Teaching model** · [Watch the GIF](../../comparisons/065.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/065.gif)
 
 | A · Fixed probe brightness | B · Sky opening controls light |
 | --- | --- |
 | The strip under the white point stays bright as the ridge rises. | The strip dims as the visible angle of sky narrows. |
 
-Compare the arc above the white point with the strip directly below it. The model measures the two highest sight lines in a single valley cross section.
+Compare the arc above the white point with the strip directly below it. This software calculation treats the valley as a long straight channel and samples the sky in 64 directions.
 
 `./capture --play 65` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/occlusion.gd)
 <!-- /capture -->
@@ -302,13 +304,13 @@ Compare the arc above the white point with the strip directly below it. The mode
 [![Screen-space directional occlusion (SSDO). A, left — The red crate dims every side of its surroundings equally. B, right — Shade varies by direction and nearby tiles pick up red light.](../../comparisons/previews/284.png)](../../comparisons/284.gif)
 
 <!-- capture 284 -->
-**Teaching model** · [Watch the GIF](../../comparisons/284.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/284.gif)
 
 | A · Uniform occlusion | B · Directional color bounce |
 | --- | --- |
 | The red crate dims every side of its surroundings equally. | Shade varies by direction and nearby tiles pick up red light. |
 
-Compare opposite edges of the moving crate on the same pale tiles. This screen-space model weights distance and direction to one visible red blocker.
+Compare opposite edges of the moving crate on the same pale tiles. Both sides read the same visible depth and color, so hidden surfaces cannot contribute to the bounce.
 
 `./capture --play 284` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/occlusion.gd)
 <!-- /capture -->

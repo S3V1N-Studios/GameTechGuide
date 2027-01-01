@@ -167,6 +167,8 @@ func test():
 			var runner_x = 0.
 			for f in length:
 				level.tick(f, {}, false)
+				if n in [327,328,545] and f == 0:
+					check(level.dynamic_texture != null, n, "first terrain strip ready for warm-up")
 				if row[1] == "maze":
 					check_maze(level, n, side, f, length - 1)
 				if n == 357 and f == 75:
@@ -234,6 +236,15 @@ func test():
 				check((level.tree_count > 0) == side, n, "tree layer")
 			if n == 534:
 				check((level.hp > 0) == side, n, "damage cooldown")
+			if n == 524 and side:
+				var previous := Vector3.ZERO
+				for t in level.pulse_trace.size():
+					var command: Vector3 = level.pulse_trace[t]
+					if command != previous:
+						print("BEACON motors %d %.6f %.6f %d" % [t, command.x, command.y, roundi(command.z * 1000.)])
+						previous = command
+			if level.has_method("verify_implementation"):
+				check(level.verify_implementation(), n, "technique invariant")
 			level.tick(length, {"x": 1, "z": 0, "jump": true}, true)
 			if level is Node3D:
 				check(level.cam.transform.is_finite(), n, "camera")

@@ -42,16 +42,16 @@ Compare the speckled floor close to the point of contact. A five-by-five Gaussia
 
 **In short** — Uses past frames and nearby pixels to smooth grainy areas while keeping clear edges sharp.
 
-[![SVGF / Temporal Denoiser. A, left — Grain changes over the moving sphere and background. B, right — Reused samples steady the grain while newly uncovered stripes stay distinct.](../../comparisons/previews/090.png)](../../comparisons/090.gif)
+[![SVGF / Temporal Denoiser. A, left — Grain changes over the moving sphere and background. B, right — Earlier light samples steady the grain while newly uncovered stripes stay distinct.](../../comparisons/previews/090.png)](../../comparisons/090.gif)
 
 <!-- capture 090 -->
-**Teaching model** · [Watch the GIF](../../comparisons/090.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/090.gif)
 
-| A · Noisy single sample | B · Temporal filtering |
+| A · Noisy single sample | B · Variance-guided history |
 | --- | --- |
-| Grain changes over the moving sphere and background. | Reused samples steady the grain while newly uncovered stripes stay distinct. |
+| Grain changes over the moving sphere and background. | Earlier light samples steady the grain while newly uncovered stripes stay distinct. |
 
-Watch the left edge of the sphere and check the stripes when it stops. This temporal model replays ten sample times and rejects history from a different surface.
+Watch the left edge of the sphere and check the stripes when it stops. Old samples get up to 11/12 of the weight. A single smoothing pass uses the variation in brightness to decide which neighbors can share light.
 
 `./capture --play 90` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/occlusion.gd)
 <!-- /capture -->
@@ -75,6 +75,8 @@ Watch the left edge of the sphere and check the stripes when it stops. This temp
 
 Compare the reflected PIER 7 lettering below the sign. This cross-bilateral teaching filter uses a clean color guide and does not run NVIDIA NRD.
 
+[What is missing from this test?](../../IMPLEMENTATIONS.md#model-91)
+
 `./capture --play 91` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/occlusion.gd)
 <!-- /capture -->
 
@@ -97,6 +99,8 @@ Compare the reflected PIER 7 lettering below the sign. This cross-bilateral teac
 
 Compare the gaps in the reflected P and R at the same sample count. This teaching model uses a hand-coded guided filter and does not run DLSS Ray Reconstruction.
 
+[What is missing from this test?](../../IMPLEMENTATIONS.md#model-292)
+
 `./capture --play 292` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/occlusion.gd)
 <!-- /capture -->
 
@@ -108,16 +112,16 @@ Compare the gaps in the reflected P and R at the same sample count. This teachin
 
 **In short** — Aims more rays where they are likely to find light, such as a small bright window in a dark room.
 
-[![Importance Sampling. A, left — One of 24 randomly aimed rays reaches the opening. B, right — With the same budget, 19 rays reach the opening.](../../comparisons/previews/092.png)](../../comparisons/092.gif)
+[![Importance Sampling. A, left — One of 24 rays from the dot reaches the window and the floor strip looks patchy. B, right — At the same dot, 19 rays reach the window and the floor strip looks smoother.](../../comparisons/previews/092.png)](../../comparisons/092.gif)
 
 <!-- capture 092 -->
-**Teaching model** · [Watch the GIF](../../comparisons/092.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/092.gif)
 
 | A · Sample all angles | B · Aim more rays at the window |
 | --- | --- |
-| One of 24 randomly aimed rays reaches the opening. | With the same budget, 19 rays reach the opening. |
+| One of 24 rays from the dot reaches the window and the floor strip looks patchy. | At the same dot, 19 rays reach the window and the floor strip looks smoother. |
 
-Compare the hit totals below the two windows when all 24 rays appear. This 2D model aims three of every four rays at the window and measures hits only, so it does not estimate brightness.
+Compare the strip under the rays and the floor error once all 24 rays appear. The CPU corrects for uneven sampling in this 2D room and reports total absolute error as a percentage of exact floor light.
 
 `./capture --play 92` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/trace.gd)
 <!-- /capture -->
@@ -133,13 +137,13 @@ Compare the hit totals below the two windows when all 24 rays appear. This 2D mo
 ![Blue Noise Sampling. A, left — Random samples leave visible clusters and gaps. B, right — Spreading the same number of points gives a finer pattern.](../../comparisons/093.png)
 
 <!-- capture 093 -->
-**Teaching model**
+**Gameplay**
 
 | A · Random positions | B · Spaced positions |
 | --- | --- |
 | Random samples leave visible clusters and gaps. | Spreading the same number of points gives a finer pattern. |
 
-Compare the 124 dots and then the middle of each shaded ramp. A best-candidate sampler ranks a repeating 32 by 32 tile for the gradient.
+Compare the 124 dots and then the middle of each shaded ramp. A software sampler ranks a repeating 32 by 32 tile by choosing the best spaced point from a random set.
 
 `./capture --play 93` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/occlusion.gd)
 <!-- /capture -->

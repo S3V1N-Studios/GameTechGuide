@@ -1,33 +1,32 @@
 shader_type spatial;
 uniform vec3 paint : source_color;
-uniform int effect;
-uniform float cloud_x;
-uniform sampler2D cloud_pattern : filter_linear, repeat_disable;
+uniform vec3 mist : source_color;
+uniform sampler2D density_column : filter_linear, repeat_disable;
+uniform vec2 height_range;
 varying vec3 world;
 
 void vertex(){
 	world = (MODEL_MATRIX * vec4(VERTEX,1.)).xyz;
 }
+
+// The red channel is the extinction coefficient at this height. The green
+// channel integrates it vertically from the bottom of the fog volume.
+vec2 read_column(float height) {
+	float n = float(textureSize(density_column,0).x);
+	float u = (height-height_range.x)/(height_range.y-height_range.x);
+	return textureLod(density_column,vec2((u*(n-1.)+.5)/n,.5),0.).rg;
+}
+
 void fragment(){
 	ALBEDO = paint;
 	ROUGHNESS = .86;
-	float reach = length(VERTEX);
-	float density = 0.;
-	if(effect == 1){
-		density = .026;
-	} else if(effect == 2){
-		density = .044;
-	} else if(effect == 3){
-		density = .128 * (1. - smoothstep(.3, 5.7, world.y));
-	} else if(effect == 4 || effect == 5){
-		float height = max(0.,world.y - .42);
-		float concentration = effect == 4 ? max(0.,1. - height / 9.) : exp(-height / 2.4);
-		density = .16 * concentration;
-	} else if(effect == 6){
-		// Trace the sunlight back to the moving cloud layer at y = 10.
-		vec2 projected = world.xz + (10. - world.y) * vec2(-.24,.16);
-		vec2 uv = (projected - vec2(cloud_x,-1.)) / vec2(15.,21.) + .5;
-		ALBEDO *= 1. - .82 * texture(cloud_pattern, uv).r;
+	vec3 sight = world - CAMERA_POSITION_WORLD;
+	vec2 start = read_column(CAMERA_POSITION_WORLD.y);
+	vec2 stop = read_column(world.y);
+	float mean_density = .5*(start.x + stop.x);
+	if (abs(sight.y) > .025){
+		mean_density = max(0., (stop.y-start.y)/sight.y);
 	}
-	FOG = vec4(vec3(.53,.72,.83),1. - exp(-density * reach));
+	float optical_depth = length(sight)*mean_density;
+	FOG = vec4(mist,1.-exp(-optical_depth));
 }

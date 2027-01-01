@@ -10,8 +10,8 @@ The game stutters, controls lag or large areas take too long to load. Pick the c
 | [Smooth motion without adding control lag](display.md) | [The picture tears during movement](display.md#item-318) | Model | 8 |
 | [Draw large crowds and forests cheaply](distance.md) | [Far objects have too much detail](distance.md#item-138) | Motion | 10 |
 | [Skip work the player cannot see](visibility.md) | [Skip objects outside the camera](visibility.md#item-156) | Measured | 9 |
-| [Enter a large world without a pause](loading.md) | [Loading pauses exploration](loading.md#item-160) | Model | 9 |
-| [Fit art into memory](storage.md) | [Textures fill memory](storage.md#item-164) | Model | 9 |
+| [Enter a large world without a pause](loading.md) | [Loading pauses exploration](loading.md#item-160) | Motion | 9 |
+| [Fit art into memory](storage.md) | [Textures fill memory](storage.md#item-164) | Motion | 9 |
 | [Update more objects each frame](organizing.md) | [Spawning creates too many objects](organizing.md#item-335) | Measured | 5 |
 | [Understand how the picture gets drawn](drawing.md) | [A ball shows through a post](drawing.md#item-243) | Still | 10 |
 | [Choose how to light and draw each frame](rendering.md) | [Too many drawing requests](rendering.md#item-228) | Measured | 9 |

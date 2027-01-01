@@ -28,12 +28,148 @@ var walk_start: Vector3
 var lamp
 
 
+# Both terrain tools use an indexed surface and the corresponding Godot height map.
+# The front of the grid is +Z. One uniform scale gives each cell a two-meter stride.
+const CELL = 2.0
+const RIDGE_HEIGHT = 32.0
+var nx: int
+var nz: int
+var heights := PackedFloat32Array()
+var vertices := PackedVector3Array()
+var top_indices := PackedInt32Array()
+var top_uv := PackedVector2Array()
+var perimeter := PackedInt32Array()
+var land: MeshInstance3D
+var shape: HeightMapShape3D
+var top_material: StandardMaterial3D
+var edge_material: StandardMaterial3D
+
+
+func terrain_material(color: Color) -> StandardMaterial3D:
+	var m = material(color)
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	return m
+
+
+func prepare_landform():
+	env.background_mode = Environment.BG_COLOR
+	env.background_color = Color(INK)
+	env.tonemap_mode = Environment.TONE_MAPPER_LINEAR
+	viewport.msaa_3d = Viewport.MSAA_4X
+	cam.projection = Camera3D.PROJECTION_ORTHOGONAL
+	top_material = terrain_material(Color("348f80") if id == 391 else Color.WHITE)
+	edge_material = terrain_material(Color("225763"))
+	if id == 391:
+		nx = Terrain.ROW.size()
+		nz = 6
+		cam.size = 12.8
+		aim(Vector3(5.4, 13.2, 35.), Vector3(0, 1.86, 0))
+	else:
+		# Every second painted texel is also a vertex. The intervening colors
+		# retain detail in the contour lines on this moving surface.
+		nx = terrain.surface.get_width() / 2
+		nz = terrain.surface.get_height() / 2
+		top_material.albedo_texture = terrain.tex
+		top_material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
+		cam.size = 172.
+		cam.far = 650.
+		aim(Vector3(0, 245, 156), Vector3(0, 6, 0))
+	land = MeshInstance3D.new()
+	add_child(land)
+	var body = StaticBody3D.new()
+	var collider = CollisionShape3D.new()
+	shape = HeightMapShape3D.new()
+	shape.map_width = nx
+	shape.map_depth = nz
+	collider.shape = shape
+	body.add_child(collider)
+	add_child(body)
+	body.scale = Vector3.ONE * CELL
+	heights.resize(nx * nz)
+	var center = Vector2(nx - 1, nz - 1) * .5
+	for z in nz:
+		for x in nx:
+			var j = z * nx + x
+			vertices.append(Vector3(x - center.x, 0, z - center.y) * CELL)
+			top_uv.append(Vector2((x + .25) / nx, (z + .25) / nz))
+			if x < nx - 1 and z < nz - 1:
+				top_indices.append_array([j, j + 1, j + nx, j + nx, j + 1, j + nx + 1])
+	for x in nx:
+		perimeter.append(x)
+	for z in range(1, nz):
+		perimeter.append(z * nx + nx - 1)
+	for x in range(nx - 2, -1, -1):
+		perimeter.append((nz - 1) * nx + x)
+	for z in range(nz - 2, 0, -1):
+		perimeter.append(z * nx)
+	update_landform(0, nx)
+
+
+func update_landform(first: int, last: int):
+	# Edit only the affected columns, then publish one coherent drawing and collision state.
+	for z in nz:
+		for x in range(maxi(0, first), mini(nx, last)):
+			var j = z * nx + x
+			var y = 0.
+			if id == 391:
+				if enabled:
+					y = Terrain.ROW[x] * (1. - .04 * (nz - 1 - z))
+			else:
+				y = terrain.carving[z * nx * 4 + 2 * x] * RIDGE_HEIGHT
+			vertices[j].y = y
+			heights[j] = y / CELL
+	shape.map_data = heights
+	var mesh_data = []
+	mesh_data.resize(Mesh.ARRAY_MAX)
+	mesh_data[Mesh.ARRAY_VERTEX] = vertices
+	mesh_data[Mesh.ARRAY_TEX_UV] = top_uv
+	mesh_data[Mesh.ARRAY_INDEX] = top_indices
+	var surface = ArrayMesh.new()
+	surface.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, mesh_data)
+	surface.surface_set_material(0, top_material)
+	# Expose the cut edge, including any height edit reaching the outermost row.
+	var skirt = PackedVector3Array()
+	for j in perimeter:
+		var point = vertices[j]
+		skirt.append(point)
+		point.y = -.92 if id == 391 else -8.
+		skirt.append(point)
+	skirt.append(skirt[0])
+	skirt.append(skirt[1])
+	var sides = []
+	sides.resize(Mesh.ARRAY_MAX)
+	sides[Mesh.ARRAY_VERTEX] = skirt
+	surface.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLE_STRIP, sides)
+	surface.surface_set_material(1, edge_material)
+	land.mesh = surface
+
+
+func brush_point(texel: Vector2) -> Vector2:
+	# Intersect the brush with the two actual triangles of its cell.
+	var pos = (texel * .5).clamp(Vector2.ZERO, Vector2(nx - 1, nz - 1))
+	var x = mini(floori(pos.x), nx - 2)
+	var z = mini(floori(pos.y), nz - 2)
+	var d = pos - Vector2(x, z)
+	var j = z * nx + x
+	var a = vertices[j]
+	var b = vertices[j + 1]
+	var c = vertices[j + nx]
+	var e = vertices[j + nx + 1]
+	var p = a + (b - a) * d.x + (c - a) * d.y
+	if d.x + d.y > 1.:
+		p = e + (c - e) * (1. - d.x) + (b - e) * (1. - d.y)
+	return cam.unproject_position(p)
+
+
 func build(n, side, vp):
 	super.build(n, side, vp)
 	if n in [385, 386, 387, 391, 549]:
 		terrain = Terrain.new()
 		add_child(terrain)
 		terrain.setup(n, side)
+		if n in [391, 549]:
+			prepare_landform()
 		return
 	viewport.msaa_3d = Viewport.MSAA_4X
 	surf = material("247e99", .46)
@@ -529,3 +665,60 @@ func tick(f, keys, manual):
 		stride(run_distance*3.,move.length())
 		if id == 560:
 			collect()
+
+
+func verify_implementation() -> bool:
+	match id:
+		385, 386:
+			return terrain.verify_profiles()
+		387:
+			return terrain.verify_cells()
+		391, 549:
+			return verify_landform()
+		_:
+			# Other harbor scenes can include a second camera for an inset.
+			return viewport.get_camera_3d() == cam and cam.transform.is_finite()
+
+
+func verify_landform() -> bool:
+	# Inspect what was handed to Godot, not just the source array.
+	if land.mesh.get_surface_count() != 2:
+		return false
+	var surface = land.mesh.surface_get_arrays(0)
+	var submitted = surface[Mesh.ARRAY_VERTEX]
+	var collision = shape.map_data
+	if collision.size() != nx * nz or submitted.size() != collision.size():
+		return false
+	if surface[Mesh.ARRAY_INDEX].size() != (nx - 1) * (nz - 1) * 6:
+		return false
+	var lowered = 0
+	for z in nz:
+		for x in nx:
+			var j = z * nx + x
+			var v: Vector3 = submitted[j]
+			if not v.is_equal_approx(vertices[j]) or not is_equal_approx(v.y, collision[j] * CELL):
+				return false
+			if id == 391:
+				var expected = Terrain.ROW[x] * (1. - .04 * (nz - 1 - z)) if enabled else 0.
+				if not is_equal_approx(v.y, expected):
+					return false
+			else:
+				var original = terrain.ground[4 * z * nx + 2 * x] * RIDGE_HEIGHT
+				if v.y > original + .0001:
+					return false
+				if v.y < original - .0001:
+					# The replay only touches a 29-texel radius around the vertical stroke.
+					var nearest = Vector2(144, clampi(2 * z, 31, 131))
+					if Vector2(2 * x, 2 * z).distance_to(nearest) >= 29.:
+						return false
+					lowered += 1
+	if id == 391:
+		var row = (nz - 1) * nx
+		return [submitted[row + 1].y, submitted[row + 4].y, submitted[row + 6].y] == (
+			[1., 6., 3.] if enabled else [0., 0., 0.]
+		)
+	var crest = terrain.ground[84 * 288 + 144] * RIDGE_HEIGHT
+	var pass_height = submitted[42 * nx + 72].y
+	if enabled:
+		return lowered > 1000 and is_equal_approx(pass_height, crest * .08)
+	return lowered == 0 and is_equal_approx(pass_height, crest)

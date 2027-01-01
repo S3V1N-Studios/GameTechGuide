@@ -20,14 +20,30 @@ var trace := {}
 var tiles := {}
 var gaze := Vector2(98,43)
 var font = ThemeDB.fallback_font
+var sources := []
+var pictures := []
+var fifo_sprite: Image
+var slots := []
+var queue := []
+var shown_frames := []
+var producing := -1
+var front := 0
+var serial := 0
+var elapsed := -1
 
 
 func build(n, side, _vp):
 	id = n
 	enabled = side
 	active_color = MINT if side else GOLD
-	if id in [227,230,231,241]:
-		trace = GPU.measure(id)
+	match id:
+		225,293: generate_frames()
+		227,230,241: trace = GPU.measure(id)
+		231: load_sky()
+		300: render_stereo()
+		320:
+			fifo_sprite = drone_sprite()
+			fifo_sprite.resize(64,64,Image.INTERPOLATE_BILINEAR)
 
 
 func tick(f, keys, manual):
@@ -37,7 +53,20 @@ func tick(f, keys, manual):
 	else:
 		cursor = mini(f,120)
 		gaze = Vector2(96 + 62*sin(f*TAU/150.), 43 - 15*sin(f*TAU/110.))
+	if id==320:
+		advance_buffers(cursor/3)
+	if id==231 and f>0 and device!=null:
+		use_sky()
 	queue_redraw()
+
+
+func verify_implementation() -> bool:
+	match id:
+		225,293: return check_generation()
+		231: return check_pipeline_cache()
+		300: return check_stereo()
+		320: return check_buffers()
+	return true
 
 
 func word(x, y, s, size=18, color=WHITE, width=0):
@@ -171,21 +200,137 @@ func prepared():
 		word(253,231,"lookup" if enabled else "lookup + compile",19,GREY)
 		note("Source matched   ·   reused SPIR-V" if enabled else "Source compiled to SPIR-V   ·   stored in memory")
 	else:
-		var prep = trace.pipeline_us
-		var first = total(trace.times)
-		var t = prep+first
+		var peak = maxi(1,phase_totals.max())
 		for i in 2:
 			var y = 171+53*i
-			var build_here = int(not enabled) == i
-			var cost = int(build_here)*prep + i*first
+			var cost = trace.times[i]
+			var build_here = int(not trace.ready)==i
 			word(26,y+18,["Load","First use"][i],19)
 			rect(139,y,255,22,DARK)
+			rect(139,y,255.*cost/peak,22,MINT)
 			if build_here:
-				rect(139,y,255.*prep/t,22,GOLD)
-			if i:
-				rect(394-255.*first/t if build_here else 139,y,255.*first/t,22,MINT)
-			word(407,y+18,"%.3f ms" % (cost/1000.),19)
-		note("Gold   ·   create pipeline        Mint   ·   run scene passes")
+				rect(139,y,255.*trace.pipeline_us/peak,22,GOLD)
+			word(407,y+18,"%.3f ms" % (cost/1000.) if cost else "< 0.001 ms",19)
+		note("Gold   ·   pipeline creation %.3f ms    /    mint   ·   other work" % (trace.pipeline_us/1000.))
+
+
+# Use a real local-device pipeline per panel. Both devices receive the same
+# SPIR-V. Only the time at which the pipeline enters the cache differs.
+class PipelineCache:
+	var entries := {}
+
+	func fetch(key, factory: Callable):
+		if not entries.has(key):
+			entries[key] = factory.call()
+		return entries[key]
+
+	func prepare(precache: bool, key, factory: Callable):
+		if precache:
+			fetch(key,factory)
+
+
+static var compiled_sky: RDShaderSPIRV
+static var phase_totals = [0,0]
+static var sky_reference := PackedByteArray()
+var device: RenderingDevice
+var sky_shader: RID
+var sky_buffer: RID
+var sky_bindings: RID
+var pipeline_cache = PipelineCache.new()
+var create_us := 0
+var load_us := 0
+
+
+func build_sky_pipeline() -> RID:
+	var start = Time.get_ticks_usec()
+	var pipeline = device.compute_pipeline_create(sky_shader)
+	create_us = Time.get_ticks_usec()-start
+	return pipeline
+
+
+func load_sky():
+	if RenderingServer.get_rendering_device()==null:
+		return
+	device = RenderingServer.create_local_rendering_device()
+	if device==null:
+		return
+	if compiled_sky==null:
+		var source = RDShaderSource.new()
+		source.source_compute = GPU.SOURCE
+		compiled_sky = device.shader_compile_spirv_from_source(source)
+	if not compiled_sky.compile_error_compute.is_empty():
+		push_error(compiled_sky.compile_error_compute)
+		release_sky()
+		return
+	sky_shader = device.shader_create_from_spirv(compiled_sky)
+	sky_buffer = device.storage_buffer_create(512*128*16)
+	var bind := RDUniform.new()
+	bind.uniform_type = RenderingDevice.UNIFORM_TYPE_STORAGE_BUFFER
+	bind.binding = 0
+	bind.add_id(sky_buffer)
+	sky_bindings = device.uniform_set_create([bind],sky_shader,0)
+	var start = Time.get_ticks_usec()
+	pipeline_cache.prepare(enabled,sky_shader,build_sky_pipeline)
+	load_us = Time.get_ticks_usec()-start
+
+
+func use_sky():
+	var ready = pipeline_cache.entries.has(sky_shader)
+	var start = Time.get_ticks_usec()
+	var pipeline = pipeline_cache.fetch(sky_shader,build_sky_pipeline)
+	if not device.compute_pipeline_is_valid(pipeline) or ready!=enabled:
+		push_error("Sky pipeline was unavailable or prepared at the wrong time")
+		release_sky()
+		return
+	for stage in 3:
+		GPU.fire(device,pipeline,sky_bindings,stage)
+	var use_us = Time.get_ticks_usec()-start
+	var raw = device.buffer_get_data(sky_buffer)
+	var img = Image.create_from_data(512,128,false,Image.FORMAT_RGBAF,raw)
+	img.convert(Image.FORMAT_RGBA8)
+	if not sky_reference.is_empty() and sky_reference!=img.get_data():
+		push_error("Sky output differs between cold and prepared pipeline")
+	sky_reference = img.get_data()
+	trace = {"image":ImageTexture.create_from_image(img),"pipeline_us":create_us,
+		"times":[load_us,use_us],"ready":ready}
+	phase_totals[int(enabled)] = maxi(load_us,use_us)
+	print("BUDGET 231 cached at first use ",ready," load / use us ",trace.times,
+		" pipeline creation us ",create_us," on ",device.get_device_name())
+	release_sky()
+
+
+func release_sky():
+	if device==null:
+		return
+	for pipeline in pipeline_cache.entries.values():
+		if pipeline.is_valid():
+			device.free_rid(pipeline)
+	pipeline_cache.entries.clear()
+	for rid in [sky_bindings,sky_buffer,sky_shader]:
+		if rid.is_valid():
+			device.free_rid(rid)
+	device.free()
+	device = null
+
+
+func _exit_tree():
+	release_sky()
+
+
+func check_pipeline_cache() -> bool:
+	# Exercise the same cache with ordinary objects, so headless tests can
+	# verify lookup/creation order without manufacturing timing data.
+	var cache = PipelineCache.new()
+	var factory = func(): return RefCounted.new()
+	cache.prepare(enabled,"sky",factory)
+	if cache.entries.has("sky")!=enabled:
+		return false
+	var first = cache.fetch("sky",factory)
+	if cache.fetch("sky",factory)!=first or cache.fetch("other",factory)==first:
+		return false
+	if RenderingServer.get_rendering_device()!=null:
+		return not trace.is_empty() and trace.ready==enabled and trace.times[1]>0
+	return true
 
 
 func dust():
@@ -236,35 +381,131 @@ func lane(title,y):
 	line(137,y,539,y,BLUE,4)
 
 
+# Frame generation starts with two rasterized RGBA buffers and a motion field
+# for the moving layer. The stationary background has zero motion. Integer
+# frames alone use the sprite geometry. Other frames resample those buffers.
+func drone_sprite() -> Image:
+	var sprite = Image.create(100,100,false,Image.FORMAT_RGBA8)
+	for y in 100:
+		for x in 100:
+			var p = Vector2(x-49.5,y-49.5)
+			var r = p.length()
+			var arm = Vector2(absf(p.x)-35,p.y).length()
+			var c = Color.TRANSPARENT
+			if absf(p.x)<35 and absf(p.y)<6:
+				c = GREY if absf(p.y)<2 else INK
+			if arm<14:
+				c = INK
+				if arm<9:
+					c = MINT if p.x<0 else GOLD
+				if arm<4:
+					c = WHITE
+			if r<22:
+				c = GOLD if r<18 else INK
+				if absf(p.y+1)<8 and absf(p.x-1)<12:
+					c = INK
+				if absf(p.y+2)<4 and absf(p.x-6)<4:
+					c = WHITE
+			sprite.set_pixel(x,y,c)
+	return sprite
+
+
+func source_image(sprite: Image, pose: Transform2D) -> Image:
+	var layer = Image.create(576,108,false,Image.FORMAT_RGBA8)
+	var inv = pose.affine_inverse()
+	for y in 108:
+		for x in range(int(pose.origin.x)-51,int(pose.origin.x)+52):
+			var p = inv * Vector2(x+.5,y+.5) + Vector2(50,50)
+			if p.x>=0 and p.y>=0 and p.x<100 and p.y<100:
+				layer.set_pixel(x,y,sprite.get_pixel(int(p.x),int(p.y)))
+	return layer
+
+
+func synthesize(a: Image,b: Image,motion: Transform2D,t: float) -> Image:
+	# Linear screen-space vectors map each A pixel toward its B position.
+	# Inverting that map lets us sample both images without leaving holes.
+	var to_mid = Transform2D(Vector2.RIGHT.lerp(motion.x,t),
+		Vector2.DOWN.lerp(motion.y,t),motion.origin*t)
+	var to_a = to_mid.affine_inverse()
+	var to_b = motion * to_a
+	var result = Image.create(576,108,false,Image.FORMAT_RGBA8)
+	var area = a.get_used_rect()
+	var center = to_mid * Vector2(area.get_center())
+	for y in 108:
+		for x in range(maxi(0,int(center.x)-53),mini(576,int(center.x)+54)):
+			var q = Vector2(x+.5,y+.5)
+			var u = to_a * q
+			var v = to_b * q
+			if u.x<0 or u.y<0 or u.x>=576 or u.y>=108 or v.x<0 or v.y<0 or v.x>=576 or v.y>=108:
+				continue
+			var old = a.get_pixel(int(u.x),int(u.y))
+			var fresh = b.get_pixel(int(v.x),int(v.y))
+			if old.a + fresh.a > 0:
+				# Preserve unassociated RGB along the transparent outline.
+				var color = old.lerp(fresh,t*fresh.a/lerpf(old.a,fresh.a,t))
+				color.a = lerpf(old.a,fresh.a,t)
+				result.set_pixel(x,y,color)
+	return result
+
+
+func generate_frames():
+	var sprite = drone_sprite()
+	var interval = 2 if id==225 else 4
+	var n = 12 / interval
+	var previous = Transform2D.IDENTITY
+	for j in n+1:
+		var pose = Transform2D(0. if id==225 else j*1.87,Vector2(58+460.*j/n,54))
+		var pixels = source_image(sprite,pose)
+		if j>0 and enabled:
+			var motion = pose * previous.affine_inverse()
+			for i in range(1,interval):
+				pictures.append(synthesize(sources.back(),pixels,motion,float(i)/interval))
+		sources.append(pixels)
+		pictures.append(pixels)
+		previous = pose
+
+
 func generation():
-	var ratio = 2 if id == 225 else 4
-	var count = ratio if enabled else 1
-	var span = 6 if ratio == 2 else 3
-	var tick_time = cursor*span/120.
-	var shown = floor(tick_time*count)/count
-	var u = shown - floor(shown)
-	word(20,29,"Model    /    render 30 fps     ·     display %d fps" % (30*count),20)
+	var span = sources.size()-1
+	var ratio = (pictures.size()-1)/span
+	var time = cursor*span/120.
+	var added = ratio-1
+	word(20,29,"%d generated %s between rendered frames" % [
+		added,"image" if added==1 else "images"],20,WHITE,536)
 	strip(42)
-	var angle = 0.
-	if ratio == 4:
-		angle = shown*1.87
-		# A linear blend of the two endpoint axes shortens a rotating arm.
-		var axis = Vector2.RIGHT.rotated(floor(shown)*1.87).lerp(Vector2.RIGHT.rotated(ceil(shown)*1.87),u)
-		angle = axis.angle()
-		drone(58+460*shown/span,94,angle,axis.length())
-	else:
-		drone(58+460*shown/span,94)
+	show_image("drone",pictures[floori(time*ratio)],Vector2(0,42))
 	for row in 2:
 		var y = 187+row*53
-		lane(["Input","Display"][row],y)
-		var stride = count if row else 1
+		lane("Output  %d" % pictures.size() if row else "Source  %d" % sources.size(),y)
+		var stride = ratio if row else 1
 		for j in range(span*stride+1):
 			var x = 137+402.*j/(span*stride)
 			var color = MINT if j%stride else GOLD
-			dot(x,y,7,color if j<=tick_time*stride else BLUE)
-	var x = 137+402.*tick_time/span
+			dot(x,y,7,color if j<=time*stride else BLUE)
+	var x = 137+402.*time/span
 	line(x,167,x,261,WHITE,2)
-	note("Mint   ·   estimated pose     /     gold   ·   rendered" if enabled else "Hold each rendered pose until the next input")
+	note("Mint   ·   generated image     /     gold   ·   rendered" if enabled else "Hold each image until the next rendered frame")
+
+
+func check_generation() -> bool:
+	var steps = 2 if id==225 else 4
+	if sources.size()!=12/steps+1 or pictures.size()!=(13 if enabled else sources.size()):
+		return false
+	for j in pictures.size():
+		var area = pictures[j].get_used_rect()
+		if area.size.y<20 or absi(area.get_center().x-roundi(58+460.*j/(pictures.size()-1)))>2:
+			return false
+		if enabled and j%steps!=0:
+			if pictures[j].get_data()==sources[j/steps].get_data():
+				return false
+		elif pictures[j] != sources[j/steps if enabled else j]:
+			return false
+	# The vector blend shortens a turning rotor. Translation preserves its height.
+	if enabled:
+		var middle = pictures[steps/2].get_used_rect()
+		if (maxi(middle.size.x,middle.size.y)<64)!=(id==293):
+			return false
+	return true
 
 
 func pacing():
@@ -357,50 +598,118 @@ func refresh():
 	note("0–110 ms    /    %d repeated pictures in gold" % repeats)
 
 
-func buffers():
-	# FIFO. A new frame starts as soon as a free slot exists. Process completed
-	# draws before a refresh so a frame finished on that tick can be presented.
-	var n = 3 if enabled else 2
-	var slots = [{"state":"Display","frame":0,"input":0}]
-	for j in range(1,n):
-		slots.append({"state":"Free","frame":-1,"input":0})
-	var q = []
-	var working = -1
-	var elapsed = cursor/3
-	var front = 0
-	var serial = 1
-	var latency = 0
-	for ms in range(elapsed+1):
-		if working >= 0 and slots[working].input+6 == ms:
-			slots[working].state = "Queued"
-			q.append(working)
-			working = -1
-		if ms>0 and ms%10==0 and q.size():
+# Real image buffers. A producer paints a band of a new image each tick
+# and publishes the finished slot. A consumer takes the oldest ready image
+# every ten producer ticks. The front buffer is immutable until released.
+const BAND = 12
+const UPDATE_PERIOD = 10
+const SLOT_SIZE = Vector2i(162,72)
+
+
+func start_buffers():
+	slots.clear()
+	queue.clear()
+	shown_frames.clear()
+	producing = -1
+	front = 0
+	serial = 0
+	elapsed = -1
+	for j in (3 if enabled else 2):
+		var pixels = Image.create(SLOT_SIZE.x,SLOT_SIZE.y,false,Image.FORMAT_RGBA8)
+		pixels.fill(DARK)
+		slots.append({"state":"Free","frame":-1,"pixels":pixels,"input":0,"row":0})
+	slots[0].frame = 0
+	slots[0].state = "Display"
+	while slots[0].row < SLOT_SIZE.y:
+		paint_band(slots[0])
+
+
+func paint_band(slot: Dictionary):
+	var target: Image = slot.pixels
+	var row: int = slot.row
+	var bounds = Rect2i(0,row,SLOT_SIZE.x,BAND)
+	target.fill_rect(bounds,Color("1a405d"))
+	for j in 13:
+		var height = 15+int(10.*cos(j))
+		var building = Rect2i(j*14-(slot.frame*4)%14,72-height,13,height)
+		var region = bounds.intersection(building)
+		if region.has_area():
+			target.fill_rect(region,DARK)
+	var from = Vector2i(5+slot.frame*16,5)
+	var intersection = bounds.intersection(Rect2i(from,fifo_sprite.get_size()))
+	if intersection.has_area():
+		target.blend_rect(fifo_sprite,Rect2i(intersection.position-from,intersection.size),intersection.position)
+	slot.row += BAND
+
+
+func advance_buffers(to_tick: int):
+	if to_tick<elapsed or slots.is_empty():
+		start_buffers()
+	while elapsed < to_tick:
+		elapsed += 1
+		if producing>=0:
+			var work = slots[producing]
+			paint_band(work)
+			if work.row==SLOT_SIZE.y:
+				work.state = "Queued"
+				queue.push_back(producing)
+				producing = -1
+		if elapsed%UPDATE_PERIOD==0 and not queue.is_empty():
 			slots[front].state = "Free"
-			front = q.pop_front()
+			front = queue.pop_front()
 			slots[front].state = "Display"
-			latency = ms-slots[front].input
-		if working<0:
-			for j in n:
-				if slots[j].state == "Free":
-					slots[j] = {"state":"Drawing","frame":serial,"input":ms}
-					serial += 1
-					working = j
-					break
-	word(20,31,"FIFO model    /    draw 6 ms    ·    refresh 10 ms",20)
-	for j in n:
+			shown_frames.append(slots[front].frame)
+		if producing<0:
+			for j in slots.size():
+				var slot = slots[j]
+				if slot.state!="Free":
+					continue
+				serial += 1
+				producing = j
+				slot.state = "Drawing"
+				slot.frame = serial
+				slot.input = elapsed
+				slot.row = 0
+				slot.pixels.fill(DARK)
+				break
+
+
+func buffers():
+	var current = slots[front]
+	show_image("front",current.pixels,Vector2(21,13))
+	word(203,33,"Screen    /    picture %d" % current.frame,20,MINT)
+	word(203,63,"Input age    %d ticks" % (elapsed-current.input),18)
+	for j in slots.size():
 		var slot = slots[j]
-		var x = 24+j*182
-		word(x,73,"Slot %d" % (j+1),18,GREY)
-		rect(x,86,162,104,DARK)
+		var x = 21+j*185
 		var color = {"Free":GREY,"Display":MINT,"Drawing":SKY,"Queued":GOLD}[slot.state]
-		if slot.state != "Free":
-			drone(x+38+slot.frame*12,124,0,.55)
-			word(x+12,178,"Picture %d" % slot.frame,16,color)
-		rect(x,190,162,5,color)
-		word(x,222,slot.state,20,color)
-	word(24,260,"%d ms elapsed    /    %d ready in queue" % [elapsed,q.size()],18,GREY)
-	note("Shown frame waited %d ms from input" % latency if elapsed>=10 else "Waiting for the first refresh")
+		word(x,114,"Slot %d" % (j+1),17,GREY)
+		show_image(j,slot.pixels,Vector2(x,123))
+		rect(x,195,162,4,color)
+		word(x,222,"%s  %d" % [slot.state,slot.frame],17,color)
+	word(21,260,"Tick %d      /      %d ready in queue" % [elapsed,queue.size()],18,GREY)
+	note("6 ticks to draw    ·    show oldest ready every 10 ticks")
+
+
+func check_buffers() -> bool:
+	if slots.size()!=(3 if enabled else 2) or slots[front].state!="Display":
+		return false
+	if shown_frames.size()!=elapsed/UPDATE_PERIOD or producing==front or front in queue:
+		return false
+	for j in shown_frames.size():
+		if shown_frames[j]!=j+1:
+			return false
+	var visible = slots[front]
+	if visible.frame!=shown_frames.size() or visible.row!=SLOT_SIZE.y:
+		return false
+	var expected = {"pixels":Image.create(162,72,false,Image.FORMAT_RGBA8),"row":0,"frame":visible.frame}
+	while expected.row<72:
+		paint_band(expected)
+	if visible.pixels.get_data()!=expected.pixels.get_data():
+		return false
+	if elapsed==38:
+		return queue.size()==(2 if enabled else 1) and visible.input==(12 if enabled else 20)
+	return true
 
 
 func scheduling():
@@ -524,34 +833,201 @@ func shading():
 		note("Software rate mask   /   %d color evaluations" % work)
 
 
+# Both paths use the same projected quads. A two-view framebuffer routes the
+# results to separate array layers using the Vulkan view index. No headset,
+# display timings or speed claims are involved.
+const EYE_SIZE = Vector2i(264,166)
+const STEREO_VERTEX = """#version 450
+#extension GL_EXT_multiview : require
+layout(push_constant,std430) uniform Camera { vec4 eyes; vec4 prop[4]; } camera;
+layout(location=0) out vec2 point;
+layout(location=1) flat out int kind;
+void main() {
+	const vec2 corners[6] = vec2[6](vec2(-1,-1),vec2(1,-1),vec2(1,1),
+		vec2(-1,-1),vec2(1,1),vec2(-1,1));
+	point = corners[gl_VertexIndex%6];
+	kind = gl_VertexIndex/6;
+	vec2 coord = point;
+	if (kind!=0) {
+		vec4 object = camera.prop[kind-1];
+		// Eye position changes the projection most for the nearest object.
+		float eye = camera.eyes[gl_ViewIndex];
+		vec2 xy = object.xy + point*object.w - vec2(eye,0.);
+		coord = xy*(camera.eyes.z/object.z)/vec2(132.,83.);
+	}
+	gl_Position = vec4(coord,0.5,1.);
+}
+"""
+const STEREO_FRAGMENT = """#version 450
+layout(location=0) in vec2 point;
+layout(location=1) flat in int kind;
+layout(location=0) out vec4 result;
+void main() {
+	vec2 p = point;
+	vec2 a = abs(p);
+	vec3 dark = vec3(.06,.12,.21);
+	vec3 honey = vec3(1.,.72,.21);
+	vec3 mint = vec3(.22,.89,.79);
+	vec3 c = dark;
+	if (kind==0) {
+		float h = p.y;
+		c = mix(vec3(.26,.51,.84),vec3(1.,.78,.54),clamp(.85+h*.7,0.,1.));
+		if(length((p-vec2(.55,-.52))*vec2(1.6,1.)) < .24) c = vec3(1.,.94,.72);
+		if (h>.06+.12*sin(p.x*7.)+.05*cos(p.x*17.)) c = vec3(.24,.4,.53);
+		if (h>.22) {
+			c = vec3(.1,.46,.52);
+			if (sin(62.*h+2.*sin(13.*p.x))>.85) c += vec3(.04,.15,.16);
+		}
+		if (h>.61) {
+			c = vec3(.24,.19,.18);
+			if (mod((p.x+1.)*8.,1.)<.03 || h<.66) c+=vec3(.44,.28,.12);
+		}
+	} else if(kind<4) {
+		float edge = max(a.x,a.y);
+		c = vec3(.53,.26,.13);
+		if(mod(p.x+.13,.47)<.042) c*=.6;
+		if(abs(a.x-a.y)<.13 || edge>.78) c = vec3(.96,.59,.28);
+		if(edge>.94 || length(a-.84)<.067) c=dark;
+		if (p.y<-.84 && a.x<.74) c=vec3(1.,.8,.46);
+	} else {
+		float rotor = length(vec2(a.x-.7,p.y));
+		float body = length(p);
+		if (body>.49 && rotor>.27 && (a.y>.09 || a.x>.7)) discard;
+		if (a.x<.69 && a.y<.05) c = vec3(.78,.9,.93);
+		if (rotor<.17) c = p.x<0.?mint:honey;
+		if (rotor<.07) c = vec3(1.);
+		if (body<.49) c = dark;
+		if (body<.41) c = honey;
+		if (a.x<.28 && abs(p.y+.02)<.17) c = dark;
+		if(abs(a.x-.16)<.046 && abs(p.y+.03)<.08) c=mint;
+	}
+	result = vec4(c,1.);
+}
+"""
+const PROP_DATA = [
+	-1.65,.84,3.2,.53,
+	1.65,.84,3.2,.53,
+	.36,.68,2.1,.46,
+	-.16,-.12,1.1,.37
+]
+const EYE_X = [-.12,.12]
+const FOCAL = 144.
+static var eye_results = []
+
+
+func stereo_constants(first_eye: int) -> PackedFloat32Array:
+	var params = PackedFloat32Array([EYE_X[first_eye],EYE_X[1],FOCAL,0.])
+	params.append_array(PackedFloat32Array(PROP_DATA))
+	return params
+
+
+func draw_eyes(rd: RenderingDevice, shader: RID, views: int) -> Dictionary:
+	var pair = {"images":[],"draws":0}
+	var fmt = RDTextureFormat.new()
+	fmt.texture_type = RenderingDevice.TEXTURE_TYPE_2D_ARRAY if views==2 else RenderingDevice.TEXTURE_TYPE_2D
+	fmt.format = RenderingDevice.DATA_FORMAT_R8G8B8A8_UNORM
+	fmt.width = EYE_SIZE.x
+	fmt.height = EYE_SIZE.y
+	fmt.array_layers = views
+	fmt.usage_bits = RenderingDevice.TEXTURE_USAGE_COLOR_ATTACHMENT_BIT | RenderingDevice.TEXTURE_USAGE_CAN_COPY_FROM_BIT
+	var color = rd.texture_create(fmt,RDTextureView.new())
+	var fb = rd.framebuffer_create([color],RenderingDevice.INVALID_FORMAT_ID,views)
+	if not fb.is_valid():
+		rd.free_rid(color)
+		push_error("Could not create a %d-view framebuffer" % views)
+		return {}
+	var blend = RDPipelineColorBlendState.new()
+	blend.attachments = [RDPipelineColorBlendStateAttachment.new()]
+	var raster = RDPipelineRasterizationState.new()
+	raster.cull_mode = RenderingDevice.POLYGON_CULL_DISABLED
+	var pipeline = rd.render_pipeline_create(shader,rd.framebuffer_get_format(fb),
+		RenderingDevice.INVALID_FORMAT_ID,RenderingDevice.RENDER_PRIMITIVE_TRIANGLES,raster,
+		RDPipelineMultisampleState.new(),RDPipelineDepthStencilState.new(),blend)
+	if not pipeline.is_valid():
+		rd.free_rid(fb)
+		rd.free_rid(color)
+		push_error("Could not create stereo graphics pipeline")
+		return {}
+	for first in range(0,2,views):
+		var constants = stereo_constants(first).to_byte_array()
+		var list = rd.draw_list_begin(fb,RenderingDevice.DRAW_CLEAR_COLOR_0,[INK])
+		rd.draw_list_bind_render_pipeline(list,pipeline)
+		rd.draw_list_set_push_constant(list,constants,constants.size())
+		rd.draw_list_draw(list,false,1,30)
+		rd.draw_list_end()
+		pair.draws += 1
+		rd.submit()
+		rd.sync()
+		for layer in views:
+			var bytes = rd.texture_get_data(color,layer)
+			pair.images.append(Image.create_from_data(264,166,false,Image.FORMAT_RGBA8,bytes))
+	for resource in [pipeline,fb,color]:
+		rd.free_rid(resource)
+	return pair
+
+
+func render_stereo():
+	if RenderingServer.get_rendering_device()==null or eye_results.size()==2:
+		return
+	var rd = RenderingServer.create_local_rendering_device()
+	if rd==null:
+		return
+	var program = RDShaderSource.new()
+	program.source_vertex = STEREO_VERTEX
+	program.source_fragment = STEREO_FRAGMENT
+	var code = rd.shader_compile_spirv_from_source(program)
+	var error = code.compile_error_vertex+code.compile_error_fragment
+	if not error.is_empty():
+		push_error(error)
+		rd.free()
+		return
+	var shader = rd.shader_create_from_spirv(code)
+	var separate = draw_eyes(rd,shader,1)
+	var shared = draw_eyes(rd,shader,2)
+	rd.free_rid(shader)
+	rd.free()
+	if separate.is_empty() or shared.is_empty():
+		return
+	var left = shared.images[0].get_data()
+	var right = shared.images[1].get_data()
+	if left==right or left!=separate.images[0].get_data() or right!=separate.images[1].get_data():
+		push_error("Stereo check failed. Expected distinct eyes and identical A/B pixels for each eye.")
+		return
+	print("BUDGET 300 left and right differ, matched both multiview layers to separate draws. Draws ",
+		separate.draws," / ",shared.draws)
+	eye_results = [separate,shared]
+
+
 func stereo():
-	# Build a CPU command list once for both eyes or once per eye. The
-	# projections stay distinct even when the object loop is shared.
-	var passes = [[-1,1]] if enabled else [[-1],[1]]
+	if eye_results.size()!=2:
+		word(20,155,"Multiview GPU required",24)
+		return
+	var pair = eye_results[int(enabled)]
 	for view in 2:
 		var x = 15+view*282
-		rect(x,18,264,166,SKY)
-		rect(x,112,264,72,BLUE)
+		show_image(view,pair.images[view],Vector2(x,18))
 		word(x+6,208,"Left eye" if not view else "Right eye",18)
-	var meshes = [Vector3(-1.6,0,3),Vector3(1.6,0,3),Vector3(.32,0,2),Vector3(-.24,0,1)]
-	var visits = 0
-	for eyes in passes:
-		for obj in meshes:
-			visits += 1
-			for eye in eyes:
-				var x = (147 if eye<0 else 429) + (obj.x-eye*.16)*120/obj.z
-				if obj.z==1:
-					drone(x,112,0,.84)
-				else:
-					var r = 46/obj.z
-					rect(x-r,118-r,2*r,2*r,Color("a05336"))
-					rect(x-r,118-r,2*r,4,GOLD)
-					line(x-r,118+r,x+r,118-r,GOLD,4)
-	for j in passes.size():
+	for j in pair.draws:
 		var x = 15+j*282
 		rect(x,224,546 if enabled else 264,38,active_color)
-		word(x+15,250,"Both eyes" if enabled else ["Left pass","Right pass"][j],18,DARK)
-	note("CPU model   /   %d scene passes    ·    %d object visits" % [passes.size(),visits])
+		word(x+15,250,"Both eyes in one draw" if enabled else ["Left draw","Right draw"][j],18,DARK)
+	note("Two eye images    /    %d GPU draw%s" % [pair.draws,"s" if pair.draws>1 else ""])
+
+
+func check_stereo() -> bool:
+	# Validate actual push constants on CPU. render_stereo also compares
+	# the two pairs of GPU readbacks, including both array layers.
+	var left = stereo_constants(0)
+	var right = stereo_constants(1)
+	if left.size()!=20 or right.size()!=20 or left[1]!=right[0] or left[0]>=right[0]:
+		return false
+	var near_shift = (right[0]-left[0])*left[2]/left[18]
+	var far_shift = (right[0]-left[0])*left[2]/left[6]
+	if near_shift<30.0 or far_shift>11.0 or far_shift<=0.0:
+		return false
+	if RenderingServer.get_rendering_device()!=null:
+		return eye_results.size()==2 and eye_results[0].draws==2 and eye_results[1].draws==1
+	return true
 
 
 func debugger_steps():

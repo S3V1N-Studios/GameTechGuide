@@ -64,16 +64,16 @@ Watch the shapes crossing the doorway when the label changes from rain to snow. 
 
 **In short** — Shares wind direction and strength across grass, smoke and other moving things.
 
-[![Wind System. A, left — The grass, flag and smoke change direction separately. B, right — The grass, flag and smoke lean with the same gust.](../../comparisons/previews/182.png)](../../comparisons/182.gif)
+[![Wind System. A, left — The grass, flag and smoke change direction separately. B, right — The grass and flag bend together while the wind carries the rising smoke.](../../comparisons/previews/182.png)](../../comparisons/182.gif)
 
 <!-- capture 182 -->
-**Teaching model** · [Watch the GIF](../../comparisons/182.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/182.gif)
 
 | A · Independent motion | B · One shared gust |
 | --- | --- |
-| The grass, flag and smoke change direction separately. | The grass, flag and smoke lean with the same gust. |
+| The grass, flag and smoke change direction separately. | The grass and flag bend together while the wind carries the rising smoke. |
 
-When the arrow reverses, compare the blade tips with the flag and smoke. One changing wind value drives three simplified motions.
+When the arrow reverses, compare how quickly the blade tips, flag and plume follow. Grass flexes at the roots, the flag bends in six connected sections and smoke particles carry momentum as they rise.
 
 `./capture --play 182` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
 <!-- /capture -->
@@ -133,15 +133,17 @@ Compare the travel of the middle dot with the dots at the tip and root. The dots
 [![Pivot Painter. A, left — The whole crown swings around the trunk base. B, right — The smaller branch inherits its parent’s bend and adds its own.](../../comparisons/previews/199.png)](../../comparisons/199.gif)
 
 <!-- capture 199 -->
-**Teaching model** · [Watch the GIF](../../comparisons/199.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/199.gif)
 
 | A · One rigid tree | B · Nested branch hinges |
 | --- | --- |
 | The whole crown swings around the trunk base. | The smaller branch inherits its parent’s bend and adds its own. |
 
-Follow the branch from hinge 1 to hinge 2 as the wind reverses. This model reads hinge offsets and parent links from an image on the CPU to illustrate Pivot Painter.
+Follow hinge 2 as it swings with hinge 1 and check their parent links in the inset. Pivot Painter for Blender baked the branch pivots and parent links into one texture that a Godot vertex shader reads.
 
 `./capture --play 199` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/land.gd)
+
+[Export the tree](../../game/native/pivot/export_tree.py) · [Pivot Painter for Blender](https://github.com/Gvgeo/Pivot-Painter-for-Blender) · [Exported mesh and texture](../../game/native/pivot/tree.gd)
 <!-- /capture -->
 
 [WorkflowShelf example](https://workflowshelf.com/vocab/?domain=games#pivot-painter) · [↑ All options](#on-this-page)

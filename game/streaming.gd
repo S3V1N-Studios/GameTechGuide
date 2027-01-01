@@ -19,7 +19,6 @@ var enabled: bool
 var frame := 0
 var t := 0.0
 var images := []
-var atlas := []
 var dynamic_texture: ImageTexture
 var faces := []
 var source: Image
@@ -42,27 +41,102 @@ var resident := {}
 var font: Font
 
 
+# Temporary packages contain original scene content generated at startup. Keep
+# only byte ranges and the active decoded assets after building the package.
+var package: FileAccess
+var package_path := ""
+var ranges := {}
+var reads := 0
+var evictions := 0
+var written := 0
+var inflight := -1
+var job: LevelRead
+var background_rows := 0
+var foreground_rows := 0
+var peak := 0
+var low := 999999
+var visible_set := {}
+var mesh_shape := Vector2i.ZERO
+var forest := []
+var geometry: ArrayMesh
+var instances := []
+var instance_poses := []
+var crop := Rect2i()
+var loaded_bytes := {}
+var samples := []
+var weights := []
+var basis_formats := []
+var cumulative := 0
+var first_count := -1
+
+
+func open_store():
+	# A separate file for each side keeps the two working sets independent.
+	var scratch = OS.get_environment("TMPDIR")
+	if scratch.is_empty():
+		package = FileAccess.create_temp(FileAccess.WRITE_READ,"beacon","bin")
+	else:
+		var filename = "beacon-%s-%s-%s.bin" % [OS.get_process_id(),get_instance_id(),Time.get_ticks_usec()]
+		package_path = scratch.path_join(filename)
+		package = FileAccess.open(package_path,FileAccess.WRITE_READ)
+	assert(package != null)
+
+
+func save_block(key,data):
+	ranges[key]=Vector2i(package.get_position(),data.size())
+	package.store_buffer(data)
+	written+=data.size()
+
+
+func fetch(key):
+	var loc = ranges[key]
+	package.seek(loc.x)
+	var data = package.get_buffer(loc.y)
+	assert(data.size()==loc.y)
+	reads+=1
+	return data
+
+
+func _notification(what):
+	if what == NOTIFICATION_PREDELETE:
+		if inflight>=0:
+			WorkerThreadPool.wait_for_task_completion(inflight)
+		if package:
+			package.close()
+			if not package_path.is_empty():
+				DirAccess.remove_absolute(package_path)
+
+
 func build(n, side, vp):
 	id = n
 	enabled = side
 	vp.disable_3d = true
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	font = ThemeDB.fallback_font
-	if id==160 and not enabled:
+	if id in [140,141,160,161,164,234,327,328,330,544,545]:
+		open_store()
+	if id in [140,141]:
+		pack_geometry()
+	elif id==145:
+		build_forest()
+	elif id in [160,234]:
 		for j in 3:
-			visit(j)
+			save_block(j,zone_sprite(j).get_data())
+	elif id==544:
+		pack_cells()
 	elif id in [146,147,206]:
 		tree_mesh(false)
-		if id == 147:
-			for i in 8:
-				atlas.append(bake(i*PI/4))
-				images.append(ImageTexture.create_from_image(atlas.back()))
+		if id==147:
+			bake_directions()
 		else:
 			source = bake(0)
 			images.append(ImageTexture.create_from_image(source))
 			if id == 206:
 				tree_mesh(true)
 				images.append(bake(0))
+			elif id==146:
+				detail.full=faces.size()
+				detail.submitted=2 if enabled else faces.size()
 	elif id == 158:
 		depth_levels()
 	elif id in [161,162,164,263,332]:
@@ -75,18 +149,39 @@ func build(n, side, vp):
 		fragments()
 	elif id in [330,333]:
 		cook()
+	if package:
+		package.flush()
+	if id==160 and not enabled:
+		for j in 3:
+			visit(j)
 
 
 func tick(f, keys, manual):
 	frame = clampi(frame + keys.x * 2,0,180) if manual else f
 	t = clampf(frame/150.0,0,1)
-	if id in [327,328,545]:
-		frame = f
-		load_step(f, keys.x if manual else 1)
-	elif id in [160,234]:
-		visit(int(t*2.99))
-	elif id == 544:
-		partition()
+	match id:
+		140,141: choose_patches()
+		145: cull_forest()
+		147: select_directions()
+		157: chair_visibility()
+		158: detail = depth_query(Rect2i(8,8,8,8),5,enabled)
+		160,234: visit(int(t*2.99))
+		161,162: select_pages()
+		164: select_mips()
+		206: mix_lods()
+		327,328,545:
+			frame = f
+			load_step(f, keys.x if manual else 1)
+		330:
+			if frame==0:
+				load_gem()
+		334: transform_strip()
+		340: move_camera()
+		341:
+			visible_set=connected_rooms(frame>=75)
+			if frame==0:
+				first_count=visible_set.size()
+		544: partition()
 	queue_redraw()
 
 
@@ -193,70 +288,123 @@ func runner(x,y,phase):
 	dot(x+9,y-35,2,MINT)
 
 
-# Two triangles per grid square on the surface of a turned stone idol.
-func corner(a,y,r):
-	var radius = (.63+.08*cos(PI*4*y)+.12*cos(PI*2*y)) if id==140 else (.86-.43*abs(y))
-	return Vector2(164+sin(a)*r*radius,151+y*r)
+# Each record is an independently addressable patch of a surface of revolution.
+# Keep full 3D positions on disk. The remaining data is enough to choose a page
+# before it is read (angular interval and the median radius of a band).
+func stone_radius(y):
+	return .63+.08*cos(PI*4*y)+.12*cos(PI*2*y) if id==140 else .86-.43*abs(y)
+
+
+func pack_geometry():
+	mesh_shape=Vector2i(16,8) if id==140 else Vector2i(12,5)
+	for i in mesh_shape.x:
+		for j in mesh_shape.y:
+			for n in ([1,2,4] if id==140 else [2]):
+				var vertices=PackedVector3Array()
+				for v in n+1:
+					var y=-1.0+2.0*(j+float(v)/n)/mesh_shape.y
+					for u in n+1:
+						var a=TAU*((i+float(u)/n)/mesh_shape.x-.5)
+						vertices.append(Vector3(sin(a)*stone_radius(y),y,cos(a)*stone_radius(y)))
+				save_block(Vector3i(i,j,n),vertices.to_byte_array())
+
+
+func choose_patches():
+	var r = lerpf(57,145,t) if id==140 else 127.0
+	var spin = .04+t*(.51 if id==140 else PI*1.45)
+	var step = TAU/mesh_shape.x
+	var live = {}
+	var count = 0
+	var total = 0
+	var columns = {}
+	for i in mesh_shape.x:
+		var center = (i+.5-mesh_shape.x*.5)*step+spin
+		var facing = cos(center)
+		# A whole patch is back facing only when its entire azimuth interval
+		# lies behind the silhouette. Edge patches still get per-face tests.
+		if enabled and facing < -sin(step*.5):
+			continue
+		for j in mesh_shape.y:
+			var n = 2
+			if id==140:
+				var height = -1.0+2.0*(j+.5)/mesh_shape.y
+				var span = 2*r*sin(step*.5)*maxf(0,facing)*stone_radius(height)
+				n = 4 if not enabled or span>24 else (2 if span>12 else 1)
+			var key = Vector3i(i,j,n)
+			if not resident.has(key):
+				resident[key]=fetch(key).to_vector3_array()
+			live[key] = resident[key]
+			columns[Vector2i(i,j)] = n
+			count+=1
+			total+=2*n*n
+	evictions+=resident.size()-live.size()
+	resident = live
+	detail={"r":r,"spin":spin,"total":total,"count":count,"cols":columns}
+	peak=maxi(peak,total)
+	low=mini(low,total)
+
+
+func project_patch(key):
+	var n = key.z
+	var points = PackedVector2Array()
+	var rot = Basis(Vector3.UP,detail.spin)
+	for v in resident[key]:
+		var p = rot*v
+		points.append(Vector2(164,151)+detail.r*Vector2(p.x,p.y))
+	# Match the coarser neighbor's edge to avoid cracks between two levels.
+	for direction in [-1,1]:
+		var adjacent=Vector2i(posmod(key.x+direction,mesh_shape.x),key.y)
+		var stride=n/mini(n,detail.cols.get(adjacent,n))
+		if stride==1:
+			continue
+		for y in range(1,n):
+			var u = n if direction>0 else 0
+			var rem = y%stride
+			if rem:
+				var first=(y-rem)*(n+1)+u
+				points[y*(n+1)+u]=points[first].lerp(points[first+stride*(n+1)],float(rem)/stride)
+	return points
 
 
 func clusters():
 	var zoom = id==140
-	var r = lerpf(57,145,t) if zoom else 127.0
-	var spin = .04+t*(.51 if zoom else PI*1.45)
-	var nx = 16 if zoom else 12
-	var ny = 8 if zoom else 5
-	var fine = 4 if zoom else 2
-	var step = TAU/nx
-	var submitted = 0
-	var total = 0
+	var r = detail.r
+	var nx = mesh_shape.x
+	var ny = mesh_shape.y
 	var debug = 208.0/nx
-	# The backing mesh here is procedural. The dictionary holds the selected patches.
-	var live = {}
 	for i in nx:
-		var a = (i-nx/2)*step + spin
-		var facing = cos(a+step*.5)
 		for j in ny:
-			var y = -1.0+2.0*j/ny
-			var active = facing>0
-			var div = fine
-			if enabled and zoom:
-				var span = r*step*facing*(.77+.09*cos(y*4*PI))
-				div = 4 if span>24 else (2 if span>12 else 1)
-			var sent = active or not enabled
+			var n = detail.cols.get(Vector2i(i,j),0)
 			var hue = Color.from_hsv(fposmod(.10+i*.045+j*.07,.91),.62,.93)
 			if zoom:
-				hue = [SLATE,Color("6199c6"),GOLD,WHITE,MINT][div]
-			box(344+i*debug,79+j*debug,debug-1,debug-1,hue if sent else SLATE)
-			if not sent:
+				hue = [SLATE,Color("6199c6"),GOLD,WHITE,MINT][n]
+			box(344+i*debug,79+j*debug,debug-1,debug-1,hue if n else SLATE)
+			if not n:
 				continue
-			submitted += 1
-			var key = Vector3i(i,j,div)
-			if not resident.has(key):
-				var patch = []
-				for iy in div:
-					for ix in div:
-						var p = Vector2(ix,iy)/div
-						var d = 1.0/div
-						patch.append([p,p+Vector2(d,0),p+Vector2(d,d),p+Vector2(0,d)])
-				resident[key] = patch
-			live[key] = resident[key]
-			total += live[key].size()*2
-			if not active:
-				continue
-			for quad in live[key]:
-				var pts = PackedVector2Array()
-				for p in quad:
-					pts.append(corner(a+step*p.x,y+p.y*2.0/ny,r))
-				var shade = hue.darkened(.12+.35*(1-facing))
-				if zoom:
-					shade = Color("e3a755").darkened(.06+.4*(1-facing)+.14*abs(sin(y*7)))
-				poly([pts[0],pts[1],pts[2]],shade)
-				poly([pts[2],pts[3],pts[0]],shade.lightened(.075))
-				if zoom:
-					draw_polyline(pts,Color("362e3560"),.75)
-			var corners = PackedVector2Array([corner(a,y,r),corner(a+step,y,r),corner(a+step,y+2.0/ny,r),corner(a,y+2.0/ny,r),corner(a,y,r)])
-			draw_polyline(corners,hue if zoom else INK,1.6)
-	resident = live
+			var pts=project_patch(Vector3i(i,j,n))
+			var facing = cos((i+.5-nx*.5)*TAU/nx+detail.spin)
+			var shade=hue.darkened(.12+.35*(1-facing))
+			if zoom:
+				shade=Color("e3a755").darkened(.06+.4*(1-facing)+.14*abs(sin((-1.0+2.0*j/ny)*7)))
+			for y in n:
+				for x in n:
+					var k=y*(n+1)+x
+					var a=pts[k]
+					var b=pts[k+1]
+					var c=pts[k+n+2]
+					var d=pts[k+n+1]
+					if b.x-a.x>.001:
+						poly([a,b,c],shade)
+						if zoom or y==0:
+							draw_line(a,b,hue if y==0 else Color("362e3560"),1)
+						if x==n-1:
+							draw_line(b,c,hue if zoom else INK,1.5)
+					if c.x-d.x>.001:
+						poly([c,d,a],shade.lightened(.075))
+						if zoom or x==0:
+							draw_line(d,a,hue if x==0 else Color("362e3560"),1)
+						if y==n-1:
+							draw_line(c,d,hue if zoom else INK,1.5)
 	if zoom:
 		for j in [-1,1]:
 			dot(164+j*r*.34,151-r*.2,r*.133,BARK)
@@ -264,8 +412,8 @@ func clusters():
 			dot(164+j*r*.34,151-r*.2,r*.042,MINT)
 		poly([Vector2(164-r*.13,151),Vector2(164+r*.13,151),Vector2(164,151+r*.24)],INK)
 	say(344,36,"Resident patches" if zoom else "Submitted groups",20)
-	say(344,62,"%d of %d" % [submitted,nx*ny],18,accent())
-	say(344,219,"%d triangles" % total,21,accent())
+	say(344,62,"%d of %d" % [detail.count,nx*ny],18,accent())
+	say(344,219,"%d triangles" % detail.total,21,accent())
 	if zoom:
 		for i in 3:
 			box(345,239+i*24,13,13,[Color("6199c6"),GOLD,MINT][i])
@@ -275,18 +423,88 @@ func clusters():
 		say(344,285,"8 triangles per group",16,PALE)
 
 
+# A shared, colored 2D triangle mesh with a MultiMesh of actual transforms in
+# each leaf. Parent and child bounds come from transformed tree vertices.
+func build_forest():
+	var vertices = PackedVector2Array()
+	var colors = PackedColorArray()
+	for tri in [[Vector2(-.08,0),Vector2(.08,0),Vector2(-.08,-.48)],
+				[Vector2(.08,0),Vector2(.08,-.48),Vector2(-.08,-.48)]]:
+		vertices.append_array(tri)
+		colors.append_array([BARK,BARK,BARK])
+	for k in 3:
+		var w=.39-.062*k
+		var y=-.17-.23*k
+		for s in [-1,1]:
+			var c=GREEN.lightened(.09*k).darkened(.17 if s>0 else 0.)
+			vertices.append_array([Vector2(0,y),Vector2(0,y-.45),Vector2(s*w,y)])
+			colors.append_array([c,c.lightened(.12),c])
+	var arrays = []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX]=vertices
+	arrays[Mesh.ARRAY_COLOR]=colors
+	geometry=ArrayMesh.new()
+	geometry.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+	var white=Image.create_empty(1,1,false,Image.FORMAT_RGBA8)
+	white.fill(Color.WHITE)
+	images.append(ImageTexture.create_from_image(white))
+	for layer in 2:
+		var nodes=[]
+		for g in 7:
+			var batch=MultiMesh.new()
+			batch.transform_format=MultiMesh.TRANSFORM_2D
+			batch.mesh=geometry
+			batch.instance_count=3
+			var bounds=Rect2()
+			var poses=[]
+			for k in 3:
+				var transform=Transform2D(0,Vector2.ONE*(42+3*k),0,Vector2(g*82+23+k*18,148+layer*56-k%2*7))
+				poses.append(transform)
+				batch.set_instance_transform_2d(k,transform)
+				var tree_box=Rect2(transform*vertices[0],Vector2.ZERO)
+				for v in vertices:
+					tree_box=tree_box.expand(transform*v)
+				bounds=tree_box if k==0 else bounds.merge(tree_box)
+			var index = g+layer*7
+			instance_poses.append(poses)
+			instances.append(batch)
+			nodes.append({"box":bounds,"indices":[index],"children":[]})
+		while nodes.size()>1:
+			var left=nodes.pop_front()
+			var right=nodes.pop_front()
+			nodes.append({"box":left.box.merge(right.box),"indices":left.indices+right.indices,"children":[left,right]})
+		forest.append(nodes[0])
+
+
+func reject_covered(node,occluder):
+	if occluder.encloses(node.box):
+		for index in node.indices:
+			visible_set.erase(index)
+	else:
+		for child in node.children:
+			reject_covered(child,occluder)
+
+
+func cull_forest():
+	for k in instances.size():
+		visible_set[k]=true
+	detail.ridge=Rect2(105+round(55*t),89,323,97)
+	if enabled:
+		# Only the far row lies behind the ridge in depth order.
+		reject_covered(forest[0],detail.ridge)
+	low=mini(low,visible_set.size())
+
+
 func woods():
-	var x0 = round(105+55*t)
+	var x0=detail.ridge.position.x
 	sky(211,150*t)
-	var kept = 0
+	var kept=visible_set.size()
 	for layer in 2:
 		for g in 7:
-			var hidden = layer==0 and g*82+10>x0 and g*82+74<x0+323
-			var skip = hidden and enabled
+			var index=layer*7+g
+			var skip=not visible_set.has(index)
 			if not skip:
-				kept += 1
-				for k in 3:
-					pine(g*82+23+k*18,148+layer*56-k%2*7,42+3*k,Color("225d51") if layer else Color("447765"))
+				draw_multimesh(instances[index],images[0])
 			box(17+g*47,235+layer*31,44,28,SLATE if skip else Color("266655"))
 			for j in 3:
 				dot(26+g*47+13*j,249+layer*31+sin(j*3.9)*5,5,SLATE if skip else MINT)
@@ -334,13 +552,13 @@ func tree_mesh(simple):
 		crown(p,Vector3(36,35,37),c,9)
 
 
-func project_tree(a):
+func project_tree(a,elevation=0.0):
 	var triangles = []
 	for face in faces:
 		var pts = PackedVector2Array()
 		var z = 0.0
 		for i in 3:
-			var p = face[i].rotated(Vector3.UP,a)
+			var p = face[i].rotated(Vector3.UP,a).rotated(Vector3.RIGHT,-elevation)
 			pts.append(Vector2(100+p.x,100+p.y))
 			z += p.z
 		var area = (pts[1]-pts[0]).cross(pts[2]-pts[0])
@@ -350,10 +568,10 @@ func project_tree(a):
 	return triangles
 
 
-func bake(a):
+func bake(a,elevation=0.0):
 	var im = Image.create_empty(200,200,false,Image.FORMAT_RGBA8)
 	im.fill(Color.TRANSPARENT)
-	for tri in project_tree(a):
+	for tri in project_tree(a,elevation):
 		var p = tri[1]
 		for y in range(ceili(min(p[0].y,p[1].y,p[2].y)),ceili(max(p[0].y,p[1].y,p[2].y))):
 			var left = 200.0
@@ -379,20 +597,116 @@ func upload_frame(im):
 	return dynamic_texture
 
 
-func blended_view(a,b,w):
-	var result = a.duplicate()
+# Bake the upper half of an octahedral directional map, including the pole.
+# Its lattice covers a diamond in UV. A view maps to one triangle of texels.
+func bake_directions():
+	source=Image.create_empty(1000,1000,false,Image.FORMAT_RGBA8)
+	for x in range(-2,3):
+		for z in range(-2,3):
+			if absi(x)+absi(z)>2:
+				continue
+			var direction=Vector3(x,2-absi(x)-absi(z),z).normalized()
+			var angle=atan2(direction.x,direction.z) if x or z else 0.0
+			var tile=bake(angle,asin(direction.y))
+			var slot=Vector2i(x,z)
+			detail[slot]=Rect2i((slot+Vector2i(2,2))*200,Vector2i(200,200))
+			source.blit_rect(tile,Rect2i(0,0,200,200),detail[slot].position)
+	images.append(ImageTexture.create_from_image(source))
+
+
+func select_directions():
+	var angle=TAU*t+.65*sin(TAU*t)
+	var elevation=deg_to_rad(7+23*sin(PI*t))
+	var view=Vector3(sin(angle)*cos(elevation),sin(elevation),cos(angle)*cos(elevation))
+	var uv=Vector2(view.x,view.z)*2/(absf(view.x)+absf(view.y)+absf(view.z))
+	var q=uv.abs()
+	var corner=Vector2i(q.floor())
+	var delta=q-Vector2(corner)
+	var sx=1 if uv.x>=0 else -1
+	var sy=1 if uv.y>=0 else -1
+	var stride=1
+	if delta.x+delta.y>1:
+		corner+=Vector2i.ONE
+		delta=Vector2.ONE-delta
+		stride=-1
+	weights=[1.-delta.x-delta.y,delta.x,delta.y]
+	samples=[]
+	for step in [Vector2i.ZERO,Vector2i.RIGHT,Vector2i.DOWN]:
+		samples.append((corner+stride*step)*Vector2i(sx,sy))
+	if not enabled:
+		samples=[Vector2i(0,2)]
+		weights=[1.]
+	detail.angle=angle
+	detail.elevation=elevation
+	var k = samples[weights.find(weights.max())]
+	visible_set[k]=true
+
+
+func direction_card():
+	var tiles=[]
+	for key in samples:
+		tiles.append(source.get_region(detail[key]))
+	if tiles.size()==1:
+		return upload_frame(tiles[0])
+	var result=Image.create_empty(200,200,false,Image.FORMAT_RGBA8)
 	for y in 200:
 		for x in 200:
-			var ca = a.get_pixel(x,y)
-			var cb = b.get_pixel(x,y)
-			if ca.a == cb.a:
-				if ca.a>0:
-					result.set_pixel(x,y,ca.lerp(cb,w))
-			else:
-				var color = ca if ca.a>0 else cb
-				color.a = lerpf(ca.a,cb.a,w)
-				result.set_pixel(x,y,color)
+			var value=Color(0,0,0,0)
+			for k in 3:
+				var pixel=tiles[k].get_pixel(x,y)
+				if pixel.a>0:
+					value+=pixel*weights[k]
+			if value.a>.0001:
+				var alpha=value.a
+				value/=alpha
+				value.a=alpha
+				result.set_pixel(x,y,value)
 	return upload_frame(result)
+
+
+func directions_view():
+	pic(direction_card(),54,22,200,200)
+	box(307,4,262,224,NAVY)
+	for key in detail:
+		if not key is Vector2i:
+			continue
+		var center = Vector2(438+key.x*48,116-key.y*44)
+		var dst = Rect2(center-Vector2(20,20),Vector2(40,40))
+		draw_rect(dst,SLATE)
+		draw_texture_rect_region(images[0],dst,detail[key])
+		if key in samples:
+			var weight=weights[samples.find(key)]
+			draw_rect(dst,PALE.lerp(accent(),weight),false,1.5+weight*3)
+	say(20,267,"Orbit  %d°" % roundi(rad_to_deg(detail.angle)),22)
+	say(175,267,"Tilt  %d°" % roundi(rad_to_deg(detail.elevation)),18,PALE)
+	say(310,267,"Blend 3 views" if enabled else "Fixed front view",20,accent())
+	say(20,302,"Follow the gold branch around the tree.",18,PALE)
+
+
+const DITHER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5]
+
+
+func mix_lods():
+	var u=clampf((mini(frame,60)+maxi(0,frame-90)-20)/80.0,0,1)
+	var n=roundi(u*16) if enabled else (16 if u>=.5 else 0)
+	detail.distance=u
+	if n==detail.get("coverage",-1):
+		return
+	detail.coverage=n
+	var im=source.duplicate()
+	var changed=0
+	var chosen=0
+	for y in 200:
+		for x in 200:
+			if DITHER[x%4+(y%4)*4]<n:
+				chosen+=1
+				var color=images[1].get_pixel(x,y)
+				changed+=int(color!=im.get_pixel(x,y))
+				im.set_pixel(x,y,color)
+	if n==(8 if enabled else 16):
+		detail.midpoint=chosen
+		detail.changed=changed
+	upload_frame(im)
 
 
 func tree_view():
@@ -401,38 +715,8 @@ func tree_view():
 		pine(25+112*j,219,49,Color("316956"))
 	box(0,220,576,13,Color("709044"))
 	var p = 188
-	var u = clampf((frame-25)/80.0,0,1)
 	if id==147:
-		p = 154
-		# The eight equatorial samples on an octahedral map form a diamond.
-		var a = TAU*t+.65*sin(TAU*t)
-		var hemi = Vector2(sin(a),cos(a))
-		var uv = hemi/(absf(hemi.x)+absf(hemi.y))
-		var sector = floori(a*4/PI)%8
-		var current = sector if enabled else 0
-		var next = (sector+1)%8 if enabled else 0
-		# Interpolate along the diamond edge from one sample to its neighbor.
-		var weight = absf(uv.x)*2 if sector in [0,3,4,7] else absf(uv.y)*2
-		if sector%2:
-			weight = 1.0-weight
-		weight = clampf(weight,0,1)
-		var tree = blended_view(atlas[current],atlas[next],weight) if enabled else images[0]
-		pic(tree,p-100,22,200,200)
-		box(318,4,250,224,NAVY)
-		for k in 8:
-			var v = Vector2(sin(k*PI/4),cos(k*PI/4))
-			v = v/(absf(v.x)+absf(v.y))
-			var x = 443+v.x*94
-			var y = 116-v.y*84
-			box(x-23,y-21,46,42,SLATE)
-			pic(images[k],x-20,y-20,40,40)
-			if k==current or k==next:
-				edge(x-23,y-21,46,42,accent() if k==current else PALE,3)
-		dot(443,116,24,INK)
-		line(443,116,443+hemi.x*23,116-hemi.y*23,WHITE,4)
-		say(20,267,"Orbit  %d°" % roundi(rad_to_deg(a)),23)
-		say(322,267,("Blend  %d → %d" % [current+1,next+1]) if enabled else "Fixed tile  1",20,accent())
-		say(20,302,"Follow the gold branch around the tree.",18,PALE)
+		directions_view()
 	elif id==146:
 		if enabled:
 			pic(images[0],p-100,24,200,200)
@@ -455,16 +739,9 @@ func tree_view():
 		say(312,269,"%d saved" % (faces.size()-2 if enabled else 0),23)
 		say(20,302,"Tree only     •     same viewing direction",17,PALE)
 	else:
-		# Pause on the half-covered sample, then resume the same walking speed.
-		u = clampf((mini(frame,60)+maxi(0,frame-90)-20)/80.0,0,1)
-		var f = u if enabled else float(u>=.5)
-		var mix_image = source.duplicate()
-		var mask = [0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5]
-		for y in 200:
-			for x in 200:
-				if mask[x%4+(y%4)*4]<f*16:
-					mix_image.set_pixel(x,y,images[1].get_pixel(x,y))
-		var tex = upload_frame(mix_image)
+		var u=detail.distance
+		var f=detail.coverage/16.
+		var tex=dynamic_texture
 		var w = round(205-46*u)
 		pic(tex,p-w/2,224-w,w,w)
 		edge(p-w*.37,224-w*.85,w*.20,w*.20,WHITE)
@@ -477,8 +754,22 @@ func tree_view():
 		box(274,282,3,24,WHITE)
 
 
+func chair_visibility():
+	var wall=Rect2(109+round(126*t),12,244,181)
+	visible_set.clear()
+	for j in 5:
+		var x=63+j*111
+		var bounds=Rect2(x-30,76,60,105)
+		if not enabled or not wall.encloses(bounds):
+			visible_set[j]=x
+	detail.wall=wall
+	if frame==0:
+		first_count=visible_set.size()
+	low=mini(low,visible_set.size())
+
+
 func chairs():
-	var start = 109+round(126*t)
+	var start = detail.wall.position.x
 	var end = start+244
 	var count = 0
 	box(0,0,576,155,Color("83acac"))
@@ -487,8 +778,7 @@ func chairs():
 		line(j*47,155,j*51-32,206,BARK,1)
 	for j in 5:
 		var x = 63+j*111
-		var hidden = (x-31>=start and x+31<=end)
-		var send = not enabled or not hidden
+		var send = visible_set.has(j)
 		box(x-29,232,58,29,SLATE if not send else accent())
 		box(x-29,232,58,7,INK)
 		if not send:
@@ -533,10 +823,28 @@ func depth_levels():
 		data = reduced
 
 
+func depth_query(bounds,near_z,coarse):
+	var level=0
+	while coarse and level+1<level_maps.size() and (2<<level)<=mini(bounds.size.x,bounds.size.y):
+		level+=1
+	var size=1<<level
+	var x0=bounds.position.x/size
+	var y0=bounds.position.y/size
+	var x1=(bounds.end.x-1)/size
+	var y1=(bounds.end.y-1)/size
+	var farthest=0
+	var tests=0
+	for y in range(y0,y1+1):
+		for x in range(x0,x1+1):
+			farthest=maxi(farthest,level_maps[level][y*(32>>level)+x])
+			tests+=1
+	return {"hidden":farthest<near_z,"chosen":level,"tests":tests,"rect":Rect2i(x0,y0,x1-x0+1,y1-y0+1)}
+
+
 func hierarchy():
-	var chosen = 3 if enabled else 0
-	var probes = 0
-	var hidden = true
+	var chosen = detail.chosen
+	var probes = detail.tests
+	var hidden = detail.hidden
 	for k in 4:
 		var n = 32>>k
 		var s = [8,8,14,21][k]
@@ -545,11 +853,9 @@ func hierarchy():
 		for y in n:
 			for x in n:
 				var z = level_maps[k][y*n+x]
-				var candidate = x>=n/4 and x<n/2 and y>=n/4 and y<n/2
+				var candidate = detail.rect.has_point(Vector2i(x,y))
 				var color = [INK,Color("4183a2"),Color("68b7c4")][z] if z<3 else SLATE
 				if candidate and k==chosen:
-					probes += 1
-					hidden = hidden and z<5
 					color = accent()
 				box(x0+x*s,y0+y*s,s-int(k==chosen),s-int(k==chosen),color)
 		edge(x0+n*s*.25,y0+n*s*.25,n*s*.25,n*s*.25,WHITE)
@@ -560,25 +866,54 @@ func hierarchy():
 	say(261,309,"%d %s    •    %s" % [probes,"test" if probes==1 else "tests","hidden" if hidden else "visible"],20,accent())
 
 
+# 128 by 64 RGBA cutouts. Every byte in the zone budget belongs to pixels
+# that can be displayed. No other high-detail image is kept in memory.
+func zone_sprite(zone):
+	var im=Image.create_empty(128,64,false,Image.FORMAT_RGBA8)
+	im.fill(Color.TRANSPARENT)
+	for j in 6:
+		var x=10+j*21
+		var h=34+(23*j+13*zone)%27
+		var c=[Color("287750"),Color("d57427"),Color("edfcff")][zone]
+		im.fill_rect(Rect2i(x-2,41,4,23),BARK)
+		for band in 4:
+			var y0=61-h+band*h/6
+			var length=h/3
+			for row in length:
+				var w=1+row*(7+band*2)/length
+				var y=y0+row
+				for dx in range(-w,w+1):
+					if x+dx<0 or x+dx>=128:
+						continue
+					var shade=.06*band+.17*float(dx>0)+.04*sin(dx*2+y)
+					if row>=length-2:
+						shade+=.16
+					im.set_pixel(x+dx,y,c.darkened(shade))
+	return im
+
+
 func visit(zone):
-	var limit = 2 if id==234 else 3
+	var limit = 2 if id==234 else (1 if enabled else 3)
 	if not resident.has(zone):
-		if enabled and resident.size()>=(2 if id==234 else 1):
-			resident.erase(resident.keys()[0])
+		if enabled and resident.size()>=limit:
+			var oldest=resident.keys()[0]
+			resident.erase(oldest)
+			loaded_bytes.erase(oldest)
+			evictions+=1
 		if resident.size()<limit:
-			var asset = PackedByteArray()
-			asset.resize(32768)
-			for i in asset.size():
-				asset[i] = (i*17+(i>>5)*13+zone*21)%255
-			resident[zone] = asset
+			var asset=fetch(zone)
+			var im=Image.create_from_data(128,64,false,Image.FORMAT_RGBA8,asset)
+			resident[zone]=ImageTexture.create_from_image(im)
+			loaded_bytes[zone]=im.get_data_size()
+	peak=maxi(peak,bytes_in_use())
 	if history.size()<=frame and frame<=150:
 		history.append(resident.keys())
 
 
 func bytes_in_use():
-	var total = 0
-	for data in resident.values():
-		total += data.size()
+	var total=0
+	for size in loaded_bytes.values():
+		total+=size
 	return total
 
 
@@ -590,11 +925,11 @@ func route():
 		pine(fposmod(42*k-82*dist,630)-27,126,32+(7*k)%19,Color("396a6d"))
 	for j in 3:
 		var x = roundi(83+(j-dist)*202)
-		for k in 6:
-			var h = 43
-			if resident.has(j):
-				h += resident[j][k*51]%27
-			pine(x+34*k,129,h,[GREEN,Color("af682f"),Color("d3eae4")][j])
+		if resident.has(j):
+			pic(resident[j],x-16,28,202,101)
+		else:
+			for k in 6:
+				pine(x+34*k,129,43,[GREEN,Color("af682f"),Color("d3eae4")][j])
 		box(j*192,145,191,35,SLATE if j!=zone else Color("306f72"))
 		say(j*192+47,170,TILES[j],19)
 	box(0,130,576,12,Color("865543"))
@@ -633,24 +968,42 @@ func place():
 	return Vector2(.6+8.7*t,2.9+1.54*sin(PI*2*t))
 
 
-func partition():
-	var p = Vector2i(place())
-	var now = {}
+func pack_cells():
+	# Tile records hold a terrain index and local tree position and scale triples.
+	var rng=RandomNumberGenerator.new()
+	rng.seed=7351
 	for y in 6:
 		for x in 10:
-			var q = Vector2i(x,y)
+			var record=PackedFloat32Array([(x*7+y*3)%5])
+			for k in 2:
+				record.append_array([rng.randf_range(.25,.41)+.38*k,rng.randf_range(.63,.78)+.14*k,rng.randf_range(.37,.57)])
+			save_block(Vector2i(x,y),record.to_byte_array())
+
+
+func partition():
+	var p=Vector2i(place())
+	var now={}
+	for y in 6:
+		for x in 10:
+			var q=Vector2i(x,y)
 			if enabled and (abs(x-p.x)>1 or abs(y-p.y)>1):
 				continue
-			now[q] = resident.get(q,(x*7+y*3)%5)
-	if not now==resident:
-		previous = resident
-		resident = now
+			now[q]=resident[q] if resident.has(q) else fetch(q).to_float32_array()
+	if now.size()!=resident.size() or not now.has_all(resident.keys()):
+		# Debug history is only an index set. Holding the old values here
+		# would also hold all the evicted cells.
+		previous.clear()
+		for q in resident:
+			previous[q]=true
+			evictions+=int(not now.has(q))
+		resident=now
+	peak=maxi(peak,resident.size())
 
 
-func terrain(x,y,w,k):
-	box(x,y,w,w,[Color("568151"),Color("82a85e"),Color("447c65"),Color("a1aa66"),Color("679852")][k])
-	pine(x+w*.38,y+w*.7,w*.55)
-	pine(x+w*.73,y+w*.86,w*.44)
+func terrain(x,y,w,cell):
+	box(x,y,w,w,[Color("568151"),Color("82a85e"),Color("447c65"),Color("a1aa66"),Color("679852")][int(cell[0])])
+	for i in range(1,cell.size(),3):
+		pine(x+w*cell[i],y+w*cell[i+1],w*cell[i+2])
 
 
 func partition_view():
@@ -687,32 +1040,96 @@ func partition_view():
 	say(383,305,"%d left" % leaving,18,RED)
 
 
+# One worker owns the file cursor for the entire request. It never touches a
+# node or a renderer, and the main thread polls completion before reading data.
+class LevelRead:
+	var file: FileAccess
+	var blocks: Array
+	var output: Array[PackedByteArray] = []
+	var background_rows := 0
+	var foreground_rows := 0
+
+	func execute():
+		for byte_range in blocks:
+			file.seek(byte_range.x)
+			var bytes=file.get_buffer(byte_range.y)
+			var row=bytes.decompress(64,FileAccess.COMPRESSION_ZSTD)
+			if row.size()!=64:
+				return
+			output.append(row)
+			if OS.get_thread_caller_id()!=OS.get_main_thread_id():
+				background_rows+=1
+			else:
+				foreground_rows+=1
+
+
+func row_content(y):
+	var row=PackedByteArray()
+	for x in 64:
+		var h=24+int(8*sin(x*.16)+4*cos(x*.49))
+		row.append(0 if y<h else (1 if y==h else 2+(x/5+y/4)%3))
+	return row
+
+
 func pack_level():
-	# Fixed work per step. A row is a real Zstd stream, independent of the others.
 	for y in 45:
-		var row = PackedByteArray()
-		for x in 64:
-			var h = 24+int(8*sin(x*.16)+4*cos(x*.49))
-			row.append(0 if y<h else (1 if y==h else 2+(x/5+y/4)%3))
-		var chunk = row.compress(FileAccess.COMPRESSION_ZSTD)
-		packed_rows.append(chunk)
-		payload.append_array(chunk)
+		var chunk=row_content(y).compress(FileAccess.COMPRESSION_ZSTD)
+		if id==329:
+			packed_rows.append(chunk)
+			payload.append_array(chunk)
+		else:
+			save_block(y,chunk)
+
+
+func request_level(f):
+	request=f
+	job=LevelRead.new()
+	job.file=package
+	for i in ranges.size():
+		job.blocks.append(ranges[i])
+	if id==327 and not enabled:
+		# Synchronous call. The current update cannot continue until this
+		# returns, but it incurs no invented movement pause in later ticks.
+		job.execute()
+	else:
+		inflight=WorkerThreadPool.add_task(job.execute,false,"Beacon file read")
+
+
+func collect_level():
+	if inflight>=0:
+		if not WorkerThreadPool.is_task_completed(inflight):
+			return
+		# Reclaim only a completed task. Never join an active task in play.
+		WorkerThreadPool.wait_for_task_completion(inflight)
+		inflight=-1
+	background_rows=job.background_rows
+	foreground_rows=job.foreground_rows
+	reads=job.output.size()
+	assert(reads==ranges.size())
 
 
 func load_step(f,direction):
-	var async_read = id==327
-	var trigger = 25 if async_read or enabled else 80
 	if f==0:
+		# Frame zero is also drawn during warm-up before movement starts.
+		update_terrain_strip()
 		return
+	var trigger=25 if id==327 or enabled else 80
 	if request<0 and walk>=trigger:
-		request = f
-	if request>=0 and finished_at<0:
-		if f-request<packed_rows.size():
-			decoded.append_array(packed_rows[f-request].decompress(64,FileAccess.COMPRESSION_ZSTD))
-		if decoded.size()==64*packed_rows.size():
-			finished_at = f
-	var wait = request>=0 and finished_at<0 and ((async_read and not enabled) or walk>=80)
-	if wait:
+		request_level(f)
+	# Commit strips at the same cadence on both sides. If the asynchronous
+	# read is late, skip the commit instead of parking the gameplay thread.
+	if request>=0 and f>request and finished_at<0 and (f-request)%5==0:
+		if reads==0:
+			collect_level()
+		if reads>0:
+			for k in 5:
+				var index=decoded.size()/64
+				decoded.append_array(job.output[index])
+			if decoded.size()==64*ranges.size():
+				finished_at=f
+				job=null
+	# Both loaders use exactly the same movement and area boundary rule.
+	if walk>=80 and finished_at<0 and direction>0:
 		stalled+=1
 		longest=maxi(stalled,longest)
 	else:
@@ -720,6 +1137,21 @@ func load_step(f,direction):
 		stalled=0
 	if walk>=80 and arrival<0:
 		arrival=f
+	update_terrain_strip()
+
+
+func update_terrain_strip():
+	# Prepare the real scrolling terrain strip for the current room even
+	# while a worker is outstanding. The turn loop never sleeps to pace I/O.
+	var terrain_strip=Image.create_empty(160,16,false,Image.FORMAT_RGB8)
+	for x in 160:
+		var u=(x+walk)%160
+		var height=3+roundi(2*sin(.18*u))
+		terrain_strip.fill_rect(Rect2i(x,0,1,height),Color("e2a262"))
+		terrain_strip.fill_rect(Rect2i(x,height,1,16-height),BARK.lightened(.10*absf(sin(u*.32))))
+		if u%7==0:
+			terrain_strip.set_pixel(x,height+3,Color("c9784d"))
+	upload_frame(terrain_strip)
 
 
 func draw_level(data,x,y,s):
@@ -743,9 +1175,8 @@ func loading():
 			dot(442,81,38,INK)
 			var a = frame*.21
 			draw_arc(Vector2(442,81),24,a,a+4.1,25,accent(),5,true)
-			say(388,145,"%d / 45 rows" % (decoded.size()/64),16)
-	box(0,173,576,23,BARK)
-	box(0,165,576,10,Color("d69a5e"))
+			say(370,145,"%d / 45 placed" % (decoded.size()/64),16)
+	pic(dynamic_texture,0,165,576,31)
 	if id!=545:
 		box(274,31,39,134,Color("6c3e32"))
 		box(269,27,49,12,GOLD)
@@ -758,9 +1189,19 @@ func loading():
 		for j in 7:
 			box(291,j*24,4,15,WHITE)
 	runner(38+walk*3.12,164,walk*.25)
+	if id==327:
+		box(11,10,246,61,NAVY)
+		for k in 2:
+			var n=background_rows if k else foreground_rows
+			var c=MINT if k else GOLD
+			var y=21+k*24
+			say(18,y+13,"Worker" if k else "Main",15,c if n else PALE)
+			for j in 45:
+				box(84+j*3,y,2,13,c if j<n else SLATE)
+			say(226,y+13,n,15,c if n else PALE)
 	if stalled>0:
-		box(16,14,112,33,INK)
-		say(25,38,"Waiting",19,GOLD)
+		box(16,77,112,33,INK)
+		say(25,101,"Waiting",19,GOLD)
 	var scale_x = 398.0/maxi(170,frame)
 	for k in 3:
 		var y = 225+k*32
@@ -779,7 +1220,9 @@ func loading():
 			say(22,y+5,label,16,PALE)
 	line(155+frame*scale_x,201,155+frame*scale_x,295,WHITE,2)
 	say(22,317,"Tick %d" % frame,16)
-	say(299,317,"Longest stop   %d ticks" % longest,16,accent())
+	if id==327:
+		say(152,317,"%d rows placed" % (decoded.size()/64),16,accent())
+	say(342,317,"Door wait   %d ticks" % longest if id!=545 else "Area wait   %d ticks" % longest,16,accent())
 
 
 func unpack():
@@ -842,44 +1285,74 @@ func badge(n):
 	return im
 
 
+func road_texel(x,y,blend):
+	var v = x-220-98*sin(y/85.0-.89)
+	var r = fposmod(sin(x*17.13+y*13.51)*11532.0,1)
+	var ground = GRASS.lightened(.11*sin(y*.09+x*.045)+.17*r)
+	var dirt = Color("da9b60").darkened(r*.18)
+	var d = 56-absf(v)
+	var c = dirt if d>=0 else ground
+	if blend:
+		c = ground.lerp(dirt,smoothstep(-17,14,d+r*10))
+		if absf(absf(v)-26)<5+r*2:
+			c = c.darkened(.13)
+		if r>.96 and absf(d)<21:
+			c=dirt.lightened(.23)
+	for j in 4:
+		var p = Vector2(220+98*sin(j*.86-.7)+65*(1 if j%2 else -1),j*73+16)
+		var dist = (Vector2(x,y)-p).length()
+		if blend:
+			c = c.lerp(Color("928272"),.8*(1-smoothstep(9,37,dist+r*7)))
+		if dist<17:
+			c = Color("847670") if y>p.y-5 else Color("b7b3a3")
+	return c
+
+
+func page_image(key):
+	var im=Image.create_empty(48,48,false,Image.FORMAT_RGB8)
+	for j in 48:
+		for i in 48:
+			var x=key.x*48+i
+			var y=key.y*48+j
+			im.set_pixel(i,j,rock_pixel(x,y) if id==161 else road_texel(x,y,true))
+	return im
+
+
 func prepare_maps():
 	if id==161:
-		source = Image.create_empty(480,288,false,Image.FORMAT_RGB8)
-		for y in 288:
-			for x in 480:
-				source.set_pixel(x,y,rock_pixel(x,y))
-		images.append(ImageTexture.create_from_image(source))
+		# Keep only a reduced map for the debug inset. Full tiles exist solely
+		# in the package until the page table requests them.
+		var preview=Image.create_empty(120,72,false,Image.FORMAT_RGB8)
+		for y in 6:
+			for x in 10:
+				var key=Vector2i(x,y)
+				var page=page_image(key)
+				save_block(key,page.get_data())
+				page.resize(12,12,Image.INTERPOLATE_BILINEAR)
+				preview.blit_rect(page,Rect2i(0,0,12,12),key*12)
+		images.append(ImageTexture.create_from_image(preview))
 	elif id==162:
-		source = Image.create_empty(480,288,false,Image.FORMAT_RGB8)
-		for y in 288:
-			for x in 480:
-				var v = x-220-98*sin(y/85.0-.89)
-				var r = fposmod(sin(x*17.13+y*13.51)*11532.0,1)
-				var ground = GRASS.lightened(.11*sin(y*.09+x*.045)+.17*r)
-				var dirt = Color("da9b60").darkened(r*.18)
-				var d = 56-absf(v)
-				var c = dirt if d>=0 else ground
-				if enabled:
-					c = ground.lerp(dirt,smoothstep(-17,14,d+r*10))
-					if absf(absf(v)-26)<5+r*2:
-						c = c.darkened(.13)
-					if r>.96 and absf(d)<21:
-						c=dirt.lightened(.23)
-				for j in 4:
-					var p = Vector2(220+98*sin(j*.86-.7)+65*(1 if j%2 else -1),j*73+16)
-					var dist = (Vector2(x,y)-p).length()
-					if enabled:
-						c = c.lerp(Color("928272"),.8*(1-smoothstep(9,37,dist+r*7)))
-					if dist<17:
-						c = Color("847670") if y>p.y-5 else Color("b7b3a3")
-				source.set_pixel(x,y,c)
-		images.append(ImageTexture.create_from_image(source))
+		# The cached composite is produced on demand in select_pages().
+		# A uses the unblended map directly. B has just a small overview.
+		var scale=4 if enabled else 1
+		var base=Image.create_empty(480/scale,288/scale,false,Image.FORMAT_RGB8)
+		for y in base.get_height():
+			for x in base.get_width():
+				base.set_pixel(x,y,road_texel(x*scale,y*scale,false))
+		images.append(ImageTexture.create_from_image(base))
 	elif id==164:
-		source=badge(128)
-		for i in 4:
-			var m = source.duplicate()
-			m.resize(128>>i,128>>i,Image.INTERPOLATE_LANCZOS)
-			images.append(ImageTexture.create_from_image(m))
+		var original=badge(128)
+		for j in 3:
+			var sign=original.duplicate()
+			# Each sign is a separate asset with its own painted trim.
+			for y in 128:
+				for x in 128:
+					if Vector2(x-64,y-64).length()>57:
+						sign.set_pixel(x,y,[Color("17404c"),Color("633842"),Color("344378")][j].lightened(.09*abs(sin((x+y)*.3))))
+			for level in 4:
+				if level:
+					sign.resize(128>>level,128>>level,Image.INTERPOLATE_LANCZOS)
+				save_block(Vector2i(j,level),sign.get_data())
 	elif id==263:
 		source=badge(192)
 		# Thin stars and mixed hues stress the shared endpoint palette in BC1.
@@ -889,7 +1362,7 @@ func prepare_maps():
 				source.set_pixelv(p+offset,MINT if p.x%2 else RED)
 		var raw = source.duplicate()
 		if enabled:
-			source.compress(Image.COMPRESS_S3TC)
+			source.compress_from_channels(Image.COMPRESS_S3TC,Image.USED_CHANNELS_RGB)
 		payload=source.get_data()
 		images.append(ImageTexture.create_from_image(source))
 		var decoded_image = source.duplicate()
@@ -925,7 +1398,8 @@ func prepare_maps():
 			inputs.convert(Image.FORMAT_RGB8)
 		for mode in [Image.COMPRESS_S3TC,Image.COMPRESS_ETC2]:
 			var coded=inputs.duplicate()
-			coded.compress(mode)
+			coded.compress_from_channels(mode,Image.USED_CHANNELS_RGB)
+			basis_formats.append(coded.get_format())
 			target.append(coded.get_data_size())
 			if not enabled:
 				payload.append_array(coded.get_data())
@@ -933,28 +1407,47 @@ func prepare_maps():
 			images.append(ImageTexture.create_from_image(coded))
 
 
-func pages():
-	var road = id==162
-	var crop = Rect2i(roundi(t*241)+7,roundi(40+31*sin(PI*t)),216,192)
-	if road:
-		crop.position = Vector2i(39+roundi(176*t),roundi(96*t))
-	var new_set = {}
+func select_pages():
+	crop=Rect2i(roundi(t*241)+7,roundi(40+31*sin(PI*t)),216,192)
+	if id==162:
+		crop.position=Vector2i(39+roundi(176*t),roundi(96*t))
+		if not enabled:
+			return
+	for key in resident.keys():
+		if enabled and not crop.intersects(Rect2i(key*48,Vector2i(48,48))):
+			resident.erase(key)
+			evictions+=1
 	for y in 6:
 		for x in 10:
-			var r = Rect2i(x*48,y*48,48,48)
-			var key = Vector2i(x,y)
-			var shown = crop.intersects(r)
-			var keep = shown if enabled else not road
-			if keep:
-				if not resident.has(key):
-					resident[key]=ImageTexture.create_from_image(source.get_region(r))
-				new_set[key]=resident[key]
-			if shown:
-				var part = crop.intersection(r)
-				var region = Rect2(part.position-(r.position if keep else Vector2i.ZERO),part.size)
-				var dest = Rect2(Vector2(15,16)+Vector2(part.position-crop.position)*1.375,Vector2(part.size)*1.375)
-				draw_texture_rect_region(resident[key] if keep else images[0],dest,region)
-	resident=new_set
+			var key=Vector2i(x,y)
+			if enabled and not crop.intersects(Rect2i(key*48,Vector2i(48,48))):
+				continue
+			if resident.has(key):
+				cumulative+=1
+				continue
+			var im
+			if id==161:
+				im=Image.create_from_data(48,48,false,Image.FORMAT_RGB8,fetch(key))
+			else:
+				# Rasterize road, tire marks and rocks exactly once on a cache miss.
+				im=page_image(key)
+				reads+=1
+			resident[key]=ImageTexture.create_from_image(im)
+	peak=maxi(peak,resident.size())
+
+
+func pages():
+	var road=id==162
+	if road and not enabled:
+		draw_texture_rect_region(images[0],Rect2(15,16,297,264),crop)
+	for key in resident:
+		var r=Rect2i(key*48,Vector2i(48,48))
+		if not r.intersects(crop):
+			continue
+		var part=crop.intersection(r)
+		var region=Rect2(part.position-r.position,part.size)
+		var dest=Rect2(Vector2(15,16)+Vector2(part.position-crop.position)*1.375,Vector2(part.size)*1.375)
+		draw_texture_rect_region(resident[key],dest,region)
 	say(331,39,"Texture pages",19)
 	draw_texture_rect(images[0],Rect2(330,59,230,138),false,Color(.36,.36,.36))
 	for key in resident:
@@ -966,6 +1459,7 @@ func pages():
 	edge(330+crop.position.x*23/48.0,59+crop.position.y*23/48.0,216*23/48.0,192*23/48.0,WHITE,3)
 	say(331,235,"%d of 60" % resident.size(),22,accent())
 	say(331,262,"cached" if road else "resident",18,PALE)
+	say(331,309,("%d built" if road else "%d read") % reads,17,accent())
 	say(15,310,"White outline = camera view",18)
 	if road:
 		var car = Vector2(15+(220+98*sin((crop.position.y+100)/85.0-.89)-crop.position.x)*1.375,152)
@@ -979,16 +1473,32 @@ func pages():
 		draw_set_transform(Vector2.ZERO)
 
 
-func props():
-	var pos = 2.8*t-.4
-	sky(177,90*t)
-	var size = 0
+func select_mips():
+	var pos=2.8*t-.4
 	for j in 3:
-		var x = 32+j*182
-		var level = clampi(roundi(absf(pos-j)*2.4),0,3) if enabled else 0
-		var w = 128>>level
-		size += w*w*3
-		resident[j]=images[level]
+		var level=clampi(roundi(absf(pos-j)*2.4),0,3) if enabled else 0
+		if detail.get(j,-1)==level:
+			continue
+		if resident.has(j):
+			resident.erase(j)
+			evictions+=1
+		var size=128>>level
+		var im=Image.create_from_data(size,size,false,Image.FORMAT_RGB8,fetch(Vector2i(j,level)))
+		resident[j]=ImageTexture.create_from_image(im)
+		detail[j]=level
+		loaded_bytes[j]=im.get_data_size()
+	peak=maxi(peak,bytes_in_use())
+	low=mini(low,bytes_in_use())
+
+
+func props():
+	var pos=2.8*t-.4
+	sky(177,90*t)
+	var size=bytes_in_use()
+	for j in 3:
+		var x=32+j*182
+		var level=detail[j]
+		var w=resident[j].get_width()
 		box(x-7,24,142,142,BARK)
 		pic(resident[j],x,31,128,128)
 		edge(x-5,26,138,138,Color("f4bb71"),4)
@@ -1015,7 +1525,7 @@ func texture_view():
 		say(292,287,"5× crop   •   sky detail",17)
 		say(292,312,"Peak channel error   %d / 255" % detail.peak,16,accent())
 	else:
-		say(21,38,"One KTX2  •  Basis Universal" if enabled else "Two native block streams",21)
+		say(21,38,"One KTX2  •  Basis UASTC" if enabled else "Two native block streams",21)
 		say(21,71,"%d input bytes" % payload.size(),20,accent())
 		for k in 2:
 			var x = 23+275*k
@@ -1026,59 +1536,99 @@ func texture_view():
 		say(22,302,"128 × 128 RGB    •    two target formats",18,PALE)
 
 
-# A tiny rasterizer. Back-to-front for the prepass example, nearest first
-# for early depth. The transparent dust passes depth but never writes it.
+# Software fragment pipeline. Coverage is determined geometrically. Material
+# evaluation (including the brick pattern and lighting) happens only inside
+# shade_surface, where actual calls are counted.
+var material_calls := 0
+
+
+func coverage(x,y):
+	var ids=[9]
+	if y>12+7*sin(x*.12)+4*sin(x*.37):
+		ids.append(8)
+	if y>18+5*cos(x*.23):
+		ids.append(7)
+	if y>37:
+		ids.append(6)
+	if x>16 and x<63 and y>9 and y<39:
+		ids.append(3)
+	if x>47 and x<53 and y>23 and y<43:
+		ids.append(2)
+	if id!=247:
+		ids.reverse()
+	return ids
+
+
+func material_at(x,y,z):
+	match z:
+		9: return SKY
+		8: return Color("4e8ca2")
+		7: return GREEN
+		6: return Color("83ad5e")
+		3:
+			var u=(x+(y/4%2)*5)%10
+			var v=y%4
+			if u==0 or v==0:
+				return BARK
+			var brick=Color("d57a48").lightened(.10*absf(sin((x/10)*31+y/4)))
+			return brick.lightened(.12) if v==1 else brick
+		2: return INK
+		_: return GOLD
+
+
+func shade_surface(x,y,z):
+	material_calls+=1
+	return material_at(x,y,z)
+
+
 func fragments():
-	var im = Image.create_empty(80,48,false,Image.FORMAT_RGB8)
-	var over = Image.create_empty(80,48,false,Image.FORMAT_RGB8)
-	var zmap = Image.create_empty(80,48,false,Image.FORMAT_RGB8)
-	var shades = 0
-	var tests = 0
-	var extra = 0
-	var hot = 0
+	var im=Image.create_empty(80,48,false,Image.FORMAT_RGB8)
+	var over=Image.create_empty(80,48,false,Image.FORMAT_RGB8)
+	var zmap=Image.create_empty(80,48,false,Image.FORMAT_RGB8)
+	var depth=PackedByteArray()
+	depth.resize(80*48)
+	depth.fill(10)
+	var tests=0
+	var extra=0
+	var hot=0
+	var exact=true
+	if enabled and id==247:
+		for y in 48:
+			for x in 80:
+				var i=y*80+x
+				for z in coverage(x,y):
+					extra+=1
+					depth[i]=mini(depth[i],z)
 	for y in 48:
 		for x in 80:
-			var layers = [[9,SKY]]
-			if y>12+7*sin(x*.12)+4*sin(x*.37):
-				layers.append([8,Color("4e8ca2")])
-			if y>18+5*cos(x*.23):
-				layers.append([7,GREEN])
-			if y>37:
-				layers.append([6,Color("83ad5e")])
-			if x>16 and x<63 and y>9 and y<39:
-				var brick = (x+(y/4%2)*5)%10==0 or y%4==0
-				layers.append([3,BARK if brick else Color("d57a48")])
-			if x>47 and x<53 and y>23 and y<43:
-				layers.append([2,INK])
-			if id!=247:
-				layers.reverse()
-			var z = 10
-			if enabled and id==247:
-				for layer in layers:
-					extra+=1
-					z=mini(z,layer[0])
+			var i=y*80+x
+			var layers=coverage(x,y)
 			var color=INK
-			var count=0
-			for layer in layers:
+			var before=material_calls
+			for z in layers:
 				tests+=1
-				if not enabled or layer[0]<=z:
-					count+=1
-				if layer[0]<=z:
-					color=layer[1]
-					z=layer[0]
+				if enabled and z>depth[i]:
+					continue
+				var result=shade_surface(x,y,z)
+				if z<=depth[i]:
+					color=result
+					depth[i]=z
+			# Independent resolve of the nearest visible opaque material.
+			exact=exact and color==material_at(x,y,layers.min())
 			if id==233:
+				# Dust lies in front, passes depth without writing it and
+				# contributes every translucent layer on both paths.
 				for j in 3:
 					if Vector2(x-32-j*6,y-31+j*2).length()<11:
-						color=color.lerp(GOLD,.27)
-						count+=1
+						color=color.lerp(shade_surface(x,y,1),.27)
+			var count=material_calls-before
 			if x==38 and y==28:
 				hot=count
-			shades+=count
 			im.set_pixel(x,y,color)
-			zmap.set_pixel(x,y,WHITE.darkened(z*.1))
+			zmap.set_pixel(x,y,WHITE.darkened(depth[i]*.1))
 			over.set_pixel(x,y,[INK,Color("226681"),MINT,Color("bad966"),GOLD,Color("ff873f"),RED,Color("fc4882"),Color("b0356e")][mini(count,8)])
 	images=[ImageTexture.create_from_image(im),ImageTexture.create_from_image(over),ImageTexture.create_from_image(zmap)]
-	detail={"shades":shades,"tests":tests,"extra":extra,"hot":hot}
+	detail={"shades":material_calls,"tests":tests,"extra":extra,"hot":hot,"exact":exact}
 
 
 func shade_view():
@@ -1153,7 +1703,21 @@ func read_gem(text):
 	return [vertices,triangles]
 
 
+# Generated before packaging from read_gem(GEM) by serializing its vertex
+# and index arrays with to_byte_array() in that order. The headless invariant
+# compares the embedded build artifact against a fresh parse of the source.
+const COOKED_GEM = "AAAAAI/CdT8AAAAA16Nwv166ST4AAAAAzczMvl66ST49Ctc+XI/CPl66ST49Ctc+16NwP166ST4AAAAA16NwvxSuRz4AAAAAzczMvhSuRz49Ctc+XI/CPhSuRz49Ctc+16NwPxSuRz4AAAAAAAAAAI/Cdb8AAAAAAAAAAAEAAAACAAAAAAAAAAIAAAADAAAAAAAAAAMAAAAEAAAABQAAAAYAAAAJAAAABgAAAAcAAAAJAAAABwAAAAgAAAAJAAAA"
+
+
 func cook():
+	if id==330:
+		if enabled:
+			var built=Marshalls.base64_to_raw(COOKED_GEM)
+			save_block("positions",built.slice(0,120))
+			save_block("indices",built.slice(120))
+		else:
+			save_block("source",GEM.to_utf8_buffer())
+		return
 	var parsed = read_gem(GEM)
 	var verts = parsed[0]
 	var worst = 0.0
@@ -1173,16 +1737,18 @@ func cook():
 		payload=verts.to_byte_array()
 		used=payload.to_vector3_array()
 	detail={"worst":worst,"v":used,"i":parsed[1]}
-	if id==330:
-		if enabled:
-			payload.append_array(parsed[1].to_byte_array())
-			detail.v=payload.slice(0,120).to_vector3_array()
-			detail.i=payload.slice(120).to_int32_array()
-		else:
-			payload=GEM.to_utf8_buffer()
-			var raw = read_gem(payload.get_string_from_utf8())
-			detail.v=raw[0]
-			detail.i=raw[1]
+
+
+func load_gem():
+	if enabled:
+		var pos=fetch("positions")
+		var idx=fetch("indices")
+		detail={"v":pos.to_vector3_array(),"i":idx.to_int32_array()}
+		payload=pos+idx
+	else:
+		payload=fetch("source")
+		var raw=read_gem(payload.get_string_from_utf8())
+		detail={"v":raw[0],"i":raw[1]}
 
 
 func gem_point(v,scale_by):
@@ -1200,8 +1766,8 @@ func mesh_view():
 			draw_polyline(PackedVector2Array(points),WHITE,1)
 	if id==330:
 		say(310,46,"BeaconGem.obj",21)
-		say(310,84,"Build",17,PALE)
-		say(310,112,"Parse 16 records" if enabled else "Copy source",19,accent())
+		say(310,84,"Before packaging",17,PALE)
+		say(310,112,"Bake 16 records" if enabled else "Keep source",19,accent())
 		say(310,159,"First use",17,PALE)
 		say(310,187,"Read two arrays" if enabled else "Parse 16 records",19,accent())
 		say(310,226,"%d input bytes" % payload.size(),19)
@@ -1288,6 +1854,11 @@ func sign_asset():
 		"positions":arrays[0].to_float32_array(),"uv":arrays[1].to_float32_array(),"names":[parsed.nodes[0].name,parsed.nodes[1].name]}
 
 
+func sign_height(tm):
+	var j = 0 if tm<imported.times[1] else 1
+	return lerpf(imported.track[3*j+1],imported.track[3*j+4],inverse_lerp(imported.times[j],imported.times[j+1],tm))
+
+
 func sign_view():
 	sky(284,t*85)
 	for i in 5:
@@ -1295,8 +1866,7 @@ func sign_view():
 	box(70,29,17,251,BARK)
 	box(48,29,238,17,Color("b96a3a"))
 	var tm = t*2.5
-	var j = 0 if tm<imported.times[1] else 1
-	var lift = lerpf(imported.track[3*j+1],imported.track[3*j+4],inverse_lerp(imported.times[j],imported.times[j+1],tm))
+	var lift=sign_height(tm)
 	var y = 164-lift*68
 	for x in [125,233]:
 		line(x,42,x,y-62,INK,4)
@@ -1321,32 +1891,78 @@ func sign_view():
 	bar(170,299,382,10,t,accent())
 
 
-func vertex_order():
-	var tris = [[0,1,2],[2,1,3],[2,3,4],[4,3,5],[4,5,6],[6,5,7]]
-	var order = [0,1,2,3,4,5] if enabled else [0,3,1,4,2,5]
-	var last = mini(int(t*6),5)
-	var runs = 0
-	var hits = 0
-	var recent = []
-	var coords = []
-	for k in 8:
-		coords.append(Vector2(34+104*(k/2)+14*(k%2),57+(k%2)*124))
+# A post-transform cache, with an offline greedy reordering pass. Future
+# triangles are drawn as an unprocessed guide, separate from counted work.
+const FACES = [[0,1,2],[2,1,3],[2,3,4],[4,3,5],[4,5,6],[6,5,7]]
+const ORDER = [0,3,1,4,2,5]
+
+
+func position_in_strip(v):
+	var local=Vector2(v/2,v%2)
+	return Transform2D(Vector2(104,0),Vector2(14,124),Vector2(34,57))*local
+
+
+func transform_strip():
+	var last=mini(int(t*6),5)
+	if detail.get("last",-1)==last:
+		return
+	var pending=ORDER.duplicate()
+	var order=[]
+	while pending:
+		var best=pending[0]
+		if enabled and not order.is_empty():
+			var high=-1
+			for face in pending:
+				var shared=0
+				for v in FACES[face]:
+					shared+=int(v in FACES[order.back()])
+				if shared>high:
+					best=face
+					high=shared
+		order.append(best)
+		pending.erase(best)
+	var recent=[]
+	var transformed={}
+	var coords=[]
+	var triangles=[]
+	var runs=0
+	var hits=0
+	coords.resize(8)
 	for k in 6:
-		var index = order[k]
-		var points = PackedVector2Array()
-		var center = Vector2.ZERO
-		for v in tris[index]:
-			points.append(coords[v])
-			center+=coords[v]/3
-			if k<=last:
-				if v in recent:
-					hits+=1
-					recent.erase(v)
-				else:
-					runs+=1
-				recent.push_front(v)
-				if recent.size()>3:
-					recent.pop_back()
+		var face=order[k]
+		var points=PackedVector2Array()
+		for v in FACES[face]:
+			if k>last:
+				if coords[v]==null:
+					coords[v]=position_in_strip(v)
+				points.append(coords[v])
+				continue
+			if transformed.has(v):
+				hits+=1
+				recent.erase(v)
+			else:
+				runs+=1
+				transformed[v]=position_in_strip(v)
+			recent.push_front(v)
+			if recent.size()>3:
+				transformed.erase(recent.pop_back())
+			coords[v]=transformed[v]
+			points.append(transformed[v])
+		triangles.append(points)
+	detail={"order":order,"hits":hits,"runs":runs,"recent":recent,"coords":coords,"triangles":triangles,"last":last}
+
+
+func vertex_order():
+	var coords=detail.coords
+	var last=detail.last
+	var order=detail.order
+	var recent=detail.recent
+	var hits=detail.hits
+	var runs=detail.runs
+	for k in 6:
+		var index=order[k]
+		var points=detail.triangles[k].duplicate()
+		var center=(points[0]+points[1]+points[2])/3
 		poly(points,accent() if k==last else (SLATE if k>last else Color("317e83")))
 		points.append(points[0])
 		draw_polyline(points,NAVY,3)
@@ -1359,8 +1975,9 @@ func vertex_order():
 	for i in recent.size():
 		box(398+i*50,78,45,42,SLATE)
 		say(412+i*50,106,String.chr(65+recent[i]),19,MINT)
-	say(398,160,"%d reused" % hits,19)
-	say(398,193,"%d runs" % runs,21,accent())
+	say(398,146,"Processed faces",16,PALE)
+	say(398,172,"%d reused" % hits,18)
+	say(398,197,"%d transforms" % runs,18,accent())
 	say(27,244,"Triangle order",18,PALE)
 	for k in 6:
 		box(182+k*60,216,55,42,accent() if k==last else SLATE)
@@ -1368,10 +1985,21 @@ func vertex_order():
 	bar(27,289,510,9,float(runs)/18.0,accent())
 
 
-func origin():
+func move_camera():
 	var world = 16777216.0+8.0*t
 	var base = 16777216.0 if enabled else 0.0
 	var cam_local = PackedFloat32Array([world-base])[0]
+	var local_posts=PackedFloat32Array()
+	for k in range(-1,12):
+		local_posts.append(16777216.0+2.0*k-base)
+	detail={"world":world,"local":cam_local,"posts":local_posts}
+	var offset=local_posts[6]-cam_local
+	peak=maxi(peak,roundi(absf(offset-(16777226.-world))*100000))
+
+
+func origin():
+	var world=detail.world
+	var cam_local=detail.local
 	sky(187,t*46)
 	box(0,152,576,40,Color("945438"))
 	for k in 3:
@@ -1379,8 +2007,7 @@ func origin():
 		box(0,85+k*29,576,3,Color("f4b565"))
 	var mark = 0.0
 	for k in range(-1,12):
-		var post = 16777216.0+2.0*k
-		var local = PackedFloat32Array([post-base])[0]
+		var local=detail.posts[k+1]
 		var x = 172+(local-cam_local)*35
 		box(x-8,70,16,103,BARK)
 		box(x-10,65,20,12,Color("faad69"))
@@ -1395,12 +2022,35 @@ func origin():
 	say(21,303,"Local flag post   %.3f m" % mark,19,accent())
 
 
+# The doorway apertures constrain the vertical interval passed from room to
+# room. A disconnected or fully obscured aperture terminates that branch.
+func connected_rooms(open,second=Vector2(86,167)):
+	var graph=[
+		[[1,open,Vector2(86,167)]],
+		[[0,open,Vector2(86,167)],[2,true,second]],
+		[[1,true,second]]
+	]
+	var room_set={}
+	if not enabled:
+		for i in graph.size():
+			room_set[i]=true
+		return room_set
+	var queue=[[0,Vector2(0,182)]]
+	while queue:
+		var item=queue.pop_front()
+		room_set[item[0]]=true
+		for door in graph[item[0]]:
+			if room_set.has(door[0]) or not door[1]:
+				continue
+			var clip=Vector2(maxf(item[1].x,door[2].x),minf(item[1].y,door[2].y))
+			if clip.x<clip.y:
+				queue.append([door[0],clip])
+	return room_set
+
+
 func portals():
 	var open = frame>=75
-	var candidates = [0]
-	if not enabled or open:
-		candidates.append(1)
-		candidates.append(2)
+	var candidates=visible_set
 	box(0,0,576,182,Color("957158"))
 	for i in 3:
 		var x = i*192
@@ -1428,3 +2078,164 @@ func portals():
 	runner(47+88*t,163,20*t)
 	say(20,305,"Door open" if open else "Door closed",18,MINT if open else GOLD)
 	say(290,305,"%d %s considered" % [candidates.size(),"room" if candidates.size()==1 else "rooms"],19,accent())
+
+
+# Headless invariants run against the very same state consumed by _draw().
+func verify_implementation() -> bool:
+	if package and (not package.is_open() or package.get_length()!=written):
+		return false
+	match id:
+		140,141:
+			var n=0
+			for key in resident:
+				var pts=project_patch(key)
+				if pts.size()!=(key.z+1)*(key.z+1):
+					return false
+				n+=key.z*key.z*2
+			if n!=detail.total or resident.size()!=detail.count:
+				return false
+			if not enabled:
+				return n==(4096 if id==140 else 480) and evictions==0
+			# Test the sectors independently of the conservative cosine bound.
+			for i in mesh_shape.x:
+				if detail.cols.has(Vector2i(i,0)):
+					continue
+				for k in 9:
+					var angle=(float(i)+k/8.)*TAU/mesh_shape.x-PI+detail.spin
+					if cos(angle)>.0001:
+						return false
+			if id==141:
+				return n==8*resident.size() and n<480 and evictions>0
+			return reads>resident.size() and evictions>0 and low<peak and peak<4096
+		145:
+			var active=0
+			for index in instances.size():
+				var batch=instances[index]
+				if batch.mesh!=geometry or batch.instance_count!=3:
+					return false
+				if visible_set.has(index):
+					active+=batch.instance_count
+				else:
+					if index>=7:
+						return false
+					for k in batch.instance_count:
+						var tr=instance_poses[index][k]
+						var bounds=tr*Rect2(-.39,-1.08,.78,1.08)
+						if not detail.ridge.encloses(bounds):
+							return false
+			return active<42 and active>=21 if enabled else active==42
+		146:
+			var cutout=source.get_used_rect()
+			return cutout.has_area() and cutout.size.x<200 and source.get_pixel(0,0).a==0 and detail.full>300 and detail.submitted==(2 if enabled else faces.size())
+		147:
+			var sum_w=0.0
+			for i in samples.size():
+				if not detail.has(samples[i]) or weights[i]<-.00001:
+					return false
+				sum_w+=weights[i]
+			if not is_equal_approx(sum_w,1.) or source.get_size()!=Vector2i(1000,1000):
+				return false
+			return visible_set.size()>=8 and samples.size()==3 if enabled else visible_set.size()==1 and samples.size()==1
+		157:
+			# At the end the wall has moved past the second chair.
+			return visible_set.has(1) and not visible_set.has(2) and low<5 if enabled else visible_set.size()==5 and low==5
+		158:
+			var gap=depth_query(Rect2i(16,16,8,8),5,enabled)
+			var spanning=depth_query(Rect2i(12,14,8,8),5,enabled)
+			return detail.hidden and detail.tests==(1 if enabled else 64) and not gap.hidden and not spanning.hidden
+		160:
+			return reads==3 and resident.has(2) and peak==(32768 if enabled else 98304) and evictions==(2 if enabled else 0)
+		161,162:
+			if id==162 and not enabled:
+				return images[0].get_width()==480 and resident.is_empty() and reads==0
+			# All visible texels have a backing page. Released pages cannot
+			# still be referenced by the active table.
+			var area=0
+			for key in resident:
+				var region=Rect2i(key*48,Vector2i(48,48)).intersection(crop)
+				if enabled and not region.has_area():
+					return false
+				if resident[key].get_width()!=48:
+					return false
+				area+=region.get_area()
+			if area!=crop.get_area() or cumulative==0:
+				return false
+			return evictions>0 and peak<60 and images[0].get_width()==120 if enabled else reads==60 and resident.size()==60
+		164:
+			var rgb_bytes=0
+			for j in 3:
+				var w=resident[j].get_width()
+				if w!=128>>detail[j]:
+					return false
+				rgb_bytes+=w*w*3
+			if rgb_bytes!=bytes_in_use():
+				return false
+			return reads>3 and evictions>0 and low<peak and peak<147456 if enabled else reads==3 and low==147456
+		206:
+			return detail.get("midpoint",0)==(20000 if enabled else 40000) and detail.changed>0 and detail.coverage==16
+		233:
+			return detail.exact and detail.hot==(4 if enabled else 7) and detail.shades==(4959 if enabled else 12264)
+		234:
+			return peak==65536 and bytes_in_use()==65536 and resident.has(1) and resident.has(2)==enabled and resident.has(0)!=enabled
+		247,248:
+			return detail.exact and (detail.extra>0)==(enabled and id==247) and detail.shades==(80*48 if enabled else detail.tests)
+		263:
+			if enabled:
+				return source.get_format()==Image.FORMAT_DXT1 and payload.size()==192*192/2 and detail.peak>0
+			return source.get_format()==Image.FORMAT_RGB8 and payload.size()==192*192*3 and detail.peak==0
+		327,328,545:
+			if reads!=45 or finished_at-request<45 or decoded.size()!=45*64 or inflight>=0:
+				return false
+			var worker_count=0 if id==327 and not enabled else 45
+			if background_rows!=worker_count or foreground_rows!=45-worker_count:
+				return false
+			for i in 45:
+				if decoded.slice(i*64,i*64+64)!=row_content(i):
+					return false
+			if id==327:
+				return request==26 and arrival==80 and longest==maxi(0,finished_at-arrival-1)
+			return arrival==80 and (request<arrival)==enabled and longest==maxi(0,finished_at-arrival-1)
+		329:
+			var bytes=0
+			for y in packed_rows.size():
+				var block=packed_rows[y]
+				if block.decompress(64,FileAccess.COMPRESSION_ZSTD)!=row_content(y):
+					return false
+				bytes+=block.size()
+			return bytes==payload.size() and packed_rows.size()==45
+		330:
+			var original=read_gem(GEM)
+			return detail.v==original[0] and detail.i==original[1] and reads==(2 if enabled else 1) and payload.size()==written
+		331:
+			if imported.names!=["Post","Sign"] or images[0]==null or imported.positions.size()!=12 or imported.uv.size()!=8:
+				return false
+			if not is_equal_approx(sign_height(.625),.275) or sign_height(2.5)!=0:
+				return false
+			return payload.decode_u32(0)==0x46546c67 and payload.decode_u32(8)==payload.size() if enabled else payload.is_empty()
+		332:
+			if basis_formats!=[Image.FORMAT_DXT1,Image.FORMAT_ETC2_RGB8] or target!=[8192,8192]:
+				return false
+			if not enabled:
+				return payload.size()==target[0]+target[1]
+			# The DFD color model identifies the embedded UASTC payload.
+			var offset=payload.decode_u32(48)
+			return payload.slice(0,7)==PackedByteArray([171,75,84,88,32,50,48]) and payload[offset+12]==166
+		333:
+			var gap=detail.v[2].y-detail.v[6].y
+			return payload.size()==30 and gap>.0021 and detail.worst>0 and detail.worst<=sqrt(3.)/255 if enabled else payload.size()==120 and detail.worst==0
+		334:
+			for i in 6:
+				for j in 3:
+					if detail.triangles[i][j]!=position_in_strip(FACES[detail.order[i]][j]):
+						return false
+			return detail.runs==(8 if enabled else 18) and detail.runs+detail.hits==18 and detail.recent.size()==3
+		340:
+			return detail.posts[6]-detail.local==2. and (peak<2 if enabled else peak>90000)
+		341:
+			return first_count==(1 if enabled else 3) and visible_set.size()==3 and connected_rooms(true,Vector2(0,40)).size()==(2 if enabled else 3)
+		544:
+			for q in resident:
+				if resident[q].size()!=7 or (enabled and Vector2i(place()).distance_to(q)>1.415):
+					return false
+			return peak==9 and evictions>0 and resident.size()==6 if enabled else peak==60 and evictions==0 and reads==60
+	return false

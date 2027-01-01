@@ -86,16 +86,16 @@ Trace the narrow band around the base as the bright cells change shape. The shad
 
 **In short** — Waves slow down in shallow water, so their crests crowd together. Near the beach they can steepen and break.
 
-[![Shoreline Waves. A, left — Evenly spaced waves run straight into the sand. B, right — Crests crowd together, sharpen and break near shore.](../../comparisons/previews/191.png)](../../comparisons/191.gif)
+[![Shoreline Waves. A, left — Waves travel over a flat bed until the visible sand cuts them off. B, right — Crests bunch up near the beach and foamy water runs up the slope.](../../comparisons/previews/191.png)](../../comparisons/191.gif)
 
 <!-- capture 191 -->
-**Teaching model** · [Watch the GIF](../../comparisons/191.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/191.gif)
 
-| A · Uniform wave speed | B · Waves slow in the shallows |
+| A · Constant water depth | B · Waves slow in the shallows |
 | --- | --- |
-| Evenly spaced waves run straight into the sand. | Crests crowd together, sharpen and break near shore. |
+| Waves travel over a flat bed until the visible sand cuts them off. | Crests bunch up near the beach and foamy water runs up the slope. |
 
-Watch how the spacing changes as each crest reaches the sloping beach on the right. The wave speed and shape follow a simple rule based on the depth above this slope.
+Watch how the spacing changes as each crest reaches the sloping beach on the right. A shallow-water solver tracks depth and flow along one line toward the beach, so the waves travel straight across the scene.
 
 `./capture --play 191` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/water.gd)
 <!-- /capture -->
@@ -174,16 +174,16 @@ Follow the light and dark height cells around the gold post. The grid uses linea
 
 **In short** — Water pushes upward on the submerged part of an object. That lift can balance the object’s weight and let it bob with the waves.
 
-[![Buoyancy. A, left — The striped float drops beneath the waves. B, right — The float dips, rises and bobs with the passing crests.](../../comparisons/previews/367.png)](../../comparisons/367.gif)
+[![Buoyancy. A, left — The striped float drops beneath the waves. B, right — The float rises, tips and rights itself as crests pass.](../../comparisons/previews/367.png)](../../comparisons/367.gif)
 
 <!-- capture 367 -->
-**Teaching model** · [Watch the GIF](../../comparisons/367.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/367.gif)
 
-| A · Gravity alone | B · Buoyant lift |
+| A · No buoyant lift | B · Buoyant lift |
 | --- | --- |
-| The striped float drops beneath the waves. | The float dips, rises and bobs with the passing crests. |
+| The striped float drops beneath the waves. | The float rises, tips and rights itself as crests pass. |
 
-Track the white stripe against the fixed post after the first dip. A damped spring pushes the submerged float toward the local wave height and allows only vertical motion.
+Track the white stripe against the fixed post after the first dip. Both floats experience gravity and water drag. The second also feels the weight of the water it displaces pushing upward.
 
 `./capture --play 367` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/water.gd)
 <!-- /capture -->
@@ -199,13 +199,13 @@ Track the white stripe against the fixed post after the first dip. A damped spri
 [![Fluid Simulation. A, left — Particles travel through the post on straight paths. B, right — The flow divides and rejoins as the post moves.](../../comparisons/previews/506.png)](../../comparisons/506.gif)
 
 <!-- capture 506 -->
-**Teaching model** · [Watch the GIF](../../comparisons/506.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/506.gif)
 
 | A · Scripted straight stream | B · Flow around the post |
 | --- | --- |
 | Particles travel through the post on straight paths. | The flow divides and rejoins as the post moves. |
 
-Watch the stream at the gold rim when the post moves down the trough. This model follows ideal fluid flow around a cylinder and omits viscosity and turbulence.
+Watch the stream at the gold rim as the post moves toward the lower bank. A two-dimensional solver moves fluid through a grid and adjusts pressure to keep it out of the moving post.
 
 `./capture --play 506` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/land.gd)
 <!-- /capture -->

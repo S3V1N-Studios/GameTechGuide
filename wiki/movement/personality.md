@@ -45,13 +45,13 @@ Watch the bright eyes narrow to lines under the brim and open again. The eye sha
 [![Blend Shapes / Morph Targets. A, left — The mouth corners stay level. B, right — The corners rise as the smile weight increases.](../../comparisons/previews/496.png)](../../comparisons/496.gif)
 
 <!-- capture 496 -->
-**Teaching model** · [Watch the GIF](../../comparisons/496.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/496.gif)
 
 | A · Neutral mouth | B · Blend toward a smile |
 | --- | --- |
 | The mouth corners stay level. | The corners rise as the smile weight increases. |
 
-Compare the corners at zero, half and full weight while the chin stays still. Only the mouth vertices interpolate between two authored shapes.
+Compare the corners at zero, half and full weight while the chin stays still. The smile weight controls how far each point on the mouth moves toward its smiling position.
 
 `./capture --play 496` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/motion.gd)
 <!-- /capture -->
@@ -64,16 +64,16 @@ Compare the corners at zero, half and full weight while the chin stays still. On
 
 **In short** — Models how light reflects from the eye’s curved, moist surface, creating a moving glint.
 
-[![Eye Shading. A, left — The iris changes brightness gently as the light moves. B, right — A bright reflection slides across the dark iris.](../../comparisons/previews/497.png)](../../comparisons/497.gif)
+[![Eye Shading. A, left — The iris pattern lies on the outer surface. B, right — A bright reflection moves over an iris behind the curved surface.](../../comparisons/previews/497.png)](../../comparisons/497.gif)
 
 <!-- capture 497 -->
-**Teaching model** · [Watch the GIF](../../comparisons/497.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/497.gif)
 
-| A · Diffuse eye | B · Moving reflection |
+| A · Diffuse eye | B · Reflection and refraction |
 | --- | --- |
-| The iris changes brightness gently as the light moves. | A bright reflection slides across the dark iris. |
+| The iris pattern lies on the outer surface. | A bright reflection moves over an iris behind the curved surface. |
 
-Watch the white glint cross the upper half of the enlarged eye as the light swings from side to side. The shader computes a reflection on a curved surface and leaves out refraction through the cornea.
+Follow the white glint across the top of the eye and compare the size of the dark pupil. The shader bends viewing rays at one curved surface to find the iris on a flat layer behind it.
 
 `./capture --play 497` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/rig.gd)
 <!-- /capture -->
@@ -89,13 +89,13 @@ Watch the white glint cross the upper half of the enlarged eye as the light swin
 [![Skin Shading. A, left — The ear catches a small surface highlight. B, right — The thin edge also glows warm red under the passing light.](../../comparisons/previews/498.png)](../../comparisons/498.gif)
 
 <!-- capture 498 -->
-**Teaching model** · [Watch the GIF](../../comparisons/498.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/498.gif)
 
 | A · Opaque ear | B · Thin rim transmits light |
 | --- | --- |
 | The ear catches a small surface highlight. | The thin edge also glows warm red under the passing light. |
 
-Look just beyond the sharp glint for the soft band of light along the rim. A procedural shader uses an ear thickness mask to approximate light passing through skin.
+Look just beyond the sharp glint for the soft band of light along the rim. The shader spreads red light farther through a thin surface while keeping the reflection sharp.
 
 `./capture --play 498` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/motion.gd)
 <!-- /capture -->
@@ -115,13 +115,13 @@ Look just beyond the sharp glint for the soft band of light along the rim. A pro
 ![Hair / Groom. A, left — Hairs fall straight down from evenly spaced roots. B, right — Hairs follow curved guides and gather into tapered locks.](../../comparisons/493.png)
 
 <!-- capture 493 -->
-**Teaching model**
+**Gameplay**
 
 | A · Straight rows | B · Parted locks |
 | --- | --- |
 | Hairs fall straight down from evenly spaced roots. | Hairs follow curved guides and gather into tapered locks. |
 
-Trace the mint lines from the gold root markers and compare how the hair parts down the middle. This still uses flat curves to isolate the grooming choices from wind and motion.
+Trace the mint lines from the gold root markers and compare how the hair parts down the middle. Both styles start with the same 680 roots on the curved scalp, and the lines show the outer layer’s guides.
 
 `./capture --play 493` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/rig.gd)
 <!-- /capture -->
@@ -137,13 +137,13 @@ Trace the mint lines from the gold root markers and compare how the hair parts d
 ![Strand Hair. A, left — The lock has a smooth, continuous outline. B, right — Fine lit hairs and stray wisps break up the outline.](../../comparisons/494.png)
 
 <!-- capture 494 -->
-**Teaching model**
+**Gameplay**
 
 | A · Solid lock | B · Individual strands |
 | --- | --- |
 | The lock has a smooth, continuous outline. | Fine lit hairs and stray wisps break up the outline. |
 
-Look for dark gaps between the bright strands at the curved tip on the right. A filled surface and separate strands follow the same curve and share the same bands of light.
+Look for dark gaps between the bright strands at the curved tip on the right. Both versions follow one curved path, but drawing each hair separately gives light more surfaces to catch and costs more triangles.
 
 `./capture --play 494` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/rig.gd)
 <!-- /capture -->
@@ -203,13 +203,13 @@ Watch the gold stripe near the scarf tip as the courier’s shoulders rise and f
 [![Ragdoll. A, left — The entire courier tips as one piece. B, right — The shoulders and knees fold separately down the steps.](../../comparisons/previews/490.png)](../../comparisons/490.gif)
 
 <!-- capture 490 -->
-**Teaching model** · [Watch the GIF](../../comparisons/490.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/490.gif)
 
 | A · Locked joints | B · Free joints |
 | --- | --- |
 | The entire courier tips as one piece. | The shoulders and knees fold separately down the steps. |
 
-Follow the knee and shoulder dots through the first two impacts. This slow replay uses linked point masses and distance constraints with simplified stair contacts.
+Follow the knee and shoulder dots through the first two impacts. The simulation keeps the bones connected and limits how far knees and elbows can fold.
 
 `./capture --play 490` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/motion.gd)
 <!-- /capture -->
@@ -225,13 +225,13 @@ Follow the knee and shoulder dots through the first two impacts. This slow repla
 [![Physical Animation. A, left — The shoulder ignores the bumper. B, right — The shoulder gives way and returns to its target.](../../comparisons/previews/491.png)](../../comparisons/491.gif)
 
 <!-- capture 491 -->
-**Teaching model** · [Watch the GIF](../../comparisons/491.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/491.gif)
 
-| A · Hold the target pose | B · Spring back after a push |
+| A · Follow the pose exactly | B · Spring back after a push |
 | --- | --- |
 | The shoulder ignores the bumper. | The shoulder gives way and returns to its target. |
 
-Watch the shoulder separate from its pale target and settle back onto it. A spring and damper drive the shoulder while the feet stay planted.
+Watch the shoulder separate from its pale target and settle back onto it. The moving pad applies torque to the torso and a damped motor pulls it back toward the animated pose.
 
 `./capture --play 491` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/motion.gd)
 <!-- /capture -->

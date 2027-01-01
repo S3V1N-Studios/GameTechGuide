@@ -89,13 +89,13 @@ Compare the soft tips of the star against the pale ground and then the dark grou
 [![Weighted blended order-independent transparency (OIT). A, left — The overlap flips color as the nearer center changes. B, right — Depth weights shift the tint gradually.](../../comparisons/previews/267.png)](../../comparisons/267.gif)
 
 <!-- capture 267 -->
-**Teaching model** · [Watch the GIF](../../comparisons/267.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/267.gif)
 
 | A · Panes sorted by center | B · Weighted color blend |
 | --- | --- |
 | The overlap flips color as the nearer center changes. | Depth weights shift the tint gradually. |
 
-Watch the center crop as the panes turn and compare it with the per-pixel ordering below. Weighted blending smooths the sudden flip but misses the sharp color split where the panes cross.
+Watch the center tint bar as the panes turn and compare the upper crop with the per-pixel sort below. The upper crop in B blends the same fragments in reverse order and still gives the same tint, but misses the sharp split at the crossing.
 
 `./capture --play 267` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/texture.gd)
 <!-- /capture -->
@@ -111,13 +111,13 @@ Watch the center crop as the panes turn and compare it with the per-pixel orderi
 ![Depth peeling. A, left — The first shape covers parts of nearer shapes. B, right — Each pixel takes its nearest remaining piece in turn.](../../comparisons/268.png)
 
 <!-- capture 268 -->
-**Teaching model**
+**Gameplay**
 
 | A · Whole shapes in a fixed order | B · Three depth layers |
 | --- | --- |
 | The first shape covers parts of nearer shapes. | Each pixel takes its nearest remaining piece in turn. |
 
-Compare the numbered pieces at right and follow the color change across the central overlap. This shader simulates three depth passes in a loop and shows each extracted layer separately.
+Compare the numbered pieces at right and follow the color change across the central overlap. This software renderer runs one depth pass per layer on the CPU and blends the extracted layers from back to front.
 
 `./capture --play 268` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/texture.gd)
 <!-- /capture -->

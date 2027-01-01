@@ -23,13 +23,13 @@
 ![Height Fog. A, left — Mist softens the low ground and the high trees. B, right — The lower slopes fill with mist while the tops stay clear.](../../comparisons/169.png)
 
 <!-- capture 169 -->
-**Teaching model**
+**Gameplay**
 
 | A · Mist at every height | B · Mist in the valley |
 | --- | --- |
 | Mist softens the low ground and the high trees. | The lower slopes fill with mist while the tops stay clear. |
 
-Look from the valley floor up to the treetops on either side. The shader estimates fog from each visible surface’s height and distance.
+Look from the valley floor up to the treetops on either side. The shader adds up the fog between the camera and each surface so a view above the mist stays clear.
 
 `./capture --play 169` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
 <!-- /capture -->
@@ -45,13 +45,13 @@ Look from the valley floor up to the treetops on either side. The shader estimat
 ![Exponential Height Fog. A, left — Fog density drops by a constant amount per metre. B, right — Fog density drops fastest near the base and more slowly above it.](../../comparisons/170.png)
 
 <!-- capture 170 -->
-**Teaching model**
+**Gameplay**
 
 | A · Linear falloff | B · Exponential falloff |
 | --- | --- |
 | Fog density drops by a constant amount per metre. | Fog density drops fastest near the base and more slowly above it. |
 
-Compare the tower stripes at two, four and six metres above the base. Both calculations start at the same density and estimate fog from the height of the visible surface.
+Compare the tower stripes at two, four and six metres above the base. Both profiles start at the same density and the shader sums the fog along each line of sight.
 
 `./capture --play 170` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
 <!-- /capture -->
@@ -86,16 +86,16 @@ Trace the light back from the floor toward the lamp beside the courier. Godot sc
 
 **In short** — Cuts the space in front of the camera into little 3D cells so the game can light fog in patches.
 
-![Froxel Fog. A, left — Light from ten layers adds up along each viewing ray. B, right — A top view reveals small lit cells at different distances.](../../comparisons/172.png)
+![Froxel Fog. A, left — Light builds up through the fog until it reaches a solid surface. B, right — A top view reveals the same lit cells at different distances.](../../comparisons/172.png)
 
 <!-- capture 172 -->
-**Teaching model**
+**Gameplay**
 
 | A · Light through the fog | B · Debug view of a fog slice |
 | --- | --- |
-| Light from ten layers adds up along each viewing ray. | A top view reveals small lit cells at different distances. |
+| Light builds up through the fog until it reaches a solid surface. | A top view reveals the same lit cells at different distances. |
 
-Follow the widening rows away from the eye to find the brightest cells. This teaching model lights a 12 by 8 by 10 grid and exposes one horizontal slice.
+Follow the widening rows away from the eye to find the brightest cells. The game lights a 24 by 14 by 10 grid and uses scene depth to stop the fog at each visible surface.
 
 `./capture --play 172` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/optics.gd)
 <!-- /capture -->
@@ -137,13 +137,13 @@ Look for dark gaps between the bright streaks below the lamp. The same fog and s
 ![Crepuscular Rays. A, left — Thin haze softens the trees. B, right — Slanted bands of sunlight cross the same haze.](../../comparisons/174.png)
 
 <!-- capture 174 -->
-**Teaching model**
+**Gameplay**
 
 | A · Even haze | B · Sunlight through gaps |
 | --- | --- |
 | Thin haze softens the trees. | Slanted bands of sunlight cross the same haze. |
 
-Trace the bright shafts across the dark trees beside the tower. The shader samples the view through a mist bank and tests light passing through four gaps in a simulated canopy.
+Trace the bright shafts across the dark trees beside the tower. Sunlight passes through four openings above a local bank of fog and Godot calculates how much light scatters toward the camera.
 
 `./capture --play 174` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
 <!-- /capture -->

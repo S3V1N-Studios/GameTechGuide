@@ -67,13 +67,13 @@ Watch the first crate when the row clears and the second build begins. Each buil
 ![Perlin and simplex noise. A, left — Each new height can jump sharply away from its neighbors. B, right — Nearby samples form smoother slopes in both profiles.](../../comparisons/385.png)
 
 <!-- capture 385 -->
-**Teaching model**
+**Gameplay**
 
 | A · Independent samples | B · Perlin and OpenSimplex2 |
 | --- | --- |
 | Each new height can jump sharply away from its neighbors. | Nearby samples form smoother slopes in both profiles. |
 
-Compare each skyline with the light and dark patches in its height map below. The gold dot matches one point on the middle row of each map to its height above.
+Compare each skyline with the light and dark patches in its height map below. The gold dots mark the same sample on the map and the profile, with heights scaled from zero to one.
 
 `./capture --play 385` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/layout.gd)
 <!-- /capture -->
@@ -89,13 +89,13 @@ Compare each skyline with the light and dark patches in its height map below. Th
 [![Fractal Brownian motion (fBm). A, left — One noise layer shapes a broad hill. B, right — Each extra layer adds smaller ridges across the same hill.](../../comparisons/previews/386.png)](../../comparisons/386.gif)
 
 <!-- capture 386 -->
-**Teaching model** · [Watch the GIF](../../comparisons/386.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/386.gif)
 
 | A · One broad layer | B · Five layers in sequence |
 | --- | --- |
 | One noise layer shapes a broad hill. | Each extra layer adds smaller ridges across the same hill. |
 
-Watch the crest develop finer bumps as the layer count rises. The hill uses a fixed outline near the edges and each new Perlin layer doubles the frequency at 56 percent of the previous strength.
+Watch the crest develop finer bumps as the layer count rises. Each new Perlin layer doubles the frequency and uses 56 percent of the previous strength.
 
 `./capture --play 386` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/layout.gd)
 <!-- /capture -->
@@ -108,16 +108,16 @@ Watch the crest develop finer bumps as the layer count rises. The hill uses a fi
 
 **In short** — Divides a surface into regions by assigning each spot to the nearest scattered point. A border forms where two points are equally close.
 
-![Voronoi / cellular noise. A, left — Nearby dots contribute to a smooth blend. B, right — Each floor tile takes the color of its closest seed.](../../comparisons/387.png)
+[![Voronoi / cellular noise. A, left — Nearby dots contribute to a smooth blend. B, right — Each location takes the color of the nearest seed.](../../comparisons/previews/387.png)](../../comparisons/387.gif)
 
 <!-- capture 387 -->
-**Teaching model**
+**Gameplay** · [Watch the GIF](../../comparisons/387.gif)
 
 | A · Blended colors | B · Nearest seed wins |
 | --- | --- |
-| Nearby dots contribute to a smooth blend. | Each floor tile takes the color of its closest seed. |
+| Nearby dots contribute to a smooth blend. | Each location takes the color of the nearest seed. |
 
-Trace a dark border and compare its distance from the two white dots on either side. Use the arrow keys to move a central dot and see the neighboring regions change.
+Watch the gold ring cross a dark border and follow the line to the new nearest dot. The shader compares distances to thirteen dots at every pixel and the arrow keys move one dot.
 
 `./capture --play 387` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/layout.gd)
 <!-- /capture -->

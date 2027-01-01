@@ -20,6 +20,10 @@ var trails = []
 var leader = Vector2(208, 174)
 var wake = PackedVector2Array()
 var nearest = 999.
+const COURIER_DIAMETER = 39.
+const LOOK_AHEAD = 32.
+var avoided = 0
+var destinations = [Vector2(494, 160), Vector2(82, 160)]
 var person = Vector2.ZERO
 var face = Vector2.RIGHT
 var jump_height = 0.
@@ -76,6 +80,7 @@ func build(n, side, _vp):
 			guards.append(p)
 	elif id == 374:
 		guards = [Vector2(82, 160), Vector2(494, 160)]
+		velocity = [Vector2(3.2, 0), Vector2(-3.2, 0)]
 	elif id == 375:
 		for p in [Vector2(155, 168), Vector2(140, 117), Vector2(127, 213), Vector2(92, 154), Vector2(78, 90), Vector2(65, 235)]:
 			guards.append(p)
@@ -89,7 +94,8 @@ func build(n, side, _vp):
 		else:
 			person = Vector2(10, 0)
 	for p in guards:
-		velocity.append(Vector2.RIGHT)
+		if id != 374:
+			velocity.append(Vector2.RIGHT)
 		trails.append(PackedVector2Array([p]))
 
 
@@ -263,8 +269,43 @@ func visible_from(a, b):
 	return true
 
 
+# For equal responsibilities the reciprocal velocity obstacle consists of
+# candidate velocities c for which 2*c - own_velocity lies inside the ordinary
+# velocity obstacle of the other moving disc. Test its closest approach over
+# a finite horizon. The two extra pixels keep grazing paths visually distinct.
+func conflicts(offset, own_velocity, neighbor_velocity, candidate):
+	var relative = 2. * candidate - own_velocity - neighbor_velocity
+	var time = clampf(offset.dot(relative) / maxf(relative.length_squared(), .00001), 0., LOOK_AHEAD)
+	return (offset - relative * time).length() < COURIER_DIAMETER + 2.
+
+
+func avoid(i, desired):
+	var offset = guards[1 - i] - guards[i]
+	var own = velocity[i]
+	var other = velocity[1 - i]
+	if not conflicts(offset, own, other, desired):
+		return desired
+	# Both couriers evaluate the same previous state and choose the closest
+	# safe velocity in a sampled speed disk. Break exact ties on the same hand.
+	avoided += 1
+	var best = Vector2.ZERO
+	var error = INF
+	for turn in 49:
+		for sign_dir in [-1., 1.]:
+			var direction = desired.normalized().rotated(turn * sign_dir * PI / 48.)
+			for speed in [3.2, 2.8, 2.4, 1.6, .8, 0.]:
+				var option = speed * direction
+				var penalty = option.distance_squared_to(desired)
+				if penalty < error - .00001 and not conflicts(offset, own, other, option):
+					error = penalty
+					best = option
+	return best
+
+
 func crowd_step(keys, manual):
 	var next = []
+	if id == 374 and manual:
+		destinations[0] = (destinations[0] + Vector2(keys.x, keys.z) * 3.).clamp(Vector2(46, 80), Vector2(530, 238))
 	if id == 375:
 		if manual:
 			leader += Vector2(keys.x, keys.z) * 2.6
@@ -289,13 +330,8 @@ func crowd_step(keys, manual):
 			if not valid(Vector2i((p + v).round())):
 				v = Vector2.ZERO
 		elif id == 374:
-			var target = Vector2(494 - 412 * i, 160)
-			var dir = p.direction_to(target)
-			var other = guards[1 - i] - p
-			# Each approaching robot sidesteps on its own right while in the other's lane.
-			if enabled and other.dot(dir) > 0 and other.length() < 150 and absf(other.y) < 49:
-				dir = (dir + dir.orthogonal() * .84).normalized()
-			v = dir * minf(3.2, p.distance_to(target))
+			var desired = (destinations[i] - p).limit_length(3.2)
+			v = avoid(i, desired) if enabled else desired
 		elif id == 375:
 			var dir = p.direction_to(leader)
 			if enabled:
@@ -554,17 +590,24 @@ func draw_crowd():
 	if id == 374:
 		for y in [84, 236]:
 			draw_dashed_line(Vector2(0, y), Vector2(576, y), LINE, 4, 16)
-		for x in [82, 494]:
-			hoop(Vector2(x, 160), 23, BLUE if x == 494 else GOLD, 4)
+		for i in 2:
+			hoop(destinations[i], 23, BLUE if i == 0 else GOLD, 4)
 		for i in 2:
 			var tint = BLUE if i == 0 else GOLD
 			if trails[i].size() > 1:
 				draw_polyline(trails[i], Color(tint, .75), 5, true)
+			if guards[0].distance_to(guards[1]) < 220.:
+				hoop(guards[i], COURIER_DIAMETER * .5, tint, 2)
+				var heading = velocity[i].normalized()
+				if heading.length() > .1:
+					arrow(guards[i] + 22 * heading, guards[i] + 48 * heading, tint)
 			bot(guards[i], tint, velocity[i], 1.5)
-		if guards[0].distance_to(guards[1]) < 39.:
+		if guards[0].distance_to(guards[1]) < COURIER_DIAMETER:
 			hoop(guards[0].lerp(guards[1], .5), 37, RED, 5)
-		strip("Crossing paths", "Local sidestep" if enabled else "Straight lines")
-		note("Overlap detected" if nearest < 39. else "Clear of each other", RED if nearest < 39. else MINT)
+		strip("Couriers    ·    39 px wide", "Reciprocal avoidance" if enabled else "Straight lines")
+		var collide = nearest < COURIER_DIAMETER
+		var status = "Overlap" if collide else "Clear"
+		note("%s    ·    closest centers    %.1f px" % [status, nearest], RED if collide else MINT)
 	else:
 		for x in range(16, 576, 75):
 			for y in range(60, 285, 61):
@@ -655,3 +698,37 @@ func draw_forest():
 	bot(actor.position, GOLD, Vector2.RIGHT, 1.18)
 	seed_strip()
 	note("47 px apart or more    ·    road kept clear" if enabled else "The same two rows of trees")
+
+
+func verify_implementation() -> bool:
+	if id >= 424 and id <= 434:
+		return verify_network()
+	match id:
+		374:
+			# The same candidate velocity must be rejected on an approaching
+			# course and accepted when the other courier is already behind.
+			var v = Vector2(3.2, 0)
+			var offset = Vector2(100, 0)
+			return (
+				conflicts(offset, v, -v, v) and not conflicts(-offset, v, -v, v)
+				and (avoided > 0) == enabled and (nearest >= COURIER_DIAMETER) == enabled
+				and guards[0].is_equal_approx(destinations[0])
+				and guards[1].is_equal_approx(destinations[1])
+			)
+		371, 565:
+			return (score == 1) == enabled
+		372, 376, 537:
+			return score == 1 and route.front() == start and route.back() == goal
+		373:
+			return (guards[0].x > 6.) == enabled
+		375:
+			return (guards[1].distance_to(guards[2]) > 25.) == enabled
+		378:
+			return not board.is_empty() and (guards[1].y > 4.) == enabled
+		381:
+			return board.is_empty() and (guards[0].x > 7.) == enabled
+		541:
+			return spotted and exposure > 0.
+		546:
+			return second == 1 and forest.size() >= 12 and road.size() > 0
+	return false

@@ -94,13 +94,13 @@ Compare the top of the 0.25 m step with the top of the 2.4 m step. The labels gi
 [![Water Caustics. A, left — Each tile keeps its original shade. B, right — A bright web moves over the floor and disappears under the rock.](../../comparisons/previews/187.png)](../../comparisons/187.gif)
 
 <!-- capture 187 -->
-**Teaching model** · [Watch the GIF](../../comparisons/187.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/187.gif)
 
-| A · Steady light on tiles | B · Moving light on tiles |
+| A · Light through still water | B · Light through ripples |
 | --- | --- |
 | Each tile keeps its original shade. | A bright web moves over the floor and disappears under the rock. |
 
-Follow a bright line as it crosses a tile seam and reaches the rock. A moving pattern on the pool floor imitates focused sunlight.
+Follow a bright line as it crosses a tile seam and reaches the rock. The game bends rays through a rippling surface and adds their energy where they land on the pool floor.
 
 `./capture --play 187` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/water.gd)
 <!-- /capture -->

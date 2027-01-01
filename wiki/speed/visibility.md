@@ -50,13 +50,13 @@ Follow the filled dots in the overhead wedge and compare the submission totals w
 [![Occlusion Culling. A, left — The game sends all five chairs for drawing. B, right — A chair enters the draw list when it peeks past the wall.](../../comparisons/previews/157.png)](../../comparisons/157.gif)
 
 <!-- capture 157 -->
-**Teaching model** · [Watch the GIF](../../comparisons/157.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/157.gif)
 
 | A · Draw every chair | B · Skip fully hidden chairs |
 | --- | --- |
 | The game sends all five chairs for drawing. | A chair enters the draw list when it peeks past the wall. |
 
-Follow the left edge of the moving wall and count the bright seats on the map. The model tests the full width of each chair against a solid rectangular wall.
+Follow the left edge of the moving wall and count the bright seats on the map. This 2D test skips fully covered chairs and still draws any chair that sticks out past the wall.
 
 `./capture --play 157` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/streaming.gd)
 <!-- /capture -->
@@ -74,16 +74,16 @@ Follow the left edge of the moving wall and count the bright seats on the map. T
 
 **In short** — Groups nearby pixels and records the farthest visible surface in each group. One check can then show that an entire object lies hidden behind that group.
 
-![Hi-Z Occlusion. A, left — The small square needs 64 depth checks. B, right — One conservative tile covers the same square.](../../comparisons/158.png)
+![Hi-Z Occlusion. A, left — The square behind the pier needs 64 depth checks. B, right — One coarse tile rules out the same hidden square.](../../comparisons/158.png)
 
 <!-- capture 158 -->
-**Teaching model**
+**Measured in this scene**
 
 | A · Test individual depths | B · Test a coarse depth tile |
 | --- | --- |
-| The small square needs 64 depth checks. | One conservative tile covers the same square. |
+| The square behind the pier needs 64 depth checks. | One coarse tile rules out the same hidden square. |
 
-Find the bright square and compare which depth map has a highlighted border. Each smaller map keeps the farthest depth from each group of four samples so gaps remain visible.
+Find the bright square and compare which depth map has a highlighted border. Each smaller depth map keeps the farthest sample from each group of four so an opening can keep an object visible.
 
 `./capture --play 158` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/streaming.gd)
 <!-- /capture -->
@@ -140,18 +140,18 @@ Watch inside the teal rim as the shell turns. Open objects sometimes need both s
 
 **In short** — Draws just the nearest depths first so hidden surfaces can skip expensive coloring work.
 
-![Depth prepass / Z-prepass. A, left — Hidden fragments run through shading behind the wall. B, right — An extra pass finds visible depths and cuts the shading count.](../../comparisons/247.png)
+![Depth prepass / Z-prepass. A, left — The GPU shades the hills before the castle covers them. B, right — An extra draw records the nearest depth so only the visible layer needs color.](../../comparisons/247.png)
 
 <!-- capture 247 -->
-**Teaching model**
+**Measured in this scene**
 
-| A · Color first | B · Find nearest depths first |
+| A · Draw color from far to near | B · Draw depth before color |
 | --- | --- |
-| Hidden fragments run through shading behind the wall. | An extra pass finds visible depths and cuts the shading count. |
+| The GPU shades the hills before the castle covers them. | An extra draw records the nearest depth so only the visible layer needs color. |
 
-Match the final wall and compare extra depth checks with saved shading work. The counters track a software rasterizer drawing from far to near and do not predict GPU time.
+Compare the matching castle views and look for gold on the small map where the color shader ran more than once. The Vulkan counters measure color shader runs and leave out the cost of drawing the geometry twice.
 
-`./capture --play 247` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/streaming.gd)
+`./capture --play 247` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/vkdepth.gd) · [Vulkan source](../../game/native/vkdepth/main.cpp)
 <!-- /capture -->
 
 [↑ All options](#on-this-page)
@@ -162,18 +162,18 @@ Match the final wall and compare extra depth checks with saved shading work. The
 
 **In short** — Checks whether another surface already hides a pixel before spending time coloring it, when possible.
 
-[![Early Z. A, left — The far surface gets colored before its result is discarded. B, right — The wall depth rejects the far surface before coloring.](../../comparisons/previews/248.png)](../../comparisons/248.gif)
+![Early Z. A, left — The shader runs even for layers behind the castle wall. B, right — The depth test rejects the hidden layers before they reach the shader.](../../comparisons/248.png)
 
 <!-- capture 248 -->
-**Teaching model** · [Watch the GIF](../../comparisons/248.gif)
+**Measured in this scene**
 
 | A · Shade before testing depth | B · Test depth before shading |
 | --- | --- |
-| The far surface gets colored before its result is discarded. | The wall depth rejects the far surface before coloring. |
+| The shader runs even for layers behind the castle wall. | The depth test rejects the hidden layers before they reach the shader. |
 
-Follow the steps below the enlarged pixel where depth 3 hides depth 7. This front-to-back model uses depth already written by the wall and adds no separate depth pass.
+Check the white marker on the wall and compare five shader runs with one for the same pixel. Both Vulkan draws start with the nearest surfaces and use no separate depth pass.
 
-`./capture --play 248` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/streaming.gd)
+`./capture --play 248` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/vkdepth.gd) · [Vulkan source](../../game/native/vkdepth/main.cpp)
 <!-- /capture -->
 
 [↑ All options](#on-this-page)
@@ -187,13 +187,13 @@ Follow the steps below the enlarged pixel where depth 3 hides depth 7. This fron
 ![Overdraw Reduction. A, left — The dust pixel gets shaded seven times. B, right — Only four layers need shading at the same spot.](../../comparisons/233.png)
 
 <!-- capture 233 -->
-**Teaching model**
+**Measured in this scene**
 
 | A · Shade every layer | B · Skip covered layers |
 | --- | --- |
 | The dust pixel gets shaded seven times. | Only four layers need shading at the same spot. |
 
-Match the wall first and then check the outlined pixel on the shared heat scale. This software rasterizer counts shading operations on an 80 by 48 image including three transparent dust layers.
+Match the wall first and then check the outlined pixel on the shared heat scale. The software renderer counts actual shading calls for an 80 by 48 image, including three layers of transparent dust.
 
 `./capture --play 233` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/streaming.gd)
 <!-- /capture -->
@@ -209,13 +209,13 @@ Match the wall first and then check the outlined pixel on the shared heat scale.
 [![Portal and room culling. A, left — Even unseen rooms remain on the list. B, right — Opening the door brings two more rooms into consideration.](../../comparisons/previews/341.png)](../../comparisons/341.gif)
 
 <!-- capture 341 -->
-**Teaching model** · [Watch the GIF](../../comparisons/341.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/341.gif)
 
 | A · Consider all rooms | B · Follow open doors |
 | --- | --- |
 | Even unseen rooms remain on the list. | Opening the door brings two more rooms into consideration. |
 
-Watch the room outlines below the hall as the first door opens. This straight hallway model tests door connectivity without angled sight lines.
+Watch the room outlines below the hall as the first door opens. This straight hallway uses the overlap between door openings to decide which rooms to visit.
 
 `./capture --play 341` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/streaming.gd)
 <!-- /capture -->

@@ -23,13 +23,13 @@
 [![Clear Coat. A, left — A broad reflection travels over the dark red fender. B, right — A narrow white streak moves inside the broader reflection.](../../comparisons/previews/110.png)](../../comparisons/110.gif)
 
 <!-- capture 110 -->
-**Teaching model** · [Watch the GIF](../../comparisons/110.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/110.gif)
 
 | A · Enamel alone | B · Enamel and clear coat |
 | --- | --- |
 | A broad reflection travels over the dark red fender. | A narrow white streak moves inside the broader reflection. |
 
-Look above the wheel as the light strip crosses the middle of the paint. The shader models a long light strip with separate reflection widths for paint and lacquer.
+Look above the wheel as the light strip crosses the middle of the paint. The shader accounts for light crossing the coat in both directions and reflects part of it at the smooth outer surface.
 
 `./capture --play 110` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/surfaces.gd)
 <!-- /capture -->
@@ -50,13 +50,13 @@ Look above the wheel as the light strip crosses the middle of the paint. The sha
 [![Anisotropy. A, left — The highlight stays round as the brush axis turns. B, right — The streak turns with the gold arrow.](../../comparisons/previews/111.png)](../../comparisons/111.gif)
 
 <!-- capture 111 -->
-**Teaching model** · [Watch the GIF](../../comparisons/111.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/111.gif)
 
 | A · Round highlight | B · Directional highlight |
 | --- | --- |
 | The highlight stays round as the brush axis turns. | The streak turns with the gold arrow. |
 
-Compare the width and direction of the highlight halfway through the turn. The shader stretches the GGX distribution along one surface direction while the lamp stays fixed.
+Compare the width and direction of the highlight halfway through the turn. The shader gives tiny surface slopes different spreads along and across the brush axis.
 
 `./capture --play 111` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/surfaces.gd)
 <!-- /capture -->
@@ -72,13 +72,13 @@ Compare the width and direction of the highlight halfway through the turn. The s
 [![Sheen. A, left — The moving lamp lights the folds of dark red cloth. B, right — Soft pink highlights appear along the folds viewed at shallow angles.](../../comparisons/previews/112.png)](../../comparisons/112.gif)
 
 <!-- capture 112 -->
-**Teaching model** · [Watch the GIF](../../comparisons/112.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/112.gif)
 
 | A · Diffuse velvet | B · Velvet with sheen |
 | --- | --- |
 | The moving lamp lights the folds of dark red cloth. | Soft pink highlights appear along the folds viewed at shallow angles. |
 
-Follow a fold near the middle as the lamp crosses the cloth. The shader uses a Charlie cloth reflection model to approximate the response of fine fibers.
+Follow a fold near the middle as the lamp crosses the cloth. The Charlie cloth distribution and Neubelt visibility term calculate sheen on the folds without drawing individual fibers.
 
 `./capture --play 112` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/surfaces.gd)
 <!-- /capture -->
@@ -113,16 +113,16 @@ Look just inside the curved rim as the camera swings past. The shader uses a sty
 
 **In short** — Lets light enter a material and come out nearby, giving skin or wax a soft glow.
 
-[![Subsurface Scattering (SSS). A, left — A moving light leaves a hard boundary on the red wax ear. B, right — Light spreads past that boundary and the thin tip glows more than the thick base.](../../comparisons/previews/114.png)](../../comparisons/114.gif)
+[![Subsurface Scattering (SSS). A, left — Backlight shines through the thin parts of the wax with a hard boundary. B, right — Scattered light crosses the boundary and warms the thin tip more than the thick base.](../../comparisons/previews/114.png)](../../comparisons/114.gif)
 
 <!-- capture 114 -->
-**Teaching model** · [Watch the GIF](../../comparisons/114.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/114.gif)
 
 | A · Direct light on red wax | B · Light spreads through wax |
 | --- | --- |
-| A moving light leaves a hard boundary on the red wax ear. | Light spreads past that boundary and the thin tip glows more than the thick base. |
+| Backlight shines through the thin parts of the wax with a hard boundary. | Scattered light crosses the boundary and warms the thin tip more than the thick base. |
 
-Watch the boundary travel across the top fold of the ear. This model spreads light through a local thickness map with different absorption for each color.
+Watch the boundary travel across the top fold of the ear. The shader traces light from the back of the wax and allows one scattering event along each path.
 
 `./capture --play 114` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/surfaces.gd)
 <!-- /capture -->
@@ -143,13 +143,13 @@ Watch the boundary travel across the top fold of the ear. This model spreads lig
 [![Screen-Space Subsurface Scattering. A, left — The shadow crosses the fingers with a hard edge. B, right — A blur softens the shadow inside the hand and preserves its outline.](../../comparisons/previews/115.png)](../../comparisons/115.gif)
 
 <!-- capture 115 -->
-**Teaching model** · [Watch the GIF](../../comparisons/115.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/115.gif)
 
 | A · Sharp shadow on skin | B · Masked screen blur |
 | --- | --- |
 | The shadow crosses the fingers with a hard edge. | A blur softens the shadow inside the hand and preserves its outline. |
 
-Compare the moving shadow on the palm with the gaps between the fingers in the mask. This horizontal screen filter spreads red farther than blue and excludes pixels outside the skin mask.
+Compare the moving shadow on the palm with the gaps between the fingers in the mask. Two screen passes spread red farther than blue and stop at the first gap in the skin mask.
 
 `./capture --play 115` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/surfaces.gd)
 <!-- /capture -->
@@ -165,13 +165,13 @@ Compare the moving shadow on the palm with the gaps between the fingers in the m
 [![Translucency. A, left — The lamp disappears behind the panel. B, right — A broad glow follows the hidden lamp without revealing its outline.](../../comparisons/previews/116.png)](../../comparisons/116.gif)
 
 <!-- capture 116 -->
-**Teaching model** · [Watch the GIF](../../comparisons/116.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/116.gif)
 
 | A · Opaque panel | B · Frosted panel |
 | --- | --- |
 | The lamp disappears behind the panel. | A broad glow follows the hidden lamp without revealing its outline. |
 
-Watch the bulb pass behind the left edge and follow the light toward the middle. This model spreads light from the bulb over a frosted surface with a bell shaped falloff.
+Watch the bulb pass behind the left edge and follow the light toward the middle. The shader calculates how much light arrives from each part of the disk lamp and scatters it diffusely through a thin sheet.
 
 `./capture --play 116` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/surfaces.gd)
 <!-- /capture -->
@@ -187,13 +187,13 @@ Watch the bulb pass behind the left edge and follow the light toward the middle.
 [![Transmission. A, left — The samples block the moving beams and leave both white cards dim. B, right — Tinted spots reach the cards and the thicker sample transmits less light.](../../comparisons/previews/118.png)](../../comparisons/118.gif)
 
 <!-- capture 118 -->
-**Teaching model** · [Watch the GIF](../../comparisons/118.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/118.gif)
 
 | A · Light blocked | B · Light transmitted |
 | --- | --- |
 | The samples block the moving beams and leave both white cards dim. | Tinted spots reach the cards and the thicker sample transmits less light. |
 
-Compare the two moving spots on the white cards to the right of the samples. This side view models absorption along each beam using the Beer–Lambert law and omits refraction.
+Compare the two moving spots on the white cards to the right of the samples. Both the beam and the white card use the Beer–Lambert law for straight paths through colored material.
 
 `./capture --play 118` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/surfaces.gd)
 <!-- /capture -->

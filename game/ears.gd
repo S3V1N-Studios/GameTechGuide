@@ -3,6 +3,10 @@ extends Node2D
 ## WAV files and live monitor all use those same samples. No device timings.
 const RATE := 24000
 const BLOCK := 400
+# Original four-beat loop. Semitones above C3, with three plucks per beat.
+const BEAT_TICKS := 30
+const BASS := [0, 5, -2, 3]
+const PLUCKS := [19, 14, 24, 20, 17, 24, 17, 24, 14, 22, 19, 15]
 const LENGTH := {420:240, 421:240, 422:240, 423:210, 567:240, 570:270,
 	571:240, 573:240, 579:240, 580:240, 583:300}
 const SKY := Color("122539")
@@ -58,6 +62,7 @@ var danger := false
 var tension := false
 var danger_edges := []
 var switches := []
+var score_history := PackedVector3Array()
 var held := false
 
 
@@ -84,7 +89,7 @@ func build(n: int, side: bool, _vp):
 			_hall_clips()
 		583:
 			_voice_clips()
-	if id != 573 and OS.get_cmdline_user_args().size() < 2 and DisplayServer.get_name() != "headless":
+	if OS.get_cmdline_user_args().size() < 2 and DisplayServer.get_name() != "headless":
 		var player = AudioStreamPlayer.new()
 		var stream = AudioStreamGenerator.new()
 		stream.mix_rate = RATE
@@ -128,12 +133,11 @@ func tick(frame: int, keys: Dictionary, manual: bool):
 			heading = (travel if manual else smoothstep(60., 165., f)) * PI * .5
 			_ambisonic()
 		573:
-			_transport()
+			_transport(manual)
 		579: _radio()
 		580: _bridge()
 		583: _dialogue(tap)
-	if id != 573:
-		_commit_block()
+	_commit_block()
 	queue_redraw()
 
 
@@ -145,7 +149,7 @@ func _commit_block():
 		recording.resize((f + 1) * BLOCK * 4)
 	for j in BLOCK:
 		# A short edge ramp keeps continuous sources from popping at the WAV cut.
-		if f == 0 or f == finish:
+		if id != 573 and (f == 0 or f == finish):
 			block[j] *= minf(1., (j if f == 0 else BLOCK - 1 - j) / 120.)
 		var sample := block[j].clamp(-BOTH, BOTH)
 		power += sample * sample
@@ -164,7 +168,7 @@ func _commit_block():
 
 
 func save_audio(path: String) -> Error:
-	if id == 573 or recording.is_empty():
+	if recording.is_empty():
 		return ERR_UNAVAILABLE
 	var wave := AudioStreamWAV.new()
 	wave.format = AudioStreamWAV.FORMAT_16_BITS
@@ -363,15 +367,83 @@ func _ambisonic():
 		block[j] = BOTH * (.5 * w + .3 * front) + Vector2(.4, -.4) * left
 
 
-func _transport():
-	# This demonstration only schedules visual track gates. It has no score.
+func _transport(manual: bool):
+	# The capture ends exactly on a downbeat. Leave its final display tick
+	# silent instead of starting another bar. A player can keep walking.
+	if f >= finish and not manual:
+		return
 	var detected := absf(travel - .45) < .24
 	if detected != danger:
 		danger = detected
-		danger_edges.append(f)
-	if enabled and f % 30 == 0 and tension != danger:
+		if f < finish:
+			danger_edges.append(f)
+	if enabled and f % BEAT_TICKS == 0 and tension != danger:
 		tension = danger
-		switches.append(f)
+		if f < finish:
+			switches.append(f)
+
+	# Both instruments follow the same sample clock. Muting the upper part
+	# never resets its phase or restarts the bass. Each envelope reaches zero
+	# before the next trigger so switching on a beat causes no discontinuity.
+	var beat := (f / BEAT_TICKS) % BASS.size()
+	var triplet_ticks := BEAT_TICKS / 3
+	var note := (f / triplet_ticks) % PLUCKS.size()
+	var bass_hz := 130.8128 * pow(2., BASS[beat] / 12.)
+	var pluck_hz := 130.8128 * pow(2., PLUCKS[note] / 12.)
+	var pan := Vector2(1., .62) if note % 2 == 0 else Vector2(.62, 1.)
+	var history := Vector3(float(danger), 0., 0.)
+	for i in BLOCK:
+		var t := ((f % BEAT_TICKS) * BLOCK + i) / float(RATE)
+		var p := TAU * bass_hz * t
+		var bass := (.26 * sin(p) + .095 * sin(2. * p) + .046 * sin(3. * p))
+		bass *= smoothstep(0., .009, t) * exp(-3.4 * t) * (1. - smoothstep(.43, .5, t))
+		var pluck := 0.
+		if tension:
+			var u := ((f % triplet_ticks) * BLOCK + i) / float(RATE)
+			var q := TAU * pluck_hz * u
+			pluck = .30 * sin(q) + .085 * sin(2.02 * q) + .057 * sin(4.11 * q)
+			pluck *= smoothstep(0., .002, u) * exp(-14. * u) * (1. - smoothstep(.13, .165, u))
+		block[i] = BOTH * bass + pan * pluck
+		history.y = maxf(history.y, absf(bass))
+		history.z = maxf(history.z, absf(pluck))
+	if score_history.size() == finish:
+		score_history.clear()
+	score_history.append(history)
+
+
+func verify_implementation() -> bool:
+	if recording.size() != (finish + 1) * BLOCK * 4 or peaks.size() != finish + 1:
+		return false
+	if id != 573:
+		return Array(peaks).max() > .01
+	if danger_edges.size() != 2 or score_history.size() != finish:
+		return false
+	# Derive the expected interval from the actual beam crossings, then
+	# independently check the exported PCM. Only the added plucks are panned.
+	var start := ceili(float(danger_edges[0]) / BEAT_TICKS) * BEAT_TICKS
+	var end := ceili(float(danger_edges[1]) / BEAT_TICKS) * BEAT_TICKS
+	if start <= 0 or start >= end or end >= finish:
+		return false
+	if switches != ([start, end] if enabled else []):
+		return false
+	for beat in range(0, finish, BEAT_TICKS):
+		var power := 0.
+		var side_power := 0.
+		for i in range(beat * BLOCK, (beat + BEAT_TICKS) * BLOCK):
+			var l := recording.decode_s16(i * 4) / 32767.
+			var r := recording.decode_s16(i * 4 + 2) / 32767.
+			power += l * l + r * r
+			side_power += (l - r) * (l - r)
+		if power < .001 * BEAT_TICKS * BLOCK:
+			return false
+		if enabled and beat >= start and beat < end:
+			if side_power < .0001 * BEAT_TICKS * BLOCK:
+				return false
+		elif side_power > 0.:
+			return false
+	# The second beat falls outside the added layer in both repetitions.
+	var step := BEAT_TICKS * BLOCK * 4
+	return recording.slice(step, 2 * step) == recording.slice(5 * step, 6 * step)
 
 
 func _radio():
@@ -797,25 +869,35 @@ func _score():
 	_disc(centre, 31, 8, beam)
 	_courier(44 + 488 * travel, 146)
 	_text(18, 29, "Danger" if danger else "Clear", beam, 20)
-	_text(358, 29, "Silent timing demo", WHITE, 17)
-	_text(17, 181, "Beat    %d" % (1 + f / 30), WHITE, 18)
-	_text(156, 181, ("Waiting for next beat" if enabled and danger != tension else
-		("Two layers" if tension else "One layer")), accent, 18)
+	var cursor := maxi(0, score_history.size() - 1)
+	_disc(445, 22, 5. + 4. * exp(-.2 * (cursor % BEAT_TICKS)), ICE)
+	_text(462, 29, "120 BPM", WHITE, 18)
+	_text(17, 181, "Beat  %d" % (1 + cursor / BEAT_TICKS), WHITE, 18)
+	var status := "Bass and plucks" if tension else "Bass only"
+	if enabled and danger != tension:
+		status = "Plucks enter next beat" if danger else "Plucks leave next beat"
+	_text(112, 181, status, accent, 18)
+	var step := 440. / finish
 	for j in 3:
 		var y := 195 + 38 * j
-		_text(18, y + 19, ["Danger", "Base", "Tension"][j], WHITE, 17)
+		_text(18, y + 19, ["Danger", "Bass", "Plucks"][j], WHITE, 17)
 		_rect(112, y, 440, 26, DARK)
-		var events: Array = [danger_edges, [0], switches][j]
-		for k in range(0, events.size(), 2):
-			var start: int = events[k]
-			var end: int = events[k + 1] if k + 1 < events.size() else mini(f, finish)
-			if start <= finish:
-				_rect(112. + 440. * start / finish, y + 3, 440. * (end - start) / finish,
-					20, [RED, ICE, MINT][j])
-	for j in range(9):
-		var x := 112 + j * 55
+		if j > 0:
+			_line(112, y + 13, 552, y + 13, BLUE, 1)
+	for tick_no in range(0, finish + 1, BEAT_TICKS):
+		var x := 112. + tick_no * step
 		_line(x, 190, x, 304, BLUE)
-	var head := 112. + 440. * mini(f, finish) / finish
+	# Waveforms show per-instrument block peaks before summing and panning.
+	for tick_no in score_history.size():
+		var x := 112. + tick_no * step
+		var sample := score_history[tick_no]
+		if sample.x > 0.:
+			_rect(x, 198, step + .1, 20, RED)
+		for j in [1, 2]:
+			var half := minf(12., sample[j] * 34.)
+			if half > .1:
+				_rect(x, 208 + 38 * j - half, step + .1, 2 * half, ICE if j == 1 else MINT)
+	var head := 112. + score_history.size() * step
 	_line(head, 190, head, 304, WHITE, 3)
 
 

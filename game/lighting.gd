@@ -215,60 +215,115 @@ func _partition_study():
 		env.sdfgi_min_cell_size = .135
 
 
+# Static diffuse lighting bake. The roof, wall and post meshes are all
+# axis-aligned boxes, so their world bounds are exact ray-intersection shapes.
+const BAKE_RESOLUTION := Vector2i(72, 60)
+const SKY_RAYS := 144
+var sky_floor: MeshInstance3D
+var sky_occluders: Array[MeshInstance3D] = []
+var sky_samples := PackedVector3Array()
+var sky_visibility := PackedFloat32Array()
+var sky_normals := PackedVector3Array()
+var sky_pixels: Image
+var blue_aperture: MeshInstance3D
+
+
 func _sky_opening():
-	# Integrate cosine-weighted sky rays over the floor. Store visibility and
-	# the mean unblocked direction independently, so each pair changes one term.
-	var slot = id == 17
-	var height = .92 if slot else 2.
-	var edge = -.62 if slot else 0.
-	var floor_mat = material("cfc8b9", .95)
-	var patches = Image.create_empty(144, 1, false, Image.FORMAT_RGB8)
-	for pixel in 144:
-		var x = (pixel + .5) / 144. * 8. - 4.
-		var bent = Vector3.ZERO
-		var count = 0
-		for i in 128:
-			var r = sqrt((i + .5) / 128.)
-			var ray = Vector3(cos(i * 2.4) * r, sqrt(1. - r*r), sin(i * 2.4) * r)
-			var hit = x + height * ray.x / ray.y
-			var blocked = hit > edge if slot else hit < edge
-			if not blocked:
-				bent += ray
-				count += 1
-		var amount = float(count) / 128.
-		var color = Color("cfc8b9").srgb_to_linear()
-		if slot:
-			var normal = bent.normalized() if enabled else Vector3.UP
-			color *= Color(.1, .14, .19) + Color(.19, .78, 1.83) * max(-normal.x, 0.)
-			color *= .31 + .69 * smoothstep(.01, .3, amount)
-		elif enabled:
-			color *= .055 + .945 * amount
-		patches.set_pixel(pixel, 0, color.linear_to_srgb())
-	floor_mat.albedo_color = Color.WHITE
-	floor_mat.albedo_texture = ImageTexture.create_from_image(patches)
-	floor_mat.texture_repeat = false
-	var deck = PlaneMesh.new()
-	deck.size = Vector2(8, 7)
-	mesh(deck, Vector3.ZERO, floor_mat)
 	env.ambient_light_energy = 1.1
-	box(Vector3(0, 1.6 if slot else .57, -2.5), Vector3(11, 3.3 if slot else 1.3, .2), STAGE_BLUE)
+	var slot := id == 17
+	var deck := PlaneMesh.new()
+	deck.size = Vector2(5., 4.) if slot else Vector2(9., 6.)
+	var finish = material("ffffff")
+	finish.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	finish.texture_repeat = false
+	sky_floor = mesh(deck, Vector3.ZERO, finish)
 	if slot:
-		box(Vector3(1.4, .48, -1.22), Vector3(4.4, .96, .21), "284063")
-		box(Vector3(1.4, 1.05, 0), Vector3(4.04, .26, 2.7), "456687")
-		box(Vector3(1.7, .46, .53), Vector3(.18, .92, 1.72), "254567")
-		box(Vector3(-1.35, .67, -1.38), Vector3(1.25, 1.33, .18), material("328ffc", .8, 0, 1.3))
-		box(Vector3(1.4, .96, 1.36), Vector3(4., .055, .06), "f3b754")
-		aim(Vector3(-.8, .86, 3.5), Vector3(.12, .4, 0))
+		sky_occluders.append(box(Vector3(.65, .52, -1.21), Vector3(2.82, 1.04, .18), "284063"))
+		sky_occluders.append(box(Vector3(.68, 1.05, .1), Vector3(2.92, .26, 3.04), "456687"))
+		sky_occluders.append(box(Vector3(1.68, .46, .22), Vector3(.18, .92, 2.8), "254567"))
+		box(Vector3(.68, .96, 1.621), Vector3(2.89, .055, .012), "f3b754")
+		blue_aperture = box(Vector3(-1.42, .67, -.75), Vector3(1.2, 1.34, .08),
+			material("339cff", .8, 0, 2.4))
+		blue_aperture.rotation.y = .6
+		aim(Vector3(-.78, .91, 3.46), Vector3(.08, .41, 0.))
 	else:
 		env.background_mode = Environment.BG_SKY
-		box(Vector3(-2., 2.12, 0), Vector3(4., .24, 3.66), "2b676a")
+		sky_occluders.append(box(Vector3(0, .57, -2.5), Vector3(11, 1.3, .2), STAGE_BLUE))
+		sky_occluders.append(box(Vector3(-2., 1.84, -.22), Vector3(4., .24, 4.12), "2b676a"))
 		for x in [-3.2, -.1]:
-			pipe(Vector3(x, 1., 1.6), .075, .085, 2., STAGE_BLUE)
+			sky_occluders.append(box(Vector3(x, .86, 1.58), Vector3(.15, 1.72, .15), STAGE_BLUE))
 		for x in 9:
-			box(Vector3(-.22 - x * .46, 2.09, 1.87), Vector3(.455, .28, .12), "e7b457" if x%2 else "45b9af")
+			box(Vector3(-.22 - x * .46, 1.84, 1.84), Vector3(.455, .24, .025),
+				"e7b457" if x%2 else "45b9af")
 		aim(Vector3(0., 1.75, 5.05), Vector3(0, .8, 0))
 		_caption("Covered", 133, 274)
 		_caption("Open sky", 442, 274)
+	_bake_sky()
+
+
+func _floor_point(u: float, v: float) -> Vector3:
+	var size: Vector2 = sky_floor.mesh.size
+	return sky_floor.to_global(Vector3((u-.5)*size.x, .001, (v-.5)*size.y))
+
+
+func _sky_ray_sum(origin: Vector3, obstacles: Array[AABB]) -> Vector3:
+	# Uniform solid-angle samples. The vector sum gives the mean unblocked
+	# direction. Its y component integrates the diffuse cosine on this floor.
+	var unblocked := Vector3.ZERO
+	for ray in sky_samples:
+		var hit := false
+		for obstacle in obstacles:
+			if obstacle.intersects_ray(origin, ray) != null:
+				hit = true
+				break
+		if not hit:
+			unblocked += ray
+	return unblocked
+
+
+func _sky_radiance(open_fraction: float, normal: Vector3) -> Color:
+	var albedo := Color("cfc8b9").srgb_to_linear()
+	if id == 16:
+		return albedo * env.ambient_light_color.srgb_to_linear() * env.ambient_light_energy * open_fraction
+	# Diffuse environment with a neutral upper hemisphere and a blue side
+	# lobe. Steer just the lookup direction, keeping visibility fixed.
+	var portal: StandardMaterial3D = blue_aperture.material_override
+	var side := portal.emission.srgb_to_linear() * portal.emission_energy_multiplier
+	var to_opening := blue_aperture.global_position - sky_floor.global_position
+	var horizon := to_opening.slide(sky_floor.global_basis.y).normalized()
+	var incidence := maxf(normal.dot(horizon), 0.)
+	return albedo * (Color(.095, .14, .21) + side * incidence) * open_fraction
+
+
+func _bake_sky():
+	var obstacles: Array[AABB] = []
+	for item in sky_occluders:
+		obstacles.append(item.global_transform * item.mesh.get_aabb())
+	var full_weight := 0.
+	for i in SKY_RAYS:
+		# Pair opposite azimuths to remove any directional bias in open sky.
+		var y := (2. * floori(i * .5) + 1.) / SKY_RAYS
+		var a := floori(i * .5) * 2.39996323 + (i % 2) * PI
+		var r := sqrt(1. - y*y)
+		sky_samples.append(Vector3(r*cos(a), y, r*sin(a)))
+		full_weight += y
+	var w := BAKE_RESOLUTION.x
+	var h := BAKE_RESOLUTION.y
+	sky_pixels = Image.create_empty(w, h, false, Image.FORMAT_RGB8)
+	for row in h:
+		for col in w:
+			var origin := _floor_point((col+.5)/w, (row+.5)/h)
+			var integral := _sky_ray_sum(origin, obstacles)
+			var visibility := clampf(integral.y / full_weight, 0., 1.)
+			var bent := integral.normalized() if not integral.is_zero_approx() else Vector3.UP
+			sky_visibility.append(visibility)
+			sky_normals.append(bent)
+			if id == 16 and not enabled:
+				visibility = 1.
+			var normal := bent if id == 17 and enabled else Vector3.UP
+			var radiance := _sky_radiance(visibility, normal)
+			sky_pixels.set_pixel(col, row, radiance.linear_to_srgb())
+	sky_floor.material_override.albedo_texture = ImageTexture.create_from_image(sky_pixels)
 
 
 func _lamp_study():
@@ -339,21 +394,56 @@ func _lamp_study():
 			_caption("Exposed", 174, 264)
 			_caption("Blocked", 394, 264)
 		274:
-			# Two identical test rigs. Use an analytic point source without
-			# Godot's finite-range taper. Display the same linear input we shade with.
+			# Two real point lights. Separate masks isolate the tests while
+			# keeping the visible cards and their shading properties identical.
 			for i in 2:
-				var x = (i - .5) * 2.55
-				var card = Vector3(x, 1.25, 0)
-				var source = card + Vector3.BACK * (i + 1.)
-				var d = source.distance_to(card)
-				var flux = pow(d, -2. if enabled else -.25)
-				var surface = material("000000")
-				surface.emission_enabled = true
-				surface.emission = Color("c0c0c0")
-				surface.emission_energy_multiplier = flux
-				box(card, Vector3(2., 1.72, .09), surface)
-				_caption("%d m" % int(d), 154 + i*268, 20, MINT_INK)
-				_caption("%.2f linear" % flux, 154 + i*268, 274, GOLD_INK)
+				var x := (i - .5) * 2.55
+				var layer := 1 << (i + 1)
+				var matte = material("acacac", 1.)
+				matte.specular_mode = BaseMaterial3D.SPECULAR_DISABLED
+				matte.diffuse_mode = BaseMaterial3D.DIFFUSE_LAMBERT
+				matte.disable_ambient_light = true
+				var card = box(Vector3(x, 1.25, 0), Vector3(2., 1.72, .09), matte)
+				card.layers = layer
+				var center := _card_face(card)
+				var source = lantern(center + Vector3.BACK * (i + 1.), "ffffff", 1., 256.)
+				source.light_cull_mask = layer
+				source.omni_attenuation = 2. if enabled else .25
+				falloff_cards.append(card)
+				falloff_lamps.append(source)
+				falloff_distances.append(_caption("", 154 + i*268, 20, MINT_INK))
+				falloff_values.append(_caption("", 154 + i*268, 274, GOLD_INK))
+			_measure_falloff(1.)
+
+
+var falloff_cards: Array[MeshInstance3D] = []
+var falloff_lamps: Array[OmniLight3D] = []
+var falloff_distances: Array[Label] = []
+var falloff_values: Array[Label] = []
+
+
+func _card_face(card: MeshInstance3D) -> Vector3:
+	return card.to_global(Vector3.BACK * card.mesh.size.z * .5)
+
+
+func _center_irradiance(source: OmniLight3D, card: MeshInstance3D) -> float:
+	# Relative linear irradiance, before the material and tone curve.
+	# Forward+ fades finite-range lights near the edge of their sphere.
+	var delta := source.global_position - _card_face(card)
+	var distance := delta.length()
+	var incidence := maxf(card.global_basis.z.dot(delta.normalized()), 0.)
+	var fade := maxf(1. - pow(distance / source.omni_range, 4.), 0.)
+	return source.light_energy * incidence * fade * fade / pow(distance, source.omni_attenuation)
+
+
+func _measure_falloff(base_distance: float):
+	for i in falloff_cards.size():
+		var card := falloff_cards[i]
+		var source := falloff_lamps[i]
+		source.global_position = _card_face(card) + card.global_basis.z * (base_distance * (i + 1.))
+		var distance := source.global_position.distance_to(_card_face(card))
+		falloff_distances[i].text = "%.2f m" % distance
+		falloff_values[i].text = "%.2f linear" % _center_irradiance(source, card)
 
 
 func _desk_lamp(p):
@@ -458,47 +548,123 @@ func _portrait_study():
 		stage_note = _caption("Key", 288, 278, GOLD_INK)
 
 
+# Actual Forward shading for the 6 × 3 screen tiles and four depth slices.
+# Each texel in the first emitter row holds xyz and a finite radius. The
+# second row holds linear RGB intensity. Each list row starts with its count.
+const GRID_SHAPE := Vector3i(6, 3, 4)
+const GRID_CORNER := Vector3(-4.8, -2.7, -1.5)
+const CELL_SIZE := Vector3(1.6, 1.8, 1.)
+const TILE_PIXELS := Vector2(96, 108)
+var cluster_emitters: Image
+var cluster_lists: Image
+var cluster_surface: ShaderMaterial
+var cluster_walls: Array[MeshInstance3D] = []
+var cluster_rings: Array[MeshInstance3D] = []
+var cluster_marker: Control
+var cluster_selection := Vector2i(3, 1)
+var cluster_held := false
+
+
+func _cluster_row(cell: Vector3i) -> int:
+	return (cell.z * GRID_SHAPE.y + cell.y) * GRID_SHAPE.x + cell.x
+
+
+func _cell_at(point: Vector3) -> Vector3i:
+	return Vector3i(((point - GRID_CORNER) / CELL_SIZE).floor()).clamp(
+		Vector3i.ZERO, GRID_SHAPE - Vector3i.ONE)
+
+
+func _build_light_lists():
+	var n := cluster_emitters.get_width()
+	var cells := GRID_SHAPE.x * GRID_SHAPE.y * GRID_SHAPE.z
+	cluster_lists = Image.create_empty(n + 1, cells, false, Image.FORMAT_RF)
+	for z in GRID_SHAPE.z:
+		for y in GRID_SHAPE.y:
+			for x in GRID_SHAPE.x:
+				var cell := Vector3i(x, y, z)
+				var row := _cluster_row(cell)
+				var low := GRID_CORNER + Vector3(cell) * CELL_SIZE
+				var count := 0
+				for i in n:
+					var lamp := cluster_emitters.get_pixel(i, 0)
+					var pos := Vector3(lamp.r, lamp.g, lamp.b)
+					var nearest := pos.clamp(low, low + CELL_SIZE)
+					if pos.distance_squared_to(nearest) < lamp.a * lamp.a:
+						count += 1
+						cluster_lists.set_pixel(count, row, Color(float(i), 0., 0.))
+				cluster_lists.set_pixel(0, row, Color(float(count), 0., 0.))
+
+
 func _cluster_study():
-	# Orthographic camera makes each tile a rectangular prism in world space.
-	# Intersections below determine exactly which point lights enter this list.
 	cam.projection = Camera3D.PROJECTION_ORTHOGONAL
-	cam.size = 5.4
+	cam.size = GRID_SHAPE.y * CELL_SIZE.y
 	aim(Vector3(0, 0, 8), Vector3.ZERO)
-	box(Vector3(0, 0, -1.3), Vector3(10, 5.5, .4), "73939d")
-	var cell = AABB(Vector3(0., -.9, -.6), Vector3(1.6, 1.8, 1.4))
-	var tests = 0
-	var cell_point = Vector3(.8, 0., .18)
-	var influence = 0.
-	for y in 3:
-		for x in 6:
-			var pos = Vector3((x-2.5)*1.6, (y-1)*1.8, .34 if (x+y)%3 else 2.72)
-			var col = ["ffae45", "49debf", "739eff"][(x+y*2)%3]
-			var light = lantern(pos, col, 3.1, 1.92)
-			var nearest = pos.clamp(cell.position, cell.end)
-			var listed = not enabled or pos.distance_to(nearest) < light.omni_range
-			if listed:
-				tests += 1
-				var d = pos.distance_to(cell_point)
-				influence += max(0., 1.-d/light.omni_range)
-			pipe(Vector3(pos.x, pos.y, -.65), .33, .36, .48, "232d3c").rotation.x = PI*.5
-			ball(pos, .12, material(col, .7, 0., 1.3))
-			if listed:
-				var marker = TorusMesh.new()
-				marker.inner_radius = .235
-				marker.outer_radius = .266
-				mesh(marker, pos, material(col, .9, 0., 1.6)).rotation.x = PI*.5
-	for x in range(1,6):
-		_grid_line(Vector2(96*x,0),Vector2(1,324))
-	for y in [108,216]:
-		_grid_line(Vector2(0,y),Vector2(576,1))
-	var highlight = Color("ffd869", min(.06 + influence * .08,.3))
-	_grid_line(Vector2(288,108),Vector2(96,108),highlight)
-	for x in [288,381]:
-		_grid_line(Vector2(x,108),Vector2(3,108),GOLD_INK)
-	for y in [108,213]:
-		_grid_line(Vector2(288,y),Vector2(96,3),GOLD_INK)
-	_grid_line(Vector2(193,278),Vector2(190,34),Color("142437"))
-	_caption("%d lights tested" % tests, 288, 279, MINT_INK)
+	cluster_surface = ShaderMaterial.new()
+	cluster_surface.shader = preload("res://shaders/room_cluster.gdshader")
+	cluster_emitters = Image.create_empty(GRID_SHAPE.x * GRID_SHAPE.y, 2, false, Image.FORMAT_RGBAF)
+	var hoop := TorusMesh.new()
+	hoop.inner_radius = .23
+	hoop.outer_radius = .267
+	for y in GRID_SHAPE.y:
+		for x in GRID_SHAPE.x:
+			# Recessed and raised panels actually shade in different slices.
+			var depth := .08 if (x+y)%3 == 0 else -1.11
+			var center := GRID_CORNER + Vector3(x+.5, y+.5, 0.) * CELL_SIZE
+			center.z = depth
+			var face = box(center - Vector3.BACK*.075, Vector3(1.58, 1.78, .15), cluster_surface)
+			cluster_walls.append(face)
+			var pos := center + Vector3.BACK * .94
+			var tint := Color(["ffae45", "49debf", "739eff"][(x+y*2)%3])
+			var i := y * GRID_SHAPE.x + x
+			cluster_emitters.set_pixel(i, 0, Color(pos.x, pos.y, pos.z, 1.82))
+			var power := tint.srgb_to_linear() * 1.47
+			cluster_emitters.set_pixel(i, 1, power)
+			# A small dark bezel keeps the emitter and its candidate ring legible.
+			pipe(center + Vector3.BACK*.16, .30, .33, .22, "273349", null, 32).rotation.x = PI*.5
+			ball(pos, .123, material(tint, .7, 0., 1.4))
+			var mark = mesh(hoop, pos, material(tint, .9, 0., 1.8))
+			mark.rotation.x = PI*.5
+			cluster_rings.append(mark)
+	_build_light_lists()
+	cluster_surface.set_shader_parameter("emitters", ImageTexture.create_from_image(cluster_emitters))
+	cluster_surface.set_shader_parameter("light_lists", ImageTexture.create_from_image(cluster_lists))
+	cluster_surface.set_shader_parameter("grid_corner", GRID_CORNER)
+	cluster_surface.set_shader_parameter("cell_size", CELL_SIZE)
+	cluster_surface.set_shader_parameter("grid_shape", GRID_SHAPE)
+	cluster_surface.set_shader_parameter("clustered", enabled)
+	for x in range(1, GRID_SHAPE.x):
+		_grid_line(Vector2(TILE_PIXELS.x*x, 0), Vector2(1, 324))
+	for y in range(1, GRID_SHAPE.y):
+		_grid_line(Vector2(0, TILE_PIXELS.y*y), Vector2(576, 1))
+	cluster_marker = Control.new()
+	add_child(cluster_marker)
+	for side in 2:
+		for horizontal in [true, false]:
+			var edge := ColorRect.new()
+			edge.color = GOLD_INK
+			edge.size = Vector2(TILE_PIXELS.x, 3) if horizontal else Vector2(3, TILE_PIXELS.y)
+			edge.position = (TILE_PIXELS - edge.size) * side
+			cluster_marker.add_child(edge)
+	_grid_line(Vector2(193,278), Vector2(190,34), Color("142437"))
+	stage_note = _caption("", 288, 279, MINT_INK)
+	_select_cluster()
+
+
+func _select_cluster():
+	var x := cluster_selection.x
+	var y := cluster_selection.y
+	var wall := cluster_walls[y * GRID_SHAPE.x + x]
+	var row := _cluster_row(_cell_at(_card_face(wall)))
+	cluster_marker.position = Vector2(x, GRID_SHAPE.y - 1 - y) * TILE_PIXELS
+	var tests := cluster_emitters.get_width()
+	for mark in cluster_rings:
+		mark.visible = not enabled
+	if enabled:
+		tests = int(cluster_lists.get_pixel(0, row).r)
+		for i in tests:
+			var index := int(cluster_lists.get_pixel(i+1, row).r)
+			cluster_rings[index].visible = true
+	stage_note.text = "%d lights tested" % tests
 
 
 func _grid_line(pos, extent, ink = Color(1,1,1,.42)):
@@ -744,6 +910,14 @@ func tick_lighting(frame, keys, manual):
 			stage_edge.visible = enabled and (id == 31 or id == 30 and frame >= 100)
 			if id == 30 and enabled:
 				stage_note.text = "Key + fill + rim" if frame >= 100 else ("Key + fill" if frame >= 50 else "Key")
+		34:
+			if manual:
+				var move := Vector2i(keys.x, -keys.z)
+				if move != Vector2i.ZERO and not cluster_held:
+					cluster_selection = (cluster_selection + move).clamp(
+						Vector2i.ZERO, Vector2i(GRID_SHAPE.x-1, GRID_SHAPE.y-1))
+					_select_cluster()
+				cluster_held = move != Vector2i.ZERO
 		47:
 			stage_target.position.x = lerp(-.68, -.17, pan)
 		55:
@@ -782,10 +956,136 @@ func tick_lighting(frame, keys, manual):
 				stage_note.text = "Refreshed" if enabled else "Old capture"
 			if frame == 100 and enabled:
 				stage_probe.update_mode = ReflectionProbe.UPDATE_ONCE
+		274:
+			if manual:
+				_measure_falloff(1. + pan_offset * .4)
 		282:
 			update_player(frame, keys, manual, Vector3(-1.48, 0, 0), Vector3(2.96, 0, 0), 115.)
 			actor.position.y = .025 + max(0., .98 * sin(PI * clamp((frame - 18.)/84., 0., 1.)))
 			stage_target.position = Vector3(actor.position.x, .013, actor.position.z)
 			stage_target.scale = Vector3.ONE * (1. - .17*actor.position.y)
-	if manual and id not in [11, 29, 57, 66, 68, 70, 75, 77, 282]:
+	if manual and id not in [11, 29, 34, 57, 66, 68, 70, 75, 77, 274, 282]:
 		cam.h_offset = pan_offset*.35
+
+
+# Tests run with drawing disabled. Inspect the actual baked texels, renderer
+# inputs and native light parameters used by the two viewports.
+func verify_implementation() -> bool:
+	match id:
+		16, 17:
+			return _verify_sky()
+		34:
+			return _verify_clusters()
+		274:
+			return _verify_falloff()
+		_:
+			return cam.current and cam.transform.is_finite() and cam.get_viewport() == viewport
+
+
+func _verify_sky() -> bool:
+	var texture: Texture2D = sky_floor.material_override.albedo_texture
+	if texture == null or texture.get_size() != Vector2(BAKE_RESOLUTION):
+		return false
+	# An empty hemisphere must give full diffuse visibility and point up.
+	var open := _sky_ray_sum(Vector3.ZERO, [])
+	if absf(open.y - SKY_RAYS * .5) > .001 or open.normalized().dot(Vector3.UP) < .999:
+		return false
+	var left := Vector2i(19, 30) if id == 16 else Vector2i(36, 30)
+	var right := Vector2i(53, 30)
+	var index := left.y * BAKE_RESOLUTION.x + left.x
+	var visibility := sky_visibility[index]
+	var pixel := sky_pixels.get_pixelv(left).srgb_to_linear()
+	if id == 16:
+		var outside := sky_visibility[right.y * BAKE_RESOLUTION.x + right.x]
+		var reference := sky_pixels.get_pixelv(right).srgb_to_linear()
+		if visibility <= 0. or outside - visibility < .3:
+			return false
+		var ratio := pixel.get_luminance() / reference.get_luminance()
+		return absf(ratio - (visibility / outside if enabled else 1.)) < .02
+	var bent := sky_normals[index]
+	if not bent.is_normalized() or bent.x > -.45 or visibility <= 0.:
+		return false
+	var up_blue := _sky_radiance(visibility, Vector3.UP).b
+	var bent_blue := _sky_radiance(visibility, bent).b
+	return bent_blue > 3. * up_blue and absf(pixel.b - (bent_blue if enabled else up_blue)) < .01
+
+
+func _verify_clusters() -> bool:
+	if cluster_surface.get_shader_parameter("clustered") != enabled:
+		return false
+	var n := cluster_emitters.get_width()
+	if cluster_walls.size() != n or cluster_rings.size() != n:
+		return false
+	# Independently shade a grid of points on each actual wall with all
+	# lights and the packed lists. Culling may never discard any radiance.
+	var slices := {}
+	var tested := 0
+	for wall in cluster_walls:
+		var face := _card_face(wall)
+		var cell := _cell_at(face)
+		var row := _cluster_row(cell)
+		var count := int(cluster_lists.get_pixel(0, row).r)
+		if count <= 0 or count >= n or wall.material_override != cluster_surface:
+			return false
+		slices[cell.z] = true
+		var ids := PackedInt32Array()
+		for k in count:
+			var lamp := int(cluster_lists.get_pixel(k + 1, row).r)
+			if lamp < 0 or lamp >= n or ids.has(lamp):
+				return false
+			ids.append(lamp)
+		if Vector2i(cell.x, cell.y) == cluster_selection:
+			tested = count if enabled else n
+			for i in n:
+				if cluster_rings[i].visible != (not enabled or ids.has(i)):
+					return false
+		for x in [-.76, 0., .76]:
+			for y in [-.85, 0., .85]:
+				var point := face + Vector3(x, y, 0.)
+				if _cell_at(point) != cell:
+					return false
+				var full := Vector3.ZERO
+				var culled := Vector3.ZERO
+				for i in n:
+					var lamp := cluster_emitters.get_pixel(i, 0)
+					var delta := Vector3(lamp.r, lamp.g, lamp.b) - point
+					var d := delta.length()
+					if d >= lamp.a or delta.z <= 0.:
+						continue
+					var power := cluster_emitters.get_pixel(i, 1)
+					var fade := 1. - (d / lamp.a) * (d / lamp.a)
+					var light := Vector3(power.r, power.g, power.b) * (delta.z / d) * fade * fade / (d*d)
+					full += light
+					if ids.has(i):
+						culled += light
+				if full.is_zero_approx() or not full.is_equal_approx(culled):
+					return false
+	return slices.size() > 1 and tested > 0 and stage_note.text == "%d lights tested" % tested
+
+
+func _verify_falloff() -> bool:
+	if falloff_cards.size() != 2 or falloff_lamps.size() != 2:
+		return false
+	var distances := PackedFloat64Array()
+	var irradiances := PackedFloat64Array()
+	for i in 2:
+		var source := falloff_lamps[i]
+		var card := falloff_cards[i]
+		var surface: StandardMaterial3D = card.material_override
+		if not source.is_visible_in_tree() or surface.emission_enabled or not surface.disable_ambient_light:
+			return false
+		if (source.light_cull_mask & card.layers) == 0 or (source.light_cull_mask & falloff_cards[1-i].layers) != 0:
+			return false
+		var center := _card_face(card)
+		var distance := center.distance_to(source.global_position)
+		var light := _center_irradiance(source, card)
+		if falloff_distances[i].text != "%.2f m" % distance:
+			return false
+		if light <= 0. or falloff_values[i].text != "%.2f linear" % light:
+			return false
+		distances.append(distance)
+		irradiances.append(light)
+	if not is_equal_approx(distances[1], 2. * distances[0]):
+		return false
+	var expected := .25 if enabled else pow(.5, .25)
+	return absf(irradiances[1] / irradiances[0] - expected) < .00001

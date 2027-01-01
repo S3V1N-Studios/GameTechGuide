@@ -124,16 +124,16 @@ Trace the shadow from the contact end on the left toward the raised tips. Godot�
 
 **In short** — Give nearby sun shadows a detailed map and distant ones coarser maps.
 
-[![Cascaded Shadow Maps (CSM). A, left — One large map leaves steps on the rail shadows. B, right — A smaller area gets its own finer map near the camera.](../../comparisons/previews/044.png)](../../comparisons/044.gif)
+[![Cascaded Shadow Maps (CSM). A, left — The rail shadow blurs into the deck. B, right — Near the camera, individual slat shadows are easier to see.](../../comparisons/previews/044.png)](../../comparisons/044.gif)
 
 <!-- capture 044 -->
-**Teaching model** · [Watch the GIF](../../comparisons/044.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/044.gif)
 
-| A · One shadow map | B · Three shadow maps |
+| A · One shadow map | B · Four shadow maps |
 | --- | --- |
-| One large map leaves steps on the rail shadows. | A smaller area gets its own finer map near the camera. |
+| The rail shadow blurs into the deck. | Near the camera, individual slat shadows are easier to see. |
 
-Check the same slat in the magnified inset and compare the far rail past the distance marks. Each map samples the rail from the light direction for a flat dock with boundaries at 2.4 and 5.3 metres.
+Check the same slat in the magnified inset and compare the far rail past the distance marks. Godot draws the same rail into one large shadow map or four maps covering different distances from the camera.
 
 `./capture --play 44` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
 <!-- /capture -->
@@ -149,13 +149,13 @@ Check the same slat in the magnified inset and compare the far rail past the dis
 [![Cascade Blending. A, left — Shadow detail jumps at the marked distance. B, right — Two shadow maps overlap and fade into each other.](../../comparisons/previews/045.png)](../../comparisons/045.gif)
 
 <!-- capture 045 -->
-**Teaching model** · [Watch the GIF](../../comparisons/045.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/045.gif)
 
 | A · Sharp change at the split | B · Blended shadow maps |
 | --- | --- |
 | Shadow detail jumps at the marked distance. | Two shadow maps overlap and fade into each other. |
 
-When the camera stops, follow the diagonal shadows across the 2.4 metre mark. Coarse samples on the far side exaggerate the seam on this flat dock.
+When the camera stops, compare the diagonal shadow at the 2.4 metre mark in the enlarged view. Both views use the same two Godot shadow maps and a long view range that makes the drop in detail easier to see.
 
 `./capture --play 45` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/harbor.gd)
 <!-- /capture -->
@@ -171,13 +171,13 @@ When the camera stops, follow the diagonal shadows across the 2.4 metre mark. Co
 ![Virtual Shadow Maps. A, left — The boot shadow loses the gaps between tread blocks. B, right — Nine fine pages preserve the gaps in the visible area.](../../comparisons/046.png)
 
 <!-- capture 046 -->
-**Teaching model**
+**Gameplay**
 
 | A · One coarse shadow map | B · Allocate fine shadow pages |
 | --- | --- |
 | The boot shadow loses the gaps between tread blocks. | Nine fine pages preserve the gaps in the visible area. |
 
-Compare the stepped shadow under the toe and the filled portion of the map inset. This software model allocates depth pages for the camera’s visible ground patch within a larger light view.
+Compare the stepped shadow under the toe and the filled portion of the map inset. The software projects the boot into light space and rasterizes fine depth pages only where the visible ground needs them.
 
 `./capture --play 46` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/illumination.gd)
 <!-- /capture -->
@@ -193,13 +193,13 @@ Compare the stepped shadow under the toe and the filled portion of the map inset
 ![Variance shadow maps. A, left — The slanted shadow has a hard stair-stepped edge. B, right — The edge softens and a bright seam leaks between the two blockers.](../../comparisons/281.png)
 
 <!-- capture 281 -->
-**Teaching model**
+**Gameplay**
 
 | A · Single depth comparison | B · Filter two depth moments |
 | --- | --- |
 | The slanted shadow has a hard stair-stepped edge. | The edge softens and a bright seam leaks between the two blockers. |
 
-Compare the outer edge and the marked interior seam with the two depth previews. The model averages depth and squared depth over a nine-by-nine region and uses variance to bound visibility.
+Compare the outer edge and the marked interior seam with the two depth previews. The software averages depth and squared depth over a nine by nine region and estimates visibility from their variance.
 
 `./capture --play 281` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/illumination.gd)
 <!-- /capture -->

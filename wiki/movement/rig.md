@@ -42,18 +42,20 @@ Follow the white cursor across the diamonds and compare the hand positions when 
 
 **In short** — Records an actor’s movements so an animated character can perform them.
 
-[![Motion capture (mocap). A, left — The hand follows a straight path between two poses. B, right — The hand follows the virtual actor’s curved wrist path.](../../comparisons/previews/360.png)](../../comparisons/360.gif)
+[![Motion capture (mocap). A, left — The right wrist travels straight between two poses. B, right — The recorded performer draws the wrist inward before raising it to the same endpoint.](../../comparisons/previews/360.png)](../../comparisons/360.gif)
 
 <!-- capture 360 -->
-**Teaching model** · [Watch the GIF](../../comparisons/360.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/360.gif)
 
-| A · Two key poses | B · Replay a sampled wrist path |
+| A · Two hand-keyed poses | B · Human motion capture |
 | --- | --- |
-| The hand follows a straight path between two poses. | The hand follows the virtual actor’s curved wrist path. |
+| The right wrist travels straight between two poses. | The recorded performer draws the wrist inward before raising it to the same endpoint. |
 
-Compare the trail behind the wrist on the small figure with the path on the courier. This playback model samples a simulated performer and contains no human recording.
+Follow the gold wrist and compare when it passes the 1.1 m line on each side. Both reaches last 2.5 seconds and the right side uses 151 full-body poses adapted from the HOLD recording.
 
-`./capture --play 360` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/motion.gd)
+`./capture --play 360` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/mocap.gd)
+
+Adapted from [HOLD](https://github.com/rai-opensource/hold) by RAI Institute and Boston Dynamics (2026), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [excerpt](../../game/mocap_data.gd) projects 18 recorded joints onto a new figure at 60 samples per second.
 <!-- /capture -->
 
 [↑ All options](#on-this-page)
@@ -177,13 +179,13 @@ Follow the white line down the position map while checking that the flag tips ma
 [![Retargeting. A, left — The shorter arm misses the rung. B, right — The shorter courier changes pose to grab the same rung.](../../comparisons/previews/500.png)](../../comparisons/500.gif)
 
 <!-- capture 500 -->
-**Teaching model** · [Watch the GIF](../../comparisons/500.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/500.gif)
 
 | A · Copy the joint angles | B · Adapt the reach |
 | --- | --- |
 | The shorter arm misses the rung. | The shorter courier changes pose to grab the same rung. |
 
-Compare the source hand in the inset with the short courier’s glove. The adapted pose solves for a hand target within the shorter arm’s reach.
+Compare the source hand in the inset with the short courier’s glove. The short courier transfers the source hand contact while keeping its own bone lengths.
 
 `./capture --play 500` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/motion.gd)
 <!-- /capture -->

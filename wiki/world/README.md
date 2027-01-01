@@ -8,10 +8,10 @@ The level feels empty, hard to explore or frozen in place. Pick the closest matc
 | --- | --- | --- | --- |
 | [Build a level people can read](layout.md) | [Test the route before decorating](layout.md#item-564) | Motion | 10 |
 | [Build places quickly and tell a story](building.md) | [Reuse walls and corners](building.md#item-155) | Still | 10 |
-| [Make hills, cliffs and caves](terrain.md) | [Build hills from a height map](terrain.md#item-391) | Model | 8 |
+| [Make hills, cliffs and caves](terrain.md) | [Build hills from a height map](terrain.md#item-391) | Still | 8 |
 | [Create varied maps with rules](generation.md) | [Reproduce the same random level](generation.md#item-384) | Motion | 8 |
-| [Create skies and a sense of distance](sky.md) | [The sky looks flat](sky.md#item-165) | Model | 8 |
-| [Make mist, haze and light beams](fog.md) | [Put mist near the ground](fog.md#item-169) | Model | 8 |
+| [Create skies and a sense of distance](sky.md) | [The sky looks flat](sky.md#item-165) | Motion | 8 |
+| [Make mist, haze and light beams](fog.md) | [Put mist near the ground](fog.md#item-169) | Still | 8 |
 | [Bring wind and weather into the level](weather.md) | [Make rain visible](weather.md#item-181) | Motion | 8 |
 | [Fill the landscape with life](plants.md) | [Cover a large bare area](plants.md#item-207) | Motion | 11 |
 | [Make rivers and oceans move](water.md) | [Give open water a rhythm](water.md#item-186) | Motion | 9 |

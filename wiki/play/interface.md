@@ -42,16 +42,16 @@ Watch the space above the gem during the pause. Both views use the same pickup d
 
 **In short** — Swaps button pictures when a player switches from a keyboard to a controller.
 
-[![Input glyph switching. A, left — The Space key stays visible after the controller takes over. B, right — The keycap changes to a round A button.](../../comparisons/previews/403.png)](../../comparisons/403.gif)
+[![Input glyph switching. A, left — The Space prompt stays visible when the controller triggers a second jump. B, right — The keycap changes to the controller’s A button before the second jump.](../../comparisons/previews/403.png)](../../comparisons/403.gif)
 
 <!-- capture 403 -->
-**Teaching model** · [Watch the GIF](../../comparisons/403.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/403.gif)
 
 | A · Fixed keyboard hint | B · Device-specific hint |
 | --- | --- |
-| The Space key stays visible after the controller takes over. | The keycap changes to a round A button. |
+| The Space prompt stays visible when the controller triggers a second jump. | The keycap changes to the controller’s A button before the second jump. |
 
-Watch the device label change first and then compare the jump symbols. This replay simulates a device change and pauses briefly before updating the hint.
+Watch the device label change first and then compare the jump symbols. The replay sends synthetic keyboard and gamepad events through the same Godot input handler used in live play.
 
 `./capture --play 403` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/pixels.gd)
 <!-- /capture -->

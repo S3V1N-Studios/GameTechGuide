@@ -6,6 +6,9 @@ uniform sampler2D bed : hint_depth_texture, repeat_disable, filter_nearest;
 uniform float clock;
 uniform int lesson;
 uniform bool effect;
+uniform sampler2D wave_profile : repeat_disable, filter_linear;
+uniform float profile_origin;
+uniform float cell_size = 1.;
 varying vec2 world;
 varying float height;
 varying float slope;
@@ -41,18 +44,12 @@ void vertex() {
 		slope = .6665 * cos(a) / (1. - .527 * sin(a));
 	}
 	if (lesson == 191) {
-		// Bed rises at 0.32 m per metre. Increasing the phase gradient slows
-		// each crest in shallower water, then its amplitude collapses.
-		float depth = (2.5 - world.x) * .32;
-		float shoal = effect ? 1. - smoothstep(.03, 1.35, depth) : 0.;
-		float run = max(0., 1.35 - depth);
-		float phase = world.x * 2.55 - 4.5 * clock + (effect ? 2.85 * run * run : 0.);
-		float crest = sin(phase);
-		float peak = mix(crest, 2. * pow(.5 + .5 * crest, 2.6) - 1., shoal);
-		float wash = effect ? smoothstep(-.04, .37, depth) : 1.;
-		height = (.12 + .095 * shoal) * peak * wash;
-		slope = cos(phase) * (.4 + shoal * .42);
-		breaker = shoal * smoothstep(-.08, .7, crest) * (1. - smoothstep(.54, .84, depth));
+		// One sample per simulation cell, reconstructed between vertices.
+		float u = ((world.x - profile_origin) / cell_size + .5) / float(textureSize(wave_profile, 0).x);
+		vec3 sample_data = textureLod(wave_profile,vec2(u,.5),0.).rgb;
+		height = sample_data.r;
+		slope = sample_data.g;
+		breaker = sample_data.b;
 	}
 	VERTEX.y += height;
 }
@@ -65,11 +62,11 @@ void fragment() {
 	if (lesson == 186 || lesson == 367 || lesson == 191) {
 		float intensity = .37 + .44 * height - .43 * slope + .017 * fleck;
 		if(lesson == 191){
-			intensity += .22 * smoothstep(-2., 2., p.x);
+			intensity += .19 * smoothstep(-2., 2., p.x) + .74 * height - .52 * slope;
 		}
 		water = mix(vec3(.006,.077,.163), vec3(.04,.62,.56), clamp(intensity, 0., 1.));
 		water += vec3(.32,.48,.42) * smoothstep(.7, .85, intensity);
-		if(lesson == 191 && effect && breaker > .02) {
+		if(lesson == 191 && breaker > .02) {
 			vec2 bead = cells(p * 6. - vec2(t, 0.), t * 3.);
 			float lace = 1. - smoothstep(.05, .33, bead.y - bead.x);
 			water = mix(water, vec3(1.2), breaker * (.48 + .52 * lace));

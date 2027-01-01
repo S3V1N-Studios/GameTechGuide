@@ -9,6 +9,7 @@ import json
 import os
 import platform
 import re
+import shlex
 import shutil
 import signal
 import subprocess
@@ -35,6 +36,9 @@ URL = "https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v
 ZIP_HASH = "df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893"
 BIN_HASH = "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a"
 FPS = 12
+# Largest pixel difference can precede the outcome. Pin the actual saved
+# frames for draw five, the recorded turn, the completed teams and both pulses.
+PREVIEW_FRAME = {324: 22, 399: 24, 436: 27, 524: 24}
 DOCS = [ROOT / "README.md", ROOT / "READING.md", *sorted((ROOT / "wiki").rglob("*.md"))]
 LINK = re.compile(
     r"\[?!\[([^\n\]]*)\](?:\((?:\.\./)*comparisons/previews/\d{3}\.png\)\])?"
@@ -223,6 +227,46 @@ def probe():
     )
 
 
+def check_rumble(result):
+    # Godot checks all 121 ticks regardless of SDL availability. Where SDL3
+    # development files are present, also send the recorded event transitions
+    # to a process-local virtual controller and verify both of its channels.
+    commands = re.findall(r"^BEACON motors (.+)$", result, re.MULTILINE)
+    if len(commands) != 4:
+        raise ValueError("Expected two motor requests and two stops for #524.")
+    if (
+        not shutil.which("pkg-config")
+        or not shutil.which("g++")
+        or subprocess.run(
+            ["pkg-config", "--exists", "sdl3 >= 3.2"], check=False
+        ).returncode
+    ):
+        print(
+            "Godot rumble checks passed. Optional SDL3 loopback skipped (requires g++, pkg-config and SDL3 development files)."
+        )
+        return
+    flags = shlex.split(run(["pkg-config", "--cflags", "--libs", "sdl3"]))
+    CACHE.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=CACHE) as tmp:
+        binary = Path(tmp) / "check"
+        env = isolated_environment()
+        env["TMPDIR"] = tmp
+        run(
+            [
+                "g++",
+                "-std=c++17",
+                GAME / "native/rumble/check.cpp",
+                *flags,
+                "-o",
+                binary,
+            ],
+            env=env,
+        )
+        print(
+            run([binary], input="\n".join(commands) + "\n", env=env, timeout=10).strip()
+        )
+
+
 def check(rows):
     seen = set()
     for doc in DOCS:
@@ -279,6 +323,8 @@ def check(rows):
                 not in result
             ):
                 raise RuntimeError(result[-2500:])
+            if rows[524].built_in:
+                check_rumble(result)
         if result.strip():
             print(result.strip().splitlines()[-1])
 
@@ -467,6 +513,126 @@ def finish_recording(c, folder, log, signature):
     return True
 
 
+def native_sources(c):
+    folder = GAME / "native" / c.scene
+    if not folder.is_dir():
+        return []
+    return sorted(
+        p
+        for p in folder.rglob("*")
+        if p.is_file()
+        and p.suffix
+        in {
+            ".cpp",
+            ".h",
+            ".hpp",
+            ".comp",
+            ".vert",
+            ".frag",
+            ".glsl",
+            ".geom",
+            ".inc",
+            ".py",
+        }
+    )
+
+
+def native_result(c, folder, prefix, env):
+    """Build and run the actual offscreen GPU experiment, before starting Godot."""
+    sources = native_sources(c)
+    if not sources:
+        return ""
+    fingerprint = hashlib.sha256()
+    for p in sources:
+        fingerprint.update((p.name + digest(p)).encode())
+    folder = folder.resolve()
+    output = folder / "native"
+    output.mkdir()
+    scratch = isolated_environment()
+    scratch.update(TMPDIR=str(folder))
+    cc_args = []
+    runner = []
+    if c.scene == "vkframe":
+        # Only the frame-debugging case requires RenderDoc. Keep the capture
+        # layer and replay interpreter out of the parent and every other game.
+        optional = CACHE / "renderdoc"
+        if (optional / "usr").is_dir():
+            scratch.setdefault("BEACON_RENDERDOC_ROOT", str(optional / "usr"))
+        home = Path(scratch.get("BEACON_RENDERDOC_ROOT", "/usr"))
+        if not (home / "include" / "renderdoc_app.h").is_file():
+            raise RuntimeError(
+                "Missing RenderDoc development files. See game/native/vkframe/README.md."
+            )
+        cc_args = ["-I" + str(home / "include"), "-ldl"]
+        fingerprint.update(digest(home / "include" / "renderdoc_app.h").encode())
+        interpreter = optional / "python"
+        if not interpreter.is_file():
+            interpreter = sys.executable
+        runner = [
+            scratch.get("BEACON_RENDERDOC_PYTHON", str(interpreter)),
+            "-B",
+            GAME / "native" / c.scene / "inspect_frame.py",
+        ]
+    directory = CACHE / "native" / c.scene
+    directory.mkdir(exist_ok=True, parents=True)
+    build = directory / fingerprint.hexdigest()
+    if not (build / "demo").is_file():
+        with tempfile.TemporaryDirectory(dir=directory) as tmp:
+            stage = Path(tmp)
+            if not shutil.which("g++") or not shutil.which("glslangValidator"):
+                raise RuntimeError(
+                    "Native Vulkan examples require g++, Vulkan development files and glslangValidator. See game/README.md."
+                )
+            for shader in sources:
+                if shader.suffix in {".comp", ".vert", ".frag", ".geom"}:
+                    run(
+                        [
+                            "glslangValidator",
+                            "--target-env",
+                            "vulkan1.2",
+                            "-V",
+                            shader,
+                            "-o",
+                            stage / (shader.name + ".spv"),
+                        ],
+                        env=scratch,
+                    )
+            run(
+                [
+                    "g++",
+                    "-std=c++17",
+                    "-O2",
+                    GAME / "native" / c.scene / "main.cpp",
+                    "-lvulkan",
+                    *cc_args,
+                    "-o",
+                    stage / "demo",
+                ],
+                env=scratch,
+            )
+            try:
+                stage.rename(build)
+            except OSError:
+                if not (build / "demo").is_file():
+                    raise
+    p = subprocess.run(
+        [*prefix, *runner, build / "demo", output, str(c.id)],
+        check=False,
+        env=scratch,
+        cwd=build,
+        text=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        timeout=90,
+    )
+    if p.returncode or not any(output.iterdir()):
+        raise RuntimeError(
+            f"Vulkan experiment {c.key} did not produce a verified result. {p.stdout[-1200:]}"
+        )
+    env["BEACON_NATIVE_" + str(c.id)] = str(output)
+    return p.stdout + "\n"
+
+
 def record(binary, queue, batch, workers, prefix=()):
     READY.mkdir(parents=True, exist_ok=True)
     start = time.monotonic()
@@ -480,7 +646,20 @@ def record(binary, queue, batch, workers, prefix=()):
                 for c, folder in items:
                     folder.mkdir()
                 fingerprints = {c.id: replay_signature(c) for c, _ in items}
+                native_logs = {}
+                env_extra = {}
+                for c, folder in items:
+                    try:
+                        native_logs[c.id] = native_result(c, folder, prefix, env_extra)
+                    except (OSError, RuntimeError, subprocess.SubprocessError) as exc:
+                        rejection(c, folder, exc)
+                        failures.append(c.key)
+                        seen += 1
+                items = [(c, d) for c, d in items if c.id in native_logs]
+                if not items:
+                    continue
                 cmd, env = private_command(binary, items, root, prefix)
+                env.update(env_extra)
                 print(
                     f"[{seen + 1}–{seen + len(items)}/{len(queue)}] Private GPU batch "
                     + ", ".join(c.key for c, _ in items),
@@ -517,7 +696,7 @@ def record(binary, queue, batch, workers, prefix=()):
                         if k + 1 < len(sections)
                         else "No recording. Engine stopped early."
                     )
-                    log = sections[0] + body
+                    log = native_logs[c.id] + sections[0] + body
                     if not re.search(rf"^BEACON setup .+ {c.id} ", body):
                         log += "\nBEACON ERROR: Inconsistent recording order\n"
                     (WORK / f"{c.key}.log").write_text(log)
@@ -767,6 +946,7 @@ def replay_signature(c):
     paths = {
         GAME / p for p in ("main.gd", "main.tscn", "project.godot", c.scene + ".gd")
     }
+    paths.update(native_sources(c))
     pending = [GAME / (c.scene + ".gd")]
     while pending:
         source = pending.pop()
@@ -791,6 +971,8 @@ def replay_signature(c):
         FPS,
         "raw-v3",
     )
+    if c.id in PREVIEW_FRAME:
+        signature += ("preview", PREVIEW_FRAME[c.id])
     return hashlib.sha256(
         (repr(signature) + "".join(digest(p) for p in sorted(paths))).encode()
     ).hexdigest()
@@ -814,7 +996,14 @@ def extras(c, path, count, stats, imported):
     files = {}
     if count > 1:
         # Native lossless RGB frame from the same recording (before GIF scaling).
-        shot = stats["peak_frame"]
+        shot = (
+            stats["peak_frame"]
+            if imported
+            else PREVIEW_FRAME.get(c.id, stats["peak_frame"])
+        )
+        if not 0 <= shot < count:
+            raise ValueError(f"Saved preview index outside the replay for {c.id}")
+        stats["preview_frame"] = shot
         source = path.parent / "frames.rgb"
         if source.is_file():
             still = path.parent / "detail.png"
@@ -984,10 +1173,46 @@ def documents(docs, changes):
                 f"| A · {panel.left} | B · {panel.right} |\n| --- | --- |\n| {panel.a} | {panel.b} |"
             )
             section.append(meta["note"] + " " + panel.context)
+            if source != "external" and panel.kind == "model":
+                section.append(
+                    f"[What is missing from this test?]({prefix}IMPLEMENTATIONS.md#model-{n})"
+                )
             if source != "external":
                 section.append(
                     f"`./capture --play {n}` · [How to replay]({prefix}game/README.md#play-a-comparison) · [Scene code]({prefix}game/{source}.gd)"
                 )
+                if native_sources(c):
+                    section[-1] += (
+                        f" · [Vulkan source]({prefix}game/native/{c.scene}/main.cpp)"
+                    )
+                if n == 360:
+                    section.append(
+                        f"Adapted from [HOLD](https://github.com/rai-opensource/hold) by RAI Institute and Boston Dynamics (2026), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [excerpt]({prefix}game/mocap_data.gd) projects 18 recorded joints onto a new figure at 60 samples per second."
+                    )
+                elif n == 399:
+                    section.append(
+                        f"Adapted from [Accelerometer Gyro Mobile Phone](https://archive.ics.uci.edu/dataset/755/accelerometer+gyro+mobile+phone+dataset) by Abdullah AlSahly (2022), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The game uses [1.1 seconds of phone rotation]({prefix}game/gyro_data.gd) from an activity study as input. The study did not measure aiming skill."
+                    )
+                elif n == 199:
+                    section.append(
+                        f"[Export the tree]({prefix}game/native/pivot/export_tree.py) · [Pivot Painter for Blender](https://github.com/Gvgeo/Pivot-Painter-for-Blender) · [Exported mesh and texture]({prefix}game/native/pivot/tree.gd)"
+                    )
+                elif n == 524:
+                    section.append(
+                        f"[Try the controller]({prefix}game/README.md#try-controller-rumble) · [Virtual controller check]({prefix}game/native/rumble/check.cpp)"
+                    )
+                elif n == 289:
+                    section.append(
+                        f"[NVIDIA Image Scaling SDK, version and license]({prefix}game/native/vknis/UPSTREAM.md)"
+                    )
+                elif n in {79, 80}:
+                    section.append(
+                        "[How Vulkan ray queries work](https://docs.vulkan.org/guide/latest/extensions/ray_tracing.html)"
+                    )
+                elif n == 324:
+                    section.append(
+                        f"[Inspect the six draws]({prefix}game/native/vkframe/inspect_frame.py) · [RenderDoc setup]({prefix}game/native/vkframe/README.md)"
+                    )
             return (
                 image
                 + f"\n\n<!-- capture {c.key} -->\n"
@@ -1244,7 +1469,13 @@ def main():
     cases = [c for c in cases if c.built_in]
     if args.play is not None:
         prefix = probe()
-        return subprocess.call([*prefix, *game_cmd(engine(), cases[0])], cwd=ROOT)
+        WORK.mkdir(exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=WORK) as folder:
+            env = os.environ.copy()
+            native_result(cases[0], Path(folder), prefix, env)
+            return subprocess.call(
+                [*prefix, *game_cmd(engine(), cases[0])], cwd=ROOT, env=env
+            )
     if not shutil.which("ffmpeg"):
         raise RuntimeError("Install FFmpeg before capturing.")
     queue = []

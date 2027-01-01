@@ -158,6 +158,8 @@ Inspect the upper cable and the stair steps in the sixfold crop. Doubling both d
 
 Watch for gaps in the dark cables above the tram and in the enlarged wire below. This teaching model averages four offset frames at 288 × 108 throughout, without running DLAA or testing GPU speed.
 
+[What is missing from this test?](../../IMPLEMENTATIONS.md#model-291)
+
 `./capture --play 291` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/screen.gd)
 <!-- /capture -->
 

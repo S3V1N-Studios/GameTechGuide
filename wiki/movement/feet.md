@@ -50,13 +50,13 @@ Watch the glove as the ring changes direction and check the contact message at t
 [![Full-Body IK. A, left — The hand stops short of the handle. B, right — The courier leans and reaches it with both boots planted.](../../comparisons/previews/480.png)](../../comparisons/480.gif)
 
 <!-- capture 480 -->
-**Teaching model** · [Watch the GIF](../../comparisons/480.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/480.gif)
 
 | A · Move the arm alone | B · Shift hips and spine |
 | --- | --- |
 | The hand stops short of the handle. | The courier leans and reaches it with both boots planted. |
 
-Watch the hip marker travel between the foot marks while the hand closes the gap. This planar solver shifts the hips and shoulder and bends the limbs to meet their goals.
+Watch the hip marker travel between the foot marks while the hand closes the gap. The solver adjusts the pelvis and spine until the arm can reach without stretching the legs.
 
 `./capture --play 480` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/motion.gd)
 <!-- /capture -->
@@ -121,13 +121,13 @@ Follow the front boot and compare the hip with the dotted root path. Extracting 
 [![Motion Warping. A, left — The same vault falls short of the farther ledge. B, right — The landing adjusts to each ledge.](../../comparisons/previews/487.png)](../../comparisons/487.gif)
 
 <!-- capture 487 -->
-**Teaching model** · [Watch the GIF](../../comparisons/487.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/487.gif)
 
 | A · Play the fixed vault | B · Fit the vault to the ledge |
 | --- | --- |
 | The same vault falls short of the farther ledge. | The landing adjusts to each ledge. |
 
-Compare the original landing cross with the boot at the end of the second vault. This model distributes a horizontal position correction over the vault and holds the last pose.
+Compare the original landing cross with the boot at the end of the second vault. The game spreads the landing correction along the path of the hips in the vault clip.
 
 `./capture --play 487` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/motion.gd)
 <!-- /capture -->
@@ -165,13 +165,13 @@ Compare the distance between the boots as the speed bar fills. Movement speed dr
 [![Motion Matching. A, left — A fixed turn clip can swap the runner’s lead foot. B, right — The search chooses the turn that keeps the lead foot.](../../comparisons/previews/482.png)](../../comparisons/482.gif)
 
 <!-- capture 482 -->
-**Teaching model** · [Watch the GIF](../../comparisons/482.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/482.gif)
 
 | A · Always pick the same turn | B · Match the starting pose |
 | --- | --- |
 | A fixed turn clip can swap the runner’s lead foot. | The search chooses the turn that keeps the lead foot. |
 
-At each pause compare the bright selected pose against the pale outgoing legs. The library contains two sampled virtual turns and the search compares foot positions.
+At each pause compare the bright selected pose against the pale outgoing legs. The search weighs foot position, foot speed and the desired route across four authored clips.
 
 `./capture --play 482` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/motion.gd)
 <!-- /capture -->
@@ -206,16 +206,16 @@ Watch the near elbow and the walk and run percentages halfway through. The clips
 
 **In short** — Blend movements according to speed and direction, so a runner can ease into a sidestep.
 
-[![Blend Spaces. A, left — The courier keeps running forward as the route angles sideways. B, right — The legs spread sideways as the input dot moves toward the sidestep.](../../comparisons/previews/484.png)](../../comparisons/484.gif)
+[![Blend Spaces. A, left — The courier keeps a forward stride as the requested direction turns sideways. B, right — The legs spread sideways as the input dot moves toward the sidestep.](../../comparisons/previews/484.png)](../../comparisons/484.gif)
 
 <!-- capture 484 -->
-**Teaching model** · [Watch the GIF](../../comparisons/484.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/484.gif)
 
 | A · Forward stride only | B · Mix in a sidestep |
 | --- | --- |
-| The courier keeps running forward as the route angles sideways. | The legs spread sideways as the input dot moves toward the sidestep. |
+| The courier keeps a forward stride as the requested direction turns sideways. | The legs spread sideways as the input dot moves toward the sidestep. |
 
-Compare the boots at the end of the diagonal input and the active clip names. This two-axis example mixes idle, forward and sidestep poses on a shared stride clock.
+Compare the boots as the input dot moves along the triangle and the clip weights change. The input dot sets the weights of three clips that share a stride clock.
 
 `./capture --play 484` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/motion.gd)
 <!-- /capture -->
@@ -275,13 +275,13 @@ Compare the near glove halfway through while watching both pairs of boots stay i
 [![Inertialization. A, left — The wrist jumps straight to the new pose. B, right — The wrist continues briefly and curves back as the offset fades.](../../comparisons/previews/366.png)](../../comparisons/366.gif)
 
 <!-- capture 366 -->
-**Teaching model** · [Watch the GIF](../../comparisons/366.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/366.gif)
 
 | A · Cut to the next pose | B · Carry the wrist velocity |
 | --- | --- |
 | The wrist jumps straight to the new pose. | The wrist continues briefly and curves back as the offset fades. |
 
-Watch the gaps between the wrist dots when the pose switches. This model starts with the old wrist position and speed, then eases into the new goal.
+Watch the gaps between the wrist dots when the pose switches. The outgoing wrist speed and position determine how the hand catches up to the moving target.
 
 `./capture --play 366` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/motion.gd)
 <!-- /capture -->

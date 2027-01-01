@@ -1,36 +1,52 @@
-shader_type canvas_item;
+shader_type spatial;
 render_mode unshaded;
 
-uniform float lamp;
-uniform bool shine;
+uniform vec3 lamp_direction;
+uniform vec3 observer;
+uniform vec3 glint_normal;
+uniform float eta;
+uniform float iris_plane;
+uniform bool cornea;
 
-// Magnified courier lens. Both sides have the same iris pigment and diffuse
-// response. A convex clear-coat highlight is the single shading switch.
+varying vec3 eye_position;
+
+void vertex() {
+	eye_position = VERTEX;
+}
+
+// Radial fibers in iris coordinates, with a dark pupil and outer ring.
+vec3 pigment(vec2 uv) {
+	float radius = length(uv);
+	float angle = atan(uv.y, uv.x + .00001);
+	float fibers = .42 + .15 * sin(angle * 67. + radius * 5.)
+		+ .18 * sin(angle * 119. - radius * 7.) + .11 * sin(angle * 193. + radius * 3.);
+	vec3 iris = mix(vec3(.002,.018,.032), vec3(.006,.32,.27), fibers);
+	iris += vec3(.014,.11,.067) * exp(-300. * pow(abs(radius - .431), 2.));
+	iris = mix(iris, vec3(.002,.008,.015), smoothstep(.54,.66,radius));
+	return mix(vec3(.001,.003,.009), iris, smoothstep(.305,.32,radius));
+}
+
 void fragment() {
-	vec2 p = (UV - vec2(.5, .51)) * vec2(576., 324.) / 122.;
-	float r = length(p);
-	vec3 light_dir = normalize(vec3(lamp * 1.6, -.87, 1.2));
-	vec3 n = vec3(p, sqrt(max(0., 1. - dot(p,p))));
-	float diffuse = max(0., dot(n, light_dir));
-	vec3 rim = mix(vec3(.11,.2,.28), vec3(.045,.085,.137), smoothstep(.85, 1.75, r));
-	vec3 color = mix(rim, vec3(.77,.42,.12), 1. - smoothstep(1.10,1.12,r));
-	color = mix(color, vec3(.95,.68,.31), 1. - smoothstep(1.074,1.09,r));
-	color = mix(color, vec3(.025,.061,.09), 1. - smoothstep(1.02,1.034,r));
-	vec3 sclera = vec3(.67,.85,.84) * (.69 + .26 * diffuse) * (1.15 - .26 * r);
-	color = mix(color, sclera, 1. - smoothstep(.96,.98,r));
-	float angle = atan(p.y, p.x);
-	float spokes = .39 + .14 * sin(angle * 67. + r * 5.) + .17 * sin(119. * angle - 7. * r)
-		+ .10 * sin(193. * angle + 3. * r);
-	vec3 pigment = mix(vec3(.035,.12,.18), vec3(.02,.56,.55), spokes * (.65 + .35 * diffuse));
-	pigment += vec3(.04,.15,.12) * exp(-240. * pow(abs(r - .48), 2.));
-	vec3 iris = mix(pigment, vec3(.025,.065,.094), smoothstep(.62,.75,r));
-	iris = mix(vec3(.026,.052,.082), iris, smoothstep(.37,.4,r));
-	color = mix(color, iris, 1. - smoothstep(.76,.77,r));
-	if (shine && r < .95) {
-		vec3 half_dir = normalize(light_dir + vec3(0., 0., 1.));
-		float spec = max(0., dot(n, half_dir));
-		color += vec3(.32,.51,.58) * pow(spec, 32.);
-		color = mix(color, vec3(1.,1.,.965), smoothstep(.985,.992,spec));
+	// The eye is a unit sphere at the origin. In A the pattern lies on the
+	// shell. In B trace the camera ray into the eye to the recessed iris.
+	vec3 n = normalize(eye_position);
+	vec2 uv = n.xy;
+	if (cornea && n.z > iris_plane) {
+		vec3 ray = refract(-observer, n, eta);
+		float distance_to_iris = (iris_plane - n.z) / ray.z;
+		uv += distance_to_iris * ray.xy;
 	}
-	COLOR = vec4(color, 1.);
+	float diffuse = max(0., dot(n, lamp_direction));
+	vec3 sclera = vec3(.39,.68,.67) * (.43 + .47 * diffuse);
+	vec3 iris = pigment(uv) * (.64 + .46 * diffuse);
+	vec3 color = mix(iris, sclera, smoothstep(.66, .683, length(uv)));
+	if (cornea && n.z > iris_plane) {
+		float f0 = (1. - eta) / (1. + eta);
+		float grazing = pow(1. - clamp(dot(observer,n), 0., 1.), 5.);
+		float fresnel = mix(f0 * f0, 1., grazing);
+		float alignment = clamp(dot(n, glint_normal), 0., 1.);
+		float light = 145. * smoothstep(.985,.998,alignment) + 13. * pow(alignment, 38.);
+		color = mix(color, vec3(.94, 1., 1.) * light, fresnel);
+	}
+	ALBEDO = color;
 }

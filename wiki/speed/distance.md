@@ -70,16 +70,16 @@ Watch the brackets as the boats approach and retreat, then compare the mesh and 
 
 **In short** — Breaks detailed models into chunks and streams just enough triangles for the current view.
 
-[![Virtual Geometry (Nanite-style). A, left — The whole stone idol stays at full detail. B, right — Visible patches gain triangles as they grow on screen.](../../comparisons/previews/140.png)](../../comparisons/140.gif)
+[![Virtual Geometry (Nanite-style). A, left — The whole stone idol stays at full detail. B, right — Front patches gain triangles as they grow on screen.](../../comparisons/previews/140.png)](../../comparisons/140.gif)
 
 <!-- capture 140 -->
-**Teaching model** · [Watch the GIF](../../comparisons/140.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/140.gif)
 
 | A · Every patch at full detail | B · Stream by projected size |
 | --- | --- |
-| The whole stone idol stays at full detail. | Visible patches gain triangles as they grow on screen. |
+| The whole stone idol stays at full detail. | Front patches gain triangles as they grow on screen. |
 
-Follow the colored outlines during the zoom and compare the resident grids. This procedural patch model illustrates one virtual geometry principle without running Nanite.
+Follow the colored outlines during the zoom and compare the resident grids. This software implementation streams three mesh resolutions from a generated file and illustrates the principle without running Nanite.
 
 `./capture --play 140` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/streaming.gd)
 <!-- /capture -->
@@ -92,16 +92,16 @@ Follow the colored outlines during the zoom and compare the resident grids. This
 
 **In short** — Split a model into small triangle groups so invisible pieces can be skipped.
 
-[![Meshlets / Cluster Culling. A, left — All groups enter the drawing step. B, right — The facing test drops groups on the back of the gem.](../../comparisons/previews/141.png)](../../comparisons/141.gif)
+[![Meshlets / Cluster Culling. A, left — All groups enter the drawing step. B, right — The facing test drops groups that face entirely away.](../../comparisons/previews/141.png)](../../comparisons/141.gif)
 
 <!-- capture 141 -->
-**Teaching model** · [Watch the GIF](../../comparisons/141.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/141.gif)
 
 | A · Submit every group | B · Skip back-facing groups |
 | --- | --- |
-| All groups enter the drawing step. | The facing test drops groups on the back of the gem. |
+| All groups enter the drawing step. | The facing test drops groups that face entirely away. |
 
-Match the colored faces as the gem turns and check the number of submitted groups. This software model groups eight triangles at a time and tests their central direction.
+Match the colored faces as the gem turns and check the number of submitted groups. Whole groups facing away are skipped in software while groups on the silhouette still need individual face tests.
 
 `./capture --play 141` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/streaming.gd)
 <!-- /capture -->
@@ -144,13 +144,13 @@ Compare the boxes first, then the number of objects the scene manages. Godot For
 [![Hierarchical Instanced Meshes. A, left — The forest submits every group of trees. B, right — The ridge lets whole groups stay out of the draw list.](../../comparisons/previews/145.png)](../../comparisons/145.gif)
 
 <!-- capture 145 -->
-**Teaching model** · [Watch the GIF](../../comparisons/145.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/145.gif)
 
 | A · Keep the whole forest | B · Cull behind the ridge |
 | --- | --- |
 | The forest submits every group of trees. | The ridge lets whole groups stay out of the draw list. |
 
-Check that the tree line matches while dark neighborhoods move on the overhead map. This model tests fully covered neighborhoods of three trees each against a solid ridge.
+Check that the tree line matches while dark neighborhoods move on the overhead map. The hierarchy skips a group only when the solid ridge covers its whole bounding box.
 
 `./capture --play 145` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/streaming.gd)
 <!-- /capture -->
@@ -166,7 +166,7 @@ Check that the tree line matches while dark neighborhoods move on the overhead m
 ![Impostors. A, left — The tree uses a mesh of branches and crowns. B, right — A two-triangle picture preserves its front outline.](../../comparisons/146.png)
 
 <!-- capture 146 -->
-**Teaching model**
+**Gameplay**
 
 | A · Full tree mesh | B · Baked tree card |
 | --- | --- |
@@ -188,13 +188,13 @@ Compare the gold branch and then look down on the tree in the inset. The picture
 [![Octahedral Impostors. A, left — The gold branch stays put as the camera circles. B, right — The branch changes sides as nearby views blend.](../../comparisons/previews/147.png)](../../comparisons/147.gif)
 
 <!-- capture 147 -->
-**Teaching model** · [Watch the GIF](../../comparisons/147.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/147.gif)
 
 | A · One fixed picture | B · Blend nearby pictures |
 | --- | --- |
 | The gold branch stays put as the camera circles. | The branch changes sides as nearby views blend. |
 
-Follow the lit tiles and compare their leaves with the large tree. This equatorial slice of an octahedral map uses eight baked views and leaves out vertical motion.
+Follow the highlighted tiles and the gold branch as the view circles and tilts. Three nearby tiles blend as the camera turns and tilts above the tree, which can soften leaf outlines.
 
 `./capture --play 147` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/streaming.gd)
 <!-- /capture -->
@@ -232,7 +232,7 @@ Compare the diamond halfway through the turn and use the pole as a fixed referen
 [![Dithered LOD Transition. A, left — The entire crown changes at the threshold. B, right — A repeating pattern replaces a few pixels at a time.](../../comparisons/previews/206.png)](../../comparisons/206.gif)
 
 <!-- capture 206 -->
-**Teaching model** · [Watch the GIF](../../comparisons/206.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/206.gif)
 
 | A · Swap shape in one frame | B · Exchange scattered pixels |
 | --- | --- |

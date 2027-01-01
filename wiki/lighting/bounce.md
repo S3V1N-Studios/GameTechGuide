@@ -128,13 +128,13 @@ When the lamp comes on at 0.75 seconds, look for light spreading onto the shaded
 ![Baked GI. A, left — The sun lights a patch of floor while the ceiling stays dim. B, right — A stored texture adds a warm glow above the sunlit floor.](../../comparisons/003.png)
 
 <!-- capture 003 -->
-**Teaching model**
+**Gameplay**
 
 | A · Direct sun only | B · Stored ceiling bounce |
 | --- | --- |
 | The sun lights a patch of floor while the ceiling stays dim. | A stored texture adds a warm glow above the sunlit floor. |
 
-Match the bright spot in the ceiling preview to the glow above the window. The model calculates one bounce from the floor at setup and runs no bounce calculations during play.
+Match the bright spot in the ceiling preview to the glow above the window. At setup the software calculates one diffuse bounce from the sunlit floor and stores it for the entire replay.
 
 `./capture --play 3` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/illumination.gd)
 <!-- /capture -->
@@ -150,13 +150,13 @@ Match the bright spot in the ceiling preview to the glow above the window. The m
 ![Lightmaps. A, left — The pale floor stays bright under the bench. B, right — The floor texture places soft shadows beside the legs.](../../comparisons/004.png)
 
 <!-- capture 004 -->
-**Teaching model**
+**Gameplay**
 
 | A · Bare floor texture | B · Baked bench shadows |
 | --- | --- |
 | The pale floor stays bright under the bench. | The floor texture places soft shadows beside the legs. |
 
-Find the four dark marks in the inset and follow them to the bench feet. The model projects the seat and legs onto one flat texture that stays fixed if the bench moves.
+Find the four dark marks in the inset and follow them to the bench feet. The software bakes a floor texture by tracing 32 rays per texel through the bench geometry, so moving the bench would require a new bake.
 
 `./capture --play 4` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/illumination.gd)
 <!-- /capture -->
@@ -177,13 +177,13 @@ Find the four dark marks in the inset and follow them to the bench feet. The mod
 [![Light Probes. A, left — The courier crosses both window bays in the same gray coat. B, right — The coat turns from amber to blue as the courier passes the windows.](../../comparisons/previews/005.png)](../../comparisons/005.gif)
 
 <!-- capture 005 -->
-**Teaching model** · [Watch the GIF](../../comparisons/005.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/005.gif)
 
 | A · Fixed gray coat | B · Light probes tint the coat |
 | --- | --- |
 | The courier crosses both window bays in the same gray coat. | The coat turns from amber to blue as the courier passes the windows. |
 
-Follow the white ring across the probe dots and compare the coat beneath it. The coat uses the nearest of eight stored colors along a straight path.
+Follow the white ring across the probe dots and compare the coat beneath it. The software measures four area lights at eight positions and uses the nearest reading, so the coat can change in steps.
 
 `./capture --play 5` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/illumination.gd)
 <!-- /capture -->
@@ -204,13 +204,13 @@ Follow the white ring across the probe dots and compare the coat beneath it. The
 [![Irradiance Volumes. A, left — The coat switches color abruptly near the middle of the hall. B, right — The coat changes gradually between the two window colors.](../../comparisons/previews/006.png)](../../comparisons/006.gif)
 
 <!-- capture 006 -->
-**Teaching model** · [Watch the GIF](../../comparisons/006.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/006.gif)
 
 | A · Nearest probe only | B · Blend eight nearby probes |
 | --- | --- |
 | The coat switches color abruptly near the middle of the hall. | The coat changes gradually between the two window colors. |
 
-Watch the coat as the camera tracks past the middle and compare the highlighted dots. This model blends eight corner samples in one box using the courier’s position along three axes.
+Watch the coat as the camera tracks past the middle and compare the highlighted dots. The software calculates light at the eight corners of one box and blends them along three axes as the courier moves.
 
 `./capture --play 6` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/illumination.gd)
 <!-- /capture -->
@@ -226,13 +226,13 @@ Watch the coat as the camera tracks past the middle and compare the highlighted 
 ![Skylight Occlusion. A, left — The courtyard floor receives the same light throughout. B, right — The floor grows darker beneath the awning.](../../comparisons/016.png)
 
 <!-- capture 016 -->
-**Teaching model**
+**Gameplay**
 
 | A · Uniform sky light | B · Roof blocks sky light |
 | --- | --- |
 | The courtyard floor receives the same light throughout. | The floor grows darker beneath the awning. |
 
-Compare the ground on the left with the open ground on the right. A ray sampling model estimates how much sky each strip of floor can see under a long roof.
+Compare the ground on the left with the open ground on the right. The CPU traces 144 directions from each floor sample and bakes sky visibility into a texture for this fixed courtyard.
 
 `./capture --play 16` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/room.gd)
 <!-- /capture -->

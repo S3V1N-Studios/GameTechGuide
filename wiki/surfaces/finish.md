@@ -20,16 +20,16 @@
 
 **In short** — Uses rules based on how real surfaces reflect light. Under the same lamp, copper tints its reflection while chalk scatters light in many directions.
 
-[![PBR (Physically Based Rendering). A, left — A moving lamp adds white highlights over all three base colors. B, right — The copper reflects colored light while the chalk scatters light broadly.](../../comparisons/previews/094.png)](../../comparisons/094.gif)
+[![PBR (Physically Based Rendering). A, left — A moving lamp adds white highlights over all three base colors. B, right — Copper tints the white lamp’s reflection while chalk scatters light broadly.](../../comparisons/previews/094.png)](../../comparisons/094.gif)
 
 <!-- capture 094 -->
-**Teaching model** · [Watch the GIF](../../comparisons/094.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/094.gif)
 
 | A · Diffuse and Phong highlights | B · Metallic PBR shading |
 | --- | --- |
-| A moving lamp adds white highlights over all three base colors. | The copper reflects colored light while the chalk scatters light broadly. |
+| A moving lamp adds white highlights over all three base colors. | Copper tints the white lamp’s reflection while chalk scatters light broadly. |
 
-Follow the lamp across the three samples and compare the color of the shine on copper. This direct light model pairs GGX reflections with a diffuse term that falls away on metal.
+Follow the lamp across the three samples and compare the color of the shine on copper. Both shaders use the same moving lamp. The PBR shader splits the light between diffuse and glossy reflection.
 
 `./capture --play 94` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/surfaces.gd)
 <!-- /capture -->
@@ -95,13 +95,13 @@ Compare the flat swatch with the bright highlight and shaded edge of each sphere
 ![Roughness Maps. A, left — The vertical light strip stays sharp on dark glass. B, right — Ridges of the fingerprint spread the reflected light into alternating bands.](../../comparisons/099.png)
 
 <!-- capture 099 -->
-**Teaching model**
+**Gameplay**
 
 | A · Uniform polished glass | B · Fingerprint roughness map |
 | --- | --- |
 | The vertical light strip stays sharp on dark glass. | Ridges of the fingerprint spread the reflected light into alternating bands. |
 
-Trace the bright strip through the middle of the print and compare it with the roughness map. This curved glass model varies the width of a strip reflection using a generated texture.
+Trace the bright strip through the middle of the print and compare it with the roughness map. Each pixel reads the roughness texture before calculating how much of a rectangular light reaches the viewer.
 
 `./capture --play 99` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/surfaces.gd)
 <!-- /capture -->
@@ -171,13 +171,13 @@ Find the marked patches at the top, then compare the copper highlight and the ch
 [![Diffuse reflection. A, left — The matte sample stays dark while a highlight slides across the glossy sample. B, right — Both samples scatter the lamp across a broad area and the glossy one keeps its moving highlight.](../../comparisons/previews/271.png)](../../comparisons/271.gif)
 
 <!-- capture 271 -->
-**Teaching model** · [Watch the GIF](../../comparisons/271.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/271.gif)
 
 | A · Direct diffuse light off | B · Direct diffuse light on |
 | --- | --- |
 | The matte sample stays dark while a highlight slides across the glossy sample. | Both samples scatter the lamp across a broad area and the glossy one keeps its moving highlight. |
 
-Compare the broad teal patch with the small white highlight as the camera moves. The lamp stays fixed and both sides keep the same dim fill and glossy reflection settings.
+Compare the broad teal patch with the small white highlight as the camera moves. The shader switches only direct Lambert reflection. Both views retain the same weak fill and glossy reflection settings.
 
 `./capture --play 271` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/surfaces.gd)
 <!-- /capture -->
@@ -193,13 +193,13 @@ Compare the broad teal patch with the small white highlight as the camera moves.
 [![Lambert shading. A, left — The card keeps its brightness as it turns away from the lamp. B, right — The card receives less light as the surface normal turns away.](../../comparisons/previews/272.png)](../../comparisons/272.gif)
 
 <!-- capture 272 -->
-**Teaching model** · [Watch the GIF](../../comparisons/272.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/272.gif)
 
 | A · Constant brightness | B · Lambert shading |
 | --- | --- |
 | The card keeps its brightness as it turns away from the lamp. | The card receives less light as the surface normal turns away. |
 
-Follow the mint arrow and compare the light fraction at 0°, 25°, 50° and 75°. The percentage gives the cosine lighting factor before display conversion.
+Follow the mint arrow and compare the light fraction at 0°, 25°, 50° and 75°. Godot lights the card with its Lambert material. The percentage comes from the angle between the light and the surface normal.
 
 `./capture --play 272` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/surfaces.gd)
 <!-- /capture -->
@@ -237,13 +237,13 @@ Watch the glint narrow as shininess climbs from 12 to 112. The shader raises the
 ![GGX / Microfacet BRDF. A, left — The compact reflection fades quickly away from its center. B, right — The bright core has a longer tail of faint reflected light.](../../comparisons/120.png)
 
 <!-- capture 120 -->
-**Teaching model**
+**Gameplay**
 
 | A · Blinn distribution | B · GGX distribution |
 | --- | --- |
 | The compact reflection fades quickly away from its center. | The bright core has a longer tail of faint reflected light. |
 
-Compare the dim light around the highlight and the right end of each mirror tilt curve. Only the tilt distribution changes while the peak, roughness, masking and lamp power stay fixed.
+Compare the dim light around the highlight and the right end of each mirror tilt curve. The surface and chart read the same table of mirror tilts while roughness and lamp power stay fixed.
 
 `./capture --play 120` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/surfaces.gd)
 <!-- /capture -->
@@ -259,13 +259,13 @@ Compare the dim light around the highlight and the right end of each mirror tilt
 ![Multi-Scatter Energy Compensation. A, left — The roughest ball loses most of its reflected light. B, right — Compensation brightens the rough ball most.](../../comparisons/119.png)
 
 <!-- capture 119 -->
-**Teaching model**
+**Gameplay**
 
-| A · One reflection per ray | B · Rough metal regains light |
+| A · Single reflection | B · Multiple scattering |
 | --- | --- |
 | The roughest ball loses most of its reflected light. | Compensation brightens the rough ball most. |
 
-Follow the balls from smooth to rough and compare the white-room readings below them. This ideal metal model rescales one reflection using the light lost under uniform illumination to approximate extra bounces.
+Follow the balls from smooth to rough and look for the mint share of the white-room readings. For an ideal metal, the shader integrates an extra scattering term using the light lost at each angle.
 
 `./capture --play 119` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/texture.gd)
 <!-- /capture -->

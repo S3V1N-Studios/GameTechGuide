@@ -59,6 +59,7 @@ func tick(f, keys, manual):
 	match id:
 		175: cloud.set_shader_parameter("flight", progress)
 		185: _ocean_step(clock)
+		199: _hinge_positions()
 		202: _forest_step()
 		368:
 			if manual and keys.jump and f % 20 == 0:
@@ -70,10 +71,11 @@ func tick(f, keys, manual):
 			if (f >= 40 and f % 2 == 0) or (manual and keys.jump):
 				_collapse()
 		390:
-			if enabled and f > 4 and (f < 142 or (manual and keys.jump)):
+			if f > 4 and (f < 142 or (manual and keys.jump)):
 				for drop in 9:
 					_erode()
 		394, 476: specimen.orbit(progress)
+		395: _clip_update()
 		506:
 			if manual:
 				post = (post + 3 * move).clamp(Vector2(120, 89), Vector2(456, 235))
@@ -251,61 +253,166 @@ func _sea():
 	_tag(Vector2(12, 279), "32 × 32   inverse FFT")
 
 
-# A compact floating-point image stores local hinge positions and parent indices.
+# Original tree baked by Pivot Painter for Blender. Each part has one UV
+# shared by all its corners. The exported image stores pivots and parent IDs.
+const BakedTree = preload("res://native/pivot/tree.gd")
+const TreeBase = Vector2(233, 284)
 var pivots: Image
+var tree_material: ShaderMaterial
+var tree_points := PackedVector2Array()
+var tree_uv := PackedVector2Array()
+var tree_colors := PackedColorArray()
+var rest_pivots := PackedVector2Array()
+var rest_tips := PackedVector2Array()
+var tree_parents := PackedInt32Array()
+var markers := []
 var starts := PackedVector2Array()
 var tips := PackedVector2Array()
 
 
+func _hinge_label(i: int):
+	var marker := Node2D.new()
+	add_child(marker)
+	for r in [12., 10.]:
+		var circle := Polygon2D.new()
+		var points := PackedVector2Array()
+		for j in 20:
+			points.append(Vector2.from_angle(TAU * j / 20.) * r)
+		circle.polygon = points
+		circle.color = Ink if r == 12. else (Gold if enabled or i == 0 else White)
+		marker.add_child(circle)
+	var key := Label.new()
+	key.text = str(i)
+	key.add_theme_font_size_override("font_size", 16)
+	key.add_theme_color_override("font_color", Ink)
+	key.size = Vector2(24, 24)
+	key.position = Vector2(-12,-12)
+	key.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	key.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	marker.add_child(key)
+	markers.append(marker)
+
+
 func _pivot_data():
-	pivots = Image.create(6, 1, false, Image.FORMAT_RGBAF)
-	for i in 6:
-		var local = [Vector2.ZERO, Vector2(0, -86), Vector2(0, -58), Vector2(0, -111), Vector2(0, -57), Vector2(0, -140)][i]
-		pivots.set_pixel(i, 0, Color(local.x, local.y, [-1, 0, 1, 0, 3, 0][i], [145, 92, 71, 93, 66, 68][i]))
+	var size := BakedTree.SIZE
+	var raw := PackedFloat32Array(BakedTree.PIXELS).to_byte_array()
+	pivots = Image.create_from_data(size.x, size.y, false, Image.FORMAT_RGBAF, raw)
+	# Decode half-float parent bits independently for the three labels.
+	var half_bits := PackedByteArray()
+	half_bits.resize(2)
+	for uv in BakedTree.UVS:
+		var entry := pivots.get_pixelv(Vector2i(uv * Vector2(size)))
+		half_bits.encode_half(0, entry.a)
+		tree_parents.append(half_bits.decode_u16(0) - 1024)
+		rest_pivots.append(Vector2(entry.r, -entry.b))
+	rest_tips.resize(rest_pivots.size())
+	for face in BakedTree.FACES:
+		var part: int = face[0]
+		var palette: int = face[1]
+		var points := PackedVector2Array()
+		for j in range(2, face.size(), 2):
+			points.append(Vector2(face[j], face[j+1]))
+		if palette == 0:
+			rest_tips[part] = (points[2] + points[3]) * .5
+		for j in range(1, points.size() - 1):
+			for vertex in [points[0], points[j], points[j+1]]:
+				tree_points.append(vertex)
+				tree_uv.append(BakedTree.UVS[part])
+				tree_colors.append(BakedTree.COLORS[palette])
+	var data := []
+	data.resize(Mesh.ARRAY_MAX)
+	data[Mesh.ARRAY_VERTEX] = tree_points
+	data[Mesh.ARRAY_TEX_UV] = tree_uv
+	data[Mesh.ARRAY_COLOR] = tree_colors
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, data)
+	tree_material = ShaderMaterial.new()
+	tree_material.shader = preload("res://shaders/land_pivots.gdshader")
+	tree_material.set_shader_parameter("branch_data", ImageTexture.create_from_image(pivots))
+	tree_material.set_shader_parameter("articulated", enabled)
+	var tree := MeshInstance2D.new()
+	tree.mesh = mesh
+	tree.material = tree_material
+	tree.position = TreeBase
+	add_child(tree)
+	for i in 3: _hinge_label(i)
+
+
+func _bend(i: int, parent: int) -> float:
+	if i == parent: return .074 * sin(clock * 3.7)
+	if not enabled: return 0.
+	return (.26 if parent == 0 else .48) * sin(clock * 3.7 - .52 * (1 + parent))
+
+
+func _hinge_positions():
+	tree_material.set_shader_parameter("gust", clock * 3.7)
+	# Only the numbered labels use these CPU positions. The static mesh
+	# and exported texture stay on the GPU while the gust value changes.
+	var angles := PackedFloat32Array()
+	starts.clear()
+	tips.clear()
+	for i in rest_pivots.size():
+		var parent := tree_parents[i]
+		var p := TreeBase + rest_pivots[i]
+		var turn := _bend(i, parent)
+		if parent != i:
+			p = starts[parent] + (rest_pivots[i] - rest_pivots[parent]).rotated(angles[parent])
+			turn += angles[parent]
+		angles.append(turn)
+		starts.append(p)
+		tips.append(p + (rest_tips[i] - rest_pivots[i]).rotated(turn))
+		if i < markers.size(): markers[i].position = p
+
+
+func _verify_hinges() -> bool:
+	if tree_uv.size() != tree_points.size() or markers.size() != 3: return false
+	if tree_material.get_shader_parameter("articulated") != enabled: return false
+	if tree_parents != PackedInt32Array([0, 0, 1, 0, 3, 0]): return false
+	# Compare the shader's UV and parent lookup and child-first traversal
+	# against the independent half decoder and parent-first label transform.
+	var size := pivots.get_size()
+	for i in rest_pivots.size():
+		var idx := i
+		var uv: Vector2 = BakedTree.UVS[i]
+		if not tree_uv.has(uv): return false
+		var pixel := Vector2i(uv * Vector2(size))
+		var tip := rest_tips[i]
+		for depth in rest_pivots.size():
+			if (size.y - 1 - pixel.y) * size.x + pixel.x != idx: return false
+			var data := pivots.get_pixelv(pixel)
+			var parent := roundi(data.a * 16777216.) - 1024
+			if parent != tree_parents[idx]: return false
+			var hinge := Vector2(data.r, -data.b)
+			tip = hinge + (tip - hinge).rotated(_bend(idx, parent))
+			if idx == parent: break
+			idx = parent
+			pixel = Vector2i(parent % size.x, size.y - 1 - int(parent / size.x))
+		if idx != 0 or (tip + TreeBase).distance_to(tips[i]) > .001: return false
+		if absf(tips[i].distance_to(starts[i]) - rest_tips[i].distance_to(rest_pivots[i])) > .001: return false
+	var bend := (tips[1] - starts[1]).angle_to(tips[2] - starts[2])
+	var rest := (rest_tips[1] - rest_pivots[1]).angle_to(rest_tips[2] - rest_pivots[2])
+	return (absf(bend - rest) > .01) == enabled
 
 
 func _branch():
 	_backdrop(257)
 	draw_rect(Rect2(0, 251, 576, 73), Color("76a84e"))
 	_poly([Vector2(0, 291), Vector2(258, 263), Vector2(576, 282), Vector2(576, 324), Vector2(0, 324)], Color("527749"))
-	var gust := sin(clock * 3.7)
-	var angles := []
-	starts.clear()
-	tips.clear()
-	for i in 6:
-		var data := pivots.get_pixel(i, 0)
-		var parent := int(data.b)
-		var p := Vector2(253, 284)
-		var rot := .074 * gust
-		if parent >= 0:
-			p = starts[parent] + Vector2(data.r, data.g).rotated(angles[parent])
-			rot = angles[parent] + [-.1, -.92, .62, 1.04, -.55, .12][i]
-			if enabled:
-				rot += sin(clock * 3.7 - .52 * (1 + parent)) * (.26 if parent == 0 else .48)
-		angles.append(rot)
-		starts.append(p)
-		tips.append(p + Vector2(0, -data.a).rotated(rot))
-		draw_line(p, tips[i], Color("543630"), 17 if i == 0 else 10, true)
-		draw_line(p - Vector2(3, 0), tips[i], Color("ad7042"), 6 if i == 0 else 3, true)
-	for i in range(1, 6):
-		for j in 8:
-			var pt := tips[i] + Vector2.from_angle(TAU * j / 8.0) * Vector2(24, 19)
-			draw_circle(pt, 19, Color("196353") if j < 4 else Color("3d934e"))
-		draw_circle(tips[i], 26, Color("80b74e"))
-		draw_circle(tips[i] - Vector2(4, 14), 16, Color("abc959"))
-	for i in [0, 1, 2]:
-		draw_circle(starts[i], 12, Ink)
-		draw_circle(starts[i], 10, Gold if i == 0 or enabled else White)
-		_caption(starts[i] + Vector2(-5, 6), str(i), Ink, 16)
-	draw_rect(Rect2(407, 13, 157, 127), Ink)
-	_caption(Vector2(419, 38), "Hinge data", White)
-	for i in 3:
-		var d := pivots.get_pixel(i, 0)
-		_caption(Vector2(419, 65 + i * 29), "%d    %s" % [i, "root" if i == 0 else "%d above %d" % [-d.g, int(d.b)]], Gold if i == 0 or enabled else White, 16)
+	draw_rect(Rect2(405, 13, 158, 168), Ink)
+	_caption(Vector2(418, 38), "Pivot texture", White)
+	for i in BakedTree.UVS.size():
+		var uv: Vector2 = BakedTree.UVS[i]
+		var point := Vector2(420, 48) + Vector2(int(uv.x*3) * 44, int((1.-uv.y)*2) * 32)
+		var tint := Gold if i == 0 or (enabled and i < 3) else Azure
+		draw_rect(Rect2(point, Vector2(40, 28)), tint if i < 3 else Color("315066"))
+		_caption(point + Vector2(15, 20), str(i), Ink if i < 3 else White, 16)
+	for i in [1, 2]:
+		var caption := "%d    parent %d" % [i, tree_parents[i]]
+		_caption(Vector2(428, 108 + 27*i), caption, Gold if enabled else White, 17)
 	for i in 10:
 		var x := fmod(79 * i + 155 * clock, 670) - 70
 		var y := 28 + (i * 43 % 197)
-		if x < 350 or y > 150:
+		if x < 350 or y > 187:
 			draw_line(Vector2(x, y), Vector2(x + 34, y - 2), Color(White, .65), 2)
 
 
@@ -544,14 +651,18 @@ func _board():
 		_caption(Vector2(51, 307), "%d unmatched road ends" % mismatches, Mint if not mismatches else Gold)
 
 
-# Water packets choose a steep downhill neighbour, pick up loose soil and
-# settle excess sediment when the grade levels out.
+# Lagrangian raindrops over an evolving height field. Sample the terrain
+# bilinearly, move along its slope and exchange sediment with the same four
+# vertices. All remaining sediment settles before a packet leaves the tile.
 const HillW = 70
 const HillH = 40
 var height := PackedFloat32Array()
 var before := PackedFloat32Array()
 var tracks := PackedFloat32Array()
 var deepest := 0
+var drops := 0
+var washed := 0.
+var settled := 0.
 
 
 func _hill():
@@ -567,28 +678,88 @@ func _hill():
 	deepest = 6 * HillW + 30
 
 
+func _hill_sample(p: Vector2) -> Vector3:
+	# Horizontal derivatives of the bilinear patch and its height.
+	var i := int(p.x) + HillW * int(p.y)
+	var u := p.x - floorf(p.x)
+	var v := p.y - floorf(p.y)
+	var a := height[i]
+	var b := height[i+1]
+	var c := height[i+HillW]
+	var d := height[i+HillW+1]
+	return Vector3(
+		lerpf(b - a, d - c, v),
+		lerpf(c - a, d - b, u),
+		lerpf(lerpf(a, b, u), lerpf(c, d, u), v))
+
+
+func _exchange(p: Vector2, soil: float):
+	var i := int(p.x) + HillW * int(p.y)
+	var u := p.x - floorf(p.x)
+	var v := p.y - floorf(p.y)
+	height[i] += soil * (1.-u) * (1.-v)
+	height[i+1] += soil * u * (1.-v)
+	height[i+HillW] += soil * (1.-u) * v
+	height[i+HillW+1] += soil * u * v
+	washed += maxf(-soil, 0.)
+	settled += maxf(soil, 0.)
+
+
 func _erode():
-	var i := rng.randi_range(3, HillW - 4) + HillW * rng.randi_range(0, 8)
-	var load_soil := .0
-	for step in 56:
-		if i >= height.size() - HillW or i % HillW in [0, HillW - 1]:
-			height[i] += load_soil
-			return
-		var best := i
-		var grade := .0
-		for dir in [-1, 1, HillW, HillW - 1, HillW + 1]:
-			var drop := (height[i] - height[i + dir]) * (.707 if dir > HillW or dir == HillW - 1 else 1.)
-			if drop > grade:
-				grade = drop
-				best = i + dir
-		if best == i or step == 55:
-			height[i] += load_soil
-			return
-		var amount := (minf(.22, .40 * grade) - load_soil) * .32
-		height[i] -= amount
-		load_soil += amount
-		tracks[i] += 1.
-		i = best
+	drops += 1
+	var p := Vector2(rng.randf_range(3., HillW-4.), rng.randf_range(.25, 8.))
+	var carried := 0.
+	var volume := 1.
+	var speed := .35
+	var direction := Vector2.DOWN
+	for step in 58:
+		var sample := _hill_sample(p)
+		var slope := Vector2(sample.x, sample.y)
+		direction = (direction * .24 - slope * .76).normalized()
+		if direction.is_zero_approx(): break
+		var next := p + direction
+		if next.x < 0. or next.y < 0. or next.x >= HillW-1 or next.y >= HillH-1:
+			break
+		var fall := sample.z - _hill_sample(next).z
+		tracks[int(p.x) + HillW * int(p.y)] += volume
+		# The amount a drop can carry depends on grade, volume and speed.
+		# Climbing out of a depression uses up its kinetic energy.
+		if enabled:
+			var capacity := volume * speed * maxf(.0, fall) * .21
+			var change := (capacity - carried) * .27
+			if change > 0.: change = minf(change, .4 * fall)
+			if fall < 0.: change = -minf(carried, maxf(-fall, carried * .43))
+			_exchange(p, -change)
+			carried += change
+		speed = sqrt(maxf(0., .85 * speed * speed + 1.65 * fall))
+		volume *= .985
+		p = next
+		if speed < .02: break
+	_exchange(p, carried)
+
+
+func _verify_erosion() -> bool:
+	if drops != 9 * 137 or tracks.size() != height.size(): return false
+	var lost := 0.
+	var gained := 0.
+	var source_y := 0.
+	var destination_y := 0.
+	var wet := 0
+	for i in height.size():
+		var delta := height[i] - before[i]
+		if not is_finite(delta): return false
+		if tracks[i] > .0: wet += 1
+		if delta < 0.:
+			lost -= delta
+			source_y -= delta * int(i / HillW)
+		else:
+			gained += delta
+			destination_y += delta * int(i / HillW)
+	if wet < 300: return false
+	if not enabled: return lost == 0. and gained == 0.
+	# Soil moves downhill and no mass disappears when the water evaporates.
+	return (lost > 1. and absf(gained - lost) < .002 and absf(washed - settled) < .0001
+		and destination_y / gained > source_y / lost + 1.)
 
 
 func _hill_point(i) -> Vector2:
@@ -829,55 +1000,133 @@ func _masonry():
 	_tag(Vector2(13, 11), "Front face    %d quads" % quads.size())
 
 
-# Nested, snapped height grids. Rendering order goes from far to near.
-# The overview uses the same cells as the main projection.
+# Geometry clipmaps. Each resolution has a fixed 17 × 17 toroidal height
+# cache. Moving the window refreshes only strips uncovered by the scroll.
+const Edge = 17
+const Half = 8
 var cells := []
+var clip_levels := {}
+var terrain_reads := 0
+var terrain_reused := 0
+var terrain_focus := Vector2.ZERO
 
 
 func _elevation(p: Vector2) -> float:
 	return 4.2 * sin(.19 * p.x + .04 * p.y) + 1.4 * cos(.53 * p.y + .07 * p.x) + sin(.77 * p.x + .9 * p.y)
 
 
-func _ground_point(p: Vector2, focus: Vector2, center: Vector2, step: int) -> Vector2:
-	var rel := p - focus
-	var distance := (p - center).abs()
-	var height_here := _elevation(p)
-	# Midpoints on a finer grid meet the straight edge of the coarser tile.
-	if enabled and step < 4:
-		if distance.x == step * 8 and int(distance.y) % (2 * step):
-			height_here = .5 * (_elevation(p + Vector2.UP * step) + _elevation(p + Vector2.DOWN * step))
-		if distance.y == step * 8 and int(distance.x) % (2 * step):
-			height_here = .5 * (_elevation(p + Vector2.LEFT * step) + _elevation(p + Vector2.RIGHT * step))
-	return Vector2(288 + 12 * rel.x, 184 + 7.5 * rel.y - 3.15 * height_here)
+func _slot(p: Vector2i) -> int:
+	return posmod(p.x, Edge) + Edge * posmod(p.y, Edge)
+
+
+func _scroll(step: int, center: Vector2i) -> bool:
+	if not clip_levels.has(step):
+		var values := PackedFloat32Array()
+		values.resize(Edge * Edge)
+		clip_levels[step] = {
+			"height": values,
+			"start": Vector2i(10000, 10000)
+		}
+	var cache: Dictionary = clip_levels[step]
+	var origin := center / step - Vector2i(Half, Half)
+	var old := Rect2i(cache.start, Vector2i(Edge, Edge))
+	if old.position == origin: return false
+	for y in Edge:
+		for x in Edge:
+			var point := origin + Vector2i(x, y)
+			if old.has_point(point):
+				terrain_reused += 1
+				continue
+			cache.height[_slot(point)] = _elevation(Vector2(point * step))
+			terrain_reads += 1
+	cache.start = origin
+	return true
+
+
+func _clip_update():
+	terrain_focus = Vector2(-11 + progress * 23, 4 - 13. * progress)
+	var changed := false
+	for step in ([4, 2, 1] if enabled else [4]):
+		var snap := mini(4, step * 2)
+		var center := Vector2i(terrain_focus.snapped(Vector2(snap, snap)))
+		if _scroll(step, center): changed = true
+	if not changed: return
+	cells.clear()
+	for step in clip_levels:
+		var cache: Dictionary = clip_levels[step]
+		var hole := Rect2i()
+		var finer := int(step / 2)
+		if clip_levels.has(finer):
+			# Place the exact hole occupied by the next finer mesh. Its
+			# centre can shift independently by one parent cell.
+			hole = Rect2i(clip_levels[finer].start * finer, Vector2i.ONE * ((Edge-1) * finer))
+		for y in Edge - 1:
+			for x in Edge - 1:
+				var pt: Vector2i = (cache.start + Vector2i(x, y)) * step
+				if not hole.has_point(pt):
+					cells.append([Vector2(pt), step])
+	cells.sort_custom(func(a,b): return a[0].y < b[0].y)
+
+
+func _raw_height(p: Vector2i, step: int) -> float:
+	return clip_levels[step].height[_slot(p / step)]
+
+
+func _stitched_height(p: Vector2i, step: int) -> float:
+	var local: Vector2i = p / step - clip_levels[step].start
+	var parent := step * 2
+	# A fine midpoint on the outer edge must lie on the coarse edge.
+	if clip_levels.has(parent):
+		if local.x in [0, Edge-1] and p.y % parent != 0:
+			return .5 * (_raw_height(p + Vector2i.UP * step, parent) + _raw_height(p + Vector2i.DOWN * step, parent))
+		if local.y in [0, Edge-1] and p.x % parent != 0:
+			return .5 * (_raw_height(p + Vector2i.LEFT * step, parent) + _raw_height(p + Vector2i.RIGHT * step, parent))
+	return _raw_height(p, step)
+
+
+func _ground_point(p: Vector2, step: int) -> Vector2:
+	var rel := p - terrain_focus
+	return Vector2(288 + 12 * rel.x, 184 + 7.5 * rel.y - 3.15 * _stitched_height(Vector2i(p), step))
+
+
+func _verify_clip() -> bool:
+	if terrain_reused <= 0 or terrain_reads <= Edge * Edge * clip_levels.size(): return false
+	if clip_levels.size() != (3 if enabled else 1): return false
+	for step in clip_levels:
+		var cache: Dictionary = clip_levels[step]
+		for y in Edge:
+			for x in Edge:
+				var p: Vector2i = (cache.start + Vector2i(x, y)) * step
+				if absf(_raw_height(p, step) - _elevation(Vector2(p))) > .00001: return false
+	# Check that the mesh covers each unit of ground exactly once.
+	var coverage := {}
+	for cell in cells:
+		for y in cell[1]:
+			for x in cell[1]:
+				var pt := Vector2i(cell[0]) + Vector2i(x, y)
+				if coverage.has(pt): return false
+				coverage[pt] = cell[1]
+	if coverage.size() != 64 * 64: return false
+	return coverage.get(Vector2i(terrain_focus.floor())) == (1 if enabled else 4)
 
 
 func _rings():
-	var focus := Vector2(-11 + progress * 23, 4 - 13. * progress)
-	var center := focus.snapped(Vector2(4, 4))
-	cells.clear()
-	for step in [4, 2, 1]:
-		if not enabled and step != 4: continue
-		var radius: int = step * 8
-		for y in range(-radius, radius, step):
-			for x in range(-radius, radius, step):
-				if enabled and step > 1 and maxi(absi(x * 2 + step), absi(y * 2 + step)) < radius: continue
-				cells.append([center + Vector2(x,y), step])
-	cells.sort_custom(func(a,b): return a[0].y < b[0].y)
+	var focus := terrain_focus
 	for cell in cells:
 		var p: Vector2 = cell[0]
 		var v: Vector2 = Vector2.RIGHT * cell[1]
 		var w: Vector2 = Vector2.DOWN * cell[1]
-		var a := _ground_point(p, focus, center, cell[1])
-		var b := _ground_point(p + v, focus, center, cell[1])
-		var c := _ground_point(p + v + w, focus, center, cell[1])
-		var d := _ground_point(p + w, focus, center, cell[1])
-		var value := clampf(.48 + _elevation(p) * .055 + (a.y - b.y) * .027, .0, 1.)
+		var a := _ground_point(p, cell[1])
+		var b := _ground_point(p + v, cell[1])
+		var c := _ground_point(p + v + w, cell[1])
+		var d := _ground_point(p + w, cell[1])
+		var value := clampf(.48 + _stitched_height(Vector2i(p), cell[1]) * .055 + (a.y - b.y) * .027, .0, 1.)
 		var tint := Color("174c58").lerp(Color("c4cf66"), value)
 		_poly([a, b, c], tint)
 		_poly([a, d, c], tint)
 		draw_polyline([b, a, d], Color(Ink, .46), 1.)
 		draw_line(a, c, Color(Ink, .22), 1.)
-	var eye := _ground_point(focus, focus, center, 1)
+	var eye := Vector2(288, 184 - 3.15 * _elevation(focus))
 	draw_circle(eye, 14, Ink)
 	_poly([eye + Vector2(10, -10), eye + Vector2(-10, -2), eye + Vector2(1, 10)], Gold)
 	# Show the moving sampling footprint relative to fixed survey marks.
@@ -895,11 +1144,24 @@ func _rings():
 	_tag(Vector2(10, 12), "Grid around camera")
 
 
-# Inviscid potential flow around a cylinder. Ink particles integrate the
-# analytic velocity at their current position with a midpoint step.
+# Staggered-grid incompressible flow. Velocity components live on right
+# and bottom cell faces. Semi-Lagrangian transport is followed by a pressure
+# projection enforcing continuity, including at the moving solid boundary.
+const FlowW = 64
+const FlowH = 26
+const WidthPerCell = 9.
+const Inflow = 4.7
+const Radius = 41.
+const Origin = Vector2(0, 45)
 var tracers := PackedVector2Array()
 var tails := []
-const Radius = 41.
+var face_velocity := PackedVector2Array()
+var blocked := PackedByteArray()
+var coefficients := PackedFloat32Array()
+var before_projection := 0.
+var after_projection := 0.
+var last_post := Vector2(260, 127)
+var wall_speed := Vector2.ZERO
 
 
 func _tracers():
@@ -907,29 +1169,120 @@ func _tracers():
 		var p := Vector2(rng.randf_range(-30., 566.), rng.randf_range(60., 261.))
 		tracers.append(p)
 		tails.append(PackedVector2Array([p]))
+	if enabled:
+		face_velocity.resize(FlowW * FlowH)
+		face_velocity.fill(Vector2(Inflow, 0))
+		blocked.resize(FlowW * FlowH)
+		coefficients.resize(FlowW * FlowH)
+
+
+func _component(at: Vector2, axis: int) -> float:
+	var x := clampf(at.x, 0., FlowW - 1.001)
+	var y := clampf(at.y, 0., FlowH - 1.001)
+	var i := int(x) + int(y) * FlowW
+	var tx := x - int(x)
+	var ty := y - int(y)
+	return lerpf(
+		lerpf(face_velocity[i][axis], face_velocity[i+1][axis], tx),
+		lerpf(face_velocity[i+FlowW][axis], face_velocity[i+FlowW+1][axis], tx), ty)
 
 
 func _velocity(p: Vector2) -> Vector2:
-	if not enabled: return Vector2(4.7, 0.)
-	var delta := p - post
-	var rr := maxf(Radius * Radius, delta.length_squared())
-	return 4.7 * (Vector2.RIGHT - Radius * Radius / (rr * rr) * Vector2(delta.x * delta.x - delta.y * delta.y, 2 * delta.x * delta.y))
+	if not enabled: return Vector2(Inflow, 0.)
+	var g := (p - Origin) / WidthPerCell
+	return Vector2(_component(g - Vector2(1., .5), 0), _component(g - Vector2(.5, 1.), 1))
+
+
+func _transport():
+	var advected := face_velocity.duplicate()
+	for i in blocked.size():
+		var g := Vector2(i % FlowW, int(i / FlowW))
+		blocked[i] = int((Origin + (g + Vector2(.5,.5)) * WidthPerCell).distance_to(post) <= Radius)
+		var speed := face_velocity[i]
+		# At each face, average the four surrounding perpendicular velocities.
+		# Trace back one simulation tick and interpolate the transported value.
+		var down := speed.y
+		var right := speed.x
+		if g.x < FlowW-1 and g.y > 0:
+			down = .25 * (speed.y + face_velocity[i+1].y + face_velocity[i-FlowW].y + face_velocity[i-FlowW+1].y)
+		if g.y < FlowH-1 and g.x > 0:
+			right = .25 * (speed.x + face_velocity[i-1].x + face_velocity[i+FlowW].x + face_velocity[i+FlowW-1].x)
+		advected[i] = Vector2(
+			_component(g - Vector2(speed.x, down) / WidthPerCell, 0),
+			_component(g - Vector2(right, speed.y) / WidthPerCell, 1))
+	face_velocity = advected
+
+
+func _enforce_walls():
+	for i in blocked.size():
+		var x := i % FlowW
+		var y := int(i / FlowW)
+		var east := x == FlowW - 1 or not blocked[i+1]
+		var south := y < FlowH - 1 and not blocked[i+FlowW]
+		var west := x > 0 and not blocked[i-1]
+		var north := y > 0 and not blocked[i-FlowW]
+		var openings := int(east) + int(south) + int(west) + int(north)
+		coefficients[i] = -1.65 / openings if openings and not blocked[i] else .0
+		if blocked[i] or not east: face_velocity[i].x = wall_speed.x
+		if blocked[i] or not south: face_velocity[i].y = wall_speed.y
+		if y == FlowH - 1: face_velocity[i].y = 0.
+		if x == FlowW - 1: face_velocity[i].x = face_velocity[i-1].x
+
+
+func _divergence(i: int) -> float:
+	var left := face_velocity[i-1].x if i % FlowW else Inflow
+	var top := face_velocity[i-FlowW].y if i >= FlowW else .0
+	return face_velocity[i].x - left + face_velocity[i].y - top
+
+
+func _residual() -> float:
+	var sum := 0.
+	for i in blocked.size():
+		if not blocked[i]:
+			var d := _divergence(i)
+			sum += d * d
+	return sum / blocked.size()
+
+
+func _solve_flow():
+	wall_speed = post - last_post
+	last_post = post
+	_transport()
+	_enforce_walls()
+	before_projection = _residual()
+	# Gauss-Seidel pressure corrections update only unconstrained faces.
+	# The inlet stays fixed and the outlet is free to adjust.
+	for iteration in (42 if frame == 0 else 13):
+		for i in blocked.size():
+			if coefficients[i] == 0.: continue
+			var pressure := coefficients[i] * _divergence(i)
+			if i % FlowW == FlowW - 1 or not blocked[i+1]:
+				face_velocity[i].x += pressure
+			if i < (FlowH-1) * FlowW and not blocked[i+FlowW]:
+				face_velocity[i].y += pressure
+			if i % FlowW != 0 and not blocked[i-1]:
+				face_velocity[i-1].x -= pressure
+			if i >= FlowW and not blocked[i-FlowW]:
+				face_velocity[i-FlowW].y -= pressure
+	after_projection = _residual()
 
 
 func _advect():
-	# Feed the very same sequence on both sides, even if exit times differ.
+	if enabled: _solve_flow()
+	# Feed the same sequence on both sides, even if exit times differ.
 	for inlet in 4:
 		var source := Vector2(-2, rng.randf_range(60., 261.))
 		tracers.append(source)
 		tails.append(PackedVector2Array([source]))
 	for i in range(tracers.size() - 1, -1, -1):
 		var p := tracers[i]
+		p += _velocity(p + .5 * _velocity(p))
+		# Keep tracers outside the subcell portion of the round wall, too.
 		if enabled and p.distance_to(post) < Radius + 1.:
 			var normal := (p - post).normalized()
 			if normal == Vector2.ZERO: normal = Vector2.DOWN
 			p = post + normal * (Radius + 1.)
 			tails[i].clear()
-		p += _velocity(p + .5 * _velocity(p))
 		if p.x > 610 or p.y > 277 or p.y < 44:
 			tracers.remove_at(i)
 			tails.remove_at(i)
@@ -937,6 +1290,30 @@ func _advect():
 		tracers[i] = p
 		tails[i].append(p)
 		if tails[i].size() > 8: tails[i].remove_at(0)
+
+
+func _verify_flow() -> bool:
+	var inside := 0
+	for point in tracers:
+		if not point.is_finite(): return false
+		if point.distance_to(post) < Radius: inside += 1
+	if not enabled: return face_velocity.is_empty() and inside > 0
+	if inside or after_projection >= before_projection or after_projection > .02: return false
+	var diverted := 0
+	var solid_cells := 0
+	for i in blocked.size():
+		var v := face_velocity[i]
+		if not v.is_finite(): return false
+		if blocked[i]:
+			solid_cells += 1
+			if not v.is_equal_approx(wall_speed): return false
+		elif absf(v.y) > Inflow * .1:
+			diverted += 1
+		if i % FlowW < FlowW - 1 and blocked[i+1] and not is_equal_approx(v.x, wall_speed.x):
+			return false
+		if i < (FlowH-1)*FlowW and blocked[i+FlowW] and not is_equal_approx(v.y, wall_speed.y):
+			return false
+	return solid_cells > 50 and diverted > 30
 
 
 func _trough():
@@ -955,3 +1332,14 @@ func _trough():
 	_caption(Vector2(16, 26), "Inflow    →", Mint)
 	_caption(Vector2(404, 26), "→    Outflow", White)
 	_caption(Vector2(16, 312), "Move the post with the arrow keys", Azure, 17)
+
+
+func verify_implementation() -> bool:
+	match id:
+		199: return _verify_hinges()
+		390: return _verify_erosion()
+		394, 476: return specimen.verify_implementation()
+		395: return _verify_clip()
+		506: return _verify_flow()
+	# Other land scenes are outside this set of implementation checks.
+	return true

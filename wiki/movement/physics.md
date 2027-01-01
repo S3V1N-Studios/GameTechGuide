@@ -67,13 +67,13 @@ Follow the ball against the faint arc below the anchor. The solver restores the 
 [![Sleeping bodies. A, left — All six crates keep running their physics updates. B, right — Settled crates sleep until the hammer wakes one.](../../comparisons/previews/356.png)](../../comparisons/356.gif)
 
 <!-- capture 356 -->
-**Teaching model** · [Watch the GIF](../../comparisons/356.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/356.gif)
 
 | A · Keep updating all six | B · Sleep until disturbed |
 | --- | --- |
 | All six crates keep running their physics updates. | Settled crates sleep until the hammer wakes one. |
 
-Watch the awake count when the pile settles and when the hammer hits the top crate. These stacked boxes move vertically and sleep after 18 quiet ticks on a support.
+Watch the awake count when the pile settles and when the hammer hits the top crate. The hammer checks for contact even when settled crates have skipped their physics updates.
 
 `./capture --play 356` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/motion.gd)
 <!-- /capture -->
@@ -111,13 +111,13 @@ Compare the marked spokes and the two paths after contact. This two-disc solver 
 [![Vehicle Physics. A, left — The body pitches with the road. B, right — The wheel rises into its arch as the spring compresses.](../../comparisons/previews/511.png)](../../comparisons/511.gif)
 
 <!-- capture 511 -->
-**Teaching model** · [Watch the GIF](../../comparisons/511.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/511.gif)
 
 | A · Fixed wheel mounts | B · Spring suspension |
 | --- | --- |
 | The body pitches with the road. | The wheel rises into its arch as the spring compresses. |
 
-Watch the travel marker above the front hub as it crosses the hump. The wheels follow the road at a shared speed while springs and dampers move the body.
+Watch the travel marker above the front hub as it crosses the hump. Both cars follow the same road at the same speed while spring forces control body height and tilt on the right.
 
 `./capture --play 511` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/motion.gd)
 <!-- /capture -->
@@ -133,13 +133,13 @@ Watch the travel marker above the front hub as it crosses the hump. The wheels f
 [![Soft Body. A, left — The ball bounces with a round outline. B, right — The bottom dents around the bar and the shell wobbles.](../../comparisons/previews/512.png)](../../comparisons/512.gif)
 
 <!-- capture 512 -->
-**Teaching model** · [Watch the GIF](../../comparisons/512.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/512.gif)
 
 | A · Rigid ball | B · Elastic shell |
 | --- | --- |
 | The ball bounces with a round outline. | The bottom dents around the bar and the shell wobbles. |
 
-Check the underside at the pause and watch the outline after the first rebound. A ring of point masses with spring constraints models a soft shell in two dimensions.
+Check the underside at the pause and watch the outline after the first rebound. Springs and an area constraint let the shell bend around the bar while resisting collapse.
 
 `./capture --play 512` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/motion.gd)
 <!-- /capture -->
@@ -177,13 +177,13 @@ Follow the courier past the spot where the crate stood. The broken crate stops b
 [![Fracture. A, left — The whole pane drops after impact. B, right — Individual pieces fall away from the strike point.](../../comparisons/previews/509.png)](../../comparisons/509.gif)
 
 <!-- capture 509 -->
-**Teaching model** · [Watch the GIF](../../comparisons/509.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/509.gif)
 
 | A · One rigid pane | B · Separate along the cracks |
 | --- | --- |
 | The whole pane drops after impact. | Individual pieces fall away from the strike point. |
 
-Check the inset against the gaps in the pane during the pause just after impact. The pane uses a prepared radial cut pattern and simple ballistic motion.
+Match the lines in the inset to the edges of the glass pieces during the pause after impact. The impact point sets the cut pattern, with smaller pieces clustered near the strike.
 
 `./capture --play 509` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/motion.gd)
 <!-- /capture -->

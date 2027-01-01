@@ -33,7 +33,15 @@ Start at a low volume. In `./capture --play 581`, listen to the wind and surf un
 - In 406 and 407, both views share one soundtrack. Compare the caption or direction cue.
 - In 409, press Space to enable menu narration. Use Up and Down to move, Left and Right to change a setting, and Space to repeat it.
 
-**GIFs are silent.** The 33 listening tests include separate **Hear A** and **Hear B** WAV links. Some tracks deliberately match. In 420 and 421, compare the amount of work or memory needed to keep the sound the same. The adaptive music example, 573, is a silent model of when tracks switch.
+**GIFs are silent.** The 34 listening tests have separate **Hear A** and **Hear B** WAV links. In 420 and 421 the sound stays identical while the work or memory changes. In [573](../wiki/sound/mix.md#item-573) the game synthesizes an original bass loop. A second instrument enters on the beat when the courier crosses into danger.
+
+### Try controller rumble
+
+Run `./capture --play 524` with a controller that supports vibration. Press Up to opt in, then Space to release the weight. Press Down to stop. A short, firm pulse marks impact. A softer tap follows. Switching away from the game disarms the controller.
+
+In automatic replay the game sends start and stop commands to a disconnected Godot input slot. The chart reads back both motor strengths. It cannot measure how the motors actually move. Recordings and tests never activate a physical controller.
+
+`./capture --check` verifies both motor levels, both durations and the silent gap on every replay tick. With g++, pkg-config and SDL 3.2 or newer development files, it also [replays the four changes on an SDL virtual controller](native/rumble/check.cpp) and checks the events received. This second check is separate from the physical driver.
 
 ## What you need
 
@@ -53,6 +61,23 @@ Run these checks separately from the repository root.
 `--check` checks the guide’s entry and image mappings, exercises Markdown replacement in memory and steps both sides of every replay with drawing disabled. It can run without a display. You still need to record and review the result to check GPU shaders, pictures and sound.
 
 On Linux, a machine with a separate driver setup can use an optional executable at `~/.config/gametechguide/gpu-wrapper`. It takes a command followed by its arguments and runs that command with the local driver environment. The launcher tries the ordinary driver first and retries through this wrapper only if the probe fails to find physical hardware. An explicit `VK_DRIVER_FILES` or `VK_ICD_FILENAMES` selection takes precedence. The engine checks the selected GPU again before starting a scene.
+
+## Native Vulkan examples
+
+Most examples only need the game. The following nine also use a small offscreen program in [native](native). On Linux install a C++17 compiler (g++), the Vulkan development headers and loader, and glslangValidator. On Debian these are available as `g++`, `libvulkan-dev` and `glslang-tools`. The launcher builds only selected helpers, caches them by source content in `.game-cache/native` and recreates their output for each recording or play session. Use a physical Vulkan 1.2 or newer GPU with the listed features.
+
+| Replay | What it runs | Extra requirements and scope |
+| --- | --- | --- |
+| [79 and 80](native/vkrays/main.cpp) | Water reflections and inline checks for blocked sunlight | Vulkan acceleration structures, ray queries and buffer device addresses. A second shader path checks the hits against every triangle. |
+| [229](native/vkqueue/main.cpp) | Graphics and compute submissions on one queue or two | Separate graphics and compute families with timestamps. Each displayed trace comes from a median-duration run of 31 trials. Overlap varies with the workload and hardware. |
+| [232 and 299](native/vkrate/main.cpp) | Coarse shading around a fine region | Hardware fragment shading rate, a rate attachment and fragment invocation statistics. A script moves the focus in 299. |
+| [247 and 248](native/vkdepth/main.cpp) | Depth prepass and early depth tests | Fragment storage atomics. Color and depth must agree for the two views. The counters cover the color pass. |
+| [289](native/vknis/UPSTREAM.md) | NVIDIA Image Scaling | The included MIT-licensed SDK shader runs at full precision on SDR input. |
+| [324](native/vkframe/README.md) | Vulkan frame capture and inspection | Matching RenderDoc library, development header and Python replay module. See the linked setup for a local install. Only the demo opts into the capture layer. |
+
+For example, `./capture --only 79,80` records the two ray tests. If a required feature is missing, that example stops with a diagnostic and the remaining supported recordings can continue. The published images are still available on any device. No program needs to inspect another running game.
+
+The [implementation list](../IMPLEMENTATIONS.md) distinguishes a native product run from an independent example. Some techniques are implemented in software within the game to show intermediate data. The final game view still requires the GPU.
 
 ## Record a few examples
 

@@ -42,6 +42,8 @@ func build(n, side, _vp):
 			waves.seed = 746
 		409:
 			_menu_init()
+		538:
+			_reset_bridge()
 
 
 func tick(frame, keys, playing):
@@ -432,66 +434,103 @@ func _door():
 	_footer(status)
 
 
-# Score each point by travel cost plus an optional exposure cost.
+# Environment query. Candidates are level markers. The same solid rectangles
+# that appear on screen reject unreachable paths and occlude enemy sight lines.
 const POSTS = [Vector2(204,53), Vector2(172,143), Vector2(214,228)]
 const START = Vector2(45,143)
+const COVER = [Rect2(253, 57, 22, 60)]
+const AGENT_RADIUS = 16.
 var foe := Vector2(322,143)
-var exposed := []
-var distances := []
+var cover_scores := []
 var best := -1
+
+
+func _first_hit(origin: Vector2, target: Vector2, solids: Array, radius = 0.):
+	var nearest = null
+	var distance = INF
+	for solid in solids:
+		var r: Rect2 = solid.grow(radius)
+		if r.has_point(origin):
+			return origin
+		var corners = [r.position, Vector2(r.end.x, r.position.y), r.end,
+			Vector2(r.position.x, r.end.y)]
+		for i in 4:
+			var hit = Geometry2D.segment_intersects_segment(origin, target, corners[i-1], corners[i])
+			if hit != null and origin.distance_squared_to(hit) < distance:
+				nearest = hit
+				distance = origin.distance_squared_to(hit)
+	return nearest
+
+
+func _score_cover(origin, threat, points, solids, penalty):
+	var scores = []
+	var winner = -1
+	var low = INF
+	for p in points:
+		var reachable = _first_hit(origin, p, solids, AGENT_RADIUS) == null
+		var hit = _first_hit(threat, p, solids)
+		var travel = roundi(origin.distance_to(p) / 10.)
+		var risk = penalty if hit == null else 0
+		var cost = travel + risk if reachable else INF
+		if cost < low:
+			low = cost
+			winner = scores.size()
+		scores.append({"point": p, "hit": hit, "travel": travel, "risk": risk, "cost": cost})
+	return {"scores": scores, "winner": winner}
 
 
 func _query():
 	at = START
-	best = -1
-	var low = INF
-	exposed.clear()
-	distances.clear()
-	for i in POSTS.size():
-		var hit = Geometry2D.segment_intersects_segment(foe, POSTS[i], Vector2(264,57), Vector2(264,117))
-		exposed.append(hit == null)
-		distances.append(roundi(START.distance_to(POSTS[i]) / 10.))
-		var cost = distances[i] + (10 if enabled and exposed[i] else 0)
-		if cost < low:
-			low = cost
-			best = i
+	var report = _score_cover(at, foe, POSTS, COVER, 10 if enabled else 0)
+	cover_scores = report.scores
+	best = report.winner
 
 
 func _take_cover():
 	if press or move.y:
 		foe.y = clampf(foe.y + move.y*55, 62, 228)
 		_query()
-	if f >= 26:
-		at = at.move_toward(POSTS[best], 2.6)
+	if f >= 26 and best >= 0:
+		at = at.move_toward(cover_scores[best].point, 2.6)
 
 
 func _places():
-	for i in POSTS.size():
-		var p = POSTS[i]
-		var hit = Geometry2D.segment_intersects_segment(foe,p,Vector2(264,57),Vector2(264,117))
-		_dashes(foe, p if hit == null else hit, RED)
-		if hit != null:
-			_dashes(hit,p,MINT)
-		_rim(p,24,MINT if best == i else LINE,3)
-		_txt(p.x + 22,p.y + (25 if i==2 else -19),str(i+1),WHITE,19)
-	_dashes(START, POSTS[best], MINT)
-	_crate(253,57,22,60)
+	for i in cover_scores.size():
+		var spot = cover_scores[i]
+		_dashes(foe, spot.point if spot.hit == null else spot.hit, RED)
+		if spot.hit != null:
+			_dashes(spot.hit,spot.point,MINT)
+		_rim(spot.point,24,MINT if best == i else LINE,3)
+		_txt(spot.point.x + 22,spot.point.y + (25 if i==2 else -19),str(i+1),WHITE,19)
+	if best >= 0:
+		_dashes(START, cover_scores[best].point, MINT)
+	for r in COVER:
+		_crate(r.position.x,r.position.y,r.size.x,r.size.y)
+	for spot in cover_scores:
+		if spot.hit != null:
+			_disc(spot.hit,6,DEEP)
+			_rim(spot.hit,5,GOLD,3)
 	_bot(foe,true,false)
-	_bot(at,false,at != POSTS[best])
+	_bot(at,false,best >= 0 and at != cover_scores[best].point)
 	_box(353,0,223,278,DEEP)
 	_txt(363,31,"Lower cost wins",WHITE,19,202)
-	_txt(363,63,"Spot    Travel    Risk    Sum",DIM,16,202)
-	for i in 3:
+	for column in 4:
+		_txt([360,409,468,523][column],63,["Spot","Travel","Risk","Sum"][column],DIM,16)
+	for i in cover_scores.size():
 		var y = 94 + i*45
+		var row = cover_scores[i]
 		if best == i:
 			_box(361,y-23,207,35,SKY)
-		var risk = 10 if exposed[i] and enabled else 0
 		_txt(367,y,str(i+1),WHITE)
-		_txt(415,y,str(distances[i]),WHITE)
-		_txt(473,y,"+%d" % risk,RED if risk else MINT)
-		_txt(532,y,str(distances[i]+risk),GOLD)
+		_txt(415,y,str(row.travel),WHITE)
+		_txt(473,y,"+%d" % row.risk,RED if row.risk else MINT)
+		_txt(532,y,str(int(row.cost)) if is_finite(row.cost) else "×",GOLD)
 	_txt(359,243,"Exposed   +%d" % (10 if enabled else 0),RED,17,211)
-	_footer("Spot %d   /   %s" % [best+1, "In sight" if exposed[best] else "Behind the crate"], GOLD if exposed[best] else MINT)
+	if best < 0:
+		_footer("No reachable spot",RED)
+	else:
+		var safe = cover_scores[best].hit != null
+		_footer("Spot %d   /   %s" % [best+1, "Behind the crate" if safe else "In sight"], MINT if safe else GOLD)
 
 
 # Waves share their seed and health events. Only the release condition differs.
@@ -554,21 +593,61 @@ func _waves():
 	_footer(status, MINT if resting else WHITE)
 
 
-# An authored angular-rate signal drives both the device pose and fine aim.
+# One-axis gyro aiming. Replay the original, irregular rotation at its
+# recorded speed. Only interactive mobile play can opt in to live hardware.
+const GyroTrace = preload("res://gyro_data.gd")
+const GYRO_START := 48
+const GYRO_TICKS := 60 / GyroTrace.HZ
+const GYRO_SPAN := 11 * GYRO_TICKS
+const STEP = 1. / 60.
+const PIXELS_PER_DEGREE = 6.
 var tilt := 0.
 var stick_aim := 154.
 var cursor := 154.
+var gyro_armed := false
+var gyro_live := false
+var angular_rate := 0.
+var gyro_peak := 0.
+var gyro_history := PackedVector2Array()
+
+
+func _recorded_rate(tick: int) -> float:
+	# Midpoint integration of a linearly interpolated rate is exact over
+	# each tick since every original sample falls on a tick boundary.
+	if tick <= 0 or tick > GYRO_SPAN:
+		return 0.0
+	var i := (tick - 1) / GYRO_TICKS
+	var fraction := ((tick - 1) % GYRO_TICKS + 0.5) / GYRO_TICKS
+	# Positive gyro Z turns counterclockwise. Screen X grows to the right.
+	return -lerpf(GyroTrace.Z[i], GyroTrace.Z[i + 1], fraction)
+
+
+func _can_use_sensor() -> bool:
+	return manual and DisplayServer.get_name() != "headless" and OS.has_feature("mobile") \
+		and OS.get_cmdline_user_args().size() < 2
 
 
 func _aim():
 	if manual:
 		stick_aim = clampf(stick_aim+stick.x*3,35,526)
-		tilt = clampf(tilt-stick.y*.2,-12,12)
+		if press:
+			tilt = 0.
+			gyro_armed = _can_use_sensor()
+		angular_rate = -stick.y * deg_to_rad(12.)
+		if gyro_armed and _can_use_sensor():
+			var rate = Input.get_gyroscope()
+			if rate.is_finite() and not rate.is_zero_approx():
+				gyro_live = true
+			if gyro_live:
+				angular_rate = -rate.z if rate.is_finite() else 0.
 	else:
 		stick_aim = 154 + 152*smoothstep(5,45,f)
-		if f > 60 and f <= 100:
-			tilt += .2
-	cursor = stick_aim + (tilt*6 if enabled else 0.)
+		angular_rate = _recorded_rate(f - GYRO_START)
+	tilt = clampf(tilt + rad_to_deg(angular_rate) * STEP, -12., 12.)
+	if not manual and f >= GYRO_START and f <= GYRO_START + GYRO_SPAN:
+		gyro_peak = maxf(gyro_peak, tilt)
+		gyro_history.append(Vector2(29 + 177.0 * (f-GYRO_START) / GYRO_SPAN, 172 - 8*tilt))
+	cursor = clampf(stick_aim + (tilt*PIXELS_PER_DEGREE if enabled else 0.), 28., 548.)
 
 
 func _range():
@@ -587,20 +666,53 @@ func _range():
 		_line(c+axis*7,c+axis*28,MINT,3)
 	_rim(c,18,DEEP,3)
 	_disc(c,3,DEEP)
+	if not manual:
+		var stage := "Stick movement" if f < GYRO_START else "Recorded phone turn"
+		_box(14,12,207,36,DEEP)
+		_txt(20,37,stage,WHITE,18,195)
+		if not gyro_history.is_empty():
+			_box(14,54,207,137,DEEP)
+			_txt(17,77,"Turn angle",GOLD,16,201)
+			_line(Vector2(29,172),Vector2(206,172),LINE)
+			_dashes(Vector2(29,108),Vector2(206,108),LINE)
+			_txt(28,102,"8°",DIM,15)
+			if gyro_history.size() > 1:
+				draw_polyline(gyro_history,GOLD,3,true)
+			_disc(gyro_history[-1],4,WHITE)
 	_box(0,205,576,119,DEEP)
-	draw_set_transform(Vector2(89,262),deg_to_rad(tilt))
-	for s in [-1,1]:
-		_line(Vector2(s*32,-6),Vector2(s*48,19),DIM,28)
-		_disc(Vector2(s*46,18),14,DIM)
-	_box(-44,-19,88,35,DIM)
-	_disc(Vector2(-24,-2),11,INK)
-	_disc(Vector2(-24+5*(stick.x if manual else int(f>5 and f<45)),-2),6,GOLD)
-	for d in [Vector2(0,-7),Vector2(-7,0),Vector2(7,0),Vector2(0,7)]:
-		_disc(Vector2(24,-2)+d,3,INK)
+	# Landscape phone with a virtual stick. Use the actual angle, including
+	# the small reversal in the recording after the first clockwise turn.
+	draw_set_transform(Vector2(85,252),deg_to_rad(tilt))
+	_box(-58,-29,116,58,DIM)
+	_box(-53,-24,106,48,INK)
+	_rim(Vector2(-27,0),16,LINE,3)
+	_disc(Vector2(-27+8*(stick.x if manual else int(f>5 and f<45)),0),8,GOLD)
+	for d in [Vector2(0,-10),Vector2(-10,0),Vector2(10,0),Vector2(0,10)]:
+		_disc(Vector2(29,0)+d,4,MINT)
 	draw_set_transform(Vector2.ZERO)
-	_txt(170,243,"Simulated tilt   %.1f°" % tilt,GOLD,19)
-	_txt(170,274,"Aim assist off",DIM,17)
-	_txt(170,301,"Distance to center   %d px" % roundi(abs(cursor-354)),MINT,18)
+	var source := "Phone gyro replay"
+	if manual:
+		source = "Live gyro" if gyro_live else "Keyboard rotation"
+	_txt(165,233,"%s     %.2f°" % [source,tilt],GOLD,19)
+	_txt(165,259,"Aim assist off     •     %.1f°/s" % rad_to_deg(angular_rate),DIM,17)
+	_txt(165,285,"Distance to center   %.1f px" % abs(cursor-354),MINT,18)
+	if not manual:
+		_txt(6,313,"Adapted from A. AlSahly   •   UCI 755   •   CC BY 4.0",DIM,15,564)
+
+
+func _verify_gyro() -> bool:
+	# Cross-check 60 Hz integration against the trapezoidal area of each
+	# original interval, including the reversal, on both sides of the pair.
+	if GyroTrace.Z.size() != 12 or gyro_live or gyro_armed or gyro_history.size() != GYRO_SPAN + 1:
+		return false
+	var angle := 0.0
+	for i in GyroTrace.Z.size() - 1:
+		angle -= rad_to_deg((GyroTrace.Z[i] + GyroTrace.Z[i+1]) * 0.5 / GyroTrace.HZ)
+		var sampled := gyro_history[(i + 1) * GYRO_TICKS]
+		if absf((172.0 - sampled.y) / 8.0 - angle) > 0.0001:
+			return false
+	return absf(tilt - 7.9741888) < 0.0001 and gyro_peak > 8.86 and gyro_peak < 9.0 \
+		and is_equal_approx(stick_aim,306.0) and absf(cursor - (353.84513 if enabled else 306.0)) < 0.001
 
 
 # Offline eSpeak NG clips. A manual Space press opts in to audio in the live game.
@@ -688,47 +800,84 @@ func _menu():
 		_txt(21,276,HELP[focus],WHITE,23,533)
 
 
-# Deterministic queue with a second ping sample at eight simulated seconds.
-const NAMES = ["Ada", "Bo", "Kit", "Ren", "Uma", "Zeph"]
-const SKILLS = [90,74,60,54,46,36]
-var ping := [46,62,54,48,58,94]
+# Matchmaking over timestamped local tickets. The data is fictional. The matcher
+# receives the arrived tickets and the most recent ping for each waiting player.
+const TICKETS = [
+	{"user": "Ada", "skill": 90, "party": "", "joined": 0, "ping": 46},
+	{"user": "Bo", "skill": 74, "party": "Duo", "joined": 1, "ping": 62},
+	{"user": "Ren", "skill": 54, "party": "", "joined": 2, "ping": 48},
+	{"user": "Kit", "skill": 60, "party": "Duo", "joined": 3, "ping": 54},
+	{"user": "Uma", "skill": 46, "party": "", "joined": 4, "ping": 58},
+	{"user": "Zeph", "skill": 36, "party": "", "joined": 5, "ping": 94}
+]
+const TEAM_SIZE = 3
+const PING_LIMIT = 70
+var waiting := []
 var wait_time := -1
 var split := 0
 var gap := 0
-var arrivals := 0
+var totals := Vector2i.ZERO
 var elapsed := 0
+var delayed_for_ping := false
 
 
-func _team_gap(bits):
-	var total = 0
-	for i in 6:
-		total += SKILLS[i] if bits & (1<<i) else -SKILLS[i]
-	return absi(total)
+func _team_scores(players, bits):
+	var sums = Vector2i.ZERO
+	for i in players.size():
+		sums[0 if bits & (1<<i) else 1] += players[i].skill
+	return sums
+
+
+func _find_match(players: Array, team_size: int, ping_limit: int) -> int:
+	if players.size() != 2 * team_size:
+		return 0
+	# Enumerate whole parties. Independent players each form a group of one.
+	var groups = {}
+	for i in players.size():
+		var ticket = players[i]
+		if ticket.ping > ping_limit:
+			return 0
+		var group = i if ticket.party.is_empty() else ticket.party
+		groups[group] = groups.get(group, 0) | (1 << i)
+	var choices = groups.values()
+	var best_split = 0
+	var min_gap = INF
+	# Fix the first group on Gold to discard mirrored assignments.
+	for choice in range(1, 1 << choices.size(), 2):
+		var bits = 0
+		for i in choices.size():
+			if choice & (1<<i):
+				bits |= choices[i]
+		var count = 0
+		for i in players.size():
+			count += int(bool(bits & (1<<i)))
+		if count != team_size:
+			continue
+		var sums = _team_scores(players, bits)
+		var diff = absi(sums.x - sums.y)
+		if diff < min_gap:
+			best_split = bits
+			min_gap = diff
+	return best_split
 
 
 func _queue_players():
-	# Lock in the ping sample that each policy actually used.
 	if wait_time >= 0:
 		return
-	elapsed = mini(8,int(f/15))
-	arrivals = mini(6,elapsed+1)
-	if elapsed >= 8 or press:
-		ping[5] = 56
-	if arrivals < 6 or (enabled and ping.max()>70):
+	elapsed = int(f/15)
+	while waiting.size() < TICKETS.size() and TICKETS[waiting.size()].joined <= elapsed:
+		waiting.append(TICKETS[waiting.size()].duplicate())
+	if waiting.size() != TEAM_SIZE * 2:
 		return
-	wait_time = elapsed
-	split = 7
-	gap = _team_gap(split)
-	if enabled:
-		for bits in range(1,64,2):
-			if bool(bits & 2) != bool(bits & 4):
-				continue
-			var members = 0
-			for i in 6:
-				members += int(bool(bits & (1<<i)))
-			if members == 3 and _team_gap(bits) < gap:
-				split = bits
-				gap = _team_gap(bits)
+	if elapsed >= 8 or press:
+		waiting.back().ping = 56
+	split = _find_match(waiting, TEAM_SIZE, PING_LIMIT) if enabled else (1 << TEAM_SIZE) - 1
+	if split == 0:
+		delayed_for_ping = waiting.any(func(ticket): return ticket.ping > PING_LIMIT)
+		return
+	wait_time = elapsed - waiting.front().joined
+	totals = _team_scores(waiting, split)
+	gap = absi(totals.x - totals.y)
 
 
 func _roster():
@@ -736,62 +885,111 @@ func _roster():
 	_txt(174,27,"Party together   /   70 ms limit" if enabled else "First three vs. next three",MINT if enabled else GOLD,17,380)
 	for i in 5:
 		_txt([23,135,222,352,457][i],57,["Player","Skill","Ping","Party","Team"][i],DIM,16)
-	for i in arrivals:
+	for i in waiting.size():
 		var y = 82+i*33
+		var ticket = waiting[i]
 		_box(14,y-19,548,30,DEEP if i%2 else SKY)
-		_txt(23,y+3,NAMES[i],WHITE,17)
-		_txt(136,y+3,str(SKILLS[i]),WHITE,17)
-		_txt(222,y+3,"%d ms" % ping[i], RED if ping[i]>70 else WHITE,17)
-		if i in [1,2]:
-			_txt(352,y+3,"Duo",GOLD,17)
+		_txt(23,y+3,ticket.user,WHITE,17)
+		_txt(136,y+3,str(ticket.skill),WHITE,17)
+		_txt(222,y+3,"%d ms" % ticket.ping, RED if ticket.ping>PING_LIMIT else WHITE,17)
+		if not ticket.party.is_empty():
+			_txt(352,y+3,ticket.party,GOLD,17)
 			_line(Vector2(340,y-7),Vector2(340,y+6),GOLD,4)
 		if split:
 			var first = bool(split & (1<<i))
 			_txt(457,y+3,"Gold" if first else "Mint",GOLD if first else MINT,17)
-	var status = "Waiting for six players"
 	if split:
-		status = "Skill gap   %d      /      First player waited   %d s" % [gap,wait_time]
-	elif arrivals == 6:
-		status = "Waiting for a ping of 70 ms or less"
-	_footer(status)
+		_box(0,278,576,46,DEEP)
+		_txt(6,308,"Gold   %d" % totals.x,GOLD,19,128)
+		_txt(141,308,"Mint   %d" % totals.y,MINT,19,128)
+		_txt(280,308,"Gap   %d" % gap,WHITE,19,104)
+		_txt(390,308,"First wait   %d s" % wait_time,WHITE,19,176)
+	elif delayed_for_ping:
+		_footer("Waiting for a ping of 70 ms or less")
+	else:
+		_footer("Waiting for six players")
 
 
-# Heat propagates downwind only within range. A burning support loses strength.
+# A one-dimensional heat field follows the wind. Timber samples the field at
+# the post, then a pinned plank swings under gravity after it loses support.
+const CELL = 6.
+const HINGE = Vector2(454,166)
+const POST_X = 254.
+const PLANK_LENGTH = 217.
+const IGNITION = .36
+const WIND = 266.4
+var air := PackedFloat64Array()
+var air_next := PackedFloat64Array()
 var cart := 56.
+var wheel_speed := 0.
 var heat := 0.
-var strength := 100.
+var strength := 1.
 var burning := false
-var fall := 0.
-var fall_speed := 0.
+var deck_angle := 0.
+var deck_velocity := 0.
 var second := false
+var first_run := {}
+var ignition_tick := -1
+var failure_tick := -1
 
 
 func _reset_bridge():
 	cart = 56.
+	wheel_speed = 0.
+	air.resize(int(576 / CELL))
+	air_next.resize(air.size())
+	air.fill(0.)
+	air_next.fill(0.)
 	heat = 0.
-	strength = 100.
+	strength = 1.
 	burning = false
-	fall = 0.
-	fall_speed = 0.
+	deck_angle = 0.
+	deck_velocity = 0.
+	ignition_tick = -1
+	failure_tick = -1
+
+
+func _transport(field: PackedFloat64Array, output: PackedFloat64Array, source_x, wind):
+	# First-order upwind advection, diffusion and cooling. Coefficients are
+	# nonnegative and sum to .93 including the 7% loss to ambient each tick.
+	var courant = clampf(wind * STEP / CELL, -.87, .87)
+	for i in range(1, field.size()-1):
+		var advected = (field[i-1] if courant >= 0 else field[i+1]) - field[i]
+		var diffusion = .06 * (field[i+1] + field[i-1] - 2. * field[i])
+		output[i] = .93 * (field[i] + absf(courant) * advected + diffusion)
+	output[clampi(roundi(source_x / CELL), 1, output.size()-2)] = 1.
 
 
 func _burn():
 	if (f == 115 and not manual) or press:
+		first_run = {"heat": heat, "ignition": ignition_tick, "failure": failure_tick,
+			"angle": deck_angle, "cart": cart}
 		second = not second
 		_reset_bridge()
-	if manual:
-		cart = clampf(cart+stick.x*4,47,213)
-	else:
-		cart = minf(cart+3.6,132 if second else 213)
-	var distance = 254 - cart
-	if enabled and not burning:
-		heat = clampf(heat + (3.5 if distance < 78 else -2.), 0, 100)
-		burning = heat >= 100
-	if burning:
-		strength = maxf(0,strength-4)
-	if strength == 0:
-		fall_speed += .45
-		fall += fall_speed
+
+	var stop_x = 213. if manual or not second else 132.
+	var drive = (stick.x if manual else 1.) * 240.
+	wheel_speed = move_toward(wheel_speed,drive,1260.*STEP)
+	cart = clampf(cart + wheel_speed*STEP,47.,stop_x)
+	if cart==stop_x or cart==47.:
+		wheel_speed = 0.
+	_transport(air, air_next, cart, WIND)
+	var previous = air
+	air = air_next
+	air_next = previous
+	var incoming = air[roundi(POST_X / CELL)] if enabled else 0.
+	heat += .09 * (incoming - heat)
+	if not burning and heat >= IGNITION:
+		burning = true
+		ignition_tick = f
+	if burning and strength > 0:
+		strength = maxf(0., strength - 2.4*STEP)
+		if strength == 0.:
+			failure_tick = f
+	if strength == 0.:
+		# Gravity torque on a rod of length L about one end, I = m L² / 3.
+		deck_velocity += 1.5 * 1550. * cos(deck_angle) / PLANK_LENGTH * STEP
+		deck_angle = minf(PI*.5, deck_angle + deck_velocity*STEP)
 
 
 func _flame(p, scale_factor = 1.):
@@ -806,7 +1004,7 @@ func _flame(p, scale_factor = 1.):
 
 
 func _bridge():
-	_box(0,223,576,55, Color("185271"))
+	_box(0,223,576,55,Color("185271"))
 	for i in 15:
 		var x = fmod(i*56+f,576)
 		_line(Vector2(x,236+13*(i%3)),Vector2(x+22,236+13*(i%3)),LINE,3)
@@ -815,17 +1013,28 @@ func _bridge():
 	_box(0,166,240,9,PLANK)
 	_box(454,166,122,9,PLANK)
 	for i in 5:
-		var x = fmod(29+i*98+f*4,576)
-		_line(Vector2(x,78),Vector2(x+37,78),DIM,2)
-		_line(Vector2(x+29,71),Vector2(x+37,78),DIM,2)
-		_line(Vector2(x+29,85),Vector2(x+37,78),DIM,2)
-	_box(244,171,20,64,PLANK if strength>0 else DEEP)
-	if fall < 150:
-		draw_set_transform(Vector2(454,166),-atan(fall/201.))
-		_box(-217,0,218,15,Color("754538"))
-		for i in 11:
-			_box(-216+i*20,-1,18,9,Color("eeae6d"))
-		draw_set_transform(Vector2.ZERO)
+		var x = fmod(29+i*98+f*WIND*STEP,576)
+		_line(Vector2(x,76),Vector2(x+37,76),DIM,2)
+		_line(Vector2(x+29,69),Vector2(x+37,76),DIM,2)
+		_line(Vector2(x+29,83),Vector2(x+37,76),DIM,2)
+
+	# Tint the wood and draw airborne sparks using the simulated cell values.
+	_box(244,171,20,64,DEEP)
+	_box(244,171,20,64*strength,PLANK.lerp(RED,minf(heat/IGNITION,1.)))
+	draw_set_transform(HINGE,-deck_angle)
+	_box(-PLANK_LENGTH,0,PLANK_LENGTH,15,Color("754538"))
+	for i in 11:
+		_box(-216+i*20,-1,18,9,Color("eeae6d"))
+	draw_set_transform(Vector2.ZERO)
+	_disc(HINGE,8,DEEP)
+	_disc(HINGE,4,DIM)
+	if enabled:
+		for i in range(1,air.size()-1):
+			var value = air[i]
+			if value < .06:
+				continue
+			var p = Vector2(i*CELL, 118. + 13.*sin(i*2.6-f*.29))
+			_disc(p,1.+value*4., Color(GOLD, minf(1.,value*2.)))
 	for j in [-1,1]:
 		var wheel = Vector2(cart+16*j,155)
 		_disc(wheel,11,DEEP)
@@ -836,23 +1045,23 @@ func _bridge():
 	_box(cart-31,117,62,8,GOLD)
 	_flame(Vector2(cart,118))
 	if burning and strength>0:
-		_flame(Vector2(254,172),1.15)
-	if enabled and heat>0 and not burning:
-		_rim(Vector2(254,188),16,RED,3)
+		_flame(Vector2(POST_X,172),1.15)
 	_box(0,0,576,55,DEEP)
 	_txt(16,34,"Heat",WHITE,17)
 	_txt(281,34,"Support",WHITE,17)
 	_box(69,21,185,12,SKY)
-	_box(69,21,1.85*heat,12,RED)
+	_box(69,21,185*heat,12,RED)
+	var ignition_x = 69 + 185*IGNITION
+	_line(Vector2(ignition_x,14),Vector2(ignition_x,40),GOLD,3)
 	_box(367,21,185,12,SKY)
-	_box(367,21,1.85*strength,12,MINT)
+	_box(367,21,185*strength,12,MINT)
 	var event = "Bridge intact"
 	if strength == 0:
 		event = "Support failed"
 	elif burning:
 		event = "Support burning"
-	elif heat > 0:
-		event = "Support heating up"
+	elif heat > .02:
+		event = "Below ignition"
 	var label = "Cart moving" if cart < (132 if second else 213) else "Cart farther away" if second else "Cart beside bridge"
 	if manual:
 		label = "Arrow keys move the cart"
@@ -984,23 +1193,151 @@ func _chase():
 	_footer(status,MINT if detour else WHITE)
 
 
-# Ground speed is integrated separately from the contact and clearance poses.
+# Kinematic runner. Probe the level geometry, reject obstructed trajectories,
+# then integrate vertical velocity while carrying the approach speed across.
+const GROUND = 239.
+const COURSE = [Rect2(269,174,46,65)]
+const HALF_WIDTH = 18.
+const TUCK = 24.
+const GRAVITY = 840.
+const RUN_SPEED = 216.
+const ARM_BONE = 30.5
 var run_x := 48.
 var speed := 0.
+var height := 0.
+var lift_velocity := 0.
 var vaulting := false
-const WALL_X = 269.
-const TOP = 174.
-const GROUND = 239.
+var direction := 1.
+var launch_speed := 0.
+var landing_speed := 0.
+var obstacle := Rect2()
+var hip := Vector2.ZERO
+var shoulder := Vector2.ZERO
+var hand := Vector2.ZERO
+var elbow := Vector2.ZERO
+var plant := false
+var hand_anchor := Vector2.ZERO
+var contact_ticks := 0
+var hand_error := 0.
+var lowest_clearance := INF
+var collided := false
+
+
+func _runner_bounds(x: float, rise: float) -> Rect2:
+	var tuck = TUCK * smoothstep(0.,38.,rise)
+	return Rect2(x-HALF_WIDTH, GROUND-rise-100., HALF_WIDTH*2., 100.-tuck)
+
+
+func _vault_proposal(x: float, horizontal: float, wall: Rect2, solids: Array) -> float:
+	if absf(horizontal) < 160. or wall.end.y < GROUND or wall.size.y > 76.:
+		return 0.
+	var distance = (wall.get_center().x - x) * signf(horizontal)
+	if distance <= 0.:
+		return 0.
+	# Center the apex over the obstacle. At the near and far edges the
+	# tucked feet must clear the top, including a spare tick of movement.
+	var edge_time = (wall.size.x*.5 + HALF_WIDTH) / absf(horizontal) + STEP
+	var min_rise = wall.size.y + 9. - TUCK + .5 * GRAVITY * edge_time * edge_time
+	var half_time = distance / absf(horizontal)
+	var rise = .5 * GRAVITY * half_time * half_time
+	if rise < min_rise or rise > 78. or rise < 38.:
+		return 0.
+	var initial = half_time * GRAVITY
+	var landing_x = x + 2. * half_time * horizontal
+	if landing_x < 32. or landing_x > 536.:
+		return 0.
+	for i in range(1,ceili(half_time*2./STEP)+1):
+		var t = i * STEP
+		var y = maxf(0., initial*t - .5*GRAVITY*t*t)
+		var bounds = _runner_bounds(x + horizontal*t,y)
+		for solid in solids:
+			if bounds.intersects(solid):
+				return 0.
+	return initial
+
+
+func _try_vault(solids):
+	var distance = INF
+	var ahead = Rect2()
+	for solid in solids:
+		var forward = (solid.get_center().x-run_x)*direction
+		if forward > 0 and forward < distance and solid.end.y >= GROUND:
+			distance = forward
+			ahead = solid
+	if ahead.size.x <= 0.:
+		return
+	# Wait until the next tick would leave too little room for the approach.
+	var initial = _vault_proposal(run_x, speed, ahead, solids)
+	if initial <= 0. or _vault_proposal(run_x+speed*STEP,speed,ahead,solids)>0.:
+		return
+	obstacle = ahead
+	launch_speed = speed
+	lift_velocity = initial
+	hand_anchor = Vector2(ahead.get_center().x + direction*(ahead.size.x*.5 - 9.), ahead.position.y)
+	vaulting = true
 
 
 func _run():
-	var input = stick.x if manual else 1.
-	speed = move_toward(speed,input*3.6,.24)
-	if run_x+speed >= WALL_X-18 and run_x < WALL_X+54 and not enabled and speed>0:
-		run_x = WALL_X-18
+	if not vaulting:
+		var input = stick.x if manual else 1.
+		speed = move_toward(speed, input*RUN_SPEED,864.*STEP)
+		if speed != 0.:
+			direction = signf(speed)
+		if enabled:
+			_try_vault(COURSE)
+	var next_x = run_x + speed*STEP
+	if vaulting:
+		height = maxf(0., height + lift_velocity*STEP - .5*GRAVITY*STEP*STEP)
+		lift_velocity -= GRAVITY*STEP
+		if height <= 0.:
+			landing_speed = speed
+			lift_velocity = 0.
+			vaulting = false
+	var bounds = _runner_bounds(next_x, height)
+	for solid in COURSE:
+		if bounds.position.x < solid.end.x and bounds.end.x > solid.position.x and vaulting:
+			lowest_clearance = minf(lowest_clearance,solid.position.y - bounds.end.y)
+		if bounds.intersects(solid):
+			next_x = solid.position.x-HALF_WIDTH if speed>0 else solid.end.x+HALF_WIDTH
+			speed = 0.
+			collided = true
+	run_x = clampf(next_x,32.,536.)
+	if run_x != next_x:
 		speed = 0.
-	run_x = clampf(run_x + speed,32,536)
-	vaulting = enabled and run_x>=211 and run_x<388
+	_solve_pose()
+
+
+# Two equal-length bones meet at the intersection of the endpoint circles.
+func _bend(root: Vector2, tip: Vector2, length: float, side: float) -> Vector2:
+	var axis = tip-root
+	var inset = sqrt(maxf(0.,length*length - axis.length_squared()*.25))
+	return root.lerp(tip,.5) + axis.normalized().orthogonal()*side*inset
+
+
+func _solve_pose():
+	var tuck = smoothstep(0.,38.,height)
+	hip = Vector2(run_x,GROUND-43.-height)
+	var lean = lerpf(7.,30.,tuck)
+	shoulder = hip + Vector2(direction*lean,-sqrt(32.*32.-lean*lean))
+	var stride = sin(run_x*.105)*minf(absf(speed)/RUN_SPEED,1.)*(1.-tuck)
+	var free_hand = shoulder + Vector2(direction*(-stride*24.+10.),32.)
+	hand = free_hand
+	plant = false
+	if vaulting:
+		var reach = shoulder.distance_to(hand_anchor)
+		var near_wall = shoulder.x >= obstacle.position.x-8. and shoulder.x <= obstacle.end.x+8.
+		if near_wall and reach <= 2.*ARM_BONE:
+			hand = hand_anchor
+			plant = true
+		else:
+			var t = smoothstep(0.,1.,1. - maxf(0.,reach-2.*ARM_BONE)/22.)
+			var toward = shoulder + (hand_anchor-shoulder).limit_length(2.*ARM_BONE)
+			hand = free_hand.lerp(toward,t*tuck)
+	elbow = _bend(shoulder,hand,ARM_BONE,-direction)
+	if plant:
+		contact_ticks += 1
+		var error = maxf(absf(shoulder.distance_to(elbow)-ARM_BONE),absf(elbow.distance_to(hand)-ARM_BONE))
+		hand_error = maxf(hand_error,maxf(error,absf(hand.y-obstacle.position.y)))
 
 
 func _limb(origin, joint, end, color, thickness):
@@ -1018,40 +1355,133 @@ func _vault():
 	for x in range(5,576,39):
 		_line(Vector2(x,GROUND+13),Vector2(x+17,GROUND+13),LINE,4)
 	_line(Vector2(0,GROUND),Vector2(576,GROUND),DIM,4)
-	_box(WALL_X,TOP,46,GROUND-TOP,PLANK)
-	_box(WALL_X-4,TOP,54,9,GOLD)
-	_line(Vector2(WALL_X+7,TOP+18),Vector2(WALL_X+39,GROUND-8),Color("764433"),6)
-	var t = clampf((run_x-211)/177.,0,1)
-	var arc = sin(t*PI) if vaulting else 0.
-	var tuck = smoothstep(0,.57,arc)
-	var stride = sin(run_x*.105)*clampf(absf(speed)/3.,0.,1.)*(1.-tuck)
-	var hip = Vector2(run_x,GROUND-43-arc*67)
-	var shoulder = hip+Vector2(7+arc*(13-32*t),-32+arc*30)
-	var plant = run_x >= 258 and run_x <= 309 and vaulting
+	for wall in COURSE:
+		draw_rect(wall,PLANK)
+		_box(wall.position.x-4,wall.position.y,wall.size.x+8,9,GOLD)
+		_line(wall.position+Vector2(7,18),wall.end-Vector2(7,8),Color("764433"),6)
+	var tuck = smoothstep(0.,38.,height)
+	var stride = sin(run_x*.105)*minf(absf(speed)/RUN_SPEED,1.)*(1.-tuck)
 	for side in [-1,1]:
-		var knee = hip + Vector2(7+side*stride*14+24*tuck,20-19*tuck+side*stride*4)
-		var foot = hip + Vector2(side*stride*30-4+side*11*tuck,38-maxf(0,-side*stride)*22-24*tuck)
+		var foot = hip + Vector2(direction*(side*stride*24.-4.+side*11.*tuck),
+			38.-maxf(0.,-side*stride)*22.-TUCK*tuck)
+		var knee = _bend(hip,foot,24.,direction)
 		_limb(hip,knee,foot,DEEP if side<0 else Color("446884"),10)
-		_line(foot,foot+Vector2(8,0),DEEP,10)
+		_line(foot,foot+Vector2(direction*8,0),DEEP,10)
 	_line(hip,shoulder,RED,23)
-	_line(shoulder,shoulder+Vector2(-24,arc*-7),MINT,7)
-	var hand = shoulder + Vector2(-stride*24+10,32)
-	if vaulting:
-		hand = hand.lerp(Vector2(294,TOP),smoothstep(211,258,run_x)*(1.-smoothstep(309,368,run_x)))
-	_limb(shoulder,shoulder.lerp(hand,.5)+Vector2(-6,0),hand,GOLD,8)
+	_line(shoulder,shoulder+Vector2(-24*direction,tuck*-7),MINT,7)
+	_limb(shoulder,elbow,hand,GOLD,8)
 	if plant:
 		_rim(hand,11,MINT,3)
-		_txt(324,156,"Hand planted",MINT,17)
-	_helmet(shoulder+Vector2(6,-15),GOLD,1.14)
+		_txt(obstacle.end.x+9,obstacle.position.y-18,"Hand planted",MINT,17)
+	_helmet(shoulder+Vector2(6*direction,-15),GOLD,1.14)
 	_box(0,0,576,49,DEEP)
-	_txt(17,32,"Speed   %d px/s" % roundi(speed*60),WHITE,20)
+	_txt(17,32,"Speed   %d px/s" % roundi(absf(speed)),WHITE,20)
 	_box(230,18,316,13,SKY)
-	_box(230,18,316*absf(speed)/3.6,13,MINT if enabled else GOLD)
+	_box(230,18,316*absf(speed)/RUN_SPEED,13,MINT if enabled else GOLD)
 	var state = "Approach"
 	if vaulting:
-		state = "Hand on wall" if plant else "Lift" if run_x<258 else "Landing"
-	elif run_x>=388:
+		state = "Hand on wall" if plant else "Lift" if lift_velocity>0. else "Landing"
+	elif landing_speed != 0. and speed == landing_speed:
 		state = "Exit at running speed"
-	elif speed==0 and run_x > 245:
+	elif speed==0 and collided:
 		state = "Stopped at wall"
 	_footer(state)
+
+
+# These checks run on the replay state before the first manual input. Exercise
+# counterexamples as well as the particular layout and roster shown on screen.
+func _verify_cover() -> bool:
+	if best != (0 if enabled else 1) or at != POSTS[best]:
+		return false
+	if cover_scores[0].hit == null or not is_equal_approx(cover_scores[0].hit.x,COVER[0].end.x):
+		return false
+	if cover_scores[1].hit != null or cover_scores[1].cost != (23 if enabled else 13):
+		return false
+	var open = _score_cover(START,foe,POSTS,[],10)
+	var sealed = _score_cover(START,foe,POSTS,[Rect2(64,37,15,212)],10)
+	var shifted = _score_cover(START,Vector2(322,228),POSTS,COVER,10)
+	return open.winner == 1 and sealed.winner == -1 and shifted.winner == 1
+
+
+func _verify_match() -> bool:
+	if waiting.size() != 6 or wait_time != (8 if enabled else 5):
+		return false
+	if delayed_for_ping != enabled or waiting.back().ping != (56 if enabled else 94):
+		return false
+	if totals != (Vector2i(180,180) if enabled else Vector2i(218,142)):
+		return false
+	if gap != absi(totals.x-totals.y) or (bool(split & 2) == bool(split & 8)) != enabled:
+		return false
+	# The unconstrained optimum splits the highest two skills. Joining their
+	# tickets forces a larger gap, and a third member makes that party too big.
+	var tickets = []
+	for skill in [85,75,40,30]:
+		tickets.append({"skill":skill,"ping":50,"party":""})
+	if _find_match(tickets,2,70) != 9:
+		return false
+	tickets[0].party = "A"
+	tickets[1].party = "A"
+	if _find_match(tickets,2,70) != 3:
+		return false
+	tickets[2].ping = 71
+	if _find_match(tickets,2,70) != 0:
+		return false
+	tickets[2].ping = 50
+	tickets[2].party = "A"
+	return _find_match(tickets,2,70) == 0
+
+
+func _verify_fire() -> bool:
+	if not second or first_run.is_empty() or first_run.cart <= cart:
+		return false
+	if strength != 1. or heat >= IGNITION or burning or deck_angle > 0.:
+		return false
+	if not enabled:
+		return first_run.heat == 0. and first_run.failure < 0 and first_run.angle == 0.
+	if first_run.ignition <= 0 or first_run.ignition >= first_run.failure or first_run.angle <= .5:
+		return false
+	if heat <= 0. or first_run.heat <= IGNITION:
+		return false
+	# A flame at the same position in reversed wind cannot heat the post enough.
+	var test_air = PackedFloat64Array()
+	test_air.resize(air.size())
+	var next = test_air.duplicate()
+	for i in 80:
+		_transport(test_air, next, first_run.cart, -WIND)
+		var previous = test_air
+		test_air = next
+		next = previous
+	return test_air[roundi(POST_X/CELL)] < .01 and test_air[roundi((first_run.cart-42.)/CELL)] > IGNITION
+
+
+func _verify_vault() -> bool:
+	var wall = COURSE[0]
+	if not enabled:
+		return collided and speed == 0. and contact_ticks == 0 and run_x + HALF_WIDTH == wall.position.x
+	if collided or vaulting or height != 0. or run_x <= wall.end.x or lowest_clearance <= 0. or not is_finite(lowest_clearance):
+		return false
+	if launch_speed != RUN_SPEED or landing_speed != launch_speed or contact_ticks < 5 or hand_error > .001:
+		return false
+	var approach = wall.get_center().x - RUN_SPEED*sqrt(2.*70./GRAVITY)
+	var clear = _vault_proposal(approach, RUN_SPEED, wall, COURSE)
+	var blocked = _vault_proposal(approach, RUN_SPEED, wall, COURSE+[Rect2(354,186,64,53)])
+	var slow = _vault_proposal(approach, 100., wall, COURSE)
+	return clear > 0. and blocked == 0. and slow == 0.
+
+
+func verify_implementation() -> bool:
+	match id:
+		370: return (at == finish) == enabled and (path.size() > 2) == enabled
+		377: return not danger and not hiding and at.y < 134. and (at.y > 81.) == enabled
+		379: return (at == FOOD) == enabled and hunger > 60
+		380: return at == LOCK and unlocked == enabled and (inventory == 1) == enabled
+		382: return _verify_cover()
+		383: return hp == 75 and spawned == (151 if enabled else 80)
+		399: return _verify_gyro()
+		409: return focus == 2 and clips.size() == (6 if enabled else 0)
+		436: return _verify_match()
+		538: return _verify_fire()
+		539: return results == [false,false,enabled]
+		540: return detour == enabled and (turn >= 1) == enabled
+		542: return _verify_vault()
+	return false

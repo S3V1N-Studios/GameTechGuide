@@ -26,12 +26,6 @@ var focus_mark := Vector3.ZERO
 var rails: Array = []
 var phase := 0.
 var time_tick := 0
-var prior_pixel := 0
-var live_pixel := 0
-var fetched_pixel := 0
-var old_row := PackedColorArray()
-var new_row := PackedColorArray()
-var row_result := PackedColorArray()
 var prior_anchor := Vector2.ZERO
 
 
@@ -123,16 +117,18 @@ func settings():
 			viewport.scaling_3d_mode = Viewport.SCALING_3D_MODE_NEAREST
 		elif id == 287:
 			viewport.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR
-	if id in [442,463]:
+	if id == 463:
+		_white_card()
+	if id == 442:
 		var card := ColorRect.new()
 		card.position = Vector2(16,234)
 		card.size = Vector2(96,50)
-		card.color = Color(.5,.5,.5) if id == 442 else Color(.91,.91,.91)
+		card.color = Color(.5,.5,.5)
 		add_child(card)
-	if id in EDGES or id in [163,259,260,310,442,448,449,452,454,455,456,457,458,463,475,515]:
+	if id in EDGES or id in [163,259,260,310,442,448,449,452,454,455,456,457,458,475,515]:
 		post = ShaderMaterial.new()
 		post.shader = preload("res://shaders/camera.gdshader")
-		post.set_shader_parameter("mode",id if enabled or id in [442,458,463] else 0)
+		post.set_shader_parameter("mode",id if enabled or id in [442,458] else 0)
 		post.set_shader_parameter("strength",float(enabled))
 		var fx := ColorRect.new()
 		fx.size = VIEW
@@ -352,9 +348,7 @@ func build(n,side,vp):
 		clear_stage()
 		env.background_mode = Environment.BG_COLOR
 		env.background_color = INK
-		old_row.resize(22)
-		new_row.resize(22)
-		row_result.resize(22)
+		_make_plates()
 	if id == 454:
 		magnify(Vector2(55,156),5,"5×   OUTER POST",Rect2(338,49,220,160))
 	if id == 456:
@@ -391,19 +385,296 @@ func build(n,side,vp):
 	ui.draw.connect(paint)
 
 
-func motion_sample(frame, manual):
-	var dx = int(round(drag.x)) if manual else roundi(6.*sin(frame*.045))
-	live_pixel = 10+clampi(dx,-7,7)
-	if frame == 0:
-		prior_pixel = live_pixel
-	for i in 22:
-		old_row[i] = (GOLD if i == prior_pixel else MINT if i == prior_pixel-1 else Color("35556c"))
-		new_row[i] = (GOLD if i == live_pixel else MINT if i == live_pixel-1 else Color("35556c"))
-	for i in 22:
-		var source_i = i-(live_pixel-prior_pixel) if enabled else i
-		var history = old_row[source_i] if source_i>=0 and source_i<22 else new_row[i]
-		row_result[i] = history.lerp(new_row[i],.42)
-	fetched_pixel = prior_pixel if enabled else live_pixel
+# #221. Three layers of original pixel art are rasterized into a color image
+# and a surface-ID buffer. History is the last resolved image, including any
+# ghosts accumulated by the uncompensated comparison.
+const FILM_SIZE := Vector2i(144,40)
+const FERRY_LIGHT := Vector2i(16,3)
+const CURRENT_WEIGHT := .42
+var plates: Array[Image] = []
+var layer_pose: Array[Transform2D] = []
+var surfaces := PackedByteArray()
+var earlier: Image
+var current: Image
+var resolved: Image
+var previews: Array[ImageTexture] = []
+var light_pixel := Vector2i.ZERO
+var old_light := Vector2i.ZERO
+var lookup := Vector2i.ZERO
+var hidden_history := 0
+var frames_resolved := 0
+var piloting := false
+
+
+func _make_plates():
+	# Sunset, breakwater, distant lamps, striped tower, then the sea.
+	var bay := Image.create_empty(208,40,false,Image.FORMAT_RGBA8)
+	for y in 24:
+		bay.fill_rect(Rect2i(0,y,208,1), Color("274171").lerp(Color("e78968"),y/24.))
+	for x in range(0,208,7):
+		var h = rng.randi_range(4,10)
+		bay.fill_rect(Rect2i(x,24-h,6,h),Color("384568"))
+		for j in range(25-h,22,3):
+			bay.set_pixel(x+2,j,Color("ffc889"))
+			bay.set_pixel(x+4,j,Color("ffa462"))
+	for i in 5:
+		bay.fill_rect(Rect2i(78,9+3*i,6,3),Color("ef5246") if i%2 else Color("fff3da"))
+	bay.fill_rect(Rect2i(77,5,8,4),INK)
+	bay.fill_rect(Rect2i(79,6,4,2),GOLD)
+	for i in 3:
+		bay.fill_rect(Rect2i(79-i,2+i,4+2*i,1),Color("ec5444"))
+	bay.fill_rect(Rect2i(0,24,208,16),Color("12516a"))
+	for i in 95:
+		bay.fill_rect(Rect2i(rng.randi_range(0,202),rng.randi_range(24,39),rng.randi_range(2,6),1),
+			Color("418b97") if i%3 else Color("103950"))
+	# Ferry. The selected pixel belongs to a lamp mounted on the mast.
+	var ferry := Image.create_empty(34,28,false,Image.FORMAT_RGBA8)
+	ferry.fill_rect(Rect2i(15,4,3,9),INK)
+	ferry.fill_rect(Rect2i(13,0,7,7),INK)
+	ferry.fill_rect(Rect2i(14,1,5,5),Color("ee7428"))
+	ferry.fill_rect(Rect2i(15,2,3,3),GOLD)
+	ferry.fill_rect(Rect2i(9,10,16,8),Color("ffeed3"))
+	ferry.fill_rect(Rect2i(8,9,18,2),MINT)
+	for x in [10,15,20]:
+		ferry.fill_rect(Rect2i(x,12,4,4),INK)
+		ferry.fill_rect(Rect2i(x,12,3,2),Color("55b8bb"))
+	ferry.fill_rect(Rect2i(4,13,3,6),INK)
+	ferry.fill_rect(Rect2i(3,12,5,2),Color("eb5538"))
+	ferry.fill_rect(Rect2i(0,18,34,2),Color("fff4de"))
+	for i in 6:
+		ferry.fill_rect(Rect2i(1+i,20+i,32-2*i,1),Color("e85138") if i<4 else INK)
+	ferry.fill_rect(Rect2i(0,26,30,1),Color("94ebd8"))
+	ferry.fill_rect(Rect2i(3,27,12,1),Color("49b8b4"))
+	# Posts mask part of the hull and expose fresh background as it passes.
+	var posts := Image.create_empty(220,40,false,Image.FORMAT_RGBA8)
+	for x in range(9,213,46):
+		posts.fill_rect(Rect2i(x,27,6,13),INK)
+		posts.fill_rect(Rect2i(x-1,26,8,2),Color("f6ba6b"))
+		posts.fill_rect(Rect2i(x+1,30,4,1),MINT)
+	plates = [bay,ferry,posts]
+
+
+func _rasterize(poses: Array[Transform2D]) -> PackedByteArray:
+	var owners := PackedByteArray()
+	owners.resize(FILM_SIZE.x*FILM_SIZE.y)
+	current = Image.create_empty(FILM_SIZE.x,FILM_SIZE.y,false,Image.FORMAT_RGBA8)
+	for layer in plates.size():
+		var image := plates[layer]
+		var at := Vector2i(poses[layer].origin)
+		var visible_area := Rect2i(at,image.get_size()).intersection(Rect2i(Vector2i.ZERO,FILM_SIZE))
+		for y in range(visible_area.position.y,visible_area.end.y):
+			for x in range(visible_area.position.x,visible_area.end.x):
+				var color := image.get_pixel(x-at.x,y-at.y)
+				if color.a>0.:
+					current.set_pixel(x,y,color)
+					owners[y*FILM_SIZE.x+x] = layer
+	return owners
+
+
+func _advance_film(frame: int, manual: bool):
+	# A pixel-art camera scrolls at one pixel per frame. The boat translates
+	# independently, and the nearer pier uses a faster parallax scroll.
+	var step := roundi(pingpong(float(frame/5),30.))
+	var camera := Transform2D(0.,Vector2(-step,0))
+	var boat := Vector2(6+4*step,6+roundi(2.*sin(step*.42)))
+	if manual:
+		if not piloting:
+			piloting = true
+			if layer_pose.size()>1:
+				drag = layer_pose[1].origin-Vector2(51,6)
+		boat = Vector2(step+51+drag.x,clampf(6.+drag.y,4.,11.)).round()
+	# The flashing lamp also tests temporal blending when the matching
+	# surface has a different color in the previous frame.
+	var flash = .5+.5*sin(frame*TAU/45.)
+	plates[1].fill_rect(Rect2i(15,2,3,3),GOLD.lerp(Color("ffffcb"),flash))
+	var poses: Array[Transform2D] = [
+		camera, camera*Transform2D(0.,boat), camera*camera
+	]
+	var owners := _rasterize(poses)
+	old_light = light_pixel
+	light_pixel = Vector2i(poses[1]*Vector2(FERRY_LIGHT))
+	if resolved == null:
+		resolved = current
+		layer_pose = poses
+		surfaces = owners
+		old_light = light_pixel
+	earlier = resolved
+	resolved = Image.create_empty(FILM_SIZE.x,FILM_SIZE.y,false,Image.FORMAT_RGBA8)
+	# A local surface point maps through the inverse current pose and the
+	# previous pose. We only accept history where the same layer was visible.
+	var to_previous: Array[Transform2D] = []
+	for layer in plates.size():
+		to_previous.append(layer_pose[layer]*poses[layer].affine_inverse())
+	var bounds := Rect2i(Vector2i.ZERO,FILM_SIZE)
+	for y in FILM_SIZE.y:
+		for x in FILM_SIZE.x:
+			var pixel := Vector2i(x,y)
+			var layer := owners[y*FILM_SIZE.x+x]
+			var src := Vector2i(to_previous[layer]*Vector2(pixel)) if enabled else pixel
+			var fresh := current.get_pixelv(pixel)
+			if pixel == light_pixel:
+				lookup = src
+			if bounds.has_point(src) and (not enabled or surfaces[src.y*FILM_SIZE.x+src.x]==layer):
+				resolved.set_pixelv(pixel,earlier.get_pixelv(src).lerp(fresh,CURRENT_WEIGHT))
+			else:
+				resolved.set_pixelv(pixel,fresh)
+				hidden_history += 1
+	layer_pose = poses
+	surfaces = owners
+	frames_resolved += 1
+	for i in 3:
+		var image: Image = [earlier,current,resolved][i]
+		if previews.size()<=i:
+			previews.append(ImageTexture.create_from_image(image))
+		else:
+			previews[i].update(image)
+
+
+func paint_history():
+	if previews.size()!=3:
+		return
+	# The two zooms use the same crop. Only the lookup marker moves.
+	var start := Vector2(light_pixel)-Vector2(18,6)
+	for i in 2:
+		var p := Vector2(12+336*i,34)
+		var area := Rect2(p,Vector2(216,84))
+		chip("Previous blend" if i==0 else "Current frame",p-Vector2(1,32),Color.WHITE,17)
+		ui.draw_texture_rect_region(previews[i],area,Rect2(start,Vector2(36,14)))
+		ui.draw_rect(area.grow(1),Color("67839b"),false,2.)
+		var selected := Vector2(lookup if i==0 else light_pixel)
+		var mark := Rect2(p+(selected-start)*6.,Vector2(6,6))
+		ui.draw_rect(mark.grow(3),INK,false,4.)
+		ui.draw_rect(mark.grow(3),Color.WHITE,false,2.)
+	chip("Offset",Vector2(255,15),MINT,16)
+	ui.draw_line(Vector2(246,60),Vector2(328,60),MINT,3.)
+	ui.draw_polyline(PackedVector2Array([Vector2(318,51),Vector2(328,60),Vector2(318,69)]),MINT,3.)
+	chip("%+d, %+d px" % [lookup.x-light_pixel.x,lookup.y-light_pixel.y], Vector2(235,78),MINT,16)
+	chip("58% history   +   42% current",Vector2(10,128),GOLD,16)
+	chip("Blended result",Vector2(422,128),Color.WHITE,16)
+	ui.draw_texture_rect(previews[2],Rect2(0,164,576,160),false)
+
+
+# #463. Meter the first uncorrected harbor image. The reference is a
+# diffuse mesh lit by the same lights as the harbor.
+const CARD_AREA := Rect2i(32,244,64,30)
+var reference_card: MeshInstance3D
+var gains := Vector3.ONE
+var patch_read := false
+var first_draw := true
+
+
+func _white_card():
+	env.tonemap_mode = Environment.TONE_MAPPER_LINEAR
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	sun.light_color = Color("ffbe86")
+	sun.light_energy = 1.1
+	env.ambient_light_color = sun.light_color
+	env.ambient_light_energy = .4
+	sky_mat.sky_top_color = Color("925f51")
+	sky_mat.sky_horizon_color = Color("eac19f")
+	var distance = .85
+	var pixel = 2.*distance*tan(deg_to_rad(cam.fov)*.5)/VIEW.y
+	var quad = QuadMesh.new()
+	quad.size = Vector2(96,50)*pixel
+	var white = material("ededed",1.)
+	white.diffuse_mode = BaseMaterial3D.DIFFUSE_LAMBERT
+	white.metallic_specular = 0.
+	reference_card = mesh(quad,Vector3(64-288,162-259,0)*pixel+Vector3.FORWARD*distance,white,cam)
+	reference_card.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	post = ShaderMaterial.new()
+	post.shader = preload("res://shaders/lens_balance.gdshader")
+	var apply := ColorRect.new()
+	apply.size = VIEW
+	apply.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	apply.material = post
+	add_child(apply)
+	if viewport.render_target_update_mode != SubViewport.UPDATE_DISABLED:
+		RenderingServer.frame_post_draw.connect(_meter_harbor)
+
+
+func _estimate_gains(image: Image, area: Rect2i) -> Vector3:
+	var energy := Vector3.ZERO
+	var count := 0
+	for y in range(area.position.y,area.end.y):
+		for x in range(area.position.x,area.end.x):
+			var c := image.get_pixel(x,y).srgb_to_linear()
+			var linear := Vector3(c.r,c.g,c.b)
+			# Ignore unusable dark samples rather than amplify sensor noise.
+			if minf(linear.x,minf(linear.y,linear.z))>.001:
+				energy += linear
+				count += 1
+	if count==0:
+		return Vector3.ZERO
+	var mean := energy/float(count)
+	var target := maxf(mean.x,maxf(mean.y,mean.z))
+	return Vector3.ONE*target/mean
+
+
+func _meter_harbor():
+	if not is_inside_tree() or not is_instance_valid(viewport):
+		RenderingServer.frame_post_draw.disconnect(_meter_harbor)
+		return
+	# Let the 3D lighting settle for one frame before calibrating.
+	if first_draw:
+		first_draw = false
+		return
+	# Read this side's own viewport once after its 3D lighting pass. The
+	# shader receives no information about the light's color or intensity.
+	var image := viewport.get_texture().get_image()
+	if image==null or not Rect2i(Vector2i.ZERO,image.get_size()).encloses(CARD_AREA):
+		return
+	var estimate := _estimate_gains(image,CARD_AREA)
+	if estimate==Vector3.ZERO:
+		return
+	RenderingServer.frame_post_draw.disconnect(_meter_harbor)
+	gains = estimate if enabled else Vector3.ONE
+	post.set_shader_parameter("rgb_gain",gains)
+	patch_read = true
+	ui.queue_redraw()
+
+
+func verify_implementation() -> bool:
+	if id == 221:
+		if frames_resolved<2 or resolved==earlier or light_pixel==old_light:
+			return false
+		if lookup != (old_light if enabled else light_pixel):
+			return false
+		var expected := earlier.get_pixelv(lookup).lerp(current.get_pixelv(light_pixel),CURRENT_WEIGHT)
+		var result := resolved.get_pixelv(light_pixel)
+		if absf(expected.r-result.r)>.005 or absf(expected.g-result.g)>.005 or absf(expected.b-result.b)>.005:
+			return false
+		# Matching fixed-color surfaces should recover exactly. Only the
+		# changing lamp should still differ from the current image.
+		var lamp_area := Rect2i(light_pixel-Vector2i.ONE,Vector2i(3,3))
+		var count := 0
+		for y in FILM_SIZE.y:
+			for x in FILM_SIZE.x:
+				if resolved.get_pixel(x,y)!=current.get_pixel(x,y):
+					if enabled and not lamp_area.has_point(Vector2i(x,y)):
+						return false
+					count += 1
+		return (hidden_history>0 and count==9) if enabled else (hidden_history==0 and count>50)
+	if id == 463:
+		# Verify the card projects over the metering rectangle and that the
+		# same estimator used on live frames neutralizes either warm or cool
+		# inputs. Different intensities also test averaging in linear space.
+		var center := cam.unproject_position(reference_card.global_position)
+		if center.distance_to(Vector2(CARD_AREA.get_center()))>1.:
+			return false
+		var test := Image.create_empty(6,4,false,Image.FORMAT_RGBAF)
+		if _estimate_gains(test,Rect2i(0,0,6,4))!=Vector3.ZERO:
+			return false
+		for cast in [sun.light_color.srgb_to_linear(),Color(.18,.61,.79)]:
+			var lit := Color(cast.r*.8,cast.g*.8,cast.b*.8)
+			test.fill_rect(Rect2i(1,1,2,2),lit.linear_to_srgb())
+			test.fill_rect(Rect2i(3,1,2,2),(lit*.5).linear_to_srgb())
+			var correction := _estimate_gains(test,Rect2i(1,1,4,2))
+			var balanced := Vector3(lit.r,lit.g,lit.b)*correction
+			if absf(balanced.x-balanced.z)>.001 or absf(balanced.x-balanced.y)>.001:
+				return false
+			if absf(balanced.x-maxf(lit.r,maxf(lit.b,lit.g)))>.001:
+				return false
+	return true
 
 
 func track_rail(f):
@@ -434,17 +705,15 @@ func tick(f, keys, manual):
 		drag += Vector2(keys.x,keys.z)*(.2 if id==221 else .67)
 		drag = drag.clamp(Vector2(-45,-40),Vector2(45,40))
 	ui.queue_redraw()
-	if post:
+	if post and id != 463:
 		post.set_shader_parameter("clock",clock)
 	if id in EDGES:
 		track_rail(f)
 		return
 	if id == 221:
-		# One simulation step is held for the reader. History always comes
-		# from the preceding step, even on intervening presentation ticks.
-		if f%15 == 0 or manual:
-			prior_pixel = live_pixel
-			motion_sample(f,manual)
+		# Each stored 12 Hz image has exactly one preceding image.
+		if f%5==0:
+			_advance_film(f,manual)
 		return
 	var eye = Vector3(1.85,2.35,6.2)
 	var target = Vector3(0,1.74,-3.)
@@ -588,26 +857,6 @@ func ruler(base,side):
 	chip("%d px" % roundi(q.y-p.y),p-Vector2(31,34),GOLD)
 
 
-func paint_history():
-	var rows = [old_row,new_row,row_result]
-	var captions = ["Previous frame","Now","Blended result"]
-	for i in 3:
-		var y = 44+100*i
-		chip(captions[i],Vector2(17,y-35),Color.WHITE,17)
-		for x in 22:
-			var block = Rect2(24+24*x,y,22,30)
-			ui.draw_rect(block,rows[i][x])
-			if (i==0 and x==fetched_pixel) or (i==1 and x==live_pixel):
-				ui.draw_rect(block.grow(2),Color.WHITE,false,2.)
-	var a = Vector2(35+24*fetched_pixel,78)
-	var b = Vector2(35+24*live_pixel,139)
-	ui.draw_line(a,b,GOLD,3.,true)
-	for dg in [-.55,.55]:
-		ui.draw_line(b,b+(a-b).normalized().rotated(dg)*13.,GOLD,3.,true)
-	chip("Reuse this column" if not enabled else "Follow the gold pixel",Vector2(342,9),MINT)
-	chip("History 58%    Current 42%",Vector2(16,284),MINT)
-
-
 func paint():
 	if factor>0:
 		crop_frame()
@@ -641,7 +890,8 @@ func paint():
 			ui.draw_rect(Rect2(15,233,98,52),Color.WHITE,false,2.)
 			chip("Neutral gray" if id == 442 else "White card",Vector2(14,285))
 			if id == 463:
-				chip("Gains from white patch" if enabled else "Amber lamp",Vector2(120,245))
+				if patch_read:
+					chip("RGB gains    %.2f    %.2f    %.2f" % [gains.x,gains.y,gains.z],Vector2(120,282),MINT)
 			else:
 				chip("Warm evening" if enabled else "Clear daylight",Vector2(124,245),GOLD)
 		452:

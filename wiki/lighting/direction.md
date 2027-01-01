@@ -182,13 +182,13 @@ Watch the dark slats slide across the middle of the wall. The spotlight uses a b
 ![IES Light Profiles. A, left — The lamp makes a round pool on a plain wall. B, right — The fixture sends light above and below a dark central band.](../../comparisons/025.png)
 
 <!-- capture 025 -->
-**Teaching model**
+**Gameplay**
 
 | A · Constant intensity | B · Measured light profile |
 | --- | --- |
 | The lamp makes a round pool on a plain wall. | The fixture sends light above and below a dark central band. |
 
-Compare the two lobes of the side profile with the bright patches on the wall. The point-source model interpolates candela samples from Precision Architectural Lighting’s Delgada report LTL 10333.
+Compare the two lobes of the side profile with the bright patches on the wall. The software interpolates measured candela samples from Precision Architectural Lighting’s Delgada report LTL 10333 and projects them from a point source.
 
 `./capture --play 25` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/illumination.gd)
 <!-- /capture -->

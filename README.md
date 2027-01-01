@@ -2,7 +2,7 @@
 
 **What would you like to improve in your game?** Find the problem below, compare A and B, then try one change in your own scene. You can explore all 583 examples without installing anything.
 
-[Browse all 583 names](INDEX.md) · [How to read the comparisons](READING.md) · [Play the examples](game/README.md) · [Suggest a change](CONTRIBUTING.md)
+[Browse all 583 names](INDEX.md) · [How to read the comparisons](READING.md) · [Play the examples](game/README.md) · [What runs for real](IMPLEMENTATIONS.md) · [Suggest a change](CONTRIBUTING.md)
 
 **Start with a missed jump.** [A late press](wiki/play/input.md#item-520) can still count just after leaving a ledge. [An early press](wiki/play/input.md#item-521) can be saved until landing. Which one feels unfair in your game?
 
@@ -19,7 +19,7 @@
 | [Audio and music](wiki/sound/README.md) | [Direction](wiki/sound/position.md) · [Dialogue](wiki/sound/mix.md) · [Footsteps](wiki/sound/life.md) | [Sidechain Ducking](wiki/sound/mix.md#item-581) · Listen |
 | [Performance and loading](wiki/speed/README.md) | [Stutter](wiki/speed/measure.md) · [Load times](wiki/speed/loading.md) · [Forests](wiki/speed/distance.md) | [Draw Call Batching](wiki/speed/rendering.md#item-228) · Measured |
 
-**A is on the left. B is on the right.** Each caption tells you what changed. Select a motion preview to watch its GIF. Listening examples have separate audio links. Measured examples report work in that scene. Teaching models let you explore an idea even when a particular device or engine is unavailable.
+**A is on the left. B is on the right.** Each caption tells you what changed. Select a motion preview to watch its GIF. Listening examples have separate audio links. Measured examples report work in that scene. The [14 teaching models](IMPLEMENTATIONS.md#remaining-teaching-models) explain what a particular device or engine would do and why a full test is still missing.
 
 ## Which object is closer?
 

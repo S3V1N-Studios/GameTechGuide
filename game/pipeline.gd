@@ -29,7 +29,6 @@ var slots := []
 var textures := []
 var camera_scene
 var lighting := []
-var depth_bits := PackedByteArray()
 var distance_m := 0.
 var front_pixels := 0
 var layout := PackedByteArray()
@@ -58,27 +57,25 @@ func build(n, side, vp):
 		142:
 			if enabled and RenderingServer.get_rendering_device():
 				setup_culling()
-		143: arguments.resize(16)
+		143:
+			if enabled:
+				arguments.resize(16)
 		235: setup_costumes()
 		236: schedule_passes()
-		244: depth_bits.resize(4)
-		245, 249: setup_feed()
+		249: setup_feed()
 		250, 251: shade_scene(enabled == (id == 251))
 		253: gem_buffer()
 		336: plan_routes()
-		337:
-			memory.resize(8 if enabled else 64)
-			for i in 4:
-				var start = i * 2 if enabled else [32, 0, 48, 16][i]
-				records.append(start)
-				memory[start] = 70 + i * 142
-				memory[start + 1] = 87
+		337: setup_records()
 		338:
 			entities = [
 				{"name":"Pip", "type":"Courier", "p":Vector2(56, 125), "v":Vector2(2, 0)},
 				{"name":"Zip", "type":"Drone", "p":Vector2(165, 65), "v":Vector2(2.4, 0)},
 				{"name":"Crate", "type":"Cargo", "p":Vector2(335, 126)}
 			]
+
+	if id in TARGETS:
+		setup_raster()
 
 
 func tick(frame, keys, manual):
@@ -100,35 +97,30 @@ func tick(frame, keys, manual):
 				arguments.encode_u32(4, instances)
 				arguments.encode_u32(8, 0)
 				arguments.encode_u32(12, 0)
-				instances = arguments.decode_u32(4)
 		235:
 			selected = mini(f / 15, 7)
-			for i in 8:
-				get_child(i).position.y = 99 + sin(phase * 3 + i) * 5
+			positions.clear()
+			for i in COATS.size():
+				positions.append(Vector2(43 + 70*i, 99 + sin(phase * 3 + i) * 5))
 		244:
 			distance_m = 1000. + 1.6 * pos
-			project_sign()
-		245, 249:
-			if id == 245 or enabled or f == 0:
+		249:
+			if enabled or f == 0:
 				camera_scene.phase = phase
 				camera_scene.pos = pos
 				camera_scene.queue_redraw()
 		337:
 			selected = mini(f / 30, 3)
-			for address in records:
-				memory[address] += keys.x * .45 if manual else .28
-				memory[address+1] += keys.z * .45 if manual else 0.
-				memory[address] = wrapf(memory[address], 15, 562)
-				memory[address+1] = clampf(memory[address+1], 50., 100.)
+			update_positions(Vector2(keys.x,keys.z) * .45 if manual else Vector2(.28,0))
 		338: move_entities(keys.x if manual else 1)
+	if id in TARGETS and (OS.get_cmdline_user_args().size() < 2 or f % 5 == 0):
+		update_raster()
 	queue_redraw()
 
 
 func _draw():
 	if id < 0:
 		match id:
-			-245: portal_scene()
-			-246: arch()
 			-249: doorway()
 		return
 	fill(0, 0, 576, 324, INK)
@@ -180,7 +172,7 @@ func ridge(h):
 	fill(0, h - 12, 576, 4, Color("7397a7"))
 
 
-func runner(x, y, col, scale_factor = 1., swing = 0.):
+func runner(x, y, col, scale_factor = 1., swing = 0., visor = WHITE, scarf = MINT):
 	draw_set_transform(Vector2(x, y), 0, Vector2.ONE * scale_factor)
 	fill(-17, -30, 11, 17, Color("885035"))
 	for j in [-1, 1]:
@@ -190,9 +182,9 @@ func runner(x, y, col, scale_factor = 1., swing = 0.):
 	fill(-10, -29, 21, 16, col)
 	draw_circle(Vector2(0, -38), 14, col)
 	fill(-2, -44, 17, 12, INK)
-	fill(4, -41, 8, 5, WHITE)
+	fill(4, -41, 8, 5, visor)
 	fill(-15, -46, 31, 4, WHITE)
-	fill(-15, -29, 24, 5, MINT)
+	fill(-15, -29, 24, 5, scarf)
 	draw_set_transform(Vector2.ZERO)
 
 
@@ -237,6 +229,10 @@ void main() {
 
 func _exit_tree():
 	if device:
+		raster_rids.reverse()
+		for handle in raster_rids:
+			if handle.is_valid():
+				device.free_rid(handle)
 		for rid in [uniforms, pipeline, storage, kernel]:
 			if rid.is_valid():
 				device.free_rid(rid)
@@ -289,15 +285,330 @@ func crowd():
 		say(x, y + 25, ["Move", "Build list", "Draw"][i], 20, INK if i == 1 else WHITE, 151)
 
 
+# These four examples render to an offscreen framebuffer on the local
+# RenderingDevice. Readback is for the in-game inspector and is deliberately
+# outside the illustrated pass. Headless tests only check the input contracts.
+const COATS = [0, 1, 3, 2, 1, 0, 2, 3]
+const TARGETS = {143: Vector2i(576,177), 235: Vector2i(576,161),
+	244: Vector2i(104,48), 245: Vector2i(400,324)}
+var raster_rids: Array[RID] = []
+var target: RID
+var framebuffer: RID
+var stages := {}
+var sets: Array[RID] = []
+var args_gpu: RID
+var transforms_gpu: RID
+var output_image: ImageTexture
+var mask_image: ImageTexture
+var fabrics: Array[Image] = []
+var draws := 0
+var raster_size: Vector2i
+
+const PARAMS = """#version 450
+layout(push_constant,std430) uniform Params { vec4 p; };
+"""
+const QUAD_VERTEX = """
+const vec2 corners[] = vec2[](vec2(0,0),vec2(1,0),vec2(0,1),vec2(0,1),vec2(1,0),vec2(1,1));
+"""
+const BIRD_VERTEX = """
+layout(set=0,binding=0,std430) readonly buffer Flock { vec2 centers[]; };
+layout(location=0) flat out int wing;
+void main(){
+	wing = gl_VertexIndex/3;
+	float flap = 18.0*cos(p.x*4.0 + float(gl_InstanceIndex));
+	vec2 corner = vec2(wing == 0 ? -22 : 22, -flap);
+	vec2 verts[3] = vec2[](vec2(-5,8),vec2(6,3),corner);
+	vec2 pixel = centers[gl_InstanceIndex] + verts[gl_VertexIndex%3];
+	gl_Position = vec4(pixel * 2.0/vec2(576,177) - 1.0,0,1);
+}
+"""
+const BIRD_FRAGMENT = """
+layout(location=0) flat in int wing;
+layout(location=0) out vec4 color;
+void main(){
+	color = vec4(wing == 0 ? vec3(255,184,62) : vec3(244,251,255),255.0)/255.0;
+}
+"""
+const COAT_VERTEX = """
+layout(location=0) out vec2 uv;
+void main(){
+	uv = corners[gl_VertexIndex];
+	vec2 pixel = p.xy + (uv - 0.5)*vec2(35,34);
+	gl_Position = vec4(pixel * 2.0/vec2(576,161)-1.0,0,1);
+}
+"""
+const COAT_FRAGMENT = """
+layout(location=0) in vec2 uv;
+layout(location=0) out vec4 color;
+#ifdef DESCRIPTOR_TABLE
+layout(set=0,binding=0) uniform sampler2D fabrics[4];
+void main(){ color = texture(fabrics[int(p.z)],uv); }
+#else
+layout(set=0,binding=0) uniform sampler2D fabric;
+void main(){ color = texture(fabric,uv); }
+#endif
+"""
+# Infinite-far perspective projection with a 0.1 m near plane. Each sign
+# has the same physical size and tilt. Its center moves 1.6 m in depth.
+const SIGN_VERTEX = """
+void main(){
+	vec2 xy = 2.0*corners[gl_VertexIndex]-1.0;
+	float z = p.x + xy.x*0.47;
+	float clip_depth = p.y > 0.5 ? 0.1 : z-0.1;
+	gl_Position = vec4(xy*1003.0,clip_depth,z);
+}
+"""
+const SIGN_FRAGMENT = """
+layout(location=0) out vec4 color;
+void main(){
+	// Evaluate the projected depth from the interpolated reciprocal
+	// distance, avoiding a second rounding of depth at the vertices.
+	float reversed = 0.1 * gl_FragCoord.w;
+	gl_FragDepth = p.y > 0.5 ? reversed : 1.0 - reversed;
+	bool front = p.z == 0.0;
+	float u = front ? gl_FragCoord.x : 104.0-gl_FragCoord.x;
+	float dy = abs(gl_FragCoord.y-24.0);
+	bool arrow = (u >= 16.0 && u < 62.0 && dy < 6.0)
+		|| (u >= 60.0 && u < 88.0 && dy < (88.0-u)*0.73);
+	bool border = u < 2.0 || u > 102.0 || dy > 22.0;
+	color = vec4(front ? vec3(8,117,100) : vec3(191,57,53),255.0)/255.0;
+	if (arrow || border) color = vec4(1.0);
+}
+"""
+const FULL_VERTEX = """
+void main(){ gl_Position = vec4(2.0*corners[gl_VertexIndex]-1.0,p.w,1); }
+"""
+const ARCH_FRAGMENT = """
+layout(location=0) out vec4 color;
+void main(){
+	vec2 q = gl_FragCoord.xy - vec2(200,144);
+	if (q.y >= 149.0 || length(vec2(q.x,min(q.y,0.0))) >= 113.0) discard;
+	color = vec4(0.0);
+}
+"""
+const SEA_FRAGMENT = """
+layout(location=0) out vec4 color;
+void main(){
+	if (p.y>0.5){ color=vec4(1.0); return; }
+	vec2 q=gl_FragCoord.xy;
+	vec3 c=mix(vec3(52,91,142),vec3(255,176,129),smoothstep(0.,216.,q.y));
+	if (length(q-vec2(165,108)) < 31.0) c=vec3(255,233,160);
+	float far_ridge=154.+19.*cos(q.x*.032)+7.*sin(q.x*.056);
+	float near_ridge=189.+15.*sin(q.x*.045)+8.*cos(q.x*.025);
+	if (q.y>far_ridge) c=vec3(83,97,138);
+	if (q.y>near_ridge) c=vec3(36,66,92);
+	if (q.y>211.0){
+		c=mix(vec3(48,140,163),vec3(28,82,128),(q.y-211.)/113.);
+		float band=floor(q.y/9.);
+		if (mod(q.y,9.)<1.8 && mod(q.x+31.*band-58.*p.x,76.) < 31.) c+=vec3(57,44,24);
+	}
+	float x=q.x-(30.+342.*p.x);
+	if (q.y>225.0 && q.y<245.0 && abs(x)<52.-1.1*(q.y-225.)) c=vec3(255,103,79);
+	if (abs(x)<2.5 && q.y>126. && q.y<226.) c=vec3(18,37,57);
+	if (q.y<212. && x < -5. && x > -5.-.46*(q.y-125.)) c=vec3(244,251,255);
+	if (q.y<212. && x > 6. && x < 6.+.64*(q.y-142.)) c=vec3(255,184,62);
+	color=vec4(c/255.,1.);
+}
+"""
+
+
+func own(rid: RID) -> RID:
+	raster_rids.append(rid)
+	return rid
+
+
+func make_pipeline(label, vertex, fragment, depth: RDPipelineDepthStencilState) -> RID:
+	var shader = RDShaderSource.new()
+	shader.source_vertex = PARAMS + vertex
+	shader.source_fragment = PARAMS + fragment
+	var spirv = device.shader_compile_spirv_from_source(shader)
+	if spirv.compile_error_vertex != "" or spirv.compile_error_fragment != "":
+		push_error(spirv.compile_error_vertex + spirv.compile_error_fragment)
+		return RID()
+	var handle = own(device.shader_create_from_spirv(spirv))
+	var blend = RDPipelineColorBlendState.new()
+	blend.attachments = [RDPipelineColorBlendStateAttachment.new()]
+	var raster = RDPipelineRasterizationState.new()
+	raster.cull_mode = RenderingDevice.POLYGON_CULL_DISABLED
+	stages[label] = own(device.render_pipeline_create(handle,
+		device.framebuffer_get_format(framebuffer), RenderingDevice.INVALID_FORMAT_ID,
+		RenderingDevice.RENDER_PRIMITIVE_TRIANGLES, raster, RDPipelineMultisampleState.new(), depth, blend))
+	return handle
+
+
+func add_set(shader: RID, kind: int, handles: Array):
+	var u = RDUniform.new()
+	u.uniform_type = kind
+	u.binding = 0
+	for rid in handles:
+		u.add_id(rid)
+	sets.append(own(device.uniform_set_create([u], shader, 0)))
+
+
+func stencil_state(write: bool):
+	var state = RDPipelineDepthStencilState.new()
+	state.enable_stencil = true
+	for face in ["front_op_", "back_op_"]:
+		state.set(face+"compare", RenderingDevice.COMPARE_OP_ALWAYS if write else RenderingDevice.COMPARE_OP_EQUAL)
+		state.set(face+"reference", 1)
+		state.set(face+"compare_mask", 255)
+		state.set(face+"write_mask", 255 if write else 0)
+		state.set(face+"pass", RenderingDevice.STENCIL_OP_REPLACE if write else RenderingDevice.STENCIL_OP_KEEP)
+		state.set(face+"fail", RenderingDevice.STENCIL_OP_KEEP)
+		state.set(face+"depth_fail", RenderingDevice.STENCIL_OP_KEEP)
+	return state
+
+
+func sign_depth_state():
+	var state = RDPipelineDepthStencilState.new()
+	state.enable_depth_test = true
+	state.enable_depth_write = true
+	state.depth_compare_operator = RenderingDevice.COMPARE_OP_GREATER_OR_EQUAL if enabled else RenderingDevice.COMPARE_OP_LESS_OR_EQUAL
+	return state
+
+
+func setup_raster():
+	raster_size = TARGETS[id]
+	if not RenderingServer.get_rendering_device():
+		return
+	device = RenderingServer.create_local_rendering_device()
+	if not device:
+		push_error("Could not create the local Vulkan renderer")
+		return
+	var fmt = RDTextureFormat.new()
+	fmt.width = raster_size.x
+	fmt.height = raster_size.y
+	fmt.format = RenderingDevice.DATA_FORMAT_R8G8B8A8_UNORM
+	fmt.usage_bits = RenderingDevice.TEXTURE_USAGE_COLOR_ATTACHMENT_BIT | RenderingDevice.TEXTURE_USAGE_CAN_COPY_FROM_BIT
+	target = own(device.texture_create(fmt, RDTextureView.new()))
+	var attachments: Array[RID] = [target]
+	if id in [244,245]:
+		fmt.format = RenderingDevice.DATA_FORMAT_D32_SFLOAT if id == 244 else RenderingDevice.DATA_FORMAT_D32_SFLOAT_S8_UINT
+		fmt.usage_bits = RenderingDevice.TEXTURE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT
+		if id == 245 and not device.texture_is_format_supported_for_usage(fmt.format, fmt.usage_bits):
+			fmt.format = RenderingDevice.DATA_FORMAT_D24_UNORM_S8_UINT
+		attachments.append(own(device.texture_create(fmt, RDTextureView.new())))
+	framebuffer = own(device.framebuffer_create(attachments))
+	var state = RDPipelineDepthStencilState.new()
+	match id:
+		143:
+			var shader = make_pipeline("flock", BIRD_VERTEX, BIRD_FRAGMENT, state)
+			transforms_gpu = own(device.storage_buffer_create(13 * 8))
+			add_set(shader, RenderingDevice.UNIFORM_TYPE_STORAGE_BUFFER, [transforms_gpu])
+			if enabled:
+				args_gpu = own(device.storage_buffer_create(16, PackedByteArray(), RenderingDevice.STORAGE_BUFFER_USAGE_DISPATCH_INDIRECT))
+		235:
+			# Four independent images, one combined image/sampler descriptor each.
+			var fragment = ("#define DESCRIPTOR_TABLE\n" if enabled else "") + COAT_FRAGMENT
+			var shader = make_pipeline("coats", QUAD_VERTEX + COAT_VERTEX, fragment, state)
+			var sampler = own(device.sampler_create(RDSamplerState.new()))
+			var table = []
+			for fabric in fabrics:
+				fmt.width = fabric.get_width()
+				fmt.height = fabric.get_height()
+				fmt.usage_bits = RenderingDevice.TEXTURE_USAGE_SAMPLING_BIT
+				var tex = own(device.texture_create(fmt, RDTextureView.new(), [fabric.get_data()]))
+				if enabled:
+					table.append_array([sampler,tex])
+				else:
+					add_set(shader, RenderingDevice.UNIFORM_TYPE_SAMPLER_WITH_TEXTURE, [sampler,tex])
+			if enabled:
+				add_set(shader, RenderingDevice.UNIFORM_TYPE_SAMPLER_WITH_TEXTURE, table)
+		244:
+			make_pipeline("sign", QUAD_VERTEX + SIGN_VERTEX, SIGN_FRAGMENT, sign_depth_state())
+		245:
+			make_pipeline("mask", QUAD_VERTEX + FULL_VERTEX, ARCH_FRAGMENT, stencil_state(true))
+			make_pipeline("inside", QUAD_VERTEX + FULL_VERTEX, SEA_FRAGMENT, stencil_state(false))
+			if not enabled:
+				make_pipeline("all", QUAD_VERTEX + FULL_VERTEX, SEA_FRAGMENT, state)
+			# A white test draw reads the same stencil, including on the side
+			# where the moving boat will ignore it.
+			mask_image = ImageTexture.create_from_image(execute_pass(true))
+
+
+func params(cmd, x = 0., y = 0., z = 0.):
+	device.draw_list_set_push_constant(cmd, PackedFloat32Array([x,y,z,0.]).to_byte_array(), 16)
+
+
+func execute_pass(inspect_stencil = false) -> Image:
+	var flags = RenderingDevice.DRAW_CLEAR_COLOR_0
+	if id == 244:
+		flags |= RenderingDevice.DRAW_CLEAR_DEPTH
+	if id == 245:
+		flags |= RenderingDevice.DRAW_CLEAR_DEPTH | RenderingDevice.DRAW_CLEAR_STENCIL
+	if id == 143:
+		device.buffer_update(transforms_gpu, 0, positions.size() * 8, positions.to_byte_array())
+		if enabled:
+			device.buffer_update(args_gpu, 0, arguments.size(), arguments)
+	var cmd = device.draw_list_begin(framebuffer, flags,
+		PackedColorArray([Color.TRANSPARENT]), 0. if id == 244 and enabled else 1., 0)
+	match id:
+		143:
+			device.draw_list_bind_render_pipeline(cmd, stages.flock)
+			device.draw_list_bind_uniform_set(cmd, sets[0], 0)
+			params(cmd, phase)
+			if enabled:
+				device.draw_list_draw_indirect(cmd, false, args_gpu, 0, 1, 16)
+			else:
+				device.draw_list_draw(cmd, false, instances, 6)
+		235:
+			bindings.clear()
+			draws = 0
+			device.draw_list_bind_render_pipeline(cmd, stages.coats)
+			for i in COATS.size():
+				var idx = COATS[i]
+				if i == 0 or not enabled:
+					device.draw_list_bind_uniform_set(cmd, sets[0 if enabled else idx], 0)
+					bindings.append(i)
+				params(cmd, positions[i].x, positions[i].y, idx)
+				device.draw_list_draw(cmd, false, 1, 6)
+				draws += 1
+		244:
+			device.draw_list_bind_render_pipeline(cmd, stages.sign)
+			for sign_index in 2:
+				params(cmd, distance_m + .30 * sign_index, int(enabled), sign_index)
+				device.draw_list_draw(cmd, false, 1, 6)
+		245:
+			device.draw_list_bind_render_pipeline(cmd, stages.mask)
+			params(cmd)
+			device.draw_list_draw(cmd, false, 1, 6)
+			var test = enabled or inspect_stencil
+			device.draw_list_bind_render_pipeline(cmd, stages.inside if test else stages.all)
+			params(cmd, pos, int(inspect_stencil))
+			device.draw_list_draw(cmd, false, 1, 6)
+	device.draw_list_end()
+	device.submit()
+	device.sync()
+	if id == 143 and enabled:
+		# Display the actual command consumed by the indirect draw.
+		arguments = device.buffer_get_data(args_gpu, 0, 16)
+	var pixels = device.texture_get_data(target, 0)
+	return Image.create_from_data(raster_size.x, raster_size.y, false, Image.FORMAT_RGBA8, pixels)
+
+
+func update_raster():
+	if not device:
+		return
+	var image = execute_pass()
+	if id == 244:
+		# This row is above the arrow and inside the white border, so the
+		# front and rear surfaces can be distinguished in all 100 samples.
+		front_pixels = 0
+		for x in range(2,102):
+			var pixel = image.get_pixel(x, 2)
+			front_pixels += int(pixel.g > pixel.r)
+	if f == 0 and not validate_framebuffer(image):
+		push_error("Unexpected pipeline pixels in replay %d" % id)
+	if not output_image:
+		output_image = ImageTexture.create_from_image(image)
+	else:
+		output_image.update(image)
+
+
 func flock():
 	ridge(177)
-	for i in instances:
-		var p = positions[i]
-		var h = 18 * cos(phase * 4 + i)
-		for j in [-1, 1]:
-			draw_colored_polygon(PackedVector2Array([p + Vector2(-5, 8), p + Vector2(6, 3),
-				p + Vector2(j * 22, -h)]), GOLD if j < 0 else WHITE)
-	say(0, 211, "Read argument buffer" if enabled else "CPU draw arguments", 23, accent, 576)
+	draw_texture(output_image, Vector2.ZERO)
+	say(0, 211, "GPU reads the command" if enabled else "CPU draw arguments", 23, accent, 576)
 	var names = ["Vertices", "Birds", "First vertex", "First bird"]
 	for i in 4:
 		var x = 16 + 137 * i
@@ -309,56 +620,25 @@ func flock():
 			outline(x, 229, 136, 78, MINT, 2)
 
 
-# 235. A texture array demonstrates shader indexing with real texels. Count
-# resource selections in our draw stream, independent of backend batching.
 func setup_costumes():
-	var images: Array[Image] = []
 	for i in 4:
-		var img = Image.create_empty(24, 30, false, Image.FORMAT_RGBA8)
+		var img = Image.create_empty(24 + 2*i, 30, false, Image.FORMAT_RGBA8)
 		img.fill(COLORS[i])
-		for y in 30:
-			for x in 24:
+		for y in img.get_height():
+			for x in img.get_width():
 				var hit = [y % 10 < 4, (x + y) % 11 < 4, (x / 6 + y / 6) % 2 == 0, x % 10 < 4]
 				if hit[i]:
 					img.set_pixel(x, y, COLORS[i].darkened(.4))
-		images.append(img)
+		fabrics.append(img)
 		textures.append(ImageTexture.create_from_image(img))
-	var common = ShaderMaterial.new()
-	if enabled:
-		var atlas = Texture2DArray.new()
-		atlas.create_from_images(images)
-		common.shader = Shader.new()
-		common.shader.code = """
-shader_type canvas_item;
-uniform sampler2DArray fabrics : filter_nearest;
-varying flat float layer;
-void vertex() { layer = round(COLOR.r * 3.0); }
-void fragment() { COLOR = texture(fabrics,vec3(UV,layer)); }
-"""
-		common.set_shader_parameter("fabrics", atlas)
-	var bound = -1
-	for i in 8:
-		var idx = [0, 1, 3, 2, 1, 0, 2, 3][i]
-		var resource = 0 if enabled else idx
-		if resource != bound:
-			bindings.append(i)
-			bound = resource
-		var coat = Sprite2D.new()
-		coat.position = Vector2(43 + 70 * i, 99)
-		coat.scale = Vector2(1.45, 1.1)
-		coat.texture = textures[resource]
-		if enabled:
-			coat.material = common
-			coat.self_modulate = Color(idx / 3., 1, 1)
-		add_child(coat)
 
 
 func costumes():
 	ridge(161)
 	for i in 8:
 		var x = 43 + i * 70
-		var y = get_child(i).position.y
-		var idx = [0, 1, 3, 2, 1, 0, 2, 3][i]
+		var y = positions[i].y
+		var idx = COATS[i]
 		runner(x, y + 38, COLORS[idx], 1.72, sin(phase * 3 + i))
 		if i == selected:
 			outline(x - 30, 28, 60, 119, WHITE, 3)
@@ -371,48 +651,111 @@ func costumes():
 			draw_circle(Vector2(x, 245), 6, accent)
 		if i == selected:
 			outline(x-26, 177, 52, 47, WHITE, 3)
+	draw_texture(output_image, Vector2.ZERO)
 	line(43, 245, 533, 245, accent, 2)
 	say(16, 291, "%d bind%s" % [bindings.size(), "" if enabled else "s"], 25, accent)
-	say(218, 291, "8 draws", 25)
+	say(218, 291, "%d draws" % draws, 25)
 	if enabled:
 		for i in 4:
 			draw_texture_rect(textures[i], Rect2(382 + i * 42, 258, 37, 42), false)
 
 
-# 236. Construct a schedule from dependencies, then execute serially on the
-# CPU. The clouds pass reads and overwrites only its own sky pixel.
+# 236. Jobs declare the indices of their input images. Kahn's algorithm
+# produces parallel waves even when a consumer is registered first.
+const SKY_PASS = 0
+const HILLS_PASS = 1
+const CLOUDS_PASS = 2
+const READS = {CLOUDS_PASS: [SKY_PASS], HILLS_PASS: [], SKY_PASS: []}
+var schedule := []
+var composite: Image
+var composite_view: ImageTexture
+
+
+class ImagePass:
+	extends RefCounted
+
+	# Work on independent images only. Create preview textures on the main
+	# thread after joining the workers, before any storage can be reused.
+	func render(job: int, img: Image, sky: Image):
+		for x in img.get_width():
+			for y in img.get_height():
+				match job:
+					SKY_PASS:
+						var color = Color("355faa").lerp(Color("ffb27e"), y / 36.)
+						img.set_pixel(x, y, color)
+					HILLS_PASS:
+						if y > 24 + cos(x * .09) * 6 + sin(x * .18) * 2:
+							img.set_pixel(x, y, Color("183e56"))
+					CLOUDS_PASS:
+						# Only this pixel is read before writing its replacement.
+						var color = sky.get_pixel(x, y)
+						if Vector2(x,y).distance_to(Vector2(142,16)) < 9:
+							color = Color("ffedaf")
+						if abs(y - 6 - 2 * sin(x * .12)) < 2 + 2 * cos(x * .14):
+							color = Color("ffe1ce")
+						img.set_pixel(x, y, color)
+
+
+func dependency_order(inputs: Dictionary) -> Array:
+	var pending = inputs.keys()
+	var waves = []
+	while not pending.is_empty():
+		var ready = []
+		for job in pending:
+			var blocked = false
+			for predecessor in inputs[job]:
+				if predecessor in pending or not inputs.has(predecessor):
+					blocked = true
+			if not blocked:
+				ready.append(job)
+		if ready.is_empty():
+			return [] # Cycle or a missing producer.
+		ready.sort()
+		waves.append(ready)
+		for job in ready:
+			pending.erase(job)
+	return waves
+
+
 func schedule_passes():
-	var ends = []
-	for i in 3:
-		var deps = [[], [], [0]][i] if enabled else [[], [0], [1, 0]][i]
-		var start = 0
-		for dep in deps:
-			start = maxi(start, ends[dep])
-		ends.append(start + 1)
-		passes.append(start)
-		var reuse = enabled and i == 2
-		var img = slots[0] if reuse else Image.create_empty(192, 38, false, Image.FORMAT_RGBA8)
-		slots.append(img)
-		for x in 192:
-			for y in 38:
-				if i == 0:
-					img.set_pixel(x, y, Color("466dbb").lerp(Color("ffb27e"), y / 36.))
-				elif i == 1:
-					if y > 24 + cos(x * .09) * 6 + sin(x * .18) * 2:
-						img.set_pixel(x, y, Color("183e56"))
-				else:
-					var color = slots[0].get_pixel(x, y)
-					if Vector2(x, y).distance_to(Vector2(142, 16)) < 9:
-						color = Color("ffedaf")
-					if abs(y - 6 - 2 * sin(x * .12)) < 2 + 2 * cos(x * .14):
-						color = Color("ffe1ce")
-					img.set_pixel(x, y, color)
-		textures.append(ImageTexture.create_from_image(img.duplicate()))
+	schedule = dependency_order(READS) if enabled else [[SKY_PASS], [HILLS_PASS], [CLOUDS_PASS]]
+	var readers = [0, 0, 0]
+	for job in READS:
+		for source in READS[job]:
+			readers[source] += 1
+	passes.resize(READS.size())
+	slots.resize(READS.size())
+	textures.resize(READS.size())
+	var task = ImagePass.new()
+	for wave in schedule.size():
+		var jobs = schedule[wave]
+		var running = []
+		for job in jobs:
+			passes[job] = wave
+			var source = READS[job].front() if not READS[job].is_empty() else -1
+			var input = slots[source] if source != -1 else null
+			var in_place = enabled and job == CLOUDS_PASS and readers[source] == 1
+			slots[job] = input if in_place else Image.create_empty(192, 38, false, Image.FORMAT_RGBA8)
+			if jobs.size() > 1:
+				var worker = Thread.new()
+				if worker.start(task.render.bind(job, slots[job], input)) == OK:
+					running.append(worker)
+					continue
+				push_error("Cannot start an independent image pass")
+			task.render(job, slots[job], input)
+		for worker in running:
+			worker.wait_to_finish()
+		for job in jobs:
+			for source in READS[job]:
+				readers[source] -= 1
+			textures[job] = ImageTexture.create_from_image(slots[job].duplicate())
+	composite = slots[CLOUDS_PASS].duplicate()
+	composite.blend_rect(slots[HILLS_PASS], Rect2i(0,0,192,38), Vector2i.ZERO)
+	composite_view = ImageTexture.create_from_image(composite)
 
 
 func graph():
-	draw_texture_rect(textures[2], Rect2(0, 0, 576, 114), false)
-	draw_texture_rect(textures[1], Rect2(0, 0, 576, 114), false)
+	draw_texture_rect(composite_view, Rect2(0, 0, 576, 114), false)
 	for i in 3:
 		var y = 125 + 47 * i
 		var slot = slots.find(slots[i])
@@ -425,7 +768,7 @@ func graph():
 		if i == 1 and not enabled:
 			say(105, y + 25, "wait", 18, GOLD, 107)
 	if enabled:
-		say(0, 301, "Hills start early    ·    Clouds reuse image 1", 21, MINT, 576)
+		say(0, 301, "Sky and hills run together   ·   Reuse image 1", 21, MINT, 576)
 	else:
 		say(0, 301, "Hills wait    ·    Keep all three images", 21, GOLD, 576)
 
@@ -472,104 +815,40 @@ func quad():
 		say(v[i].x-20, v[i].y+8, str(i), 23, INK, 40)
 
 
-# 244. Quantize both projected surfaces to float32 before testing. The rear
-# surface is submitted last with an inclusive test, so it wins a depth tie.
-func quantize_distance(z):
-	depth_bits.encode_float(0, .1/z if enabled else 1. - .1/z)
-	return depth_bits.decode_float(0)
-
-
-func project_sign():
-	var plate = Image.create_empty(104, 48, false, Image.FORMAT_RGB8)
-	front_pixels = 0
-	for x in 104:
-		var z = distance_m + (x - 52) * .009
-		var near_depth = quantize_distance(z)
-		var rear_depth = quantize_distance(z + .30)
-		var front = near_depth > rear_depth if enabled else near_depth < rear_depth
-		front_pixels += int(front)
-		var u = x if front else 103 - x
-		for y in 48:
-			var dy = abs(y - 23.5)
-			var color = Color("087564") if front else Color("bf3935")
-			if (u >= 16 and u < 62 and dy < 6) or (u >= 60 and u < 88 and dy < (88-u) * .73):
-				color = WHITE
-			if u <= 1 or u >= 102 or y <= 1 or y >= 46:
-				color = WHITE
-			plate.set_pixel(x, y, color)
-	if textures.is_empty():
-		textures.append(ImageTexture.create_from_image(plate))
-	else:
-		textures[0].update(plate)
-
-
 func signs():
 	ridge(248)
 	for x in [54, 134]:
 		fill(x, 93, 8, 155, SLATE)
-	draw_texture_rect(textures[0], Rect2(44, 85, 104, 48), false)
+	draw_texture_rect(output_image, Rect2(44, 85, 104, 48), false)
 	line(149, 85, 219, 47, GOLD)
 	line(149, 133, 219, 214, GOLD)
 	fill(215, 43, 320, 176, DEEP)
-	draw_texture_rect(textures[0], Rect2(219, 59, 312, 144), false)
+	draw_texture_rect(output_image, Rect2(219, 59, 312, 144), false)
 	say(214, 32, "3× zoom", 20, WHITE)
 	say(18, 283, "D32F     Near 0.1 m     Sign %.2f m" % distance_m, 21)
-	say(18, 311, "Front sign wins %d of 104 columns" % front_pixels, 19, accent)
+	say(18, 311, "Front sign wins %d of 100 samples" % front_pixels, 19, accent)
 
 
-# 245 and 249 share a second, isolated 2D camera. The security monitor freezes
-# its first render on side A. The portal tests a single-channel stencil on B.
+# 249. The security monitor freezes its first camera image on side A.
 func setup_feed():
 	var feed = SubViewport.new()
 	feed.disable_3d = true
 	feed.world_2d = World2D.new()
-	feed.size = Vector2i(400, 324) if id == 245 else Vector2i(336, 151)
-	feed.render_target_update_mode = SubViewport.UPDATE_ONCE if id == 249 and not enabled else SubViewport.UPDATE_ALWAYS
+	feed.size = Vector2i(336, 151)
+	feed.render_target_update_mode = SubViewport.UPDATE_ONCE if not enabled else SubViewport.UPDATE_ALWAYS
 	add_child(feed)
 	camera_scene = get_script().new()
 	camera_scene.id = -id
 	feed.add_child(camera_scene)
 	var eye = Camera2D.new()
-	eye.position = Vector2(200, 162) if id == 245 else Vector2(288, 83)
+	eye.position = Vector2(288, 83)
 	feed.add_child(eye)
 	var display = TextureRect.new()
 	display.texture = feed.get_texture()
 	display.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	display.size = feed.size
-	display.position = Vector2.ZERO if id == 245 else Vector2(120, 6)
+	display.position = Vector2(120, 6)
 	add_child(display)
-	if id == 245:
-		var mask = Image.create_empty(400, 324, false, Image.FORMAT_R8)
-		for y in 324:
-			for x in 400:
-				if y < 293 and Vector2(x-200, min(y-144, 0)).length() < 113:
-					mask.set_pixel(x, y, WHITE)
-		textures.append(ImageTexture.create_from_image(mask))
-		# R8 is red-only when displayed directly. Replicate its value to RGB
-		# in the inspector while keeping the shader's original R8 stencil.
-		var thumbnail = Image.create_from_data(400, 324, false, Image.FORMAT_L8, mask.get_data())
-		textures.append(ImageTexture.create_from_image(thumbnail))
-		var mat = ShaderMaterial.new()
-		mat.shader = Shader.new()
-		mat.shader.code = """
-shader_type canvas_item;
-uniform sampler2D gate : filter_nearest;
-uniform bool test_mask;
-void fragment() {
-	float m = texture(gate, UV).r;
-	if (test_mask && m < 0.5) discard;
-}
-"""
-		mat.set_shader_parameter("gate", textures[0])
-		mat.set_shader_parameter("test_mask", enabled)
-		display.material = mat
-		# Paint stone trim and the mask specimen in front of the portal view.
-		var trim = get_script().new()
-		trim.id = -246
-		trim.enabled = enabled
-		trim.accent = accent
-		trim.textures = textures
-		add_child(trim)
 
 
 func doorway(offset = 0):
@@ -606,19 +885,8 @@ func portal():
 		for i in 7:
 			fill(i * 72 - (j % 2) * 36, j * 34, 69, 31, [SLATE, Color("304b68")][(i + j) % 2])
 	fill(0, 293, 401, 31, DEEP)
-
-
-func portal_scene():
-	ridge(268)
-	fill(0, 211, 401, 113, Color("276888"))
-	for i in 9:
-		fill(fposmod(50 * i + pos * 96, 400), 223 + i * 10, 56, 3, Color("75bcb9"))
-	var x = 30 + 342 * pos
-	draw_colored_polygon(PackedVector2Array([Vector2(x-52, 225), Vector2(x+52, 225),
-		Vector2(x+32, 245), Vector2(x-28, 245)]), CORAL)
-	line(x, 133, x, 225, INK, 5)
-	draw_colored_polygon(PackedVector2Array([Vector2(x-5, 125), Vector2(x-5, 212), Vector2(x-44, 212)]), WHITE)
-	draw_colored_polygon(PackedVector2Array([Vector2(x+6, 142), Vector2(x+6, 212), Vector2(x+51, 212)]), GOLD)
+	draw_texture(output_image, Vector2.ZERO)
+	arch()
 
 
 func arch():
@@ -630,7 +898,7 @@ func arch():
 	fill(60, 293, 280, 12, DEEP)
 	say(402, 75, "Stencil", 22, WHITE, 174)
 	fill(411, 91, 155, 125, Color.BLACK)
-	draw_texture_rect(textures[1], Rect2(411, 91, 155, 125), false)
+	draw_texture_rect(mask_image, Rect2(411, 91, 155, 125), false)
 	outline(411, 91, 155, 125, SLATE)
 	say(402, 252, "White passes" if enabled else "Test off", 19, accent, 174)
 
@@ -648,46 +916,75 @@ func illuminate(paint: Color, normal: Vector3, depth: float) -> Color:
 	return color
 
 
-func shade_scene(deferred):
-	var color = Image.create_empty(288, 94, false, Image.FORMAT_RGBA8)
-	var albedo = Image.create_empty(288, 94, false, Image.FORMAT_RGBA8)
-	var normals = Image.create_empty(288, 94, false, Image.FORMAT_RGBAF)
-	var z = Image.create_empty(288, 94, false, Image.FORMAT_RF)
-	z.fill(Color(1, 1, 1))
+const ORB_CENTERS = [Vector2(83,52), Vector2(142,43), Vector2(198,56)]
+const ORB_RADII = [34, 42, 30]
+var orb_result := {}
+
+
+func render_orbs(deferred: bool):
+	var color = Image.create_empty(288,94,false,Image.FORMAT_RGBA8)
+	var z = Image.create_empty(288,94,false,Image.FORMAT_RF)
+	z.fill(Color(1,1,1))
+	var albedo: Image
+	var normals: Image
+	var depth_view: Image
+	if deferred:
+		albedo = Image.create_empty(288,94,false,Image.FORMAT_RGBA8)
+		normals = Image.create_empty(288,94,false,Image.FORMAT_RGBAF)
+	var stages_cpu = []
+	var evaluations = []
+	var lighting_calls = 0
+	var rejected = 0
+	# Each sphere emits an orthographic surface fragment for every hit.
+	# Some fragments are hidden by a later draw. Others fail the depth test.
 	for i in 3:
-		var c = [Vector2(77, 52), Vector2(142, 43), Vector2(211, 56)][i]
-		var r = [34, 42, 30][i]
-		for x in range(c.x - r, c.x + r):
-			for y in range(c.y - r, c.y + r):
-				var n = (Vector2(x+.5, y+.5) - c) / r
+		var c = ORB_CENTERS[i]
+		var r = ORB_RADII[i]
+		for x in range(c.x-r, c.x+r):
+			for y in range(c.y-r, c.y+r):
+				var n = (Vector2(x+.5,y+.5)-c) / r
 				if n.length_squared() > 1.:
 					continue
-				var normal = Vector3(n.x, n.y, sqrt(1. - n.length_squared()))
-				var depth = (73. - normal.z * r - 10 * int(i == 1)) / 96.
-				if depth >= z.get_pixel(x, y).r:
+				var normal = Vector3(n.x,n.y,sqrt(1.-n.length_squared()))
+				var depth = (73. - normal.z*r - 10*int(i==1))/96.
+				if depth >= z.get_pixel(x,y).r:
+					rejected += 1
 					continue
-				z.set_pixel(x, y, Color(depth, 0, 0))
+				z.set_pixel(x,y,Color(depth,0,0))
 				if deferred:
-					albedo.set_pixel(x, y, COLORS[i])
-					normals.set_pixel(x, y, Color(.5 + normal.x * .5, .5 + normal.y * .5, .5 + normal.z * .5))
+					albedo.set_pixel(x,y,COLORS[i])
+					normals.set_pixel(x,y,Color(.5+normal.x*.5,.5+normal.y*.5,.5+normal.z*.5))
 				else:
-					color.set_pixel(x, y, illuminate(COLORS[i], normal, depth * 96.))
+					color.set_pixel(x,y,illuminate(COLORS[i],normal,depth*96.))
+					lighting_calls += 1
 		var stage = albedo if deferred else color
-		lighting.append(ImageTexture.create_from_image(stage.duplicate()))
+		stages_cpu.append(stage.duplicate())
+		evaluations.append(lighting_calls)
 	if deferred:
-		var depth_view = Image.create_empty(288, 94, false, Image.FORMAT_RGBA8)
+		# Read only the G-buffer here. No object or sphere data is needed.
+		depth_view = Image.create_empty(288,94,false,Image.FORMAT_RGBA8)
 		for y in 94:
 			for x in 288:
-				var d = z.get_pixel(x, y).r
+				var d = z.get_pixel(x,y).r
 				if d == 1.:
 					continue
-				var n = normals.get_pixel(x, y)
-				var normal = Vector3(n.r, n.g, n.b) * 2. - Vector3.ONE
-				color.set_pixel(x, y, illuminate(albedo.get_pixel(x, y), normal, d * 96.))
-				depth_view.set_pixel(x, y, Color(1.-d, 1.-d, 1.-d))
-		for image in [albedo, normals, depth_view]:
-			textures.append(ImageTexture.create_from_image(image))
-	lighting.append(ImageTexture.create_from_image(color))
+				var n = normals.get_pixel(x,y)
+				var normal = Vector3(n.r,n.g,n.b)*2. - Vector3.ONE
+				color.set_pixel(x,y,illuminate(albedo.get_pixel(x,y),normal,d*96.))
+				lighting_calls += 1
+				depth_view.set_pixel(x,y,Color(1.-d,1.-d,1.-d))
+	evaluations.append(lighting_calls)
+	stages_cpu.append(color)
+	return {"images":stages_cpu, "g_buffer":[albedo,normals,depth_view] if deferred else [],
+		"z":z, "lit":evaluations, "rejected":rejected}
+
+
+func shade_scene(deferred: bool):
+	orb_result = render_orbs(deferred)
+	for image in orb_result.images:
+		lighting.append(ImageTexture.create_from_image(image))
+	for image in orb_result.g_buffer:
+		textures.append(ImageTexture.create_from_image(image))
 
 
 func light_passes():
@@ -696,21 +993,22 @@ func light_passes():
 	fill(0, 0, 576, 188, SLATE)
 	for i in 3:
 		if i <= step:
-			draw_set_transform(Vector2([154, 284, 422][i], 171), 0, Vector2(1., .16))
-			draw_circle(Vector2.ZERO, 60, INK)
+			draw_set_transform(Vector2(ORB_CENTERS[i].x*2., 172), 0, Vector2(1., .16))
+			draw_circle(Vector2.ZERO, ORB_RADII[i]*1.75, INK)
 	draw_set_transform(Vector2.ZERO)
 	draw_texture_rect(lighting[step], Rect2(0, 0, 576, 188), false)
 	if id == 250:
 		for i in 3:
 			var x = 14 + 184 * i
 			var highlight = step == i
-			fill(x, 206, 177, 44, accent if highlight else SLATE)
+			fill(x, 199, 177, 42, accent if highlight else SLATE)
 			var label = ("Store" if deferred else "Light") + " orb %d" % (i + 1)
-			say(x, 235, label, 20, INK if highlight else WHITE, 177)
+			say(x, 227, label, 20, INK if highlight else WHITE, 177)
 		if step == 3:
-			say(0, 296, "Light all visible pixels" if deferred else "Lighting complete", 23, accent, 576)
+			say(0, 273, "Light all visible pixels" if deferred else "Lighting complete", 22, accent, 576)
 		else:
-			say(0, 296, "Save surface data" if deferred else "Light during the draw", 22, accent, 576)
+			say(0, 273, "Save surface data" if deferred else "Light during the draw", 22, accent, 576)
+		say(0, 304, "%d lighting calculations so far" % orb_result.lit[step], 19, WHITE, 576)
 	else:
 		var labels = ["Base color", "Normals", "Depth"] if deferred else ["Draw 1", "Draw 2", "Draw 3"]
 		for i in 3:
@@ -721,55 +1019,107 @@ func light_passes():
 		say(0, 314, "Buffers read together for lighting" if deferred else "Each draw adds a lit orb", 19, accent, 576)
 
 
-# 253. An opaque faceted gem with nonoverlapping triangles. Both layouts
-# contain only the winning surface record. Zero identifies empty pixels.
+# 253. Ten projected facets cover the same pixels in front/back pairs.
+# Both paths share the depth attachment, mesh and lighting function. Only
+# the representation of a surviving fragment changes.
 const RIM = [Vector2(28, 4), Vector2(80, 4), Vector2(102, 31), Vector2(54, 86), Vector2(5, 31)]
 const HEART = Vector2(50, 35)
 const PICK = Vector2(71, 29)
+var gem_result := {}
 
 
-func facet(i):
-	return PackedVector2Array([HEART, RIM[i], RIM[(i+1)%RIM.size()]])
+func facet(i: int):
+	var middle = HEART if i < RIM.size() else Vector2(59,45)
+	return PackedVector2Array([middle, RIM[i%RIM.size()], RIM[(i+1)%RIM.size()]])
 
 
-func face_fields(i):
-	var offset = ((RIM[i] + RIM[(i+1)%RIM.size()]) * .5 - HEART).normalized()
-	return [Color("48e7c7"), Vector3(offset.x * .6, offset.y * .6, .8)]
+func weights(tri, p):
+	var ab = tri[1]-tri[0]
+	var ac = tri[2]-tri[0]
+	var ap = p-tri[0]
+	var area = ab.cross(ac)
+	var b = ap.cross(ac)/area
+	var c = ab.cross(ap)/area
+	return Vector3(1.-b-c,b,c)
+
+
+func surface(i: int, bary: Vector3):
+	var tri = facet(i)
+	var apex = 34. if i < RIM.size() else -34.
+	var a = Vector3(tri[0].x,tri[0].y,apex)
+	var b = Vector3(tri[1].x,tri[1].y,0)
+	var c = Vector3(tri[2].x,tri[2].y,0)
+	var normal = (b-a).cross(c-a).normalized()
+	if apex < 0.:
+		normal = -normal
+	# Interpolate vertex color at the visible sample. Use the same packed
+	# precision for the final lighting on both sides.
+	var base = Color("58f5ca")*bary.x + Color("38bec8")*bary.y + Color("50f1c8")*bary.z
+	var n = normal*.5 + Vector3.ONE*.5
+	return [base.to_rgba32(), Color(n.x,n.y,n.z).to_rgba32()]
+
+
+func raster_gem(ids_only: bool):
+	var stride = 2 if ids_only else 8
+	var data = PackedByteArray()
+	data.resize(108 * 90 * stride)
+	var z = PackedFloat32Array()
+	z.resize(108*90)
+	z.fill(INF)
+	var hits = 0
+	var pick_face = -1
+	var evaluations = 0
+	# Interleave faces. The selected pixel sees a rear face after the front
+	# one, so skipping the depth test would return the wrong triangle ID.
+	for i in [5, 0, 1, 6, 2, 7, 8, 3, 4, 9]:
+		var tri = facet(i)
+		for y in 90:
+			for x in 108:
+				var bary = weights(tri, Vector2(x+.5,y+.5))
+				if bary.x < 0. or bary.y < 0. or bary.z < 0.:
+					continue
+				var index = y*108+x
+				var d = 44. - bary.x * (34. if i < RIM.size() else -34.)
+				if x == PICK.x and y == PICK.y:
+					hits += 1
+				if d >= z[index]:
+					continue
+				z[index] = d
+				if x == PICK.x and y == PICK.y:
+					pick_face = i
+				var offset = index * stride
+				if ids_only:
+					data.encode_u16(offset, i+1)
+				else:
+					var fields = surface(i, bary)
+					evaluations += 1
+					data.encode_u32(offset, fields[0])
+					data.encode_u32(offset+4, fields[1])
+	var lit = Image.create_empty(108,90,false,Image.FORMAT_RGBA8)
+	for y in 90:
+		for x in 108:
+			var index = y*108+x
+			if is_inf(z[index]):
+				continue
+			var offset = index*stride
+			var fields
+			if ids_only:
+				var winner = data.decode_u16(offset) - 1
+				fields = surface(winner, weights(facet(winner),Vector2(x+.5,y+.5)))
+				evaluations += 1
+			else:
+				fields = [data.decode_u32(offset),data.decode_u32(offset+4)]
+			var n = Color.hex(fields[1])
+			lit.set_pixel(x,y,illuminate(Color.hex(fields[0]),Vector3(n.r,n.g,n.b)*2.-Vector3.ONE,z[index]))
+	return {"image":lit, "record":data, "face":pick_face, "hits":hits,
+		"evaluations":evaluations, "depth":z}
 
 
 func gem_buffer():
-	var stride = 2 if enabled else 8
-	layout.resize(108 * 90 * stride)
-	for i in RIM.size():
-		var tri = facet(i)
-		var fields = face_fields(i)
-		for y in 90:
-			for x in 108:
-				if Geometry2D.is_point_in_polygon(Vector2(x+.5,y+.5), tri):
-					var p = (y * 108 + x) * stride
-					if enabled:
-						layout.encode_u16(p, i + 1)
-					else:
-						layout.encode_u32(p, fields[0].to_rgba32())
-						var n = fields[1] * .5 + Vector3.ONE * .5
-						layout.encode_u32(p + 4, Color(n.x,n.y,n.z).to_rgba32())
-					if x == PICK.x and y == PICK.y:
-						selected = i
-	var lit = Image.create_empty(108, 90, false, Image.FORMAT_RGBA8)
-	for y in 90:
-		for x in 108:
-			var p = (y * 108 + x) * stride
-			var value = layout.decode_u16(p) if enabled else layout.decode_u32(p)
-			if value == 0:
-				continue
-			var fields
-			if enabled:
-				fields = face_fields(value - 1)
-			else:
-				var n = Color.hex(layout.decode_u32(p + 4))
-				fields = [Color.hex(value), Vector3(n.r,n.g,n.b)*2.-Vector3.ONE]
-			lit.set_pixel(x, y, illuminate(fields[0], fields[1], 0))
-	textures.append(ImageTexture.create_from_image(lit))
+	gem_result = raster_gem(enabled)
+	layout = gem_result.record
+	selected = gem_result.face
+	textures.append(ImageTexture.create_from_image(gem_result.image))
 
 
 func gem():
@@ -785,7 +1135,8 @@ func gem():
 	draw_line(point, Vector2(333, 106), WHITE, 2)
 	draw_circle(point, 9, INK)
 	draw_circle(point, 5, WHITE)
-	say(336, 62, "Selected pixel", 21, WHITE)
+	say(336, 42, "Selected pixel", 21, WHITE)
+	say(336, 70, "%d faces overlap" % gem_result.hits, 18, FOG)
 	var p = (int(PICK.y) * 108 + int(PICK.x)) * (2 if enabled else 8)
 	if enabled:
 		fill(335, 83, 213, 49, SLATE)
@@ -887,17 +1238,85 @@ func routes():
 	say(16, 305, "The final choice needs all three routes", 20, accent)
 
 
+# 337. One actor has 16 float32 fields. The movement loop only uses x and y.
+# A interleaves those fields with appearance data in one record. B walks a
+# packed position array and leaves the appearance array untouched until draw.
+var appearance := PackedFloat32Array()
+var read_offsets := PackedInt32Array()
+var span_bytes := 0
+var rows_used := {}
+
+
+func setup_records():
+	memory.resize(8 if enabled else 64)
+	if enabled:
+		appearance.resize(56)
+	for i in 4:
+		var address = i * 2 if enabled else [32, 0, 48, 16][i]
+		records.append(address)
+		memory[address] = 70 + i * 142
+		memory[address+1] = 87
+		var fields = PackedFloat32Array([.92, float(i)])
+		for c in [COLORS[i], WHITE, MINT]:
+			fields.append_array(PackedFloat32Array([c.r, c.g, c.b, c.a]))
+		for j in fields.size():
+			if enabled:
+				appearance[i*14+j] = fields[j]
+			else:
+				memory[address+2+j] = fields[j]
+
+
+func advance_record(address: int, delta: Vector2):
+	read_offsets.append(address * 4)
+	read_offsets.append((address + 1) * 4)
+	memory[address] = wrapf(memory[address] + delta.x, 15., 562.)
+	memory[address+1] = clampf(memory[address+1] + delta.y, 50., 100.)
+
+
+func update_positions(delta: Vector2):
+	read_offsets.clear()
+	if enabled:
+		for address in range(0, memory.size(), 2):
+			advance_record(address, delta)
+	else:
+		for address in records:
+			advance_record(address, delta)
+	# These numbers describe byte offsets in the actual packed array.
+	# No assumption is made about where the allocator placed it in a cache.
+	rows_used.clear()
+	var first = read_offsets[0]
+	var last = read_offsets[0]
+	for offset in read_offsets:
+		first = mini(first, offset)
+		last = maxi(last, offset)
+		rows_used[offset / 64] = true
+	span_bytes = last - first + 4
+
+
+func runner_fields(i: int) -> PackedFloat32Array:
+	var base = records[i] + 2
+	if enabled:
+		return appearance.slice(i*14, i*14 + 14)
+	return memory.slice(base, base+14)
+
+
+func read_color(fields: PackedFloat32Array, j: int):
+	return Color(fields[j], fields[j+1], fields[j+2], fields[j+3])
+
+
 func cache():
 	ridge(113)
 	for i in 4:
 		var p = records[i]
 		var x = memory[p]
 		var y = memory[p+1]
-		runner(x, y, COLORS[i], .92, sin(phase * 3 + i))
+		var fields = runner_fields(i)
+		runner(x, y, read_color(fields, 2), fields[0], sin(phase * 3 + fields[1]),
+			read_color(fields, 6), read_color(fields, 10))
 		if i == selected:
 			outline(x-23, y-56, 46, 60, WHITE)
 	say(14, 140, "Position reads", 20, WHITE)
-	say(258, 140, "One row = 64 bytes", 18, FOG)
+	say(237, 140, "64 bytes per row   ·   %d %s" % [rows_used.size(), "row" if enabled else "rows"], 18, FOG)
 	for row in 4:
 		var y = 153 + 31 * row
 		for col in 16:
@@ -911,7 +1330,7 @@ func cache():
 			outline(15, y-2, 548, 30, WHITE)
 	outline(18 + (records[selected]%16)*34, 153 + 31*(records[selected]/16), 66, 26, WHITE, 3)
 	say(14, 306, "Read x and y", 20, COLORS[selected])
-	say(258, 306, "1 row touched" if enabled else "4 rows touched", 20, accent)
+	say(237, 306, "Reads span %d bytes" % span_bytes, 20, accent)
 
 
 func move_one(entity, amount):
@@ -967,3 +1386,179 @@ func systems():
 			fill(240, y, 126, 31, SLATE)
 			say(240, y+22, "Velocity", 18, WHITE, 126)
 		say(390, y+22, "Moves" if moving else "Skip", 19, WHITE if moving else FOG)
+
+
+# The GPU paths use actual framebuffer samples as a second check during
+# capture. Headless tests below validate their input layouts and render states.
+func validate_framebuffer(image: Image) -> bool:
+	match id:
+		143:
+			if enabled and arguments.to_int32_array() != PackedInt32Array([6, instances, 0, 0]):
+				return false
+			return image.get_used_rect().size.x > 200
+		235:
+			if draws != COATS.size() or bindings.size() != (1 if enabled else COATS.size()):
+				return false
+			for i in COATS.size():
+				var pixel = image.get_pixel(int(positions[i].x), int(positions[i].y))
+				# Each coat contains dark and light versions of one dye.
+				if pixel.a < .99 or absf(pixel.h - COLORS[COATS[i]].h) > .01:
+					return false
+			return true
+		244:
+			return front_pixels == 100 if enabled else front_pixels < 100
+		245:
+			return image.get_pixel(200,120).a == 1. and image.get_pixel(20,20).a == (0. if enabled else 1.)
+	return false
+
+
+func verify_graph() -> bool:
+	if dependency_order({0:[1],1:[0]}).size() != 0 or dependency_order({1:[3]}).size() != 0:
+		return false
+	if dependency_order({1:[2],0:[1],2:[]}) != [[2],[1],[0]]:
+		return false
+	if passes[2] <= passes[0] or (passes[1] == passes[0]) != enabled:
+		return false
+	if (slots[0] == slots[2]) != enabled or slots[1] == slots[2]:
+		return false
+	# Independently run a serial, non-aliased reference and require every
+	# output pixel to survive both topological sorting and in-place reuse.
+	var reference = []
+	var task = ImagePass.new()
+	for job in 3:
+		var result = Image.create_empty(192,38,false,Image.FORMAT_RGBA8)
+		task.render(job, result, reference[0] if job == CLOUDS_PASS else null)
+		reference.append(result)
+	reference[2].blend_rect(reference[1], Rect2i(0,0,192,38), Vector2i.ZERO)
+	return reference[2].get_data() == composite.get_data()
+
+
+func verify_lighting() -> bool:
+	var deferred = enabled == (id == 251)
+	var other = render_orbs(not deferred)
+	var early = other if deferred else orb_result
+	var late = orb_result if deferred else other
+	if not early.g_buffer.is_empty() or late.g_buffer.size() != 3 or early.rejected == 0:
+		return false
+	if early.lit[0] <= 0 or early.lit[0] >= early.lit[1] or early.lit[1] >= early.lit[2]:
+		return false
+	if early.lit[2] != early.lit[3] or late.lit.slice(0,3) != [0,0,0] or late.lit[3] >= early.lit[3]:
+		return false
+	if early.z.get_data() != late.z.get_data():
+		return false
+	var visible = 0
+	for y in 94:
+		for x in 288:
+			var z = late.z.get_pixel(x,y).r
+			if z < 1.:
+				visible += 1
+				if absf(late.g_buffer[2].get_pixel(x,y).r - (1.-z)) > .005:
+					return false
+	if visible != late.lit[3] or visible < 8000:
+		return false
+	# G-buffer storage rounds normals once. Allow a single code value.
+	var a = early.images[3].get_data()
+	var b = late.images[3].get_data()
+	for i in a.size():
+		if absi(a[i]-b[i]) > 1:
+			return false
+	return true
+
+
+func verify_visibility() -> bool:
+	var other = raster_gem(not enabled)
+	var visible = gem_result if enabled else other
+	var full = other if enabled else gem_result
+	if visible.hits != 2 or visible.face != full.face or visible.face != 1:
+		return false
+	var pixel = int(PICK.y)*108 + int(PICK.x)
+	if visible.record.decode_u16(pixel*2) != visible.face+1 or visible.depth[pixel] >= 44.:
+		return false
+	if visible.record.size() != 108*90*2 or full.record.size() != 108*90*8:
+		return false
+	return (visible.evaluations < full.evaluations and visible.depth == full.depth
+		and visible.image.get_data() == full.image.get_data())
+
+
+func verify_positions() -> bool:
+	if (memory.size() + appearance.size()) != 64 or read_offsets.size() != 8:
+		return false
+	if rows_used.size() != (1 if enabled else 4) or span_bytes != (32 if enabled else 200):
+		return false
+	for i in 4:
+		var fields = runner_fields(i)
+		if fields.size() != 14 or not read_color(fields,2).is_equal_approx(COLORS[i]):
+			return false
+		if read_offsets[2*i] != records[i]*4 or read_offsets[2*i+1] != records[i]*4+4:
+			return false
+		if enabled and read_offsets[2*i] != 8*i:
+			return false
+		var expected = wrapf(70. + 142*i + (f+1)*.28,15.,562.)
+		if absf(memory[records[i]] - expected) > .01 or memory[records[i]+1] != 87:
+			return false
+	return true
+
+
+func verify_implementation() -> bool:
+	match id:
+		143:
+			if positions.size() != instances or instances == 0 or instances > 13:
+				return false
+			for point in positions:
+				if point.x <= 14 or point.x >= 562:
+					return false
+			if enabled:
+				return arguments.to_int32_array() == PackedInt32Array([6, instances, 0, 0])
+			return arguments == PackedByteArray()
+		235:
+			if positions.size() != COATS.size() or fabrics.size() != 4:
+				return false
+			for i in fabrics.size():
+				var fabric = fabrics[i]
+				if fabric.get_width() != 24 + 2*i or fabric.get_height() != 30:
+					return false
+				if fabric.get_pixel(0,0).r >= COLORS[i].r:
+					return false
+			return COATS.count(0) == 2 and COATS.count(1) == 2 and COATS.count(2) == 2 and COATS.count(3) == 2
+		236: return verify_graph()
+		244:
+			var state = sign_depth_state()
+			var compare = RenderingDevice.COMPARE_OP_GREATER_OR_EQUAL if enabled else RenderingDevice.COMPARE_OP_LESS_OR_EQUAL
+			if not state.enable_depth_test or not state.enable_depth_write or state.depth_compare_operator != compare:
+				return false
+			# Quantize projected depths to the same precision as the attachment.
+			var ties = 0
+			for x in 100:
+				var z = distance_m + (x-50)*.009
+				var front = .1/z
+				var rear = .1/(z+.30)
+				var depth = PackedFloat32Array([front, rear, 1.-front, 1.-rear])
+				if depth[0] <= depth[1]:
+					return false
+				ties += int(depth[2] == depth[3])
+			return ties > 0 and ties < 100
+		245:
+			var write = stencil_state(true)
+			var read = stencil_state(false)
+			return (write.enable_stencil and write.front_op_pass == RenderingDevice.STENCIL_OP_REPLACE
+				and read.front_op_compare == RenderingDevice.COMPARE_OP_EQUAL
+				and write.front_op_reference == read.front_op_reference and read.front_op_reference == 1
+				and write.back_op_write_mask == 255 and read.back_op_write_mask == 0
+				and read.back_op_compare_mask == 255)
+		250,251: return verify_lighting()
+		253: return verify_visibility()
+		337: return verify_positions()
+		142:
+			for i in positions.size():
+				if (i in visible_ids) != (positions[i].x >= 122 and positions[i].x < 454):
+					return false
+			return positions.size() == 24 and not visible_ids.is_empty()
+		249: return camera_scene.pos == (pos if enabled else 0.)
+		336:
+			for search in paths:
+				if search.finished > joined or search.started > search.finished or search.cost < paths[chosen].cost:
+					return false
+			return paths.size() == 3 and workers.size() == (3 if enabled else 1)
+		338: return entities[2].p == Vector2(335,126) and loops.size() == (1 if enabled else 2)
+	# The two drawing-only grid examples have no render state before _draw.
+	return id in [237,238] and is_equal_approx(pos, (1.-cos(f*PI/120.))/2.)

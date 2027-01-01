@@ -64,16 +64,16 @@ Compare the colored worker spans and the white line where the route is chosen. E
 
 **In short** — Keeps things that are processed together close in memory so the processor spends less time waiting for data.
 
-[![Data-oriented design. A, left — The four pairs of position values occupy four separate rows. B, right — All four position pairs fit into the same row.](../../comparisons/previews/337.png)](../../comparisons/337.gif)
+[![Data-oriented design. A, left — The four position pairs sit among appearance fields and their reads span 200 bytes. B, right — The same four position pairs occupy 32 consecutive bytes in a separate array.](../../comparisons/previews/337.png)](../../comparisons/337.gif)
 
 <!-- capture 337 -->
-**Teaching model** · [Watch the GIF](../../comparisons/337.gif)
+**Measured in this scene** · [Watch the GIF](../../comparisons/337.gif)
 
 | A · Positions in separate records | B · Positions packed together |
 | --- | --- |
-| The four pairs of position values occupy four separate rows. | All four position pairs fit into the same row. |
+| The four position pairs sit among appearance fields and their reads span 200 bytes. | The same four position pairs occupy 32 consecutive bytes in a separate array. |
 
-Follow the white outline from each courier to its x and y fields. The model groups 32-bit values into aligned 64-byte lines without measuring cache misses or speed.
+Follow the white outline from each courier to its x and y fields. The span measures the distance from the first byte read to the last inclusive and says nothing about cache misses or speed.
 
 `./capture --play 337` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/pipeline.gd)
 <!-- /capture -->

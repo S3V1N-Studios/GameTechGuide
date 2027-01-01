@@ -1,0 +1,98 @@
+#version 460
+#extension GL_EXT_ray_query : require
+
+// Paired cameras share their primary intersection and lighting. Only B issues
+// a secondary ray. The brute-force GPU triangle loop also checks each query.
+layout(local_size_x=8, local_size_y=8) in;
+layout(binding=0) uniform accelerationStructureEXT coast;
+layout(std430,binding=1) readonly buffer Scene { vec4 corners[]; };
+layout(std430,binding=2) writeonly buffer Screen { uint pixels[]; };
+layout(std430,binding=3) buffer Totals { uint rays, hits, disagreements; };
+layout(push_constant) uniform Params { uint triangles, example; };
+const int W=576, H=280;
+const vec3 sunlight=vec3(-.78935,.52623,.31574);
+const float endOfRay=80.;
+
+int brute(vec3 o,vec3 d,out float t) {
+    t=endOfRay;
+    int first=-1;
+    for(int i=0;i<int(triangles);++i){
+        vec3 a=corners[3*i].xyz;
+        vec3 u=corners[3*i+1].xyz-a, v=corners[3*i+2].xyz-a;
+        vec3 h=cross(d,v);
+        float det=dot(u,h);
+        if(abs(det)<1e-7) continue;
+        vec3 s=o-a;
+        float b=dot(s,h)/det;
+        if(b<0. || b>1.) continue;
+        vec3 k=cross(s,u);
+        float c=dot(d,k)/det;
+        if(c<0. || b+c>1.) continue;
+        float dist=dot(v,k)/det;
+        if(dist>.005 && dist<t){ t=dist; first=i; }
+    }
+    return first;
+}
+vec3 normalAt(int tri,vec3 d){
+    int k=tri*3;
+    vec3 n=normalize(cross(corners[k+1].xyz-corners[k].xyz,corners[k+2].xyz-corners[k].xyz));
+    return dot(n,d)>0.?-n:n;
+}
+vec3 shaded(int tri, vec3 d, float visibility) {
+    vec3 n=normalAt(tri,d);
+    uint rgb=uint(corners[tri*3].w);
+    vec3 base=vec3(rgb>>16,(rgb>>8)&255u,rgb&255u)/255.;
+    return base*(vec3(.51,.59,.68)+vec3(.61,.53,.42)*visibility*max(0.,dot(sunlight,n)));
+}
+int castHardware(vec3 o, vec3 d){
+    rayQueryEXT q;
+    rayQueryInitializeEXT(q,coast,gl_RayFlagsOpaqueEXT,255u,o,.005,d,endOfRay);
+    while(rayQueryProceedEXT(q)) {}
+    bool found=rayQueryGetIntersectionTypeEXT(q,true)==gl_RayQueryCommittedIntersectionTriangleEXT;
+    atomicAdd(rays,1u);
+    if(found)atomicAdd(hits,1u);
+    float referenceT;
+    bool ref=brute(o,d,referenceT)>=0;
+    if(ref!=found || (found && abs(referenceT-rayQueryGetIntersectionTEXT(q,true))>.0005))
+        atomicAdd(disagreements,1u);
+    return found?rayQueryGetIntersectionPrimitiveIndexEXT(q,true):-1;
+}
+void main(){
+    ivec2 p=ivec2(gl_GlobalInvocationID.xy);
+    if(p.x>=W || p.y>=H) return;
+    vec2 uv=(vec2(p)+.5)/vec2(W,H);
+    bool mirror=example==79u;
+    vec3 dir=normalize(mirror?vec3(-.26,-.21,-1.):vec3(-.38,-.59,-1.));
+    vec3 right=normalize(cross(dir,vec3(0,1,0)));
+    vec3 up=cross(right,dir);
+    vec3 origin=vec3(.28,mirror?.42:1.18,0.)-dir*22.
+        + (uv.x-.5)*right*17.4 + (.5-uv.y)*up*8.46;
+    float t;
+    int tri=brute(origin,dir,t);
+    vec3 a, b;
+    if(tri>=0) {
+        vec3 hit=origin+dir*t;
+        a=shaded(tri,dir,1.);
+        b=a;
+        if(!mirror && dot(normalAt(tri,dir),sunlight)>0.){
+            int blocker=castHardware(hit,sunlight);
+            if(blocker>=0)b=shaded(tri,dir,0.)*vec3(.85,.92,1.);
+        }
+    } else if(mirror && origin.y>0. && (origin+dir*(origin.y/-dir.y)).z> -7.0){
+        vec3 surface=origin+dir*(origin.y/-dir.y);
+        float ripple=sin(surface.z*9.+sin(surface.x*1.8))*sin(3.*surface.z+surface.x*.5);
+        vec3 sky=vec3(.28,.68,.79)+.038*ripple;
+        a=sky;
+        vec3 rd=reflect(dir,normalize(vec3(.006*ripple,1.,.010*ripple)));
+        int other=castHardware(surface,rd);
+        b=other<0?sky:mix(sky,shaded(other,rd,1.),.77);
+    } else {
+        float ridge=.32+.034*sin(uv.x*17.)+.027*sin(uv.x*39.);
+        a=mix(vec3(.43,.74,.92),vec3(.94,.91,.78),smoothstep(.02,.48,uv.y));
+        if(uv.y>ridge)a=mix(a,vec3(.20,.52,.64),.48);
+        b=a;
+    }
+    int index=p.x+W*p.y;
+    pixels[index]=packUnorm4x8(vec4(a,1.));
+    pixels[index+W*H]=packUnorm4x8(vec4(b,1.));
+}

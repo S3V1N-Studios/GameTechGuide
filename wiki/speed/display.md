@@ -53,6 +53,8 @@ Read the measured intervals and compare their spacing with the unchanged 60 Hz r
 
 Trace the white stripe across the marked swap height. This model joins rows from two poses to illustrate scanout because an ordinary game capture can miss physical display tearing.
 
+[What is missing from this test?](../../IMPLEMENTATIONS.md#model-318)
+
 `./capture --play 318` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/budget.gd)
 <!-- /capture -->
 
@@ -75,6 +77,8 @@ Trace the white stripe across the marked swap height. This model joins rows from
 
 Watch the playhead cross gold repeats and compare the gaps in the upper row. This model schedules ready times 12 to 19 ms apart within a 50 to 100 Hz range and cannot switch your screen into VRR.
 
+[What is missing from this test?](../../IMPLEMENTATIONS.md#model-319)
+
 `./capture --play 319` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/budget.gd)
 <!-- /capture -->
 
@@ -89,13 +93,13 @@ Watch the playhead cross gold repeats and compare the gaps in the upper row. Thi
 [![Double and triple buffering. A, left — Drawing waits while the second slot holds a finished picture. B, right — A third slot lets drawing continue and can increase the age of displayed input.](../../comparisons/previews/320.png)](../../comparisons/320.gif)
 
 <!-- capture 320 -->
-**Teaching model** · [Watch the GIF](../../comparisons/320.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/320.gif)
 
 | A · Two image slots | B · Three image slots |
 | --- | --- |
 | Drawing waits while the second slot holds a finished picture. | A third slot lets drawing continue and can increase the age of displayed input. |
 
-After the second refresh compare slot states, queue depth and input age. This first-in, first-out model starts drawing whenever a slot frees up and presents one waiting picture every ten milliseconds.
+After the second refresh compare slot states, queue depth and input age. Software image buffers exchange finished pictures every ten ticks. The displayed age counts replay ticks and excludes physical screen delay.
 
 `./capture --play 320` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/budget.gd)
 <!-- /capture -->
@@ -147,6 +151,8 @@ Watch the gold arrow, then compare the press and movement marks on the lower clo
 
 Follow the first mint input marker to its display marker and watch when the beam lights. This queue model holds rendering at eight milliseconds per frame and reports simulated latency without testing a vendor product.
 
+[What is missing from this test?](../../IMPLEMENTATIONS.md#model-322)
+
 `./capture --play 322` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/budget.gd)
 <!-- /capture -->
 
@@ -158,16 +164,16 @@ Follow the first mint input marker to its display marker and watch when the beam
 
 **In short** — Makes extra pictures between rendered frames. Motion can look smoother without the game reading your controls any faster.
 
-[![Frame Generation. A, left — The drone holds still between input samples. B, right — An estimated pose splits each step in two.](../../comparisons/previews/225.png)](../../comparisons/225.gif)
+[![Frame Generation. A, left — The drone holds still between rendered images. B, right — The software adds a picture halfway through each step.](../../comparisons/previews/225.png)](../../comparisons/225.gif)
 
 <!-- capture 225 -->
-**Teaching model** · [Watch the GIF](../../comparisons/225.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/225.gif)
 
-| A · Only rendered pictures | B · One pose in between |
+| A · Only rendered pictures | B · One generated image per gap |
 | --- | --- |
-| The drone holds still between input samples. | An estimated pose splits each step in two. |
+| The drone holds still between rendered images. | The software adds a picture halfway through each step. |
 
-Follow the white playhead past a mint dot and check the input row above it. This slow model interpolates 30 rendered poses per second and the GIF cannot show input latency.
+Follow the white line past a mint dot and check the source row above it. The software uses known drone motion to blend two rendered images. The replay counts pictures and cannot measure input delay.
 
 `./capture --play 225` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/budget.gd)
 <!-- /capture -->
@@ -186,16 +192,16 @@ Follow the white playhead past a mint dot and check the input row above it. This
 
 **In short** — Inserts several estimated pictures between game-rendered ones. A low underlying frame rate can still feel sluggish.
 
-[![Multi Frame Generation (MFG). A, left — The drone turns in large jumps. B, right — Three intermediate poses divide each turn.](../../comparisons/previews/293.png)](../../comparisons/293.gif)
+[![Multi Frame Generation (MFG). A, left — The drone turns in large jumps. B, right — Blending pixels along their paths adds three images during each turn.](../../comparisons/previews/293.png)](../../comparisons/293.gif)
 
 <!-- capture 293 -->
-**Teaching model** · [Watch the GIF](../../comparisons/293.gif)
+**Gameplay** · [Watch the GIF](../../comparisons/293.gif)
 
-| A · Only rendered rotation | B · Three estimated poses |
+| A · Only rendered rotation | B · Three generated images per gap |
 | --- | --- |
-| The drone turns in large jumps. | Three intermediate poses divide each turn. |
+| The drone turns in large jumps. | Blending pixels along their paths adds three images during each turn. |
 
-Watch the drone shrink during the turn while the input markers stay aligned. This slow model blends rotating axes to expose an interpolation error and makes no timing claim about a commercial implementation.
+Watch the drone shrink during the turn and count the mint dots between gold ones. Moving pixels in straight lines between two rendered images shortens the spinning arms. This example uses no vendor frame generator.
 
 `./capture --play 293` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/budget.gd)
 <!-- /capture -->

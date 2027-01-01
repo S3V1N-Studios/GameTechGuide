@@ -142,18 +142,20 @@ Compare the gold bar with script and audio mixing times. Both views use frame 12
 
 **In short** — Lets you step through the drawing of one frame to see exactly when a texture, shadow or object went wrong.
 
-[![Frame debugger (RenderDoc). A, left — The finished wall has one checkerboard panel. B, right — The fifth draw binds a checker pattern instead of wood.](../../comparisons/previews/324.png)](../../comparisons/324.gif)
+[![Frame debugger (RenderDoc). A, left — One crate has a checkerboard where the wood should be. B, right — Draw five binds the checkerboard texture and fills the lower middle slot.](../../comparisons/previews/324.png)](../../comparisons/324.gif)
 
 <!-- capture 324 -->
-**Teaching model** · [Watch the GIF](../../comparisons/324.gif)
+**Measured in this scene** · [Watch the GIF](../../comparisons/324.gif)
 
-| A · Completed image | B · Step through draw commands |
+| A · Finished Vulkan frame | B · RenderDoc replay |
 | --- | --- |
-| The finished wall has one checkerboard panel. | The fifth draw binds a checker pattern instead of wood. |
+| One crate has a checkerboard where the wood should be. | Draw five binds the checkerboard texture and fills the lower middle slot. |
 
-Watch the lower middle slot before and after draw five and check its bound texture. The scene replays its own draw records to teach frame inspection without running RenderDoc.
+Follow the outlined crate and its texture thumbnail through draws four, five and six. RenderDoc replays the same captured frame one draw at a time. The pause on draw five helps you inspect the mistake and says nothing about GPU timing.
 
-`./capture --play 324` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/budget.gd)
+`./capture --play 324` · [How to replay](../../game/README.md#play-a-comparison) · [Scene code](../../game/vkframe.gd) · [Vulkan source](../../game/native/vkframe/main.cpp)
+
+[Inspect the six draws](../../game/native/vkframe/inspect_frame.py) · [RenderDoc setup](../../game/native/vkframe/README.md)
 <!-- /capture -->
 
 [↑ All options](#on-this-page)
